@@ -28,6 +28,7 @@ const ALEXANDER_BEILAGEN_GROUP = "I. Geschichte Alexanders des Großen, Beilagen
 const DIADOCHEN_1_GROUP = "II. Geschichte der Diadochen, Erstes Buch";
 const DIADOCHEN_2_GROUP = "II. Geschichte der Diadochen, Zweites Buch";
 const DIADOCHEN_3_GROUP = "II. Geschichte der Diadochen, Drittes Buch";
+const DIADOCHEN_4_GROUP = "II. Geschichte der Diadochen, Viertes Buch";
 const EDITION = "Theodor Mommsen, Römisches Staatsrecht, Bd. 1 (3rd ed., Leipzig: S. Hirzel, 1887)";
 const ROHDE_EDITION = "Erwin Rohde, Der griechische Roman und seine Vorläufer (Leipzig: Breitkopf und Härtel, 1876)";
 const MORPH_NOTE = "Morphology: UDPipe 2 (german-gsd-ud-2.17-251125), machine-tagged.";
@@ -218,9 +219,8 @@ export const site: ReaderSite = {
         "Indus to the Ocean, and the last years, from the march through the Gedrosian desert and the weddings at " +
         "Susa through the mutiny at Opis and Alexander’s policy for the empire to his death in Babylon. The " +
         "appendices treat the chronology of Alexander’s death and of Diodorus, and the sources for his history. " +
-        "From the second volume, the <i>Geschichte der Diadochen</i> (1878), follow the whole first half-volume, " +
-        "Books One and Two, and Book Three from the second: Alexander’s death, the struggle between the cavalry and " +
-        "the infantry over the " +
+        "From the second volume, the <i>Geschichte der Diadochen</i> (1878), follow all four books: Alexander’s " +
+        "death, the struggle between the cavalry and the infantry over the " +
         "succession, and the distribution of the satrapies at Babylon; the Lamian War, from the rising of the " +
         "Greeks after Alexander’s death through the siege of Lamia and the battle of Crannon to the capitulation of " +
         "Athens and Demosthenes’ death; Perdiccas’ regency, from his campaigns in Cappadocia and Pisidia and " +
@@ -236,8 +236,12 @@ export const site: ReaderSite = {
         "Alexander’s house, with Agathocles’ war in Africa and Ophellas’ death before Carthage; Demetrius’ " +
         "liberation of Athens, his victory at Salamis in Cyprus and Antigonus’ assumption of the royal title; the " +
         "year of the kings, from the failed invasion of Egypt and the siege of Rhodes to Demetrius’ campaigns in " +
-        "Greece; and the last coalition against Antigonus, from Seleucus’ return to the west to the battle of " +
-        "Ipsus, Antigonus’ death and the partition of the empire.",
+        "Greece; the last coalition against Antigonus, from Seleucus’ return to the west to the battle of Ipsus, " +
+        "Antigonus’ death and the partition of the empire; Demetrius after Ipsus, from his recapture of Athens to " +
+        "his kingship in Macedonia and his armaments against Asia; and the end of the Diadochi, from Demetrius’ " +
+        "fall, captivity and death through the last war between Lysimachus and Seleucus at Corupedium and " +
+        "Seleucus’ murder to the Celtic invasion and Antigonus Gonatas’ kingship in Macedonia, with Droysen’s " +
+        "conclusion.",
       notes: {
         credit: "Droysen’s footnote, in his German and in English.",
         introLabel: "About this text",
@@ -248,6 +252,7 @@ export const site: ReaderSite = {
     STAATSRECHT_GROUP, ROMAN_GROUP, EROTIK_GROUP, UTOPIEN_GROUP, SOPHISTIK_GROUP, ROMANE_GROUP, USENER_GROUP,
     USENER_GREEK_GROUP, USENER_LATE_GROUP, HELLENISMUS_GROUP, ALEXANDER_1_GROUP, ALEXANDER_2_GROUP, ALEXANDER_3_GROUP,
     ALEXANDER_4_GROUP, ALEXANDER_BEILAGEN_GROUP, DIADOCHEN_1_GROUP, DIADOCHEN_2_GROUP, DIADOCHEN_3_GROUP,
+    DIADOCHEN_4_GROUP,
   ],
   works: [
     {
@@ -1046,6 +1051,33 @@ export const site: ReaderSite = {
         "the defection of Athens; the partition of the empire; the native princes of Asia Minor; a retrospect.",
       group: DIADOCHEN_3_GROUP,
     }, "pp. 194–229", "II.2"),
+    hellenismusChapter({
+      slug: "hellenismus-demetrios",
+      title: "Demetrios in Griechenland — Demetrios, König in Makedonien",
+      english: "Demetrius in Greece — Demetrius, King in Macedonia",
+      summary: "Volume II, Book Four, chapter 1: Demetrius after Ipsus; Ptolemy and Lysimachus allied, Seleucus and " +
+        "Demetrius at the congress of Rhosus; Agathocles and Cassander against Corcyra; Demetrius’ breach with " +
+        "Seleucus and Cassander’s intrigues in Greece; the tyrant Lachares, Demetrius’ siege and capture of Athens; " +
+        "Demetrius against Sparta; Pyrrhus king in Epirus; Cassander’s sons Alexander and Antipater, and " +
+        "Alexander’s murder; Demetrius king in Macedonia, against Thebes and Athens; Lysimachus’ capture by the " +
+        "Getae; the Pythian games in Athens; Demetrius’ alliance with Agathocles, his campaign against Pyrrhus and " +
+        "his pomp; Pyrrhus’ invasion of Macedonia; Demetrius’ armaments for the war against Asia.",
+      group: DIADOCHEN_4_GROUP,
+    }, "pp. 233–289", "II.2"),
+    hellenismusChapter({
+      slug: "hellenismus-korupedion",
+      title: "Coalition gegen Demetrios — Antigonos König von Makedonien",
+      english: "The Coalition against Demetrius — Antigonus King of Macedonia",
+      summary: "Volume II, Book Four, chapter 2: the Egyptian, Seleucid and Thracian kingdoms; the coalition against " +
+        "Demetrius, his expulsion from Macedonia and its partition; Demetrius in Greece, his peace with Pyrrhus, " +
+        "his expedition to Asia, his captivity and death; Pyrrhus driven out by Lysimachus; the heirs to the " +
+        "thrones of Syria and Egypt; Lysimachus’ character, his war against Heraclea and the murder of his son " +
+        "Agathocles; the war between Seleucus and Lysimachus and the battle of Corupedium; Seleucus’ plan and his " +
+        "murder; Ptolemy Ceraunus king in Macedonia; Areus against the Aetolians; Antigonus’ position; Arsinoe’s " +
+        "sons murdered; the Celts on the Danube and Brennus’ march on Delphi; Antigonus king of Macedonia; " +
+        "Droysen’s conclusion.",
+      group: DIADOCHEN_4_GROUP,
+    }, "pp. 290–358", "II.2"),
   ],
   sourceNotes: {},
   notes: {

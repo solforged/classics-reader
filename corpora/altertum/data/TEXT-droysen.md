@@ -156,39 +156,50 @@ Friedrich Andreas Perthes, 1878), from the University of California copy that Go
 half-volumes: Internet Archive item [`bub_gb_McM_AQAAIAAJ`](https://archive.org/details/bub_gb_McM_AQAAIAAJ). The book
 is in the public domain. It is cited *Hell.² II.1* and *Hell.² II.2* by half-volume, each paginated from 1.
 
-Included so far: the whole first half-volume (pp. 1–324). Book One (pp. 1–178): Alexander's death and the settlement at
-Babylon, the Lamian War, Perdiccas' regency to his death in Egypt, and Antipater's regency from Triparadeisus to his
-death. Book Two (pp. 179–324): Polysperchon's regency, from Eumenes' escape from Nora and the struggle for Athens to
+Included so far: all four books, the whole text of both half-volumes without the second half-volume's *Beilage*
+(II.2 pp. 359 ff.). Book One (pp. 1–178): Alexander's death and the settlement at Babylon, the Lamian War, Perdiccas'
+regency to his death in Egypt, and Antipater's regency from Triparadeisus to his death. Book Two (pp. 179–324):
+Polysperchon's regency, from Eumenes' escape from Nora and the struggle for Athens to
 Olympias' death and Cassander's mastery of Macedonia, and Eumenes' war against Antigonus in the east, from his march
 from Phoenicia through the battles of Paraetacene and Gabiene to his betrayal and death and Antigonus' distribution of
 the satrapies. From the second half-volume, Book Three (pp. 1–229): the war of the coalition against Antigonus to the
 peace of 311, the murders of the young king Alexander and of Heracles, Demetrius' liberation of Athens and the war in
-Cyprus, the year of the kings and the siege of Rhodes, and the battle of Ipsus and the partition of the empire.
+Cyprus, the year of the kings and the siege of Rhodes, and the battle of Ipsus and the partition of the empire. Book Four
+(pp. 231–358): Demetrius after Ipsus, from the recapture of Athens to his kingship in Macedonia, and the end of the
+Diadochi, from Demetrius' fall and death through Corupedium and Seleucus' murder to the Celtic invasion and Antigonus
+Gonatas' kingship in Macedonia, with Droysen's conclusion.
 
 The pages were made as those of Theil 1 were: each was transcribed from its image, starting from Tesseract 5
 (`frak2021`) on this copy, with Tesseract on the University of Michigan copy
 [`bub_gb_e444AAAAMAAJ`](https://archive.org/details/bub_gb_e444AAAAMAAJ) as the second witness and the zeno.org reprint
 as the third for the main text. Every word where the transcription differs from two OCRs that agree was checked on the
 image, and the reprint, folded to modern spelling, has no passage the transcription lacks; it rewords one sentence
-(p. 134, on Ptolemy's clemency after Perdiccas' death), which the transcription gives as the 1878 page prints it.
+(p. 134, on Ptolemy's clemency after Perdiccas' death), which the transcription gives as the 1878 page prints it. On
+II.2 p. 336 it names Antiochos, not Antigonos, as the king who sent Patrokles over the Tauros; the text follows it (see
+the table below).
 
 In the first half-volume page *p* is leaf *p* + 10 of this copy (from p. 3) and *p* + 9 of the Michigan copy (*p* + 8
 from p. 181: that copy lacks the blank p. 180). Book One's title page (p. 1) is leaf 12 of this copy; p. 2 is blank and
 was not scanned. Book Two's title page (p. 179) is leaf 189; p. 180 is blank. In the second half-volume page *p* is
 leaf *p* + 339 of this copy and *p* + 337 of the Michigan copy (from p. 3). Book Three's title page (p. 1) is leaf 341
-of this copy and leaf 339 of the Michigan copy; p. 2 is blank and was not scanned, and p. 230 is blank.
+of this copy and leaf 339 of the Michigan copy; p. 2 is blank and was not scanned, and p. 230 is blank. Book Four's
+title page (p. 231) is leaf 570 of this copy and leaf 567 of the Michigan copy, which lacks p. 230; p. 232 is blank and
+was scanned in neither copy, so from p. 233 page *p* is leaf *p* + 338 of this copy and *p* + 335 of the Michigan copy.
 
 Left out, as in Theil 1: the title pages and table of contents, running heads (which carry the year and Olympiad on odd
-pages), page numbers and signatures, and the footnote markers in the German. The title pages of Books One, Two and
-Three (II.1 pp. 1, 179; II.2 p. 1) are given as headings. A chapter opens with its title, the years it covers
+pages), page numbers and signatures, and the footnote markers in the German. The title pages of Books One to Four
+(II.1 pp. 1, 179; II.2 pp. 1, 231) are given as headings. A chapter opens with its title, the years it covers
 (*323 — 322.*) and its summary, each given as a heading. The summary of Book Two, chapter 2 names the two battles of the
-text (*Paraitakene* and *Gabiene* in the running heads) *Gabiene* and *Gadamarga*; it is given as printed. Three notes
-have no marker of their own in print. On p. 15 note 3, on Perdikkas' character and descent, is printed without a marker
-in both copies; it is attached at *Persönlichkeit*. On II.2 p. 182 note 1 (*Plut. Demetr. 24*), on Demetrios in the
-Parthenon, is printed without a marker in both copies; it is attached at the quotation *„seiner ältesten Schwester“*.
-On p. 36 the marker ³ is printed twice (after *eingesetzt hatte* and after *Phalangen*) for one note on the
-Argyraspids; it is attached at *Phalangen*. On pp. 73, 74, 162, 287 and 323 the page's only note is printed ¹) but its
-marker in the text ³), ²), ²), ³) and ⁴); all are taken as ¹.
+text (*Paraitakene* and *Gabiene* in the running heads) *Gabiene* and *Gadamarga*; it is given as printed. Droysen's
+conclusion (*Schluß*, II.2 pp. 357–358) has no heading of its own, only its running head; it ends Book Four, chapter 2,
+whose summary names it. Four notes have no marker of their own in print. On p. 15 note 3, on Perdikkas' character and
+descent, is printed without a marker in both copies; it is attached at *Persönlichkeit*. On II.2 p. 182 note 1 (*Plut.
+Demetr. 24*), on Demetrios in the Parthenon, is printed without a marker in both copies; it is attached at the
+quotation *„seiner ältesten Schwester“*. On II.2 p. 342 the only marker after the first two, ³ after *Akichorios*,
+belongs to note 4, on Brennos and Akichorios, and is taken as ⁴; note 3 (*Appian. Ill. 5*), on the Illyrian peoples who
+joined the Celts, is attached at *Raubzügen zusammen*. On p. 36 the marker ³ is printed twice (after *eingesetzt hatte*
+and after *Phalangen*) for one note on the Argyraspids; it is attached at *Phalangen*. On pp. 73, 74, 162, 287 and 323
+the page's only note is printed ¹) but its marker in the text ³), ²), ²), ³) and ⁴); all are taken as ¹.
 
 The Hebrew of two coin legends (pp. 7, 28: אלכסנדר, ברס, אריורת) is given in Hebrew letters as printed.
 
@@ -275,3 +286,25 @@ Misprints corrected in Theil 2:
 | II.2 164 | *dbedeckte* | *bedeckte* |
 | II.2 168 | *Demetrius* | *Demetrios* |
 | II.2 183 | *Stratotles* | *Stratokles* |
+| II.2 239 | *kleinasitische* | *kleinasiatische* |
+| II.2 247 n. 2 | *ἐπ Εὐκτήμονος* | *ἐπ’* |
+| II.2 258 n. 2 | *Pausanias (1. 6. 8)* | *I. 6. 8* |
+| II.2 264 n. 1 | *τῆν Μακεδονίας* | *τὴν* |
+| II.2 273 n. 2 | *Dinoys.* | *Dionys.* |
+| II.2 280 n. 2 | *πολιτέιαν* | *πολιτείαν* |
+| II.2 281 | *zukomme. denen* | *zukomme, denen* |
+| II.2 287 | *Kriegsmann nnd Feldherrn* | *und* |
+| II.2 301 n. 1 | *παρ Ἀθηναίων* | *παρ’* |
+| II.2 302 n. 1 | *δοκεὶν* | *δοκεῖν* |
+| II.2 311 n. 2 | *Audeleon* | *Audoleon* |
+| II.2 313 | *Seuleukos* | *Seleukos* |
+| II.2 324 n. 1 | *τσῦ* | *τοῦ* |
+| II.2 336 | *den Antigonos mit Heeresmacht über den Tauros gesandt* | *Antiochos* |
+| II.2 342 n. 3 | *Ιλλυρίων*; *Ἐλλάδα* | *Ἰλλυρίων*; *Ἑλλάδα* |
+| II.2 343 n. 1 | *Ἑλληνας* | *Ἕλληνας* |
+| II.2 345 | *Auhanges* | *Anhanges* |
+| II.2 346 | *ungegeplünderten* | *ungeplünderten* |
+| II.2 346 n. 2 | *Paus. X. 195* | *X. 19. 5* |
+| II.2 348 n. 2 | *ὑγεμονίαν* | *ἡγεμονίαν* |
+| II.2 352 | *Leonnarios* | *Leonnorios* |
+| II.2 355 n. 2 | *ἕκατον* | *ἑκατόν* |
