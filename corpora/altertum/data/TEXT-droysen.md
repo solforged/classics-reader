@@ -332,3 +332,76 @@ Misprints corrected in Theil 2:
 | II.2 386 | *Sendung: εῖς τὸν βασιλέα* | *εἰς* (as in the inscription, l. 24) |
 | II.2 391 | *ἐνάτηι mit δηκάτηι* | *δεκάτηι* |
 | II.2 397 | *Ol. 102. 1*, *Ol. 102. 2* (Hegemachos, Euktemon) | *Ol. 120. 1*, *Ol. 120. 2* |
+
+# Theil 3: *Geschichte der Epigonen*
+
+Johann Gustav Droysen, *Geschichte des Hellenismus*, Theil 3: *Geschichte der Epigonen*, second edition (Gotha:
+Friedrich Andreas Perthes, 1878), from the University of California copy that Google scanned, which binds both
+half-volumes: Internet Archive item [`bub_gb_q8c_AQAAIAAJ`](https://archive.org/details/bub_gb_q8c_AQAAIAAJ). The book
+is in the public domain. It is cited *Hell.² III.1* and *Hell.² III.2* by half-volume, each paginated from 1.
+
+Included so far: Book One of the first half-volume (pp. 1–284): Droysen's survey of the Hellenistic world after the
+Diadochi, from its geographical foundation through Greek culture, Alexander's city foundations, the Lagid and Seleucid
+kingdoms, India, Asia Minor and the Galatians to Macedonia, the Greek leagues and the Greeks of Sicily and Italy;
+Pyrrhus' war in Italy and Sicily (280–275); and the years from the Gallic invasion of Asia Minor through the
+Chremonidean War to the First Syrian War and the death of Antiochus I (275–262).
+
+The pages were made as those of Theil 2 were: each was transcribed from its image, starting from Tesseract 5
+(`frak2021`) on this copy, with Tesseract on the University of Michigan copy
+[`bub_gb_j484AAAAMAAJ`](https://archive.org/details/bub_gb_j484AAAAMAAJ) as the second witness and the zeno.org reprint
+as the third for the main text. The images are the scans' full-resolution JPEG 2000 files. Every word where the
+transcription differs from two OCRs that agree was checked on the image, and the reprint, folded to modern spelling,
+has no passage the transcription lacks; it rewords three: on p. 85 it has *oder den Gründer* for the print's *oder der
+Gründer*, on p. 143 it moves the Bruttians of note 2 into the text, and on p. 231 it recasts the sentence on Byzantium.
+The transcription gives all three as the 1878 pages print them.
+
+In the first half-volume page *p* is leaf *p* + 9 of this copy and *p* + 7 of the Michigan copy, from p. 3 to Book
+Two's title page (p. 285); Book One's title page (p. 1) is leaf 11 of this copy and leaf 9 of the Michigan copy. Pp. 2
+and 286 are blank and were scanned in neither copy, so from p. 287 page *p* is leaf *p* + 8 of this copy and *p* + 6 of
+the Michigan copy.
+
+Left out, as in Theils 1 and 2: the title pages and tables of contents, running heads (which carry the year on odd
+pages), page numbers and signatures, and the footnote markers in the German; the title page of Book One is given as a
+heading. A chapter opens with its title, the years it covers (*280 — 275.*; the survey of chapter 1 has none) and its
+summary, each given as a heading. Also left out is Alfred Schulz's index to all three volumes, bound at the end of the
+second half-volume. The 1952/53 reprint adds Droysen's preface to the first edition of this volume (Kiel, 1843),
+addressed to Justus Olshausen; the 1878 edition does not print it, and it is not here.
+
+Some markers are misnumbered in print. On p. 45 the markers run ¹ ² ³ ⁵ ⁵ ⁶ for notes 1–5: the first ⁵, after
+*eingebüßt*, is note 4 (*Herod. II. 175. 177*). On p. 46 the notes are numbered 1, 2, 3, 5, 6 for markers 1–5, and on
+p. 56 all three notes are numbered 1; each is taken in the order of its marker. Droysen writes *förderative* on pp. 14–15
+beside *föderative* on pp. 14–16, and *Leonnorios* on p. 194 (as in Theil 2) beside *Leonorios* on pp. 188–191; these
+are given as printed.
+
+Misprints corrected in Theil 3 (pages of the first half-volume):
+
+| Page | Print | Text |
+| --- | --- | --- |
+| 41 n. 3 | *χρηματισιὰς* | *χρηματιστὰς* |
+| 44 n. 3 | *Oberäpypten* | *Oberägypten* |
+| 48 n. 1 | *Ἀντιὸχειαν* | *Ἀντιόχειαν* |
+| 48 | *Im dem uralten Sarapieion* | *In* |
+| 53 | *ein silbener Speer* | *silberner* |
+| 64 n. 3 | *ὕπαρχαι* | *ὕπαρχοι* |
+| 78 n. 1 | *Polimbothra* | *Palimbothra* |
+| 83 n. 2 | *βασιλεί᾽ς* | *βασιλεύς* |
+| 94 n. 5 | *v. Willamowitz* | *Wilamowitz* |
+| 104 n. 4 | *Bauernändern*; *gewesen lein* | *Bauernländern*; *sein* |
+| 109 n. 1 | *Cousul* | *Consul* |
+| 143 n. 2 | *Justin. XVIII 1* | *XVIII. 1* |
+| 148 n. 1 | *emmendirt* | *emendirt* |
+| 153 | *„begrüßte er alle Senatoren … mit seinen Geschenken. Endlich* (the quotation is never closed) | *Geschenken.“* |
+| 170 | *Geschosse aller aller Art* | *aller Art* |
+| 175 n. 5 | *diese Ar von Deisidämonie* | *Art* |
+| 185 | *Antigonos in Makedonieu* (chapter summary) | *Makedonien* |
+| 195 n. 1 | *αι’τοὶ* | *αὐτοὶ* |
+| 202 n. 4 | *weiter gegaugen* | *gegangen* |
+| 211 n. 1 | *Königs Arens* | *Areus* |
+| 223 n. 1 | *τυραννοῦντο* | *τυραννοῦντα* (Pausanias VIII. 27. 11) |
+| 257 n. 2 | *κατεσκεί΄ασε* | *κατεσκεύασε* |
+| 261 n. 2 | *sich sich nicht* | *sich nicht* |
+| 266 n. 1 | *Antigonos Vater Kassandros* | *Antigones* (Antigone, Berenice's mother) |
+| 270 n. 2 | *Piladelphos* | *Philadelphos* |
+| 273 | *Kaunos nnd Tios* | *und* |
+| 275 | *überlegenenen* | *überlegenen* |
+| 279 | *Bestandttheilen* | *Bestandtheilen* |

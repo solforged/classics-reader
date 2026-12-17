@@ -30,6 +30,7 @@ const DIADOCHEN_2_GROUP = "II. Geschichte der Diadochen, Zweites Buch";
 const DIADOCHEN_3_GROUP = "II. Geschichte der Diadochen, Drittes Buch";
 const DIADOCHEN_4_GROUP = "II. Geschichte der Diadochen, Viertes Buch";
 const DIADOCHEN_BEILAGE_GROUP = "II. Geschichte der Diadochen, Beilage";
+const EPIGONEN_1_GROUP = "III. Geschichte der Epigonen, Erstes Buch";
 const EDITION = "Theodor Mommsen, Römisches Staatsrecht, Bd. 1 (3rd ed., Leipzig: S. Hirzel, 1887)";
 const ROHDE_EDITION = "Erwin Rohde, Der griechische Roman und seine Vorläufer (Leipzig: Breitkopf und Härtel, 1876)";
 const MORPH_NOTE = "Morphology: UDPipe 2 (german-gsd-ud-2.17-251125), machine-tagged.";
@@ -45,6 +46,9 @@ const DROYSEN_EDITION = "Johann Gustav Droysen, Geschichte des Hellenismus, Thei
   "(2nd ed., Gotha: F. A. Perthes, 1877)";
 const DROYSEN_EDITION_II = "Johann Gustav Droysen, Geschichte des Hellenismus, Theil 2: Geschichte der Diadochen " +
   "(2nd ed., Gotha: F. A. Perthes, 1878)";
+const DROYSEN_EDITION_III = "Johann Gustav Droysen, Geschichte des Hellenismus, Theil 3: Geschichte der Epigonen " +
+  "(2nd ed., Gotha: F. A. Perthes, 1878)";
+const DROYSEN_EDITIONS = { I: DROYSEN_EDITION, II: DROYSEN_EDITION_II, III: DROYSEN_EDITION_III } as const;
 const DROYSEN_ENGLISH = "A new English translation drafted for this reader directly from the German, with Droysen’s " +
   "footnotes in German and English. Names take their usual English forms (Ptolemy, Seleucus, Phoenicia), where " +
   "Droysen writes the Greek ones (Ptolemaios, Seleukos, Phoinikien). It is not a published translation.";
@@ -88,18 +92,18 @@ const usenerSection = (
 });
 
 /** A half-volume of the Geschichte des Hellenismus: volume (Theil) and half-volume (Halbband), each paginated from 1. */
-type HalfVolume = "I.1" | "I.2" | "II.1" | "II.2";
+type HalfVolume = "I.1" | "I.2" | "II.1" | "II.2" | "III.1" | "III.2";
 
 /**
  * A chapter of the Geschichte des Hellenismus: rows are cut at the 1877–1878 page breaks and cited page.part; the
- * abbreviation names the volume and half-volume (Hell.² I.1 4.1, Hell.² I.2 3.1, Hell.² II.1 3.1, Hell.² II.2 3.1).
+ * abbreviation names the volume and half-volume (Hell.² I.1 4.1, Hell.² II.2 3.1, Hell.² III.1 3.1).
  */
 const hellenismusChapter = (
   work: Pick<WorkInfo, "slug" | "title" | "english" | "summary" | "group">,
   pages: string,
   part: HalfVolume = "I.1",
 ): WorkInfo => {
-  const [volume, half] = part.split(".");
+  const [volume, half] = part.split(".") as [keyof typeof DROYSEN_EDITIONS, string];
   return {
     ...work,
     abbr: `Hell.² ${part}`,
@@ -107,7 +111,7 @@ const hellenismusChapter = (
     levels: [{ name: "Page" }, { name: "Part" }],
     paragraphMarks: true,
     sources: {
-      de: `${volume === "II" ? DROYSEN_EDITION_II : DROYSEN_EDITION}, Halbband ${half}, ${pages}. ${MORPH_NOTE}`,
+      de: `${DROYSEN_EDITIONS[volume]}, Halbband ${half}, ${pages}. ${MORPH_NOTE}`,
       en: DROYSEN_ENGLISH,
     },
   };
@@ -130,7 +134,8 @@ export const site: ReaderSite = {
   credits: `German text: ${EDITION}, transcribed from the University of Michigan copy scanned by Google ` +
     `(Internet Archive), ${ROHDE_EDITION}, transcribed from a copy scanned by Google (Internet Archive), ` +
     `${USENER_EDITION}, transcribed from the Harvard copy scanned by Google (Internet Archive), and ` +
-    `${DROYSEN_EDITION} and ${DROYSEN_EDITION_II}, each transcribed from the University of California copy scanned ` +
+    `${DROYSEN_EDITION}, ${DROYSEN_EDITION_II} and ${DROYSEN_EDITION_III}, each transcribed from the University of ` +
+    "California copy scanned " +
     "by Google (Internet Archive); " +
     "all checked against the page images. Lemmas and morphology: " +
     `<a href="https://lindat.mff.cuni.cz/services/udpipe/">UDPipe 2</a> (<code>german-gsd-ud-2.17-251125</code>, ${BY_NC_SA}). ` +
@@ -244,7 +249,14 @@ export const site: ReaderSite = {
         "Seleucus’ murder to the Celtic invasion and Antigonus Gonatas’ kingship in Macedonia, with Droysen’s " +
         "conclusion. Its appendix gives and explains six inscriptions of the period, from the return of the exiles " +
         "under Alexander and the tyrants of Eresus to the Ilian league of cities and the year of the archon Nicias; " +
-        "the Greek of the inscriptions stands untranslated in both columns, one printed line to a row.",
+        "the Greek of the inscriptions stands untranslated in both columns, one printed line to a row. From the " +
+        "third volume, the <i>Geschichte der Epigonen</i> (1878), follows Book One: Droysen’s survey of the " +
+        "Hellenistic world, from its geographical foundation and Greek culture through Alexander’s city foundations, " +
+        "the Lagid and Seleucid kingdoms, India, Asia Minor and the Galatians to Macedonia, the Greek leagues, " +
+        "Epirus and the Greeks of Sicily and Italy; Pyrrhus’ war in Italy and Sicily, from the coalition of Tarentum " +
+        "through Heraclea, Asculum and the siege of Lilybaeum to his defeat at Beneventum and all Italy Roman; and " +
+        "the years from the Gallic invasion of Asia Minor through Antigonus Gonatas’ mastery of Macedonia, Pyrrhus’ " +
+        "death before Argos and the Chremonidean War to the First Syrian War and Antiochus’ death.",
       notes: {
         credit: "Droysen’s footnote, in his German and in English.",
         introLabel: "About this text",
@@ -255,7 +267,7 @@ export const site: ReaderSite = {
     STAATSRECHT_GROUP, ROMAN_GROUP, EROTIK_GROUP, UTOPIEN_GROUP, SOPHISTIK_GROUP, ROMANE_GROUP, USENER_GROUP,
     USENER_GREEK_GROUP, USENER_LATE_GROUP, HELLENISMUS_GROUP, ALEXANDER_1_GROUP, ALEXANDER_2_GROUP, ALEXANDER_3_GROUP,
     ALEXANDER_4_GROUP, ALEXANDER_BEILAGEN_GROUP, DIADOCHEN_1_GROUP, DIADOCHEN_2_GROUP, DIADOCHEN_3_GROUP,
-    DIADOCHEN_4_GROUP, DIADOCHEN_BEILAGE_GROUP,
+    DIADOCHEN_4_GROUP, DIADOCHEN_BEILAGE_GROUP, EPIGONEN_1_GROUP,
   ],
   works: [
     {
@@ -1092,6 +1104,42 @@ export const site: ReaderSite = {
         "archons from 301 to 292 and Lachares’ tyranny.",
       group: DIADOCHEN_BEILAGE_GROUP,
     }, "pp. 359–399", "II.2"),
+    hellenismusChapter({
+      slug: "hellenismus-grundlagen",
+      title: "Geographische Grundlage — Die Griechen in Sicilien und Italien",
+      english: "The Geographical Foundation — The Greeks in Sicily and Italy",
+      summary: "Volume III, Book One, chapter 1: Droysen’s survey of the Hellenistic world after the Diadochi: the " +
+        "two circles of East and West and their meeting; development out of the local; Greek culture, its " +
+        "enlightenment, monarchy and federal constitution, religion and philosophy; Alexander’s position and the " +
+        "city foundations; the kingdom of the Lagids, its court, administration, army, revenues and Alexandria; " +
+        "the kingdom of the Seleucids and its satrapies; India from Chandragupta to Asoka; Atropatene; Asia Minor, " +
+        "its dynasts and the Galatians; Macedonia; the Greeks and their leagues; Epirus; a retrospect; the Greeks " +
+        "in Sicily and Italy, Tarentum and Rome.",
+      group: EPIGONEN_1_GROUP,
+    }, "pp. 3–115", "III.1"),
+    hellenismusChapter({
+      slug: "hellenismus-tarent",
+      title: "Tarent und die Coalition der Italiker — Ganz Italien römisch",
+      english: "Tarentum and the Coalition of the Italians — All Italy Roman",
+      summary: "Volume III, Book One, chapter 2: the coalition of Tarentum and the Italian peoples against Rome and " +
+        "Rome’s victories; Tarentum’s negotiations with Pyrrhus and his arrival in Italy; the first year of the " +
+        "war, the victory at Heraclea, Pyrrhus before Rome and the negotiations of Cineas and Fabricius; the second " +
+        "year and the battle of Asculum; Sicily and the Carthaginians, Pyrrhus in Sicily, the siege of Lilybaeum and " +
+        "the revolts; Pyrrhus’ return, the battle of Beneventum and his homecoming; Romans and Carthaginians before " +
+        "Tarentum; all Italy Roman.",
+      group: EPIGONEN_1_GROUP,
+    }, "pp. 116–184", "III.1"),
+    hellenismusChapter({
+      slug: "hellenismus-chremonides",
+      title: "Die gallische Invasion — Der chremonideische Krieg",
+      english: "The Gallic Invasion — The Chremonidean War",
+      summary: "Volume III, Book One, chapter 3: the Gallic invasion of Asia Minor; Antigonus and Nicomedes against " +
+        "Antiochus; Antigonus wins and orders Macedonia; Pyrrhus’ victory over Antigonus, his campaign against " +
+        "Sparta and his death before Argos; Greece pacified; the Chremonidean War; Macedonia a great power; " +
+        "Antiochus’ victory over the Galatians; Ptolemy Philadelphus; the Cyrenaean war; the First Syrian War; " +
+        "Antiochus’ death; a survey of the lesser states.",
+      group: EPIGONEN_1_GROUP,
+    }, "pp. 185–284", "III.1"),
   ],
   sourceNotes: {},
   notes: {
