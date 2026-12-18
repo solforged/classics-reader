@@ -28,6 +28,7 @@
   border-bottom: 1px solid var(--border);
 }
 .palette-parts > li:not(:nth-child(8n)) { border-right: 1px solid var(--border); }
+.palette-parts > li:last-child { border-right: 0; }
 .palette-part:hover { background: var(--surface); }
 .palette-part[aria-selected="true"] {
   background: var(--accent-soft);
