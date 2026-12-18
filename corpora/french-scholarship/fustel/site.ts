@@ -144,8 +144,8 @@ export const site: ReaderSite = {
       "argued that modern readers chronically misread Greece and Rome by projecting modern politics onto them. " +
       "Working from Greek, Latin, and Vedic rites and formulas, Fustel reconstructs an archaic religion of dead " +
       "ancestors and the domestic hearth-fire, and derives from it the ancient family, private property, the city, " +
-      "and the revolutions that dissolved them. Presented complete here across the Introduction and all five books " +
-      "(48 chapters, 1864 Durand first edition).",
+      "and the revolutions that dissolved them. Presented complete here in the 1864 Durand first edition, with an " +
+      "introduction and 47 chapters across five books.",
     notes: {
       credit: "Fustel de Coulanges’s footnote, in his 1864 French and in English.",
       introLabel: "About this chapter",
