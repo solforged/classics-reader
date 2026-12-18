@@ -1,6 +1,6 @@
-/* Glossa — Active webfont declarations (all SIL OFL 1.1).
+/* Glossa — Active webfont declarations (SIL OFL 1.1; see src/fonts/*-OFL.txt).
    Core Literata faces are precached by the service worker; script-specific faces
-   (Tiro Devanagari Sanskrit, Noto Serif Hebrew, Amiri, Junicode, Monomakh,
+   (Tiro Devanagari Sanskrit, Ezra SIL, Amiri, Junicode, Monomakh,
    Noto Sans Gothic Subset) are excluded from eager precache in vite.app.config.ts
    and loaded lazily on first use. */
 
@@ -42,17 +42,20 @@
   unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B09;
 }
 
-/* Biblical Hebrew (packs/hbo). Upstream Noto Serif Hebrew 2.004 (notofonts/hebrew,
-   OFL: src/fonts/NotoSerifHebrew-OFL.txt), with wdth pinned to 100 and wght 100-900
-   preserved, subset with `pyftsubset --layout-features='*' --desubroutinize --flavor=woff2`.
-   Includes U+0020 and shared punctuation used around {פ} / maqaf / sof pasuq. */
+/* Biblical Hebrew (packs/hbo). Upstream Ezra SIL 2.51 (SILEOT.ttf, SIL International,
+   SIL OFL 1.1 with RFNs "SIL" and "Ezra", plus MIT/X11 Hebrew layout intelligence by
+   Ralph Hancock and John Hudson; full license in src/fonts/EzraSIL-OFL.txt). Wrapped
+   losslessly to WOFF2 via `fontTools.ttLib.woff2.compress` without subsetting or altering
+   any glyphs, tables, or names to preserve functional equivalence under OFL 1.1 RFN rules.
+   Includes U+034F (CGJ), U+0020, and punctuation used around {פ} / maqaf / sof pasuq,
+   and cleanly separates patah/qamats + meteg side-by-side (unlike Noto Serif Hebrew 2.004). */
 @font-face {
-  font-family: "Noto Serif Hebrew";
+  font-family: "Ezra SIL";
   font-style: normal;
   font-display: swap;
-  font-weight: 100 900;
-  src: url("../../src/fonts/NotoSerifHebrew-wght-normal.woff2") format("woff2-variations");
-  unicode-range: U+0020, U+0028-0029, U+002C-002E, U+003A-003B, U+007B, U+007D, U+0590-05FF, U+200C-200F, U+25CC, U+FB1D-FB4F;
+  font-weight: 400;
+  src: url("../../src/fonts/EzraSIL-Regular.woff2") format("woff2");
+  unicode-range: U+0020, U+0028-0029, U+002C-002E, U+003A-003B, U+007B, U+007D, U+034F, U+0590-05FF, U+200C-200F, U+25CC, U+FB1D-FB4F;
 }
 
 /* Classical Naskh for Arabic and Persian (packs/ara, packs/fas). Amiri (modeled on the Bulaq Press metal types)

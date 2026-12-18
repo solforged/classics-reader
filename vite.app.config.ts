@@ -23,7 +23,7 @@ function walkRelativeFiles(root: string, rel = ""): string[] {
  *  Drops unused sqlite-wasm worker stubs and script-specific font subsets; core Literata faces stay precached. */
 const SKIP_PRECACHE_RE = new RegExp([
   "(?:^|/)sqlite3-(?:worker1|opfs-async-proxy)-",
-  "(?:^|/)(?:tiro-devanagari-sanskrit|amiri|Junicode|Monomakh|NotoSansGothic|NotoSerifHebrew)-",
+  "(?:^|/)(?:tiro-devanagari-sanskrit|amiri|Junicode|Monomakh|NotoSansGothic|EzraSIL)-",
 ].join("|"), "i");
 
 /** Stamps a build-unique CACHE_NAME and precache asset list into dist/app/sw.js so offline relaunch
