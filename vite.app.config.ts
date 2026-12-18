@@ -20,10 +20,12 @@ function walkRelativeFiles(root: string, rel = ""): string[] {
 }
 
 /** Excluded from eager SW install precache (still served & cached on first use via SW cache-first `/assets/`).
- *  Drops unused sqlite-wasm worker stubs and script-specific font subsets; core Literata faces stay precached. */
+ *  Skips unused sqlite-wasm worker stubs, display faces, script-specific fonts and Fontsource subsets.
+ *  The vendored EB Garamond Latin/Cyrillic faces stay precached. */
 const SKIP_PRECACHE_RE = new RegExp([
   "(?:^|/)sqlite3-(?:worker1|opfs-async-proxy)-",
-  "(?:^|/)(?:tiro-devanagari-sanskrit|amiri|Junicode|Monomakh|NotoSansGothic|EzraSIL)-",
+  "(?:^|/)(?:im-fell-english|uncial-antiqua|tiro-devanagari-sanskrit|amiri|reem-kufi|cinzel|Junicode|Monomakh|NotoSansGothic|EzraSIL)-",
+  "(?:^|/)eb-garamond-(?:latin|latin-ext|greek|greek-ext|cyrillic|cyrillic-ext|vietnamese)-",
 ].join("|"), "i");
 
 /** Stamps a build-unique CACHE_NAME and precache asset list into dist/app/sw.js so offline relaunch

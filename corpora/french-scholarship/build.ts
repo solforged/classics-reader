@@ -13,7 +13,6 @@ import { site } from "./site";
 
 /**
  * Replaces breaking ASCII spaces inside guillemets and before French high punctuation with U+00A0 (NBSP).
- * Uses U+00A0 rather than U+202F because Literata 3.103 omits U+202F, avoiding fallback spaces.
  */
 const frenchPunctuation = (text: string): string =>
   text.replace(/« /gu, "«\u00A0").replace(/ ([»;:?!])/gu, "\u00A0$1");
