@@ -79,7 +79,7 @@ async function renderRoute(): Promise<void> {
 
   try {
     if (!segs.length) {
-      finish(await renderLibrary(hostFor(), params.get("section")));
+      finish(await renderLibrary(hostFor(), params));
       return;
     }
     if (segs[0] === "review") {
@@ -120,7 +120,7 @@ async function renderRoute(): Promise<void> {
       }
       await ensureManuscriptCss(readerId, collectionId);
       if (seq !== routeSeq) return;
-      finish(await renderReaderContents(hostFor(collectionId ? { readerId, collectionId } : indexMs), readerId, collectionId));
+      finish(await renderReaderContents(hostFor(collectionId ? { readerId, collectionId } : indexMs), readerId, collectionId, params.get("order")));
       return;
     }
 
@@ -193,7 +193,7 @@ async function renderRoute(): Promise<void> {
       finish(await renderForms(host, readerId, params));
       return;
     }
-    finish(await renderLibrary(host, null));
+    finish(await renderLibrary(host));
   } catch (err) {
     if (seq !== routeSeq) return;
     swapIn(path, `<main class="folio">

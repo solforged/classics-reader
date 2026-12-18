@@ -306,15 +306,7 @@
 }
 
 /* ------------------------------------------------------------------ Reader Contents Plates (#/<reader>) */
-:root[data-manuscript] .lib-shell.is-reader .lib-aside {
-  border-right: 3px double var(--border);
-}
-:root[data-manuscript] .reader-aside-title {
-  font-family: var(--ms-display);
-  font-size: 1.95rem;
-  line-height: 1.12;
-}
-:root[data-manuscript] .reader-aside-eyebrow,
+:root[data-manuscript] .index-title .index-sub,
 :root[data-manuscript] .lib-kicker {
   color: var(--ms-rubric);
 }
@@ -334,16 +326,12 @@
   font-size: 1.18rem;
   color: var(--ms-illum);
 }
-:root[data-manuscript] .ms-cantica-plate.is-group {
-  grid-template-columns: min(17.5rem, 42%) minmax(0, 1fr);
-  padding: 0.85rem 0 1rem;
-}
 :root[data-manuscript] .ms-cantica-plate {
   display: grid;
-  grid-template-columns: min(21rem, 48%) minmax(0, 1fr);
+  grid-template-columns: min(11rem, 28%) minmax(0, 1fr);
   align-items: center;
-  gap: 1rem 1.5rem;
-  padding: 1rem 0 1.15rem;
+  gap: 0.75rem 1.2rem;
+  padding: 0.75rem 0;
   border-bottom: 1px solid var(--border);
 }
 :root[data-manuscript] .ms-cantica-rubric {
@@ -379,13 +367,6 @@
   }
 }
 
-@media (max-width: 900px) {
-  :root[data-manuscript] .lib-shell.is-reader .lib-aside {
-    border-right: 0;
-    border-bottom: 3px double var(--border);
-  }
-}
-
 @media (max-width: 760px) {
   :root[data-manuscript] .work-colophon {
     grid-template-columns: 1fr;
@@ -395,10 +376,8 @@
   :root[data-manuscript] .ms-cantica-woodcut {
     max-width: 22rem;
   }
-  :root[data-manuscript] .ms-cantica-plate {
-    grid-template-columns: 1fr;
-    gap: 0.85rem;
-  }
+  :root[data-manuscript] .ms-cantica-plate { display: flow-root; }
+  :root[data-manuscript] .ms-cantica-woodcut { float: left; width: 32%; margin: 0 0.8rem 0.3rem 0; }
   :root[data-manuscript] .col.translation {
     padding-top: 0.38rem;
     border-top: 1px dotted color-mix(in srgb, var(--rule) 50%, transparent);

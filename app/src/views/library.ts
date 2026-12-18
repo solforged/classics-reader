@@ -1,6 +1,8 @@
-// Library catalogue (2-zone editorial desk with seamless on-click install) and multi-work Reader Contents view.
+// Library, reader contents, and downloads.
 import { formatCite, type CiteWork } from "../../../src/lib/cite";
-import type { CatalogCollection, CatalogReader, CatalogShelf } from "../../../src/lib/pack-codec";
+import type { CatalogCollection, CatalogReader } from "../../../src/lib/pack-codec";
+import { periodFor } from "../authors";
+import { bookplate } from "../bookplates";
 import { openStorageModal, renderTopbar, wireTopbar } from "../chrome";
 import { db } from "../db.client";
 import {
@@ -16,10 +18,12 @@ import type { ContentsGroupSpec } from "../manuscript/types";
 import { applyDisplayScript, loadLanguagePack } from "../packs";
 import type { InstallProgress, ProgressRecord, ReaderHomeData, WorkCoverageStats } from "../protocol";
 import { esc, escInlineHtml, formatBytes } from "../render";
+import { seriesFor } from "../series";
 import {
   appState,
   collectionHash,
   collectionUpdateBytes,
+  downloadBytes,
   findCatalogReader,
   findCollectionForWork,
   go,
@@ -31,33 +35,19 @@ import {
   isWorkInstalled,
   libraryCrumbs,
   packIdForReader,
-  readerEntryHash,
   readerUpdateBytes,
   removeCollectionPack,
-  sectionHash,
   savedLabel,
   toast,
+  workHash,
 } from "../state";
 import type { ViewHost } from "../view-host";
-
-function langWireNeeded(packId: string): number {
-  const lang = appState.catalog?.languages[packId];
-  return lang && !appState.installedSet.has(lang.file) ? lang.zstBytes : 0;
-}
-
-function wireSizeBytes(reader: CatalogReader): number {
-  return reader.zstBytes + langWireNeeded(reader.pack);
-}
-
-function collectionWireSizeBytes(reader: CatalogReader, col: CatalogCollection): number {
-  return col.zstBytes + langWireNeeded(reader.pack);
-}
+import { collectionLabel, renderDirectory } from "./directory";
 
 function remainingCollectionsWireBytes(reader: CatalogReader): number {
-  const cols = reader.collections ?? [];
-  const missing = cols.filter((c) => !isCollectionInstalled(reader.id, c.id));
-  if (!missing.length) return 0;
-  return missing.reduce((sum, c) => sum + c.zstBytes, 0) + langWireNeeded(reader.pack);
+  const missing = reader.collections?.filter((c) => !isCollectionInstalled(reader.id, c.id));
+  if (!missing?.length) return 0;
+  return missing.reduce((sum, c, i) => sum + (i ? c.zstBytes : downloadBytes(reader, c)), 0);
 }
 
 const isRtlTitle = (title: string): boolean => /[\u0590-\u06FF]/u.test(title);
@@ -65,9 +55,6 @@ const isRtlTitle = (title: string): boolean => /[\u0590-\u06FF]/u.test(title);
 function compactWorkTitle(title: string, english?: string): string {
   return english && isRtlTitle(title) ? english : title;
 }
-
-/** A collection with more works than this lists them one line each. */
-const COMPACT_WORKS = 40;
 
 /**
  * Titles without the words every title of a series begins with, for a list under a heading that names the series:
@@ -157,240 +144,145 @@ export function wirePartialCoverage(root: HTMLElement, readerId: string): void {
   });
 }
 
-export async function renderLibrary(host: ViewHost, initialSection: string | null): Promise<() => void> {
+// Iliad 1.1, with the readings of the Greek edition. No dictionary download for the example.
+const opening = [
+  ["μῆνιν", "μῆνις", "wrath, anger", "Noun · accusative singular"],
+  ["ἄειδε", "ἀείδω", "sing", "Verb · present active imperative · 2nd singular"],
+  ["θεὰ", "θεά", "goddess", "Noun · vocative singular"],
+  ["Πηληϊάδεω", "Πηληϊάδης", "son of Peleus", "Name · genitive singular"],
+  ["Ἀχιλῆος", "Ἀχιλλεύς", "Achilles", "Name · genitive singular"],
+] as const;
+
+function gloss(i: number): string {
+  const [, lemma, meaning, grammar] = opening[i]!;
+  return `<strong lang="grc">${lemma}</strong> <span>${meaning}</span><div>${grammar}</div>`;
+}
+
+function readingDesk(offline: boolean): string {
+  const info = appState.bootInfo;
+  const recent = (info.recentProgress ?? (info.latestProgress ? [info.latestProgress] : []))
+    .filter((p) => isWorkInstalled(p.corpusId, p.workSlug)).slice(0, 4);
+  if (!recent.length) {
+    const reader = findCatalogReader("greek");
+    const work = reader?.works.find((w) => w.slug === "iliad-1");
+    const installed = isWorkInstalled("greek", "iliad-1");
+    if (!reader || !work || (offline && !installed)) return "";
+    const bytes = downloadBytes(reader, findCollectionForWork(reader, work.slug));
+    return `<section class="reading-strip sample" aria-label="Iliad 1.1">
+      <div>
+        <h2 class="lib-kicker">Homer · Iliad 1.1</h2>
+        <p lang="grc" class="sample-verse">${opening.map(([word], i) =>
+          `<button type="button" data-sample="${i}" aria-pressed="${i === 0}">${word}</button>`).join(" ")}</p>
+        <p class="reading-sub">The wrath sing, goddess, of Peleus’ son, Achilles…</p>
+        <a class="reading-cta" href="${workHash(reader.id, work.slug, "1.1")}">Read the Iliad →</a>
+        ${installed ? "" : `<small>${formatBytes(bytes)} download</small>`}
+      </div>
+      ${bookplate(reader.id, work.slug)}
+      <div class="reading-side">
+        <h2 class="lib-kicker">Select a Greek word</h2>
+        <div class="sample-gloss" aria-live="polite" aria-atomic="true">${gloss(0)}</div>
+      </div>
+    </section>`;
+  }
+  const [current, ...others] = recent.map((p) => {
+    const reader = findCatalogReader(p.corpusId);
+    const work = reader?.works.find((w) => w.slug === p.workSlug);
+    return {
+      href: workHash(p.corpusId, p.workSlug, p.lastCite),
+      title: esc(work ? compactWorkTitle(work.title, work.english) : reader?.shortName ?? p.workSlug),
+      cite: esc(resumeLabel(p, work)),
+      subtitle: esc([reader?.language, work?.english !== work?.title && !isRtlTitle(work?.title ?? "") && work?.english].filter(Boolean).join(" · ")),
+    };
+  });
+  return `<section class="reading-strip" aria-label="Recent reading">
+    <a class="reading-lead" href="${current!.href}">
+      <h2 class="lib-kicker">Continue reading</h2>
+      <div class="reading-title"><bdi>${current!.title}</bdi></div>
+      <p class="reading-sub">${current!.subtitle}</p>
+      <span class="reading-cta">${current!.cite} →</span>
+    </a>
+    ${bookplate(recent[0]!.corpusId, recent[0]!.workSlug)}
+    ${others.length ? `<div class="reading-side">
+      <h2 class="lib-kicker">Recently opened</h2>
+      <ul class="ribbon-list">${others.map((item) => `<li><a class="ribbon-link" href="${item.href}">
+        <bdi class="ribbon-title">${item.title}</bdi><span class="ribbon-cite">${item.cite} →</span>
+      </a></li>`).join("")}</ul>
+    </div>` : ""}
+  </section>`;
+}
+
+export async function renderLibrary(host: ViewHost, params = new URLSearchParams()): Promise<() => void> {
   const { root } = host;
   document.title = "Glossa";
   appState.paletteContext = {};
-
-  const info = appState.bootInfo;
   const catalog = appState.catalog;
-  const readers = catalog?.readers ?? [];
-  const cachedCount = info.installed.filter((p) => p.kind === "corpus").length;
-  const totalBytes = info.installed.reduce((sum, p) => sum + p.bytes, 0);
-
-  // Recent reading ribbons (installed works only)
-  const ribbons = (info.recentProgress ?? (info.latestProgress ? [info.latestProgress] : []))
-    .filter((p) => isWorkInstalled(p.corpusId, p.workSlug))
-    .slice(0, 4);
-
-  const readingAsideHtml = ribbons.length
-    ? `<ul class="ribbon-list">
-        ${ribbons.map((p) => {
-          const cat = findCatalogReader(p.corpusId);
-          const w = cat?.works.find((x) => x.slug === p.workSlug);
-          const title = w ? compactWorkTitle(w.title, w.english) : (cat?.shortName ?? p.corpusId);
-          const href = `#/${encodeURIComponent(p.corpusId)}/read/${encodeURIComponent(p.workSlug)}?cite=${encodeURIComponent(p.lastCite)}`;
-          return `<li><a class="ribbon-link" href="${href}">
-            <span>
-              <span class="ribbon-title">${esc(title)}</span>
-              ${cat ? `<span class="ribbon-sub">${esc(cat.language)}</span>` : ""}
-            </span>
-            <span class="ribbon-cite">${esc(resumeLabel(p, w))} →</span>
-          </a></li>`;
-        }).join("")}
-      </ul>`
-    : `<p class="muted" style="margin:0;font-size:0.9rem;line-height:1.45">Read each text in its original language beside an English translation, and click a word for its dictionary entry and grammar. A text downloads when you first open it${info.storageMode === "memory" ? "" : " and then works offline"}.</p>`;
-
-  // Section-grouped editorial catalogue (falls back to flat grid when only one section is populated).
-  const catalogSections = (catalog?.sections && catalog.sections.length
-    ? catalog.sections
-    : [{ id: "classics", title: "Classics" }]
-  ).map((s) => ({
-    ...s,
-    readers: readers.filter((r) => (r.section ?? "classics") === s.id),
-  })).filter((s) => s.readers.length > 0);
-  const multiSection = catalogSections.length > 1;
-
-  const renderReaderItems = (list: readonly CatalogReader[]): string => list.map((r) => {
-    const installed = isReaderInstalled(r.id);
-    const update = installed ? readerUpdateBytes(r) : 0;
-    const cols = r.collections;
-    const isSplit = Boolean(cols?.length);
-    const installedColCount = cols ? cols.filter((c) => isCollectionInstalled(r.id, c.id)).length : 0;
-
-    let rightMeta: string;
-    if (update) {
-      rightMeta = `<span class="cat-state">Update available</span>`;
-    } else if (isSplit) {
-      if (installedColCount === cols!.length) rightMeta = `<span class="cat-state">${savedLabel()}</span>`;
-      else if (installedColCount > 0) rightMeta = `<span class="cat-state">${installedColCount} of ${cols!.length} ${savedLabel().toLowerCase()}</span>`;
-      else rightMeta = `<span>${cols!.length} collections</span>`;
-    } else {
-      rightMeta = installed ? `<span class="cat-state">${savedLabel()}</span>` : `<span title="Download size">${formatBytes(wireSizeBytes(r))} download</span>`;
-    }
-
-    // A reader whose collections are authors filed under headings (Greek, Latin) names them all on its card, each
-    // linked to the author's page, in place of the one-line eyebrow that cut most of them off.
-    const authors = hasCollectionPages(r) && cols!.every((c) => c.group) ? byIndexHeading(cols!).flatMap(([, c]) => c) : undefined;
-    const eyebrow = r.eyebrow || r.works.slice(0, 2).map((w) => compactWorkTitle(w.title, w.english)).join(", ");
-    const inner = `<span class="cat-head">
-        <span class="cat-lang">${esc(r.language)}</span>
-        <span class="cat-right">${rightMeta}</span>
-      </span>
-      <span class="cat-title">${esc(r.name)}</span>
-      ${authors ? "" : `<span class="cat-eyebrow" title="${esc(eyebrow)}"><bdi>${esc(eyebrow)}</bdi></span>`}`;
-    // The no-break space keeps each dot on the line of the name before it, so no line starts with one.
-    const authorsHtml = authors
-      ? `<p class="cat-authors">${authors.map((c) => `<a href="${collectionHash(r.id, c.id)}">${esc(c.title)}</a>`).join("&nbsp;· ")}</p>`
-      : "";
-
-    // Split readers open directly to their collection table of contents without downloading everything up front.
-    return installed || isSplit
-      ? `<li class="cat-item">
-          <a class="cat-row" href="${isSplit ? `#/${encodeURIComponent(r.id)}` : readerEntryHash(r)}">${inner}</a>
-          ${authorsHtml}
-          ${update ? `<button class="text-action cat-update" type="button" data-update="${esc(r.id)}">Update · ${formatBytes(update)}</button>
-          ${dlSlot(r.id)}` : ""}
-        </li>`
-      : `<li class="cat-item" data-cat-item="${esc(r.id)}">
-          <button class="cat-row" type="button" data-open-install="${esc(r.id)}">${inner}</button>
-          ${dlSlot(r.id)}
-        </li>`;
+  const installed = appState.bootInfo.installed.filter((p) => p.kind === "corpus");
+  const updates = installed.map((p) => {
+    const reader = findCatalogReader(p.packId);
+    const bytes = reader && readerUpdateBytes(reader);
+    return reader && bytes ? `<div><button class="text-action" data-update="${esc(reader.id)}">Update ${esc(reader.shortName)} · ${formatBytes(bytes)}</button>${dlSlot(reader.id)}</div>` : "";
   }).join("");
+  const directory = catalog?.readers.length ? renderDirectory(catalog, params)
+    : installed.length ? `<h1>${savedLabel()}</h1>${installed.map((p) =>
+      `<a class="directory-link" href="#/${encodeURIComponent(p.packId)}">${esc(p.packId)} <small>${formatBytes(p.bytes)}</small></a>`).join("")}`
+    : `<p class="muted">Catalogue unavailable. No texts saved on this device.</p>`;
 
-  /** A section's shelves, each under its heading; a catalogue packed before shelves has one, untitled. */
-  const renderShelves = (s: (typeof catalogSections)[number]): string => {
-    const shelves: (CatalogShelf & { readers: CatalogReader[] })[] = s.shelves?.length
-      ? s.shelves.map((sh) => ({ ...sh, readers: s.readers.filter((r) => r.shelf === sh.id) })).filter((sh) => sh.readers.length > 0)
-      : [{ id: s.id, readers: s.readers }];
-    return shelves.map((sh) => `<div class="cat-shelf">
-        ${sh.title
-          ? `<header class="cat-shelf-head">
-              <h3>${esc(sh.title)}</h3>
-              ${sh.subtitle ? `<p class="cat-section-sub">${esc(sh.subtitle)}</p>` : ""}
-            </header>`
-          : ""}
-        <ul class="cat-grid">${renderReaderItems(sh.readers)}</ul>
-      </div>`).join("");
-  };
+  host.commit(`${renderTopbar({ library: true, crumbs: [] })}
+    <main class="library-home">
+      ${params.has("view") ? "" : readingDesk(params.has("offline"))}
+      ${directory}
+      ${updates ? `<section class="library-updates"><h2 class="lib-kicker">Available updates</h2>${updates}</section>` : ""}
+    </main>`);
 
-  let catalogueBody = "";
-  if (readers.length) {
-    catalogueBody = multiSection
-      ? catalogSections.map((s) => `<section class="cat-section" data-section="${esc(s.id)}">
-          <header class="cat-section-head">
-            <h2>${esc(s.title)}</h2>
-            ${s.subtitle ? `<p class="cat-section-sub">${esc(s.subtitle)}</p>` : ""}
-          </header>
-          ${renderShelves(s)}
-        </section>`).join("")
-      : `<ul class="cat-grid">${renderReaderItems(readers)}</ul>`;
-  } else {
-    const installedCorpora = info.installed.filter((p) => p.kind === "corpus");
-    catalogueBody = installedCorpora.length
-      ? `<ul class="cat-grid">
-          ${installedCorpora.map((p) => `<li class="cat-item">
-            <a class="cat-row" href="#/${encodeURIComponent(p.packId)}">
-              <span class="cat-head">
-                <span class="cat-lang">Installed</span>
-                <span class="cat-right">${formatBytes(p.bytes)}</span>
-              </span>
-              <span class="cat-title">${esc(p.packId)}</span>
-              <span class="cat-eyebrow">Available offline</span>
-            </a>
-          </li>`).join("")}
-        </ul>`
-      : `<p class="muted">Catalogue unavailable while offline and no texts are cached yet.</p>`;
-  }
-
-  // A shelf id names its section: links from before shelves filtered by what is now a shelf ("?section=history").
-  const shownSection = catalogSections.find((s) => s.id === initialSection || s.shelves?.some((sh) => sh.id === initialSection))?.id ?? "all";
-  const sectionTabsHtml = multiSection
-    ? `<nav class="cat-section-tabs" aria-label="Filter by section">
-        <button class="cat-tab" type="button" data-section-filter="all" aria-pressed="${shownSection === "all"}">All <span>${readers.length}</span></button>
-        ${catalogSections.map((s) => `<button class="cat-tab" type="button" data-section-filter="${esc(s.id)}" aria-pressed="${shownSection === s.id}">${esc(s.title)} <span>${s.readers.length}</span></button>`).join("")}
-      </nav>`
-    : "";
-
-  host.commit(`${renderTopbar({
-    crumbs: [{ label: "Glossa" }],
-  })}
-  <div class="lib-shell lib-home">
-    <aside class="lib-aside">
-      <section class="lib-aside-block lib-reading">
-        <h2 class="lib-kicker">${ribbons.length ? "Continue reading" : "How it works"}</h2>
-        ${readingAsideHtml}
-      </section>
-
-      <section class="lib-aside-block">
-        <h2 class="lib-kicker">Library</h2>
-        <div class="lib-stats">
-          <div class="lib-stats-row">
-            <span>Review queue</span>
-            <a href="#/review">${info.dueReviewCount > 0 ? `${info.dueReviewCount} due` : "Open"}</a>
-          </div>
-          <div class="lib-stats-row">
-            <span>${savedLabel()}</span>
-            <span>${cachedCount}${readers.length ? ` of ${readers.length}` : ""} · ${formatBytes(totalBytes)}</span>
-          </div>
-          <div class="lib-stats-row">
-            <span>Storage</span>
-            <button class="text-action muted-action" type="button" id="cat-storage" style="padding:0">${info.storageMode === "opfs" ? "OPFS" : "Memory"} · Manage</button>
-          </div>
-        </div>
-      </section>
-    </aside>
-
-    <main class="lib-main">
-      <header class="lib-main-head">
-        <h1>Texts</h1>
-        <span class="ui-sans muted">${readers.length ? `${readers.length} edition${readers.length === 1 ? "" : "s"}` : ""}</span>
-      </header>
-      ${sectionTabsHtml}
-      ${catalogueBody}
-    </main>
-  </div>`);
-
-  const unwireBar = wireTopbar({});
   document.getElementById("cat-storage")?.addEventListener("click", () => openStorageModal());
+  const words = root.querySelectorAll<HTMLButtonElement>("[data-sample]");
+  words.forEach((btn, index) => btn.addEventListener("click", () => {
+    words.forEach((word) => word.setAttribute("aria-pressed", String(word === btn)));
+    root.querySelector(".sample-gloss")!.innerHTML = gloss(index);
+  }));
 
-  // Section filter tabs; the hash keeps the filter, so a section crumb and the back button land on it.
-  const showSection = (target: string) => {
-    root.querySelectorAll<HTMLButtonElement>("[data-section-filter]").forEach((b) =>
-      b.setAttribute("aria-pressed", String(b.dataset.sectionFilter === target)),
-    );
-    root.querySelectorAll<HTMLElement>(".cat-section").forEach((sec) => {
-      sec.hidden = target !== "all" && sec.dataset.section !== target;
-    });
-  };
-  showSection(shownSection);
-  root.querySelectorAll<HTMLButtonElement>("[data-section-filter]").forEach((btn) => {
+  // Keep the expanded reader on Back without adding an entry for each disclosure.
+  root.querySelectorAll<HTMLButtonElement>("[data-expand]").forEach((btn) => {
+    const more = btn.parentElement!.querySelectorAll<HTMLAnchorElement>("[data-extra]");
     btn.addEventListener("click", () => {
-      const target = btn.dataset.sectionFilter!;
-      showSection(target);
-      history.replaceState(null, "", target === "all" ? "#/" : sectionHash(target));
+      const open = btn.getAttribute("aria-expanded") !== "true";
+      btn.setAttribute("aria-expanded", String(open));
+      btn.textContent = open ? "Less" : `+${more.length}`;
+      more.forEach((link) => { link.hidden = !open; });
+      if (open) params.set("expand", btn.dataset.expand!);
+      else if (params.get("expand") === btn.dataset.expand) params.delete("expand");
+      history.replaceState(null, "", params.size ? `#/?${params}` : "#/");
+    });
+  });
+  root.querySelectorAll<HTMLDetailsElement>("details[data-section], details[data-guide]").forEach((el) => {
+    el.querySelector("summary")!.addEventListener("click", () => {
+      const key = el.dataset.guide ? "guide" : "section";
+      if (el.open) params.delete(key);
+      else params.set(key, el.dataset[key]!);
+      history.replaceState(null, "", params.size ? `#/?${params}` : "#/");
     });
   });
 
-  // Seamless on-click install -> open directly to text; an update downloads the newer packs and stays here.
-  root.querySelectorAll<HTMLButtonElement>("[data-open-install], [data-update]").forEach((btn) => {
+  root.querySelectorAll<HTMLButtonElement>("[data-update]").forEach((btn) => {
     btn.addEventListener("click", async () => {
-      const updating = btn.dataset.update !== undefined;
-      const readerId = btn.dataset.openInstall ?? btn.dataset.update!;
-      const reader = findCatalogReader(readerId);
+      const reader = findCatalogReader(btn.dataset.update!);
       if (!reader) return;
       if (appState.activeInstallReader) {
         toast("Another text is currently downloading…");
         return;
       }
-      const slot = root.querySelector<HTMLElement>(`[data-dl-slot="${CSS.escape(readerId)}"]`);
       btn.disabled = true;
-
-      const ok = await installReaderPack(reader, cardProgress(slot), updating ? { onlyInstalled: true } : undefined);
-
-      if (ok && updating) {
+      const slot = btn.parentElement!.querySelector<HTMLElement>(".cat-dl-slot");
+      if (await installReaderPack(reader, cardProgress(slot), { onlyInstalled: true })) {
         toast(`Updated ${reader.shortName}`);
         void appState.renderRoute();
-      } else if (ok) {
-        go(readerEntryHash(reader));
       } else {
         btn.disabled = false;
         if (slot) slot.hidden = true;
       }
     });
   });
-
-  return unwireBar;
+  return wireTopbar({});
 }
 
 /** Seamless auto-install screen when opening a deep link to an uncached reader or collection work. */
@@ -413,13 +305,13 @@ export async function renderAutoInstall(
 
   const targetCol = workSlug ? findCollectionForWork(reader, workSlug) : undefined;
   const heading = targetCol ? `${reader.shortName} · ${targetCol.title}` : reader.name;
-  const downloadBytes = targetCol ? collectionWireSizeBytes(reader, targetCol) : wireSizeBytes(reader);
+  const bytes = downloadBytes(reader, targetCol);
 
   host.commit(`${renderTopbar({ crumbs: [...libraryCrumbs(), { label: reader.shortName }] })}
     <main class="folio">
       <div class="folio-head">
         <h1>${esc(heading)}</h1>
-        <p class="folio-sub">Fetching local pack (${formatBytes(downloadBytes)})…</p>
+        <p class="folio-sub">Downloading ${formatBytes(bytes)}…</p>
       </div>
       <div class="cat-dl-bar"><span class="cat-dl-fill" id="auto-dl-fill" style="width:0%"></span></div>
       <p class="cat-dl-label" id="auto-dl-label">Connecting…</p>
@@ -457,7 +349,7 @@ export function renderNeedsDownload(host: ViewHost, readerId: string, targetHash
     <main class="folio">
       <div class="folio-head"><h1>${esc(view)} · ${esc(reader.shortName)}</h1></div>
       <p>${esc(view)} works on the texts on this device, and none of ${esc(reader.shortName)}’s collections is downloaded yet.</p>
-      <p><button class="rule-btn" type="button" id="needs-dl">Download all · ${formatBytes(wireSizeBytes(reader))}</button>
+      <p><button class="rule-btn" type="button" id="needs-dl">Download all · ${formatBytes(downloadBytes(reader))}</button>
         <a class="muted" href="${contents}">or choose a collection</a></p>
     </main>`);
   let cleanup = wireTopbar({});
@@ -469,10 +361,8 @@ export function renderNeedsDownload(host: ViewHost, readerId: string, targetHash
   return () => cleanup();
 }
 
-/** Table of contents for a reader, matching the Library 2-zone editorial desk: all its works, an index of its
- *  collections when it has many, or one collection's page (`collectionId`). Supports collection-split readers both
- *  before and after individual collections are installed. */
-export async function renderReaderContents(host: ViewHost, readerId: string, collectionId?: string): Promise<() => void> {
+/** Reader or collection contents, before and after individual collections are installed. */
+export async function renderReaderContents(host: ViewHost, readerId: string, collectionId?: string, order?: string | null): Promise<() => void> {
   const { root } = host;
   const packId = packIdForReader(readerId);
   const catalogReader = findCatalogReader(readerId);
@@ -594,18 +484,28 @@ export async function renderReaderContents(host: ViewHost, readerId: string, col
     .slice(0, 3);
 
   // Begin past front matter: at the first work with words to click.
-  const installedWorks = (page ? [page] : sections).filter((s) => s.installed).flatMap((s) => s.works);
-  const firstInstalledWork = installedWorks.find((w) => w.hasWordHelp) ?? installedWorks[0];
+  let firstInstalledWork: DisplayWork | undefined;
+  if (!isIndex && !recentWorks.length) {
+    for (const sec of installedSections) {
+      if (page && page !== sec) continue;
+      const annotated = sec.works.find((w) => w.hasWordHelp);
+      if (annotated) {
+        firstInstalledWork = annotated;
+        break;
+      }
+      firstInstalledWork ??= sec.works[0];
+    }
+  }
   const readingItems = recentWorks.length
     ? recentWorks.map((w) => ({
       title: compactWorkTitle(w.meta.title, w.meta.english),
-      href: `#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(w.slug)}?cite=${encodeURIComponent(w.progress!.lastCite)}`,
+      href: workHash(readerId, w.slug, w.progress!.lastCite),
       right: `${resumeLabel(w.progress!, { slug: w.slug, abbr: w.meta.abbr, levels: w.meta.levels })} →`,
     }))
     : (firstInstalledWork
       ? [{
         title: compactWorkTitle(firstInstalledWork.title, firstInstalledWork.english),
-        href: `#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(firstInstalledWork.slug)}`,
+        href: workHash(readerId, firstInstalledWork.slug),
         right: "Start →",
       }]
       : []);
@@ -621,33 +521,6 @@ export async function renderReaderContents(host: ViewHost, readerId: string, col
       </section>`
     : "";
 
-  let collectionsNavHtml = "";
-  if (page) {
-    collectionsNavHtml = `<section class="lib-aside-block toc-siblings">
-        <h2 class="lib-kicker">Collections</h2>
-        <ul class="toc-nav">
-          ${indexGroups.flatMap(([, cols]) => cols).map((sec) => `<li>
-            <a class="toc-nav-btn" href="${collectionHash(readerId, sec.id)}"${sec === page ? ' aria-current="page"' : ""}>
-              <span>${esc(sec.title)}</span>
-              <span class="ui-sans muted num">${sec.installed ? `${savedLabel()} · ` : ""}${sec.works.length}</span>
-            </a>
-          </li>`).join("")}
-        </ul>
-      </section>`;
-  } else if (!isIndex && sections.length > 1) {
-    collectionsNavHtml = `<section class="lib-aside-block">
-        <h2 class="lib-kicker">Collections</h2>
-        <ul class="toc-nav">
-          ${sections.map((sec) => `<li>
-            <button type="button" class="toc-nav-btn" data-scroll-col="${esc(sec.id)}">
-              <span>${esc(sec.title)}</span>
-              <span class="ui-sans muted num">${sec.installed && isSplit ? `${savedLabel()} · ` : ""}${sec.works.length}</span>
-            </button>
-          </li>`).join("")}
-        </ul>
-      </section>`;
-  }
-
   const bookmarks = (home?.bookmarks ?? []).filter((b) => onPage(b.workSlug));
   const bookmarksAsideHtml = bookmarks.length
     ? `<section class="lib-aside-block">
@@ -656,7 +529,7 @@ export async function renderReaderContents(host: ViewHost, readerId: string, col
           ${bookmarks.slice(0, 8).map((b) => {
             const w = homeWorkBySlug.get(b.workSlug);
             const title = w ? compactWorkTitle(w.meta.title, w.meta.english) : b.workSlug;
-            return `<li><a class="ribbon-link" href="#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(b.workSlug)}?cite=${encodeURIComponent(b.cite)}">
+            return `<li><a class="ribbon-link" href="${workHash(readerId, b.workSlug, b.cite)}">
               <span class="ribbon-title">${esc(title)}</span>
               <span class="ribbon-cite">${esc(w ? formatCite({ slug: w.slug, abbr: w.meta.abbr, levels: w.meta.levels }, b.cite) : b.cite)} →</span>
             </a></li>`;
@@ -682,22 +555,24 @@ export async function renderReaderContents(host: ViewHost, readerId: string, col
       </section>`
     : "";
 
-  const renderWorkItems = (sec: DisplayCollection, works: readonly DisplayWork[], compact: boolean) => {
-    const labels = compact ? seriesTitles(works.map((w) => w.title)) : undefined;
-    return works.map((w, i) => {
+  const renderWorks = (sec: DisplayCollection, works: readonly DisplayWork[], grouped: boolean) => {
+    // A numbered series can share a heading. Never abbreviate unrelated works or descriptive titles.
+    const series = grouped && works.length > 1 ? seriesFor(readerId, works[0]!.slug) : undefined;
+    const labels = series && works.every((w) => seriesFor(readerId, w.slug)?.title === series.title)
+      ? seriesTitles(works.map((w) => w.title)) : undefined;
+    const compact = labels?.every((t, i) => t.length <= 8 && t !== works[i]!.title) ? labels : undefined;
+    const rows = works.map((w, i) => {
       const cov = covBySlug.get(w.slug);
       const metaBits: string[] = [];
       if (w.progress && w.progress.furthestOrd > 0) metaBits.push(`at ${w.progress.lastCite}`);
       if (hasVocabProgress && cov && cov.totalTokens > 0) metaBits.push(`${Math.round(cov.tokenCoverage * 100)}% known`);
       if (!compact && !metaBits.length && w.rowCount) metaBits.push(`${w.rowCount} passages`);
-      const href = w.progress
-        ? `#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(w.slug)}?cite=${encodeURIComponent(w.progress.lastCite)}`
-        : `#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(w.slug)}`;
+      const href = workHash(readerId, w.slug, w.progress?.lastCite);
       const subtitle = w.english && w.english !== w.title ? w.english : "";
-      const rowCls = `toc-row${compact ? " is-compact" : ""}${sec.installed ? "" : " is-uninstalled"}`;
+      const rowCls = `toc-row${compact ? " is-compact" : ""}`;
       const colAttr = !sec.installed && sec.catalogCol ? ` data-col-open="${esc(sec.id)}"` : "";
       const titleLangAttr = isRtlTitle(w.title) ? ` lang="${esc(pack.code)}" dir="auto"` : "";
-      const titleHtml = `<span class="toc-title"${titleLangAttr} title="${esc(w.title)}"><bdi>${esc(labels?.[i] ?? w.title)}</bdi></span>`;
+      const titleHtml = `<span class="toc-title"${titleLangAttr} title="${esc(w.title)}"><bdi>${esc(compact?.[i] ?? w.title)}</bdi></span>`;
       const metaHtml = metaBits.length ? `<span class="toc-meta">${esc(metaBits.join(" · "))}</span>` : "";
       const enHtml = subtitle ? `<span class="toc-en" title="${esc(subtitle)}">${esc(subtitle)}</span>` : "";
       return compact
@@ -707,61 +582,120 @@ export async function renderReaderContents(host: ViewHost, readerId: string, col
           ${enHtml}
         </a></li>`;
     }).join("");
+    return `<ul class="toc-list${works.length > 4 ? " toc-grid" : ""}">${rows}</ul>`;
   };
-  const listClass = (count: number, compact: boolean) =>
-    `toc-list${compact ? " toc-compact" : count > 4 ? " toc-grid" : ""}`;
-  // Phones start with groups closed but the ones being read, so a long collection opens as its list of headings.
-  const groupsOpen = !matchMedia("(max-width: 900px)").matches;
+  const wide = !matchMedia("(max-width: 900px)").matches;
 
   const multiCol = !page && sections.length > 1;
   const isManuscriptReader = hasManuscript(readerId, page?.id);
+  const frontMatter = /(?:^|-)(?:dedication|introduction|preface|prologue)$/;
   /** A count of works in the unit the collection's edition names them by (a page's own, else the reader's). */
-  const countLabel = (n: number, collectionId = page?.id) => {
-    const unitLabel = manuscriptUnitLabel(readerId, collectionId);
-    return `${n.toLocaleString("en")} ${unitLabel}${n === 1 ? "" : "s"}`;
+  const countLabel = (works: DisplayWork[], collectionId = page?.id) => {
+    const titles = new Set<string>();
+    const divisions = new Set<string>();
+    let unit = manuscriptUnitLabel(readerId, collectionId);
+    let partUnit = "";
+    let parts = 0;
+    for (const w of works) {
+      const series = seriesFor(readerId, w.slug);
+      if (!series && unit === "work" && frontMatter.test(w.slug)) continue;
+      titles.add(series?.title ?? w.slug);
+      if (series) {
+        parts++;
+        divisions.add(series.part);
+        partUnit = series.unit;
+      }
+    }
+    let n = unit === "work" ? titles.size : works.length;
+    if (!n || (titles.size === 1 && divisions.size < parts)) {
+      // A preface on its own, or several separate entries from the same volume.
+      n = works.length;
+      unit = "entry";
+    } else if (titles.size === 1 && parts) {
+      n = parts;
+      unit = partUnit;
+    }
+    return `${n.toLocaleString("en")} ${unit === "entry" && n > 1 ? "entries" : unit + (n === 1 ? "" : "s")}`;
   };
-  const totalWorksCount = sections.reduce((n, s) => n + s.works.length, 0);
-  const totalLemmasCount = home?.vocab.totalLemmas ?? catalogReader?.lemmas ?? 0;
-
-  /** An index card: the collection, its size and what of it is on the device; its page has the rest. */
-  const renderCollectionCard = (sec: DisplayCollection): string => {
-    const col = sec.catalogCol;
-    const update = sec.installed && col && catalogReader ? collectionUpdateBytes(catalogReader, col) : 0;
-    const state = update
-      ? `<span class="cat-state">Update available</span>`
-      : sec.works.some((w) => w.progress)
-        ? `<span class="cat-state">Reading</span>`
-        : sec.installed
-          ? `<span class="cat-state">${savedLabel()}</span>`
-          : col && catalogReader
-            ? `<span title="Download size">${formatBytes(collectionWireSizeBytes(catalogReader, col))} download</span>`
-            : "";
-    const sub = sec.subtitle || sec.works.slice(0, 2).map((w) => compactWorkTitle(w.title, w.english)).join(", ");
-    return `<li class="cat-item"><a class="cat-row" href="${collectionHash(readerId, sec.id)}">
-      <span class="cat-head">
-        <span class="cat-lang">${countLabel(sec.works.length, sec.id)}</span>
-        <span class="cat-right">${state}</span>
-      </span>
-      <span class="cat-title">${esc(sec.title)}</span>
-      ${sub ? `<span class="cat-eyebrow" title="${esc(sub)}"><bdi>${esc(sub)}</bdi></span>` : ""}
-    </a></li>`;
+  // With only a handful of collections, also show the openings of their constituent works.
+  const shortIndex = isIndex && sections.length <= 4;
+  const openings = (sec: DisplayCollection) => {
+    const grouped = byIndexHeading(sec.works);
+    const entries: [string, DisplayWork[]][] = grouped.length > 1 ? grouped
+      : sec.works.map((w) => [compactWorkTitle(w.title, w.english), [w]]);
+    return `<ul class="index-openings">${entries.map(([title, works]) => {
+      const first = works[0]!;
+      return `<li><a href="${workHash(readerId, first.slug)}"><span>${esc(title)}</span>
+        <small>${works.length > 1 ? countLabel(works, sec.id) : ""} →</small></a></li>`;
+    }).join("")}</ul>`;
   };
-  const renderIndex = () => `<header class="lib-main-head">
-      <h2>Contents</h2>
-      <span class="ui-sans muted">${sections.length} collections · ${countLabel(totalWorksCount)}</span>
-    </header>
-    ${indexGroups.map(([title, cols]) => `<div class="cat-shelf">
-      ${title ? `<header class="cat-shelf-head"><h3>${esc(title)}</h3></header>` : ""}
-      <ul class="cat-grid">${cols.map(renderCollectionCard).join("")}</ul>
-    </div>`).join("")}`;
 
-  const contentsMainHtml = isIndex ? renderIndex() : (page ? [page] : sections).map((sec) => {
+  const collectionEntry = (sec: DisplayCollection): string => {
+    const update = sec.installed && collectionUpdateBytes(catalogReader!, sec.catalogCol!);
+    const state = update ? "Update available" : sec.works.some((w) => w.progress) ? "Reading"
+      : sec.installed ? savedLabel() : countLabel(sec.works, sec.id);
+    const label = collectionLabel(readerName, sec.title);
+    let summary = sec.subtitle;
+    if (shortIndex) {
+      summary = sec.installed ? "" : `${formatBytes(downloadBytes(catalogReader!, sec.catalogCol!))} on first open`;
+    } else if (label === sec.title) {
+      const titles = new Set<string>();
+      for (const w of sec.works) {
+        if (frontMatter.test(w.slug)) continue;
+        titles.add(seriesFor(readerId, w.slug)?.title ?? compactWorkTitle(w.title, w.english));
+        if (titles.size > 3) break;
+      }
+      if (titles.size && titles.size <= 3 && !titles.has(sec.title)) summary = [...titles].join(" · ");
+    }
+    return `<li><a class="directory-link" href="${collectionHash(readerId, sec.id)}">
+      <span>${esc(label)}</span><small>${esc(state)}</small>
+      ${summary ? `<bdi class="index-sub">${esc(summary)}</bdi>` : ""}
+    </a>${shortIndex ? openings(sec) : ""}</li>`;
+  };
+
+  const downloads = `<details class="index-downloads"><summary>Downloads</summary><div>
+    ${bulkActionsHtml}
+    <button class="text-action" type="button" id="toc-storage">Manage downloads</button>
+  </div></details>`;
+
+  const renderIndex = () => {
+    const modes = [["", indexGroups.length > 1 ? "By genre" : "Contents"]];
+    if (sections.length > 2) modes.push(["az", "A–Z"]);
+    if (sections.some((s) => periodFor(readerId, s.id))) modes.push(["date", "Chronological"]);
+    const selected = modes.some(([key]) => key === order) ? order : "";
+    let groups = indexGroups;
+    if (selected === "az") {
+      groups = [["", sections.toSorted((a, b) => a.title.localeCompare(b.title, "en", { numeric: true, sensitivity: "base" }))]];
+    } else if (selected === "date") {
+      const dated = sections.map((sec) => ({ sec, period: periodFor(readerId, sec.id) }));
+      dated.sort((a, b) => (a.period?.order ?? Infinity) - (b.period?.order ?? Infinity));
+      groups = [...Map.groupBy(dated, (item) => item.period?.label ?? "Undated")]
+        .map(([label, items]) => [label, items.map((item) => item.sec)]);
+    }
+    return `<div class="directory-heading">
+        <nav class="index-tabs" aria-label="Order collections">${modes.map(([key, label]) =>
+          `<a href="#/${encodeURIComponent(readerId)}${key ? `?order=${key}` : ""}"${selected === key ? ' aria-current="page"' : ""}>${label}</a>`).join("")}</nav>
+        ${downloads}
+      </div>
+      <div class="${shortIndex ? "short-index" : "directory-columns"}">${groups.map(([heading, cols]) =>
+        `<section class="index-group${heading ? " grouped" : ""}">
+          ${heading ? `<h2>${esc(heading)}</h2>` : ""}
+          <ul>${cols.map(collectionEntry).join("")}</ul>
+        </section>`).join("")}</div>`;
+  };
+
+  const jumps: string[] = [];
+  const jump = (id: string, title: string, count: string, nested: boolean) =>
+    `<li${nested ? ' class="nested"' : ""}><button type="button" class="toc-nav-btn" data-jump="${esc(id)}">
+      <span>${esc(title)}</span>${count ? `<small>${esc(count)}</small>` : ""}
+    </button></li>`;
+  const contentsMainHtml = isIndex ? "" : (page ? [page] : sections).map((sec) => {
     const sectionAttr = manuscriptSectionAttr(readerId, sec.id);
-    const workCountLabel = countLabel(sec.works.length);
+    const workCountLabel = countLabel(sec.works, sec.id);
     let colControlsHtml = `<span class="ui-sans muted">${workCountLabel}</span>`;
     if (isSplit && sec.catalogCol && catalogReader) {
       const colUpdate = sec.installed ? collectionUpdateBytes(catalogReader, sec.catalogCol) : 0;
-      const dlBytes = collectionWireSizeBytes(catalogReader, sec.catalogCol);
+      const dlBytes = downloadBytes(catalogReader, sec.catalogCol);
       const parts: string[] = [`<span class="ui-sans muted">${workCountLabel}</span>`];
       if (sec.installed) {
         if (colUpdate > 0) {
@@ -786,31 +720,28 @@ export async function renderReaderContents(host: ViewHost, readerId: string, col
       const byGroup = Map.groupBy(sec.works, (w) => w.group!);
       if (byGroup.size > 1) groups = [...byGroup].map(([title, works], i) => ({ id: `g${i + 1}`, title, works }));
     }
-    const compact = sec.works.length > COMPACT_WORKS;
+    if (multiCol) jumps.push(jump(`toc-col-${sec.id}`, sec.title, workCountLabel, false));
     const collectionPlate = isManuscriptReader && !groups.some((g) => g.spec) ? renderCollectionPlate(readerId, sec.id, sec.intro) : "";
     const bodyHtml = groups.length
-      ? collectionPlate + groups.map(({ id, title, spec, works }) => {
+      ? collectionPlate + groups.map(({ id, title, spec, works }, i) => {
         const gAttr = spec?.section ? manuscriptSectionAttr(readerId, sec.id, spec.section) : "";
-        const gCount = countLabel(works.length);
+        const gCount = countLabel(works, sec.id);
         const gPlate = spec?.plate
           ? renderPlateBanner(readerId, sec.id, spec.plate, spec.section ?? sec.id, undefined, true)
           : "";
-        const open = groupsOpen || works.some((w) => w.progress);
-        return `<details class="toc-group" id="toc-grp-${esc(sec.id)}-${esc(id)}"${gAttr}${open ? " open" : ""}>
+        const groupId = `toc-grp-${sec.id}-${id}`;
+        jumps.push(jump(groupId, title, multiCol ? "" : gCount, multiCol));
+        const open = wide || i === 0 || works.some((w) => w.progress);
+        return `<details class="toc-group" id="${esc(groupId)}"${gAttr}${open ? " open" : ""}>
           <summary class="toc-group-head">
             <h3>${esc(title)}</h3>
             <span class="ui-sans muted">${gCount}</span>
           </summary>
           ${gPlate}
-          <ul class="${listClass(works.length, compact)}">
-            ${renderWorkItems(sec, works, compact)}
-          </ul>
+          ${renderWorks(sec, works, true)}
         </details>`;
       }).join("")
-      : `${collectionPlate}
-      <ul class="${listClass(sec.works.length, compact)}">
-        ${renderWorkItems(sec, sec.works, compact)}
-      </ul>`;
+      : collectionPlate + renderWorks(sec, sec.works, false);
     return `<section class="toc-section" id="toc-col-${esc(sec.id)}"${sectionAttr}>
       <header class="lib-main-head${multiCol ? " toc-col-head" : ""}">
         <h2>${esc(multiCol ? sec.title : "Contents")}</h2>
@@ -821,6 +752,31 @@ export async function renderReaderContents(host: ViewHost, readerId: string, col
     </section>`;
   }).join("");
 
+  const siblings = page ? `<details class="toc-siblings"${wide && !jumps.length ? " open" : ""}>
+    <summary>Collections</summary>
+    ${indexGroups.map(([heading, cols]) => `${heading ? `<h3 class="lib-kicker">${esc(heading)}</h3>` : ""}
+      <ul class="toc-nav">${cols.map((sec) => `<li>
+        <a class="toc-nav-btn" href="${collectionHash(readerId, sec.id)}"${sec === page ? ' aria-current="page"' : ""}>
+          <span>${esc(collectionLabel(readerName, sec.title))}</span><small>${sec.installed ? savedLabel() : countLabel(sec.works, sec.id)}</small>
+        </a>
+      </li>`).join("")}</ul>`).join("")}
+  </details>` : "";
+  const navigation = jumps.length || siblings ? `<nav class="contents-nav" aria-label="Contents navigation">
+    ${jumps.length ? `<details${wide ? " open" : ""}><summary>On this page</summary><ul class="toc-nav">${jumps.join("")}</ul></details>` : ""}
+    ${siblings}
+  </nav>` : "";
+
+  const lemmaCount = page ? page.catalogCol?.lemmas : catalogReader?.lemmas ?? home?.vocab.totalLemmas;
+  const facts = [
+    !page && readerLangName !== readerName ? readerLangName : "",
+    isSplit && !page ? `${sections.length} collections` : "",
+    isSplit && !page && installedSections.length ? `${installedSections.length} ${savedLabel().toLowerCase()}` : "",
+    lemmaCount ? `${lemmaCount.toLocaleString("en")} lemmas` : "",
+    !page && hasVocabProgress && home ? `${home.vocab.known.toLocaleString("en")} known` : "",
+  ].filter(Boolean);
+  const subtitle = page ? page.subtitle : readerEyebrow && readerEyebrow.length <= 100 ? readerEyebrow : "";
+  const plateSlug = page?.works[0]?.slug;
+
   host.commit(`${renderTopbar({
     crumbs: page
       ? [...libraryCrumbs(), { label: readerShortName, href: `#/${encodeURIComponent(readerId)}` }, { label: page.title }]
@@ -829,55 +785,28 @@ export async function renderReaderContents(host: ViewHost, readerId: string, col
     hideReaderNav: !home,
     pack,
   })}
-  <div class="lib-shell is-reader">
-    <aside class="lib-aside">
-      <header class="lib-aside-block">
-        ${page
-          ? `<p class="lib-kicker"><a href="#/${encodeURIComponent(readerId)}">${esc(readerName)}</a></p>
-            <h1 class="reader-aside-title">${esc(page.title)}</h1>
-            ${page.subtitle ? `<p class="reader-aside-eyebrow">${esc(page.subtitle)}</p>` : ""}`
-          : `${readerLangName !== readerName ? `<p class="lib-kicker">${esc(readerLangName)}</p>` : ""}
-            <h1 class="reader-aside-title">${esc(readerName)}</h1>
-            ${readerEyebrow ? `<p class="reader-aside-eyebrow">${esc(readerEyebrow)}</p>` : ""}
-            ${readerLede ? `<p class="reader-aside-lede">${escInlineHtml(readerLede)}</p>` : ""}`}
-      </header>
+  <main class="library-home ${isIndex ? "reader-index" : "reader-contents"}">
+    <header class="index-title">
+      <div>
+        <h1>${esc(page?.title ?? readerName)}</h1>
+        ${subtitle ? `<div class="index-sub">${esc(subtitle)}</div>` : ""}
+        ${facts.length ? `<p>${esc(facts.join(" · "))}</p>` : ""}
+      </div>
+      ${bookplate(readerId, plateSlug)}
+    </header>
+    ${readingBlockHtml || bookmarksAsideHtml ? `<div class="index-recent">${readingBlockHtml}${bookmarksAsideHtml}</div>` : ""}
+    ${isIndex ? renderIndex() : `<div class="contents-layout">
+      ${navigation}
+      <div class="contents-main">
+        ${multiCol ? `<div class="contents-tools"><h2>Contents</h2>${downloads}</div>` : ""}
+        ${contentsMainHtml}
+      </div>
+    </div>`}
+    ${!page && readerLede ? `<details class="index-edition"><summary>About this edition</summary>
+      <p>${escInlineHtml(readerLede)}</p></details>` : ""}
+  </main>`);
 
-      ${readingBlockHtml}
-      ${bulkActionsHtml}
-      ${collectionsNavHtml}
-      ${bookmarksAsideHtml}
-
-      <section class="lib-aside-block">
-        <h2 class="lib-kicker">Edition</h2>
-        <div class="lib-stats">
-          ${isSplit && !page
-            ? `<div class="lib-stats-row">
-                <span>${savedLabel()}</span>
-                <span class="num">${installedSections.length} of ${sections.length} collections</span>
-              </div>`
-            : ""}
-          <div class="lib-stats-row">
-            <span>Works</span>
-            <span class="num">${(page?.works.length ?? totalWorksCount).toLocaleString("en")}</span>
-          </div>
-          <div class="lib-stats-row">
-            <span>Lemmas</span>
-            <span class="num">${(page ? page.catalogCol?.lemmas ?? 0 : totalLemmasCount).toLocaleString("en")}</span>
-          </div>
-          ${hasVocabProgress && home
-            ? `<div class="lib-stats-row">
-                <span>Known</span>
-                <span class="num">${home.vocab.known.toLocaleString("en")}</span>
-              </div>`
-            : ""}
-        </div>
-      </section>
-    </aside>
-
-    <main class="lib-main">
-      ${contentsMainHtml}
-    </main>
-  </div>`);
+  document.getElementById("toc-storage")?.addEventListener("click", () => openStorageModal());
 
   document.title = page ? `${page.title} · ${readerShortName}` : `${readerName} · Glossa`;
   const paletteWorks = (catalogReader?.works ?? home?.works.map((w) => ({
@@ -895,11 +824,13 @@ export async function renderReaderContents(host: ViewHost, readerId: string, col
   }));
   appState.paletteContext = { readerId, works: paletteWorks };
 
-  // Collection anchor smooth scroll (without altering hash router)
-  root.querySelectorAll<HTMLButtonElement>("[data-scroll-col]").forEach((btn) => {
+  root.querySelectorAll<HTMLButtonElement>("[data-jump]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const target = document.getElementById(`toc-col-${btn.dataset.scrollCol!}`);
-      target?.scrollIntoView({ behavior: "smooth", block: "start" });
+      const target = document.getElementById(btn.dataset.jump!)!;
+      if (target instanceof HTMLDetailsElement) target.open = true;
+      if (matchMedia("(max-width: 900px)").matches) btn.closest("details")!.open = false;
+      target.querySelector<HTMLElement>("summary, a, button")?.focus({ preventScroll: true });
+      target.scrollIntoView({ block: "start" });
     });
   });
 

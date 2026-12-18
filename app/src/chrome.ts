@@ -1,12 +1,16 @@
 // Shared top bar, unified command/jump palette, and offline storage modal.
 import type { LanguagePack } from "../../src/lang/types";
-import { formatCite, resolveCite, type CiteWork } from "../../src/lib/cite";
+import { formatCite, resolveCite } from "../../src/lib/cite";
+import type { CatalogWork } from "../../src/lib/pack-codec";
 import { db } from "./db.client";
 import { activeDisplayScript, setDisplayScript } from "./packs";
 import { esc, formatBytes } from "./render";
 import {
   appState,
+  authorLinks,
   collectionHash,
+  downloadBytes,
+  findCollectionForWork,
   go,
   hasCollectionPages,
   isCollectionInstalled,
@@ -17,12 +21,17 @@ import {
   syncInstalled,
   toast,
   toggleTheme,
+  workHash,
+  type AuthorLink,
   type Crumb,
   type ReadingMode,
 } from "./state";
+import { indexWorks, searchWorks, type WorkIndex, type WorkSeries } from "./work-search";
+import "./work-search.css";
 
 export interface TopbarOptions {
   crumbs: Crumb[];
+  library?: boolean;
   readerId?: string;
   /** Keep reader-scoped style controls visible while hiding the Lexicon/Study/My words links before any pack is installed. */
   hideReaderNav?: boolean;
@@ -230,6 +239,24 @@ export function renderTopbar(options: TopbarOptions): string {
     : "";
 
   const active = Boolean(reading?.marksOn);
+  const search = `<button class="bar-btn bar-search" type="button" id="tb-palette" aria-label="Search or jump" aria-keyshortcuts="Control+K Meta+K" title="Search the text, jump to a passage or run a command (${paletteKey} or /)">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5"/><path d="m10.25 10.25 4.5 4.5"/></svg>
+    <span class="bar-search-text">${options.library ? "Find an author, work, or citation…" : "Search or jump…"}</span><kbd class="kbd-hint">${paletteKey}</kbd>
+  </button>`;
+  const due = appState.bootInfo.dueReviewCount;
+  const review = `<a class="bar-link" href="#/review">Review${due ? ` <span class="due-count" aria-label="${due} due">${due}</span>` : ""}</a>`;
+  if (options.library) {
+    return `<header class="topbar library-bar no-print">
+      <a class="wordmark" href="#/" aria-label="Glossa home">Glossa</a>
+      ${search}
+      <nav class="topbar-right" aria-label="Library tools">
+        ${review}
+        <button type="button" class="bar-btn" id="cat-storage">Downloads</button>
+        ${popBtn("aa", "dialog", "Aa", false)}
+      </nav>
+      ${aaPop}
+    </header>${storageBanner}`;
+  }
   return `<header class="topbar no-print">
     <div class="topbar-left">
       ${outlineBtn}
@@ -238,10 +265,11 @@ export function renderTopbar(options: TopbarOptions): string {
     </div>
     <div class="topbar-right">
       ${readerNav}
+      ${options.readerId && !reading ? `<span class="${showReaderNav ? "mobile-hide" : ""}">${review}</span>` : ""}
       ${reading ? `<span class="bar-hl-slot mobile-hide">${popBtn("highlight", "dialog", "Highlight", true, active)}</span>` : ""}
       ${popBtn("aa", "dialog", "Aa", Boolean(reading), active)}
       <span class="bar-sep"></span>
-      <button class="bar-btn bar-search" type="button" id="tb-palette" aria-label="Search or jump" aria-keyshortcuts="Control+K Meta+K" title="Search the text, jump to a passage or run a command (${paletteKey} or /)"><span class="icon-search" aria-hidden="true">⌕</span><span class="bar-search-text">Search or jump…</span><kbd class="kbd-hint">${paletteKey}</kbd></button>
+      ${search}
       ${showReaderNav ? `<button class="bar-btn bar-pop mobile-only" type="button" id="tb-btn-nav" data-pop="nav" aria-expanded="false" aria-haspopup="menu" aria-controls="tb-pop-nav" aria-label="Go to" title="Go to">⋯</button>` : ""}
     </div>
     ${highlightPop}
@@ -429,26 +457,33 @@ export function wireTopbar(options: {
 // ---------------------------------------------------------------------------------------------------------------
 // Unified Command & Citation Jump Palette
 
-interface PaletteAction {
-  title: string;
-  hint: string;
-  run: () => void;
-}
+type PaletteAction = { title: string; hint: string } & (
+  | { run: () => void }
+  | { series: WorkSeries }
+  | { href: string }
+);
 
 /** A labelled group of results. Each group is capped on its own, so a long one cannot push the others out. */
 interface PaletteSection {
   label: string;
   items: PaletteAction[];
+  picker?: WorkSeries;
 }
 
 /** Lowercase without accents, so "voluspa" finds Völuspá. */
 const foldCase = (text: string): string => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 
 export function openCommandPalette(): void {
-  document.getElementById("cr-palette-modal")?.remove();
+  if (document.getElementById("cr-palette-modal")) return;
   const ctx = appState.paletteContext;
   const reader = appState.catalog?.readers.find((r) => r.id === ctx.readerId);
   const readerHash = encodeURIComponent(ctx.readerId ?? "");
+  const hereWorks = reader?.works ?? ctx.works ?? [];
+  const others = appState.catalog?.readers.filter(r => r.id !== ctx.readerId) ?? [];
+  let otherWorks: CatalogWork[] | undefined;
+  let authors: AuthorLink[] | undefined;
+  let index: WorkIndex | undefined;
+  let expanded: WorkSeries | undefined;
 
   // The reader's own citation format, in the hint under the input ("Il. 1.1"); none when the reader has no works to cite.
   const sample = ctx.works?.[0] ?? reader?.works[0];
@@ -468,6 +503,7 @@ export function openCommandPalette(): void {
   backdrop.innerHTML = `<div class="modal-panel" role="dialog" aria-modal="true" aria-label="Search or jump">
     <div class="palette-input-wrap">
       <input class="palette-input" id="cr-palette-input" type="search" autocomplete="off" spellcheck="false"
+        role="combobox" aria-label="Search or jump" aria-controls="cr-palette-list" aria-expanded="true" aria-autocomplete="list"
         placeholder="Search, jump to a passage, or run a command"${example ? ' aria-describedby="cr-palette-tip"' : ""} />
       <button class="palette-close" type="button" id="cr-palette-close" aria-label="Close"><span class="kbd-hint desktop-only">Esc</span><span class="mobile-only" aria-hidden="true">×</span></button>
     </div>
@@ -502,7 +538,8 @@ export function openCommandPalette(): void {
       if (shown.length) out.push({ label, items: shown });
     };
 
-    // Citations first (Enter on "Aen. 1.157" jumps), then the search that is always offered for free text.
+    const workResults: PaletteAction[] = [];
+    // Resolve citations against individual works, never a series or a synthetic book number.
     if (q) {
       const jumps: PaletteAction[] = [];
       const here = ctx.works?.find((w) => w.slug === ctx.workSlug);
@@ -515,53 +552,76 @@ export function openCommandPalette(): void {
         });
       }
 
-      if (ctx.readerId && ctx.works?.length) {
-        const citeWorks: CiteWork[] = ctx.works.map((w) => ({ slug: w.slug, abbr: w.abbr, title: w.title, levels: w.levels }));
-        const res = resolveCite(q, citeWorks);
-        if (res) {
-          const targetWork = ctx.works.find((w) => w.slug === res.work.slug);
-          const title = targetWork?.title ?? res.work.slug;
-          jumps.push({
-            title: `Go to ${res.cite ? formatCite(res.work, res.cite) : title}`,
-            hint: res.cite ? title : "Citation",
-            run: () => {
-              if (res.work.slug === ctx.workSlug && res.cite && ctx.onJumpWorkCite) {
-                ctx.onJumpWorkCite(res.cite);
-              } else {
-                const qs = res.cite ? `?cite=${encodeURIComponent(res.cite)}` : "";
-                go(`#/${readerHash}/read/${encodeURIComponent(res.work.slug)}${qs}`);
-              }
-            },
-          });
-        }
+      const local = ctx.readerId ? resolveCite(q, hereWorks) : undefined;
+      if (local) {
+        const { work, cite } = local;
+        jumps.push({
+          title: `Go to ${cite ? formatCite(work, cite) : work.title}`,
+          hint: cite ? work.title : "Citation",
+          run: () => {
+            if (work.slug === ctx.workSlug && cite && ctx.onJumpWorkCite) ctx.onJumpWorkCite(cite);
+            else go(workHash(ctx.readerId!, work.slug, cite));
+          },
+        });
       }
 
-      if (appState.catalog) {
-        const otherWorks = appState.catalog.readers
-          .filter((r) => r.id !== ctx.readerId)
-          .flatMap((r) =>
-            r.works.map((w) => ({
-              readerId: r.id,
-              readerShortName: r.shortName,
-              title: w.title,
-              slug: w.slug,
-              abbr: w.abbr,
-              levels: w.levels,
-            })),
-          );
-        const res = resolveCite(q, otherWorks);
-        if (res) {
-          jumps.push({
-            title: `Go to ${res.cite ? formatCite(res.work, res.cite) : res.work.title}`,
-            hint: res.cite ? `${res.work.readerShortName} · ${res.work.title}` : res.work.readerShortName,
-            run: () => {
-              const qs = res.cite ? `?cite=${encodeURIComponent(res.cite)}` : "";
-              go(`#/${encodeURIComponent(res.work.readerId)}/read/${encodeURIComponent(res.work.slug)}${qs}`);
-            },
-          });
+      const remote = resolveCite(q, otherWorks ??= others.flatMap(r => r.works));
+      if (remote) {
+        const { work, cite } = remote;
+        const owner = others.find(r => r.works.includes(work))!;
+        jumps.push({
+          title: `Go to ${cite ? formatCite(work, cite) : work.title}`,
+          hint: cite ? `${owner.shortName} · ${work.title}` : owner.shortName,
+          run: () => go(workHash(owner.id, work.slug, cite)),
+        });
+      }
+
+      if (!index) {
+        const current = reader ?? (ctx.readerId ? { id: ctx.readerId, shortName: ctx.readerId, works: hereWorks } : undefined);
+        index = indexWorks(current ? [current, ...others] : others);
+      }
+      const found = searchWorks(index, q);
+      for (const { reader, work, label } of found.direct) {
+        if (work === local?.work || work === remote?.work) continue;
+        jumps.push({
+          title: `Go to ${label}`, hint: reader.shortName,
+          run: () => go(workHash(reader.id, work.slug)),
+        });
+      }
+      const picker = expanded ?? (jumps.length ? undefined : found.featured);
+      if (picker) {
+        const owner = appState.catalog?.readers.find(r => r.id === picker.reader.id);
+        let label = picker.byline;
+        if (owner && picker.unit !== "volume") {
+          const collection = findCollectionForWork(owner, picker.parts[0]!.work.slug);
+          const installed = collection ? isCollectionInstalled(owner.id, collection.id) : isReaderInstalled(owner.id);
+          label += installed ? ` · ${savedLabel()}` : ` · ${formatBytes(downloadBytes(owner, collection))} on first open`;
         }
+        out.push({
+          label, picker,
+          items: picker.parts.map(p => ({
+            title: p.number,
+            hint: `${picker.title}, ${picker.unit} ${p.number} · ${picker.unit === "volume" ? p.label : p.work.english || p.work.title}`,
+            href: workHash(picker.reader.id, p.work.slug),
+          })),
+        });
       }
       add("Jump to", jumps, 3, false);
+      for (const series of found.groups) {
+        if (workResults.length >= 8) break;
+        if (series === picker) continue;
+        const n = series.parts.length;
+        workResults.push({ title: series.title, hint: `${n} ${series.unit}${n === 1 ? "" : "s"} · ${series.byline}`, series });
+      }
+      for (const { reader, work } of found.rows) {
+        if (workResults.length >= 8) break;
+        if (work === local?.work || work === remote?.work) continue;
+        workResults.push({
+          title: work.title,
+          hint: `${reader.id === ctx.readerId ? "" : `${reader.shortName} · `}${work.english || work.abbr}`,
+          run: () => go(workHash(reader.id, work.slug)),
+        });
+      }
 
       if (ctx.readerId) {
         add("Search", [
@@ -628,32 +688,40 @@ export function openCommandPalette(): void {
       ], 8);
     }
 
-    // Works: the current one first, then those after it, then those before it, nearest first.
-    if (ctx.readerId && ctx.works?.length) {
-      let works = ctx.works;
-      if (tokens.length) {
-        works = works.filter((w) => matches(w.title, w.english, w.abbr));
-      } else {
-        const cur = works.findIndex((w) => w.slug === ctx.workSlug);
-        if (cur >= 0) works = [works[cur]!, ...works.slice(cur + 1), ...works.slice(0, cur).reverse()];
-      }
-      add("Works", works.map((w) => ({
+    // Without a query keep the current work and its neighbours within reach.
+    if (!tokens.length && ctx.readerId && ctx.works?.length) {
+      const works = ctx.works;
+      const cur = Math.max(0, works.findIndex(w => w.slug === ctx.workSlug));
+      const nearby = works.slice(cur, cur + 6);
+      for (let i = cur - 1; i >= 0 && nearby.length < 6; i--) nearby.push(works[i]!);
+      add("Works", nearby.map(w => ({
         title: w.title,
         hint: w.english || w.abbr,
         run: () => go(`#/${readerHash}/read/${encodeURIComponent(w.slug)}`),
-      })), tokens.length ? 8 : 6, false);
+      })), 6, false);
     }
 
-    // Collections that have pages of their own, by title or subtitle: "plutarch", "Πλούταρχος", "seneca".
+    // An author in an anthology may only have a single text, not a collection page.
     if (appState.catalog && tokens.length) {
+      const picker = out[0]?.picker;
+      authors ??= authorLinks(appState.catalog.readers);
+      const byName = authors.filter(a => matches(a.name, a.native ?? "")).slice(0, 6);
+      add("Authors", byName.map(a => ({
+        title: a.name,
+        hint: a.name === a.title ? a.language : `${a.language} · ${a.title}`,
+        run: () => go(a.href),
+      })), 6, false);
       add("Collections", appState.catalog.readers.filter(hasCollectionPages).flatMap((r) => r.collections!
-        .filter((c) => matches(c.title, c.subtitle ?? ""))
+        .filter(c => !(picker?.unit === "volume" && picker.reader.id === r.id && c.title.startsWith(`${picker.title} · `))
+          && matches(c.title, c.subtitle ?? "") && !byName.some(a => a.href === collectionHash(r.id, c.id)))
         .map((c) => ({
           title: c.title,
           hint: `${r.shortName}${isCollectionInstalled(r.id, c.id) ? ` · ${savedLabel()}` : ""}`,
           run: () => go(collectionHash(r.id, c.id)),
         }))), 6, false);
     }
+
+    if (tokens.length) add("Works", workResults, 8, false);
 
     // Other readers: when typing, or on the Library where there is no reader to start from. Collection titles name
     // authors ("Homer", "Spengler") that reader names do not.
@@ -676,24 +744,6 @@ export function openCommandPalette(): void {
         }), 8, false);
     }
 
-    // Works of every other reader by title: "iliad", "beowulf", "faust".
-    if (appState.catalog && tokens.length) {
-      const found: PaletteAction[] = [];
-      for (const r of appState.catalog.readers) {
-        if (r.id === ctx.readerId) continue;
-        for (const w of r.works) {
-          if (found.length === 8) break;
-          if (!matches(w.title, w.english, w.abbr)) continue;
-          found.push({
-            title: w.title,
-            hint: `${r.shortName} · ${w.english || w.abbr}`,
-            run: () => go(`#/${encodeURIComponent(r.id)}/read/${encodeURIComponent(w.slug)}`),
-          });
-        }
-      }
-      add(ctx.readerId ? "Works in other readers" : "Works", found, 8, false);
-    }
-
     // App-wide commands, found by typing (the theme lives under This work on the reading desk).
     if (tokens.length) {
       add("App", [
@@ -704,19 +754,40 @@ export function openCommandPalette(): void {
     return out;
   };
 
+  const select = (idx: number) => {
+    listEl.querySelector('[aria-selected="true"]')?.setAttribute("aria-selected", "false");
+    selected = idx;
+    const option = listEl.querySelector<HTMLElement>(`[data-idx="${idx}"]`);
+    if (!option) {
+      input.removeAttribute("aria-activedescendant");
+      return;
+    }
+    option.setAttribute("aria-selected", "true");
+    input.setAttribute("aria-activedescendant", option.id);
+    if (selected === 0) listEl.scrollTop = 0;
+    else option.scrollIntoView({ block: "nearest" });
+  };
+
   const renderList = () => {
     const sections = buildSections(input.value);
-    actions = sections.flatMap((s) => s.items);
-    if (selected >= actions.length) selected = Math.max(0, actions.length - 1);
+    actions = sections.flatMap(s => s.items);
     let idx = 0;
-    // Headings label role=group lists and are not options: arrow keys and screen readers only meet the options.
     listEl.innerHTML = actions.length
       ? sections.map((s, si) => `<li class="palette-group" role="presentation">
-          <div class="palette-group-label" id="cr-palette-g${si}" aria-hidden="true">${esc(s.label)}</div>
-          <ul role="group" aria-labelledby="cr-palette-g${si}">
-            ${s.items.map((a) => {
+          <div id="cr-palette-g${si}">
+            <div class="palette-group-label">${esc(s.label)}</div>
+            ${s.picker ? `<div class="palette-work-heading">
+              <span>${esc(s.picker.title)}</span>
+              <span>${s.items.length} ${esc(s.picker.unit)}${s.items.length === 1 ? "" : "s"}</span>
+            </div>` : ""}
+          </div>
+          <ul role="group" aria-labelledby="cr-palette-g${si}"${s.picker ? ' class="palette-parts"' : ""}>
+            ${s.items.map(a => {
               const i = idx++;
-              return `<li class="palette-item" role="option" data-idx="${i}" aria-selected="${i === selected}">
+              const attrs = `id="cr-palette-a${i}" role="option" data-idx="${i}" aria-selected="false"`;
+              if ("href" in a) return `<li role="presentation"><a class="palette-part" ${attrs} href="${esc(a.href)}"
+                tabindex="-1" title="${esc(a.hint)}" aria-label="${esc(a.hint)}">${esc(a.title)}</a></li>`;
+              return `<li class="palette-item" ${attrs}>
                 <span class="palette-title">${esc(a.title)}</span>
                 <span class="palette-hint">${esc(a.hint)}</span>
               </li>`;
@@ -724,43 +795,60 @@ export function openCommandPalette(): void {
           </ul>
         </li>`).join("")
       : `<li class="palette-item" role="presentation"><span class="muted">No matching passages or commands.</span></li>`;
-    // The first row sits under its heading, so scroll to the top rather than to the row.
-    if (selected === 0) listEl.scrollTop = 0;
-    else listEl.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: "nearest" });
+    select(0);
   };
 
   const execute = (idx: number) => {
     const action = actions[idx];
     if (!action) return;
+    if ("series" in action) {
+      expanded = action.series;
+      renderList();
+      input.focus();
+      return;
+    }
     close();
-    action.run();
+    if ("href" in action) go(action.href);
+    else action.run();
   };
 
   const onKey = (e: KeyboardEvent) => {
+    if (e.isComposing) return;
     if (e.key === "Escape") {
       e.preventDefault();
       close();
-    } else if (e.key === "ArrowDown") {
+    } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
-      selected = actions.length ? (selected + 1) % actions.length : 0;
-      renderList();
-    } else if (e.key === "ArrowUp") {
+      if (actions.length) select((selected + (e.key === "ArrowDown" ? 1 : -1) + actions.length) % actions.length);
+    } else if ((e.key === "PageDown" || e.key === "PageUp") && actions[0] && "href" in actions[0]) {
+      // Skip a long picker to reach full-text search and the rest of the palette.
       e.preventDefault();
-      selected = actions.length ? (selected - 1 + actions.length) % actions.length : 0;
-      renderList();
-    } else if (e.key === "Enter") {
+      const next = actions.findIndex(a => !("href" in a));
+      select(e.key === "PageUp" ? 0 : next < 0 ? actions.length - 1 : next);
+    } else if ((e.key === "ArrowRight" || e.key === "ArrowLeft") && !e.metaKey && !e.ctrlKey && !e.altKey && !e.shiftKey
+        && input.selectionStart === input.value.length) {
+      const next = selected + (e.key === "ArrowRight" ? 1 : -1);
+      const current = actions[selected];
+      const neighbour = actions[next];
+      if (current && "href" in current && neighbour && "href" in neighbour) {
+        e.preventDefault();
+        select(next);
+      }
+    } else if (e.key === "Enter" && e.target === input) {
       e.preventDefault();
       execute(selected);
     }
   };
 
   input.addEventListener("input", () => {
-    selected = 0;
+    expanded = undefined;
     renderList();
   });
   listEl.addEventListener("click", (e) => {
-    const item = (e.target as HTMLElement).closest<HTMLLIElement>("[data-idx]");
-    if (item) execute(Number(item.dataset.idx));
+    const item = (e.target as HTMLElement).closest<HTMLElement>("[data-idx]");
+    if (!item || (item instanceof HTMLAnchorElement && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey))) return;
+    e.preventDefault();
+    execute(Number(item.dataset.idx));
   });
   backdrop.querySelector("#cr-palette-close")?.addEventListener("click", close);
   backdrop.addEventListener("click", (e) => {

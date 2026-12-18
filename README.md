@@ -4,6 +4,8 @@ Read the Eddas, Homer, the Bhagavadgītā, and more in the original language alo
 
 [**Open the reader**](https://reader.solforged.io/) and download texts to read offline.
 
+Browse the library by [language](https://reader.solforged.io/#/?view=languages) or [author](https://reader.solforged.io/#/?view=authors). The [reading guides](https://reader.solforged.io/#/?view=guides) link to individual passages across editions. Use `/` or `⌘K` (`Ctrl K`) to find a work, choose a book, or jump to a citation such as `Il. 6.390`. **Offline only** limits the library to texts saved on this device.
+
 ## Run locally
 
 With [mise](https://mise.jdx.dev/), install the toolchain, then build the Eddas and serve the app:

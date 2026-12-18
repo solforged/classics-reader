@@ -1,6 +1,7 @@
 // Shared application state, preferences, catalog/pack management, and navigation helpers.
 import { hydrateCatalogWorks, type CatalogCollection, type CatalogReader, type PackCatalog } from "../../src/lib/pack-codec";
 import { READERS, type ReaderId } from "../../src/sites/registry";
+import { authorsFor, type Person } from "./authors";
 import { db } from "./db.client";
 import { hasCollectionEditions } from "./manuscript";
 import type { BootInfo, InstallProgress, InstalledPackRecord } from "./protocol";
@@ -81,9 +82,10 @@ export interface Crumb {
   href?: string;
 }
 
-/** The library's link to one section: the catalogue filtered to it. */
-export function sectionHash(sectionId: string): string {
-  return `#/?section=${encodeURIComponent(sectionId)}`;
+/** The language dictionary is shared across the readers that use it. */
+export function downloadBytes(reader: CatalogReader, collection?: CatalogCollection): number {
+  const language = appState.catalog?.languages[reader.pack];
+  return (collection ?? reader).zstBytes + (language && !appState.installedSet.has(language.file) ? language.zstBytes : 0);
 }
 
 /** The crumbs above any reader-scoped page; the reader's own crumb follows. */
@@ -109,6 +111,10 @@ export function hasCollectionPages(reader: CatalogReader | undefined): boolean {
 /** A collection's own page: its contents, downloads and progress. */
 export function collectionHash(readerId: string, collectionId: string): string {
   return `#/${encodeURIComponent(readerId)}/${encodeURIComponent(collectionId)}`;
+}
+
+export function workHash(readerId: string, slug: string, cite?: string): string {
+  return `#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(slug)}${cite ? `?cite=${encodeURIComponent(cite)}` : ""}`;
 }
 
 export function isWorkInstalled(readerId: string, workSlug: string): boolean {
@@ -296,10 +302,24 @@ export function go(hash: string): void {
 }
 
 export function readerEntryHash(reader: Pick<CatalogReader, "id" | "works">): string {
-  if (reader.works.length === 1) {
-    return `#/${encodeURIComponent(reader.id)}/read/${encodeURIComponent(reader.works[0]!.slug)}`;
-  }
-  return `#/${encodeURIComponent(reader.id)}`;
+  return reader.works.length === 1 ? workHash(reader.id, reader.works[0]!.slug) : `#/${encodeURIComponent(reader.id)}`;
+}
+
+export interface AuthorLink extends Person {
+  href: string;
+  title: string;
+  language: string;
+}
+
+/** Authors can point to a reader, a collection, or a single text in an anthology. */
+export function authorLinks(readers: readonly CatalogReader[], offline = false): AuthorLink[] {
+  return readers.flatMap((reader) => authorsFor(reader).flatMap((a) => {
+    const col = reader.collections?.find((c) => c.id === a.collection);
+    if (offline && !(col ? isCollectionInstalled(reader.id, col.id) : isReaderInstalled(reader.id))) return [];
+    const href = a.slug ? workHash(reader.id, a.slug) : col ? collectionHash(reader.id, col.id) : readerEntryHash(reader);
+    const title = a.slug ? reader.works.find((w) => w.slug === a.slug)?.title : col?.title;
+    return [{ ...a, href, title: title ?? reader.name, language: reader.language }];
+  }));
 }
 
 export interface ToastOptions {
