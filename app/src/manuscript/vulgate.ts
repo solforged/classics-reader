@@ -1,7 +1,4 @@
-// Latin Vulgate Manuscript Mode — Carolingian & High Gothic illuminated Bible codex:
-// five canonical pigment realms (Law & History vermilion, Psalter & Wisdom abbey emerald,
-// Prophets porphyry, Gospels & Epistles lapis ultramarine, Apocalypse Patmos crimson-indigo),
-// seven Gothic woodblock plates, fleuronné uncial drop caps, and four public-domain folios.
+// Latin Vulgate — vermilion and lapis inks, uncial openings, and rubricated chapter citations.
 import histAmiatinusEzra from "../assets/manuscript/hist/hist-vulg-amiatinus-ezra.webp?url";
 import histDurerCandlesticks from "../assets/manuscript/hist/hist-vulg-durer-candlesticks.webp?url";
 import histGutenbergGenesis from "../assets/manuscript/hist/hist-vulg-gutenberg-genesis.webp?url";
@@ -14,7 +11,7 @@ import vulgPentateuch from "../assets/manuscript/vulg-pentateuch.webp?url";
 import vulgProphets from "../assets/manuscript/vulg-prophets.webp?url";
 import vulgWisdom from "../assets/manuscript/vulg-wisdom.webp?url";
 import { esc } from "../render";
-import { noDivider, noExtraCss, renderExplicitHtml } from "./helpers";
+import { decorateOpeningInitial, noDivider, renderExplicitHtml } from "./helpers";
 import type { ContentsGroupSpec, EditionVisuals, HistoricalFigureSpec, PlateSpec } from "./types";
 
 const PENTATEUCH = new Set(["genesis", "exodus", "leviticus", "numbers", "deuteronomy"]);
@@ -215,10 +212,12 @@ const NT_GROUPS: readonly ContentsGroupSpec[] = [
   },
 ];
 
+let cssPromise: Promise<unknown> | undefined;
+
 export const vulgateEdition: EditionVisuals = {
   theme: "vulgate",
   sectionAttr: "realm",
-  loadCss: noExtraCss,
+  loadCss: () => (cssPromise ??= import("../manuscript-vulgate.css")),
   resolveSection: resolveVulgateSection,
   plateForWork: vulgatePlateForWork,
   plateForCollection: (col) => vulgatePlateForWork(col, col),
@@ -235,5 +234,8 @@ export const vulgateEdition: EditionVisuals = {
     return [];
   },
   renderDivider: noDivider,
-  renderTailpiece: (workTitle) => renderExplicitHtml(`EXPLICIT · ${esc(workTitle)}`),
+  renderTailpiece: (workTitle) => renderExplicitHtml(`EXPLICIT · ${esc(workTitle)}`, { mark: "cross" }),
+  decorateText: (textEl) => decorateOpeningInitial(textEl, {
+    selector: ".prose:first-of-type, .stanza:first-of-type .l:first-child",
+  }),
 };

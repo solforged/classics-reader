@@ -69,6 +69,6 @@ export interface EditionVisuals {
   groupsForCollection?: (collectionId: string) => readonly ContentsGroupSpec[] | undefined;
   figuresForWork?: (workSlug: string) => readonly HistoricalFigureSpec[];
   renderDivider: (section: string) => string;
-  renderTailpiece: (workTitle: string) => string;
-  decorateText?: (textEl: HTMLElement) => void;
+  renderTailpiece: (workTitle: string, section: string) => string;
+  decorateText?: (textEl: HTMLElement, workSlug: string | undefined) => void;
 }

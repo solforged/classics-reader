@@ -1,6 +1,4 @@
-// Ancient Greek manuscript theme — 10 classical & Byzantine authors, 11 cohesive monochrome engraving plates,
-// four historical pigment realms (Archaic terracotta, Aegean history cobalt, Stoa slate, Byzantine porphyra),
-// and three expandable public-domain historical figures (Townley Homer, Gerasa Thucydides mosaic, Alexios I).
+// Ancient Greek manuscript theme — terracotta for verse and slate for the Stoa.
 import grcAnna from "../assets/manuscript/grc-anna.webp?url";
 import grcEpictetus from "../assets/manuscript/grc-epictetus.webp?url";
 import grcHerodotus from "../assets/manuscript/grc-herodotus.webp?url";
@@ -16,7 +14,7 @@ import histAlexios from "../assets/manuscript/hist/hist-grc-alexios-i.webp?url";
 import histThucydidesMosaic from "../assets/manuscript/hist/hist-grc-thucydides-mosaic.webp?url";
 import histTownleyIliad from "../assets/manuscript/hist/hist-grc-townley-iliad.webp?url";
 import { esc } from "../render";
-import { noDivider, noExtraCss, renderExplicitHtml } from "./helpers";
+import { decorateOpeningInitial, noDivider, renderExplicitHtml } from "./helpers";
 import type { EditionVisuals, HistoricalFigureSpec, PlateSpec } from "./types";
 
 const HISTORY_COLS = new Set(["herodotus", "thucydides", "xenophon", "plutarch"]);
@@ -173,10 +171,12 @@ function greekPlateForWork(col?: string, slug?: string): PlateSpec | undefined {
   return undefined;
 }
 
+let cssPromise: Promise<unknown> | undefined;
+
 export const greekEdition: EditionVisuals = {
   theme: "greek",
   sectionAttr: "realm",
-  loadCss: noExtraCss,
+  loadCss: () => (cssPromise ??= import("../manuscript-greek.css")),
   resolveSection: resolveGreekSection,
   plateForWork: greekPlateForWork,
   plateForCollection: (col) => greekPlateForWork(col, col),
@@ -193,5 +193,10 @@ export const greekEdition: EditionVisuals = {
     return [];
   },
   renderDivider: noDivider,
-  renderTailpiece: (workTitle) => renderExplicitHtml(`Τέλος · ${esc(workTitle)}`),
+  renderTailpiece: (workTitle, section) => renderExplicitHtml(`Τέλος · ${esc(workTitle)}`, {
+    mark: section === "stoa" ? "dot" : "key",
+  }),
+  decorateText: (textEl) => decorateOpeningInitial(textEl, {
+    selector: ".stanza:first-of-type .l:first-child",
+  }),
 };

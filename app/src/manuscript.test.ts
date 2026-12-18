@@ -432,15 +432,19 @@ describe("edition section, plate, and historical figure resolvers", () => {
     expect(greekBibleEdition.figuresForWork?.("1-john")[0]?.inColophon).toBe(true);
   });
 
-  test("editions omit SVG dividers and render quiet explicit tailpieces", async () => {
+  test("editions omit dividers and close with a section mark and native label", async () => {
     const { greekBibleEdition } = await import("./manuscript/greek-bible");
     const { muqaddimahEdition } = await import("./manuscript/muqaddimah");
     expect(greekBibleEdition.renderDivider("law")).toBe("");
     expect(greekBibleEdition.renderDivider("gospels")).toBe("");
-    const tail = greekBibleEdition.renderTailpiece("Genesis");
+    const tail = greekBibleEdition.renderTailpiece("Genesis", "law");
     expect(tail).toContain("ΤΕΛΟΣ · Genesis");
-    expect(tail).not.toContain("<svg");
-    expect(muqaddimahEdition.renderTailpiece("المقدمة")).not.toContain("❖");
+    expect(tail).toContain("ms-mark-diamond");
+    expect(tail).toContain("<svg");
+    expect(greekBibleEdition.renderTailpiece("Matthew", "gospels")).toContain("ms-mark-cross");
+    const arabic = muqaddimahEdition.renderTailpiece("المقدمة", "history");
+    expect(arabic).toContain("ms-mark-rosette");
+    expect(arabic).toContain('lang="ar" dir="rtl">المقدمة</span>');
   });
 
   test("Gothic Bible resolves Codex Argenteus & Ambrosian Palimpsest realms, Ravenna plates, and 2 Uppsala folios", async () => {

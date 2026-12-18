@@ -1,13 +1,13 @@
 // Codex Marianus (Old Church Slavonic) Manuscript Mode — Early Slavonic Glagolitic–Cyrillic
-// Gospel book (c. 1000): cinnabar kinovar vermilion, malachite & Byzantine lapis realms,
-// braided Slavonic pletenka interlace plates, Monomakh kinovar drop caps, and two public-domain
+// Gospel book (c. 1000): cinnabar rubrics, braided Slavonic pletenka interlace plates,
+// a Monomakh opening initial in Mark, and two public-domain
 // historical manuscript folios (Codex Marianus fol. 36r & Ostromir Gospels).
 import histMarianus from "../assets/manuscript/hist/hist-ocs-marianus.webp?url";
 import histOstromir from "../assets/manuscript/hist/hist-ocs-ostromir.webp?url";
 import ocsEvangelists from "../assets/manuscript/ocs-evangelists.webp?url";
 import ocsGospels from "../assets/manuscript/ocs-gospels.webp?url";
 import { esc } from "../render";
-import { noDivider, noExtraCss, renderExplicitHtml } from "./helpers";
+import { decorateOpeningInitial, noDivider, renderExplicitHtml } from "./helpers";
 import type { EditionVisuals, HistoricalFigureSpec, PlateSpec } from "./types";
 
 const PLATES = {
@@ -61,10 +61,12 @@ function slavonicPlateForWork(_col?: string, slug?: string): PlateSpec | undefin
   return PLATES.gospels;
 }
 
+let cssPromise: Promise<unknown> | undefined;
+
 export const slavonicEdition: EditionVisuals = {
   theme: "slavonic",
   sectionAttr: "realm",
-  loadCss: noExtraCss,
+  loadCss: () => (cssPromise ??= import("../manuscript-slavonic.css")),
   resolveSection: resolveSlavonicSection,
   plateForWork: slavonicPlateForWork,
   plateForCollection: () => PLATES.gospels,
@@ -75,4 +77,7 @@ export const slavonicEdition: EditionVisuals = {
   },
   renderDivider: noDivider,
   renderTailpiece: (workTitle) => renderExplicitHtml(`<span lang="cu">КОНЬЦЬ</span> · ${esc(workTitle)}`),
+  decorateText: (textEl, workSlug) => {
+    if (workSlug === "mark") decorateOpeningInitial(textEl, { cite: "1.1", selector: ".prose:first-of-type" });
+  },
 };

@@ -7,7 +7,7 @@ import muqClimes from "../assets/manuscript/muq-climes.webp?url";
 import muqShamsa from "../assets/manuscript/muq-shamsa.webp?url";
 import muqUmran from "../assets/manuscript/muq-umran.webp?url";
 import { esc } from "../render";
-import { noDivider, noExtraCss, renderExplicitHtml } from "./helpers";
+import { noDivider, renderExplicitHtml } from "./helpers";
 import type { EditionVisuals, HistoricalFigureSpec, PlateSpec } from "./types";
 
 const PLATES = {
@@ -75,10 +75,12 @@ function muqaddimahPlateForWork(_col?: string, slug?: string): PlateSpec | undef
   return undefined;
 }
 
+let cssPromise: Promise<unknown> | undefined;
+
 export const muqaddimahEdition: EditionVisuals = {
   theme: "muqaddimah",
   sectionAttr: "realm",
-  loadCss: noExtraCss,
+  loadCss: () => (cssPromise ??= import("../manuscript-muqaddimah.css")),
   resolveSection: resolveMuqaddimahSection,
   plateForWork: muqaddimahPlateForWork,
   plateForCollection: (col) => (col === "muqaddimah" ? PLATES.shamsa : undefined),
@@ -102,5 +104,5 @@ export const muqaddimahEdition: EditionVisuals = {
     : undefined),
   figuresForWork: (slug) => (slug === "discussion-2" ? [IDRISI_MAP_FIGURE] : []),
   renderDivider: noDivider,
-  renderTailpiece: (workTitle) => renderExplicitHtml(esc(workTitle), 'lang="ar" dir="rtl"'),
+  renderTailpiece: (workTitle) => renderExplicitHtml(esc(workTitle), { mark: "rosette", attrs: 'lang="ar" dir="rtl"' }),
 };

@@ -1,0 +1,30 @@
+@import "@fontsource/im-fell-english/400.css";
+@import "@fontsource/uncial-antiqua/400.css";
+
+/* Both Testaments use vermilion chapter numbers and lapis pilcrows. */
+:root[data-manuscript="vulgate"] {
+  --ed-display: "IM Fell English", var(--serif);
+  --ed-initial-font: "Uncial Antiqua", var(--ed-display);
+  --ed-chapter-mark: "¶ ";
+  --ed-chapter-ink: #91271f;
+  --ed-ink-2: #204274;
+  --accent: var(--ed-chapter-ink);
+  --ed-rubric-ink: var(--accent);
+}
+:root[data-theme="sepia"][data-manuscript="vulgate"] {
+  --ed-chapter-ink: #82211a;
+  --ed-ink-2: #1c396b;
+}
+:root[data-theme="dark"][data-manuscript="vulgate"] {
+  --ed-chapter-ink: #e2867a;
+  --ed-ink-2: #88aee4;
+}
+:root[data-manuscript="vulgate"]:is([data-realm="gospels"], [data-realm="apocalypse"]),
+:root[data-manuscript="vulgate"] :is([data-realm="gospels"], [data-realm="apocalypse"]) {
+  --accent: var(--ed-ink-2);
+}
+
+:root:not([data-theme])[data-manuscript="vulgate"] { --bg: #f5eee0; }
+:root:not([data-theme])[data-manuscript="vulgate"]:is([data-realm="gospels"], [data-realm="apocalypse"]) {
+  --bg: #f6f2e6;
+}

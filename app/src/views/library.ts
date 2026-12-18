@@ -716,7 +716,7 @@ export async function renderReaderContents(host: ViewHost, readerId: string, col
       if (titles.size && titles.size <= 3 && !titles.has(sec.title)) summary = [...titles].join(" · ");
     }
     return `<li><a class="directory-link" href="${collectionHash(readerId, sec.id)}">
-      <span>${esc(label)}</span><small>${esc(state)}</small>
+      <span class="index-collection-title">${esc(label)}</span><small>${esc(state)}</small>
       ${summary ? `<bdi class="index-sub"${inlineLangAttr(summary)}>${esc(summary)}</bdi>` : ""}
     </a>${shortIndex ? openings(sec) : ""}</li>`;
   };

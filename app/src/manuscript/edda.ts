@@ -10,7 +10,7 @@ import eddaYggdrasill from "../assets/manuscript/edda-yggdrasill.webp?url";
 import histGylfi from "../assets/manuscript/hist/hist-edda-gylfi.webp?url";
 import histRamsund from "../assets/manuscript/hist/hist-edda-ramsund.webp?url";
 import { esc } from "../render";
-import { noDivider, noExtraCss, renderExplicitHtml } from "./helpers";
+import { decorateOpeningInitial, noDivider, renderExplicitHtml } from "./helpers";
 import type { EditionVisuals, HistoricalFigureSpec, PlateSpec } from "./types";
 
 const SNORRI_SLUGS = new Set(["prologue", "gylfaginning", "skaldskaparmal", "hattatal"]);
@@ -138,10 +138,12 @@ function eddaPlateForWork(col?: string, slug?: string): PlateSpec | undefined {
   return PLATES.yggdrasill;
 }
 
+let cssPromise: Promise<unknown> | undefined;
+
 export const eddaEdition: EditionVisuals = {
   theme: "edda",
   sectionAttr: "realm",
-  loadCss: noExtraCss,
+  loadCss: () => (cssPromise ??= import("../manuscript-edda.css")),
   resolveSection: resolveEddaSection,
   plateForWork: eddaPlateForWork,
   plateForCollection: (col) => {
@@ -174,5 +176,9 @@ export const eddaEdition: EditionVisuals = {
     return [];
   },
   renderDivider: noDivider,
-  renderTailpiece: (workTitle) => renderExplicitHtml(`Hér lýkr · ${esc(workTitle)}`),
+  renderTailpiece: (workTitle) => renderExplicitHtml(`Hér lýkr · ${esc(workTitle)}`, { mark: "knot" }),
+  decorateText: (textEl, workSlug) => {
+    // The translated title has its own row before the first section.
+    if (workSlug === "gylfaginning") decorateOpeningInitial(textEl, { cite: "1", selector: ".prose:first-of-type" });
+  },
 };

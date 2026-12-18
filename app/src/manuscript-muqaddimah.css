@@ -1,0 +1,28 @@
+/* Muqaddimah — Kufic headings above the Amiri text. */
+@import "@fontsource/reem-kufi/500.css";
+
+:root[data-manuscript="muqaddimah"] {
+  --ed-display: "Reem Kufi", "Amiri", var(--serif);
+  --ed-rubric-ink: var(--accent);
+  --accent: #1c416e;
+}
+:root:not([data-theme])[data-manuscript="muqaddimah"] { --bg: #f6f0e3; }
+:root[data-theme="sepia"][data-manuscript="muqaddimah"] { --accent: #193a63; }
+:root[data-theme="dark"][data-manuscript="muqaddimah"] { --accent: #8ab0d8; }
+
+:root[data-manuscript="muqaddimah"][data-realm="climes"],
+:root[data-manuscript="muqaddimah"] [data-realm="climes"] { --accent: #1e5c5a; }
+:root[data-theme="sepia"][data-manuscript="muqaddimah"][data-realm="climes"],
+:root[data-theme="sepia"][data-manuscript="muqaddimah"] [data-realm="climes"] { --accent: #1b5250; }
+:root[data-theme="dark"][data-manuscript="muqaddimah"][data-realm="climes"],
+:root[data-theme="dark"][data-manuscript="muqaddimah"] [data-realm="climes"] { --accent: #78bdb9; }
+
+:root[data-manuscript="muqaddimah"] .work-colophon h1[lang="ar"] {
+  color: var(--accent);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+:root[data-manuscript="muqaddimah"] .col.source[lang="ar"] .rubric {
+  font-family: var(--ed-display);
+  font-weight: 500;
+}

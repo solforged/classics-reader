@@ -1,7 +1,6 @@
 // Hebrew Bible (Tanakh) Manuscript Mode — Masoretic Tiberian codex (Leningrad & Aleppo)
-// and Sephardi micrographic illumination: strictly aniconic engraving plates, three
-// canonical realms (Torah sapphire-gold, Nevi’im cedar-terracotta, Ketuvim psalmist jade),
-// RTL jadwāl ruling, framed initial-word panels, and three public-domain historical folios.
+// and Sephardi micrographic illumination: aniconic engraving plates for Torah, Nevi’im
+// and Ketuvim, framed opening words, and three public-domain historical folios.
 import histAleppoDeut from "../assets/manuscript/hist/hist-tan-aleppo-deut.webp?url";
 import histIsaiahScroll from "../assets/manuscript/hist/hist-tan-isaiah-scroll.webp?url";
 import histLeningradCarpet from "../assets/manuscript/hist/hist-tan-leningrad-carpet.webp?url";
@@ -9,7 +8,7 @@ import tanKetuvim from "../assets/manuscript/tan-ketuvim.webp?url";
 import tanNeviim from "../assets/manuscript/tan-neviim.webp?url";
 import tanTorah from "../assets/manuscript/tan-torah.webp?url";
 import { esc } from "../render";
-import { decorateOpeningWord, noDivider, noExtraCss, renderExplicitHtml } from "./helpers";
+import { decorateOpeningWord, noDivider, renderExplicitHtml } from "./helpers";
 import type { ContentsGroupSpec, EditionVisuals, HistoricalFigureSpec, PlateSpec } from "./types";
 
 const TORAH = new Set(["genesis", "exodus", "leviticus", "numbers", "deuteronomy"]);
@@ -143,10 +142,12 @@ const KETUVIM_GROUPS: readonly ContentsGroupSpec[] = [
   },
 ];
 
+let cssPromise: Promise<unknown> | undefined;
+
 export const tanakhEdition: EditionVisuals = {
   theme: "tanakh",
   sectionAttr: "realm",
-  loadCss: noExtraCss,
+  loadCss: () => (cssPromise ??= import("../manuscript-tanakh.css")),
   resolveSection: resolveTanakhSection,
   plateForWork: tanakhPlateForWork,
   plateForCollection: (col) => tanakhPlateForWork(col, col),

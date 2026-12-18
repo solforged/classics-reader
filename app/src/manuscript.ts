@@ -248,17 +248,17 @@ export function renderManuscriptDivider(readerId: string | undefined, collection
   return ed.renderDivider(ed.resolveSection(collectionId, workSlug));
 }
 
-/** Delicate folio explicit / puṣpikā finial at the bottom of a work. */
-export function renderExplicitTailpiece(readerId: string | undefined, collectionId: string | undefined, workTitle: string): string {
+/** The closing mark and label for the work's section. */
+export function renderExplicitTailpiece(readerId: string | undefined, collectionId: string | undefined, workTitle: string, workSlug: string): string {
   const ed = loadedEdition(readerId, collectionId);
-  return ed ? ed.renderTailpiece(workTitle) : "";
+  return ed ? ed.renderTailpiece(workTitle, ed.resolveSection(collectionId, workSlug)) : "";
 }
 
 /** Applies opening text ornaments and injects inline expandable historical figures anchored to rendered citations. */
 export function decorateManuscriptText(readerId: string | undefined, collectionId: string | undefined, textEl: HTMLElement, workSlug?: string): void {
   const ed = loadedEdition(readerId, collectionId);
   if (!ed) return;
-  ed.decorateText?.(textEl);
+  ed.decorateText?.(textEl, workSlug);
   if (!workSlug || !ed.figuresForWork) return;
   for (const fig of ed.figuresForWork(workSlug)) {
     if (!fig.cite) continue;

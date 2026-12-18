@@ -14,7 +14,7 @@ import purgFire from "../assets/manuscript/purg-fire.webp?url";
 import purgGate from "../assets/manuscript/purg-gate.webp?url";
 import purgatorioWoodcut from "../assets/manuscript/purgatorio.webp?url";
 import { esc } from "../render";
-import { decorateTercetInitials, noDivider, noExtraCss, renderExplicitHtml } from "./helpers";
+import { decorateOpeningInitial, decorateTercetInitials, noDivider, renderExplicitHtml } from "./helpers";
 import type { EditionVisuals, HistoricalFigureSpec, PlateSpec } from "./types";
 
 /** The cantiche's plates: the headings of the collection's three groups, and the plates of the cantos that open each. */
@@ -147,10 +147,12 @@ function dantePlateForWork(_col?: string, slug?: string): PlateSpec | undefined 
 
 const CANTICHE = [["inferno", "Inferno"], ["purgatorio", "Purgatorio"], ["paradiso", "Paradiso"]] as const;
 
+let cssPromise: Promise<unknown> | undefined;
+
 export const danteEdition: EditionVisuals = {
   theme: "dante",
   sectionAttr: "cantica",
-  loadCss: noExtraCss,
+  loadCss: () => (cssPromise ??= import("../manuscript-dante.css")),
   resolveSection: resolveDanteSection,
   plateForWork: dantePlateForWork,
   // The cantiche's plates head the collection's groups.
@@ -170,6 +172,15 @@ export const danteEdition: EditionVisuals = {
     return [];
   },
   renderDivider: noDivider,
-  renderTailpiece: (workTitle) => renderExplicitHtml(`Explicit ${esc(workTitle)}`),
-  decorateText: decorateTercetInitials,
+  renderTailpiece: (workTitle, section) => renderExplicitHtml(`Explicit ${esc(workTitle)}`, {
+    mark: section === "paradiso" || section === "empyrean" ? "sun"
+      : section === "purgatorio" || section === "eden" ? "diamond" : "star",
+  }),
+  decorateText: (textEl, workSlug) => {
+    decorateTercetInitials(textEl);
+    if (parseCanto(workSlug).cantica === "index") return;
+    decorateOpeningInitial(textEl, { selector: ".stanza:first-child .l:first-child" });
+    // The opening uncial replaces the first (even-ordinal) tercet's rubrication.
+    textEl.querySelector(".ms-init")?.closest(".l")?.classList.remove("ms-tercet-a");
+  },
 };

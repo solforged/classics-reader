@@ -1,9 +1,4 @@
-// Greek Bible Manuscript Mode — the Greek Old Testament and New Testament as two codex traditions of one reader:
-// seven canonical realms (Septuagint: Law Alexandrian ochre, Histories library cobalt, Wisdom verdigris, Prophets
-// Byzantine porphyry; New Testament: Gospels & Acts imperial porphyra, Epistles Byzantine sapphire, Revelation Patmos
-// crimson-indigo), seven woodblock plates, polytonic-safe rubrics, and five public-domain historical manuscript folios
-// (Vienna Genesis & Codex Vaticanus, Codex Sinaiticus & Codex Alexandrinus). A book's realm follows from its slug,
-// and a collection's from its id.
+// Greek Bible — seven canonical realms share two inks: Septuagint ochre and New Testament porphyry.
 import histAlexandrinus1John from "../assets/manuscript/hist/hist-gnt-alexandrinus-1john.webp?url";
 import histAlexandrinusLuke from "../assets/manuscript/hist/hist-gnt-alexandrinus-luke.webp?url";
 import histSinaiticus from "../assets/manuscript/hist/hist-gnt-sinaiticus.webp?url";
@@ -17,7 +12,7 @@ import lxxLaw from "../assets/manuscript/lxx-law.webp?url";
 import lxxProphets from "../assets/manuscript/lxx-prophets.webp?url";
 import lxxWisdom from "../assets/manuscript/lxx-wisdom.webp?url";
 import { esc } from "../render";
-import { noDivider, noExtraCss, renderExplicitHtml } from "./helpers";
+import { decorateOpeningInitial, noDivider, renderExplicitHtml } from "./helpers";
 import type { ContentsGroupSpec, EditionVisuals, HistoricalFigureSpec, PlateSpec } from "./types";
 
 type Realm = "law" | "histories" | "wisdom" | "prophets" | "gospels" | "epistles" | "revelation";
@@ -192,10 +187,12 @@ const GNT_GROUPS: readonly ContentsGroupSpec[] = [
   { id: "revelation", title: "Revelation · Ἀποκάλυψις Ἰωάννου", section: "revelation", match: (slug) => slug === "revelation", plate: PLATES.revelation },
 ];
 
+let cssPromise: Promise<unknown> | undefined;
+
 export const greekBibleEdition: EditionVisuals = {
   theme: "greek-bible",
   sectionAttr: "realm",
-  loadCss: noExtraCss,
+  loadCss: () => (cssPromise ??= import("../manuscript-greek-bible.css")),
   resolveSection: resolveGreekBibleSection,
   plateForWork: (col, slug) => PLATES[resolveGreekBibleSection(col, slug)],
   plateForCollection: (col) => PLATES[resolveGreekBibleSection(col, col)],
@@ -209,5 +206,10 @@ export const greekBibleEdition: EditionVisuals = {
     return [];
   },
   renderDivider: noDivider,
-  renderTailpiece: (workTitle) => renderExplicitHtml(`ΤΕΛΟΣ · ${esc(workTitle)}`),
+  renderTailpiece: (workTitle, section) => renderExplicitHtml(`ΤΕΛΟΣ · ${esc(workTitle)}`, {
+    mark: section === "gospels" || section === "epistles" || section === "revelation" ? "cross" : "diamond",
+  }),
+  decorateText: (textEl) => decorateOpeningInitial(textEl, {
+    selector: ".prose:first-of-type, .stanza:first-of-type .l:first-child",
+  }),
 };

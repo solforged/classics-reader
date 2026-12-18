@@ -11,7 +11,7 @@ import upChandogya from "../assets/manuscript/up-chandogya.webp?url";
 import upKatha from "../assets/manuscript/up-katha.webp?url";
 import upMundaka from "../assets/manuscript/up-mundaka.webp?url";
 import { esc } from "../render";
-import { noDivider, noExtraCss, renderExplicitHtml } from "./helpers";
+import { noDivider, renderExplicitHtml } from "./helpers";
 import type { EditionVisuals, PlateSpec } from "./types";
 
 /**
@@ -117,6 +117,8 @@ function gitaRealm(workSlug?: string): "kurukshetra" | "vishvarupa" | "ashvattha
   return "ashvattha";
 }
 
+let cssPromise: Promise<unknown> | undefined;
+const loadSanskritCss = () => (cssPromise ??= import("../manuscript-sanskrit.css"));
 const renderSanskritTailpiece = (workTitle: string): string => renderExplicitHtml(`॥ iti · ${esc(workTitle)} ॥`);
 
 /** The edition of each collection, by collection id. */
@@ -124,7 +126,7 @@ export const sanskritEditions: Readonly<Record<"rigveda" | "gita" | "upanishads"
   rigveda: {
     theme: "sanskrit",
     sectionAttr: "realm",
-    loadCss: noExtraCss,
+    loadCss: loadSanskritCss,
     resolveSection: (_col, slug) => rigvedaRealm(slug),
     plateForWork: (_col, slug) => {
       const key = rigvedaRealm(slug);
@@ -150,7 +152,7 @@ export const sanskritEditions: Readonly<Record<"rigveda" | "gita" | "upanishads"
   gita: {
     theme: "sanskrit",
     sectionAttr: "realm",
-    loadCss: noExtraCss,
+    loadCss: loadSanskritCss,
     resolveSection: (_col, slug) => gitaRealm(slug),
     plateForWork: (_col, slug) => {
       const key = gitaRealm(slug);
@@ -163,7 +165,7 @@ export const sanskritEditions: Readonly<Record<"rigveda" | "gita" | "upanishads"
   upanishads: {
     theme: "sanskrit",
     sectionAttr: "realm",
-    loadCss: noExtraCss,
+    loadCss: loadSanskritCss,
     resolveSection: (_col, slug) => upanishadRealm(slug),
     plateForWork: (_col, slug) => {
       if (slug?.startsWith("chandogya-")) return UPANISHAD_PLATES.chandogya;

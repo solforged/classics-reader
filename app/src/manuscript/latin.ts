@@ -14,7 +14,7 @@ import latSeneca from "../assets/manuscript/lat-seneca.webp?url";
 import latVergilItaly from "../assets/manuscript/lat-vergil-italy.webp?url";
 import latVergil from "../assets/manuscript/lat-vergil.webp?url";
 import { esc } from "../render";
-import { noDivider, noExtraCss, renderExplicitHtml } from "./helpers";
+import { decorateOpeningInitial, noDivider, renderExplicitHtml } from "./helpers";
 import type { EditionVisuals, HistoricalFigureSpec, PlateSpec } from "./types";
 
 const PLATES = {
@@ -149,15 +149,17 @@ function latinPlateForWork(col?: string, slug?: string): PlateSpec | undefined {
   return undefined;
 }
 
-function renderLatinTailpiece(workTitle: string): string {
-  const isMedieval = /Consolation|Summa|De ente|De principiis/.test(workTitle);
-  return renderExplicitHtml(esc(isMedieval ? `EXPLICIT · ${workTitle}` : `FINIS · ${workTitle}`));
+function renderLatinTailpiece(workTitle: string, section: string): string {
+  const label = section === "ravenna" || section === "scholastic" ? "EXPLICIT" : "FINIS";
+  return renderExplicitHtml(`${label} · ${esc(workTitle)}`, { mark: "diamond" });
 }
+
+let cssPromise: Promise<unknown> | undefined;
 
 export const latinEdition: EditionVisuals = {
   theme: "latin",
   sectionAttr: "realm",
-  loadCss: noExtraCss,
+  loadCss: () => (cssPromise ??= import("../manuscript-latin.css")),
   resolveSection: resolveLatinSection,
   plateForWork: latinPlateForWork,
   plateForCollection: (col) => latinPlateForWork(col, col),
@@ -211,4 +213,7 @@ export const latinEdition: EditionVisuals = {
   },
   renderDivider: noDivider,
   renderTailpiece: renderLatinTailpiece,
+  decorateText: (textEl) => decorateOpeningInitial(textEl, {
+    selector: ".stanza:first-of-type .l:first-child",
+  }),
 };

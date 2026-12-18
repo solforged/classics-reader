@@ -7,7 +7,7 @@ import histArgenteusMark from "../assets/manuscript/hist/hist-got-argenteus-mark
 import gotArgenteus from "../assets/manuscript/got-argenteus.webp?url";
 import gotEpistles from "../assets/manuscript/got-epistles.webp?url";
 import { esc } from "../render";
-import { decorateOpeningWord, noDivider, noExtraCss, renderExplicitHtml } from "./helpers";
+import { decorateOpeningWord, noDivider, renderExplicitHtml } from "./helpers";
 import type { EditionVisuals, HistoricalFigureSpec, PlateSpec } from "./types";
 
 const GOSPELS = new Set(["matthew", "mark", "luke", "john"]);
@@ -64,10 +64,12 @@ function gothicPlateForWork(col?: string, slug?: string): PlateSpec | undefined 
   return resolveGothicSection(col, slug) === "palimpsest" ? PLATES.epistles : PLATES.argenteus;
 }
 
+let cssPromise: Promise<unknown> | undefined;
+
 export const gothicEdition: EditionVisuals = {
   theme: "gothic",
   sectionAttr: "realm",
-  loadCss: noExtraCss,
+  loadCss: () => (cssPromise ??= import("../manuscript-gothic.css")),
   resolveSection: resolveGothicSection,
   plateForWork: gothicPlateForWork,
   plateForCollection: (col) => gothicPlateForWork(col, col),
@@ -77,7 +79,7 @@ export const gothicEdition: EditionVisuals = {
     return [];
   },
   renderDivider: noDivider,
-  renderTailpiece: (workTitle) => renderExplicitHtml(`USTAUH · ${esc(workTitle)}`),
+  renderTailpiece: (workTitle) => renderExplicitHtml(`USTAUH · ${esc(workTitle)}`, { mark: "cross" }),
   // Frame the opening word token without splitting its Text node so toggling Latin <-> Gothic script stays intact.
   decorateText: (textEl) => decorateOpeningWord(textEl, {
     selector: ".prose:first-of-type, .stanza:first-of-type .l:first-child",

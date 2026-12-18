@@ -272,9 +272,11 @@ export async function renderWorkView(
       <div class="desk-inner">
         <header class="work-colophon">
           <div class="work-colophon-text">
-            <p class="work-colophon-kicker">${esc(collection ? `${collection.title} · ` : "")}${esc(meta.work.abbr)}</p>
-            <h1${titleLangAttr}>${esc(meta.work.title)}</h1>
-            ${meta.work.english && meta.work.english !== meta.work.title ? `<p class="english">${esc(meta.work.english)}</p>` : ""}
+            <div class="work-colophon-head">
+              <p class="work-colophon-kicker">${esc(collection ? `${collection.title} · ` : "")}${esc(meta.work.abbr)}</p>
+              <h1${titleLangAttr}>${esc(meta.work.title)}</h1>
+              ${meta.work.english && meta.work.english !== meta.work.title ? `<p class="english">${esc(meta.work.english)}</p>` : ""}
+            </div>
             ${meta.work.summary ? `<p class="summary">${escInlineHtml(meta.work.summary)}</p>` : ""}
             ${!workHasLemmas ? `<p class="ui-sans muted" style="margin-top:0.5rem">Word lookup is not annotated for this text.</p>` : ""}
             ${sourcesHtml || creditsHtml || countNoteHtml ? `<details class="work-sources"><summary>Text sources</summary>${sourcesHtml ? `<dl>${sourcesHtml}</dl>` : ""}${creditsHtml}${countNoteHtml}</details>` : ""}
@@ -299,7 +301,7 @@ export async function renderWorkView(
         <div class="chunk-bar" id="load-next-bar"${loadedEnd >= meta.rowCount ? " hidden" : ""}>
           <button class="text-action" type="button" id="load-next-btn">Load more passages</button>
         </div>
-        ${isManuscriptReader ? renderExplicitTailpiece(readerId, meta.work.collection, meta.work.title) : ""}
+        ${isManuscriptReader ? renderExplicitTailpiece(readerId, meta.work.collection, meta.work.title, slug) : ""}
 
         ${workHasLemmas ? `<div class="work-complete-bar no-print">
           <button class="rule-btn" type="button" id="mark-work-known">Mark remaining untouched words known</button>
