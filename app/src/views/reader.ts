@@ -319,7 +319,7 @@ export async function renderWorkView(
     <aside class="scholia no-print" id="scholia" aria-live="polite" aria-label="Word analysis">
       <div class="scholia-head">
         <button class="scholia-back" type="button" id="sc-back" hidden>‹ <span></span></button>
-        <h2 id="sc-title"></h2>
+        <h2 id="sc-title" lang="en"></h2>
         <button class="scholia-close" type="button" id="sc-close" aria-label="Close margin">×</button>
       </div>
       <div class="scholia-body" id="sc-body"></div>
@@ -337,6 +337,7 @@ export async function renderWorkView(
   const scholiaTitle = document.getElementById("sc-title")!;
   const scholiaBody = document.getElementById("sc-body")!;
   const scholiaBack = document.getElementById("sc-back") as HTMLButtonElement;
+  const packRtl = pack.dir === "rtl" || isRtlLang(pack.code);
   const loadPrevBar = document.getElementById("load-prev-bar")!;
   const loadNextBar = document.getElementById("load-next-bar")!;
   const loadPrevBtn = document.getElementById("load-prev-btn") as HTMLButtonElement;
@@ -400,7 +401,6 @@ export async function renderWorkView(
         if (srcCol) {
           const tray = document.createElement("div");
           tray.className = "source-notes no-print";
-          tray.style.marginTop = "0.35rem";
           tray.hidden = !hasTranslation || readingMode !== "source";
           trNotes.forEach((btn, i) => {
             const num = String(i + 1);
@@ -410,9 +410,6 @@ export async function renderWorkView(
             clone.dataset.note = btn.dataset.note ?? "";
             clone.title = noteBtnTitle;
             clone.setAttribute("aria-label", `Note ${num}`);
-            clone.style.verticalAlign = "baseline";
-            clone.style.margin = "0";
-            clone.style.marginInlineEnd = "0.25rem";
             clone.textContent = num;
             tray.append(clone);
           });
@@ -538,9 +535,14 @@ export async function renderWorkView(
     const next = meta.outline[index + 1];
     const seq = ++lookupSeq;
     textEl.querySelector(".w.is-active")?.classList.remove("is-active");
-    scholiaTitle.removeAttribute("lang");
+    const label = entry.text || entry.num;
+    const labelAttrs = packRtl && !scriptLangForText(label, pack.code)
+      ? ""
+      : ` lang="${esc(pack.code)}"${packRtl ? ' dir="rtl"' : ""}`;
+    scholiaTitle.setAttribute("lang", "en");
+    scholiaTitle.removeAttribute("dir");
     scholiaTitle.title = "";
-    scholiaTitle.innerHTML = `Words in <span lang="${esc(pack.code)}">${esc(entry.text || entry.num)}</span>`;
+    scholiaTitle.innerHTML = `Words in <span${labelAttrs}>${esc(label)}</span>`;
     scholiaBack.hidden = true;
     scholiaBody.innerHTML = `<p class="wp-empty">Counting words…</p>`;
     openScholia();
@@ -601,6 +603,8 @@ export async function renderWorkView(
       const span = scholiaBack.querySelector("span")!;
       span.textContent = prev.word;
       span.setAttribute("lang", pack.code);
+      if (packRtl) span.setAttribute("dir", "rtl");
+      else span.removeAttribute("dir");
     }
   };
 
@@ -628,11 +632,14 @@ export async function renderWorkView(
     const showTranslit = Boolean(activeDisplayScript(readerId, pack));
     scholiaTitle.title = "";
     if (showTranslit) {
-      scholiaTitle.removeAttribute("lang");
-      scholiaTitle.innerHTML = `<span lang="${esc(pack.code)}">${esc(entry.word)}</span> <span class="title-translit">${esc(entry.word)}</span>`;
+      scholiaTitle.setAttribute("lang", "en");
+      scholiaTitle.removeAttribute("dir");
+      scholiaTitle.innerHTML = `<span lang="${esc(pack.code)}"${packRtl ? ' dir="rtl"' : ""}>${esc(entry.word)}</span> <span class="title-translit">${esc(entry.word)}</span>`;
     } else {
       scholiaTitle.textContent = entry.word;
       scholiaTitle.setAttribute("lang", pack.code);
+      if (packRtl) scholiaTitle.setAttribute("dir", "rtl");
+      else scholiaTitle.removeAttribute("dir");
     }
     scholiaBody.innerHTML = `<p class="wp-empty">Looking up…</p>`;
     applyDisplayScript(scholiaEl, readerId, pack);
@@ -1109,7 +1116,8 @@ export async function renderWorkView(
       const shortCredit = credit && credit.length <= 32 ? credit.replace(/\.$/, "") : "";
       scholiaTitle.textContent = shortCredit || "Note";
       scholiaTitle.title = credit;
-      scholiaTitle.removeAttribute("lang");
+      scholiaTitle.setAttribute("lang", "en");
+      scholiaTitle.removeAttribute("dir");
       scholiaBack.hidden = true;
       const creditLine = credit && !shortCredit
         ? `<p class="ui-sans muted" style="margin-top:0.75rem;font-size:0.76rem">${esc(credit)}</p>`

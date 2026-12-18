@@ -1611,8 +1611,7 @@ body.mode-source .row {
 }
 .row:first-child { border-top: 0; }
 .col-headers + .row { border-top: 0; }
-.row.continues,
-.row.para ~ .row:not(.para):not(:has(.rubric)):not([data-cite$=".1"]) {
+.row.continues {
   padding-top: 0.42rem;
   border-top-color: transparent;
 }
@@ -1739,13 +1738,20 @@ body.mode-source .row {
 }
 .prose { margin: 0 0 0.7rem; }
 .prose:last-child { margin-bottom: 0; }
-/* Line drawings scanned black on white keep their white ground in the dark theme. */
 .col:is([lang="de"], [lang="fr"], [lang="ru"], [lang="en"]) .prose {
   hyphens: auto;
   hyphenate-limit-chars: 7 3 3;
 }
+/* Line drawings scanned black on white blend onto light/sepia paper and keep their white ground in dark mode. */
 .fig { margin: 0 0 0.7rem; }
+.fig:last-child { margin-bottom: 0; }
 .fig img { display: block; max-width: 100%; height: auto; max-height: 12rem; background: #fff; padding: 0.4rem; border-radius: 4px; }
+:root:not([data-theme="dark"]) .fig img { mix-blend-mode: multiply; }
+.row > .col.source:has(> .fig:only-child) + .col.translation:empty:last-child { display: none; }
+.row > .col.source:has(> .fig:only-child):has(+ .col.translation:empty:last-child) > .fig img { margin-inline: auto; }
+@media (min-width: 761px) {
+  .row > .col.source:has(> .fig:only-child):has(+ .col.translation:empty:last-child) { grid-column: 2 / -1; }
+}
 .speaker {
   font-variant-caps: small-caps;
   letter-spacing: 0.05em;
@@ -1854,6 +1860,17 @@ body.mode-source .row {
   vertical-align: super;
 }
 .note-btn:hover { border-color: var(--accent); color: var(--accent); }
+.source-notes {
+  display: none;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-top: 0.35rem;
+}
+body.mode-source .source-notes { display: flex; }
+.source-notes .note-btn {
+  margin: 0;
+  vertical-align: baseline;
+}
 
 /* Clickable source words — pure ink on paper by default */
 .w {
@@ -2131,6 +2148,7 @@ body.mode-veil .col.translation[aria-expanded="true"] {
 .an .lemma a { color: inherit; text-decoration: none; }
 .an .lemma a:hover { color: var(--accent); }
 .an .pos { font-style: italic; color: var(--muted); }
+.an .wp-gloss { font-style: normal; color: var(--muted); font-size: 0.92rem; }
 .an .reading { color: var(--muted); font-size: 0.92rem; }
 .an .form { margin: 0.18rem 0 0; }
 .an .props,

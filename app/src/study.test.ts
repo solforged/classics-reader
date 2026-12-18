@@ -247,6 +247,7 @@ describe("web shell pure HTML renderers", () => {
     };
     const html = renderRowHtml(row, site, itaPack, ["it", "en"], analyses, { 1: VOCAB_KNOWN, 10: VOCAB_LEARNING }, true, PROSE);
     expect(html).toContain('class="row para"');
+    expect(renderRowHtml({ ...row, continues: true }, site, itaPack, ["it", "en"], analyses, {}, false, PROSE)).toContain('class="row continues"');
     expect(renderRowHtml(row, site, itaPack, ["it"], analyses, {}, false, UNLISTED)).toContain('<section class="row" ');
     expect(html).toContain('data-t="0"');
     expect(html).toContain('data-context-gloss="all &quot;together&quot;">Tutti');
@@ -1064,5 +1065,7 @@ describe("review queue, truncation, paradigm kinds, and script tags", () => {
     expect(isRtlLang("hbo")).toBe(true);
     expect(isRtlLang("he-IL")).toBe(true);
     expect(isRtlLang("lzh-Hant")).toBe(false);
+    expect(isRtlLang("")).toBe(false);
+    expect(isRtlLang(undefined)).toBe(false);
   });
 });

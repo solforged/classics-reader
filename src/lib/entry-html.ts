@@ -23,7 +23,7 @@ const HTML_ENTITIES: Readonly<Record<string, string>> = {
 };
 
 /** True for RTL BCP 47 language tags (covers cross-lingual entries where `pack.dir` belongs to an LTR pack). */
-export const isRtlLang = (lang: string): boolean => RTL_LANGS.has(lang.split("-", 1)[0]!.toLowerCase());
+export const isRtlLang = (lang?: string): boolean => (lang ? RTL_LANGS.has(lang.split("-", 1)[0]!.toLowerCase()) : false);
 
 function headLangAttrs(pack: LanguagePack, dict?: Dictionary): string {
   const lang = (dict && ALIGNMENT_DICT_LANG[dict.id]) || pack.code;

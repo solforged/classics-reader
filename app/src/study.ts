@@ -1,6 +1,7 @@
 // Pure learning, search, and i+1 passage scoring logic shared by the SQLite worker, UI, and unit tests.
 // Zero DOM or Web Worker dependencies.
 import type { LanguagePack } from "../../src/lang/types";
+export { isRtlLang } from "../../src/lib/entry-html";
 import { formatMorph, parseMorph } from "../../src/lib/morph";
 import { decodeIdList, SIDE_SEP, UNIT_SEP } from "../../src/lib/pack-codec";
 import type { Paradigm } from "../../src/lib/paradigm";
@@ -986,13 +987,6 @@ export function scriptLangForText(text: string, hintCode?: string): string {
   if (/\p{Script=Greek}/u.test(text)) return "grc";
   if (/\p{Script=Cyrillic}/u.test(text)) return hintCode === "cu" ? "cu" : "ru";
   return "";
-}
-
-/** Whether a BCP-47 language tag uses a right-to-left script. */
-export function isRtlLang(lang?: string): boolean {
-  if (!lang) return false;
-  const base = lang.toLowerCase().split("-")[0];
-  return base === "ar" || base === "fa" || base === "he" || base === "hbo";
 }
 
 /** Truncates text to at most `maxChars` characters and `maxLines` lines, snapping back to a whitespace boundary when available. */

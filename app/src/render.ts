@@ -178,7 +178,7 @@ export function renderRowHtml(
 ): string {
   const listed = work.levels.some((l) => l.list);
   // A row with nothing on the source side (a translator's heading) is empty in Source mode, which hides it.
-  const rowCls = `${work.paragraphMarks && !row.continues ? "row para" : "row"}${row.sourceUnits.length ? "" : " no-source"}`;
+  const rowCls = `row${work.paragraphMarks && !row.continues ? " para" : ""}${row.continues ? " continues" : ""}${row.sourceUnits.length ? "" : " no-source"}`;
   const tokCursor = { idx: 0 };
   const trSides = site.sides.filter((s) => s.role === "translation");
   const cols: string[] = [];
