@@ -572,11 +572,20 @@ mark { background: var(--hit); color: inherit; padding: 0; border-radius: var(--
   --aa-control: 40px;
   padding: 0;
 }
-.tb-aa-head { padding: 0.65rem var(--aa-pad) 0.45rem; }
+/* The title stays put while the settings scroll, once Highlights and grammar pushes the panel past the viewport. */
+.tb-aa:not([hidden]) { display: flex; flex-direction: column; }
+.tb-pop.tb-aa {
+  max-height: calc(100vh - var(--topbar-h) - 1rem);
+  overflow: hidden;
+}
+.tb-aa-head { flex: none; padding: 0.65rem var(--aa-pad) 0.45rem; }
 .tb-aa .tb-pop-title { padding: 0; }
 .tb-aa-body {
   display: grid;
   gap: 0.5rem;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 0 var(--aa-pad) var(--aa-pad);
 }
 .tb-aa-row {
@@ -607,8 +616,6 @@ mark { background: var(--hit); color: inherit; padding: 0; border-radius: var(--
 .tb-aa-more > summary::-webkit-details-marker { display: none; }
 .tb-aa-more > summary::after { content: "▸"; color: var(--muted); }
 .tb-aa-more[open] > summary::after { content: "▾"; }
-/* The summary names the block, so its popover title is redundant here. */
-.tb-aa-more .tb-pop-title { display: none; }
 .tb-aa-more .tb-pop-sec { padding-inline: var(--aa-pad); }
 .tb-aa-more .tb-switch,
 .tb-aa-more select { min-height: var(--aa-control); }
@@ -667,7 +674,6 @@ mark { background: var(--hit); color: inherit; padding: 0; border-radius: var(--
   background: transparent;
 }
 .bar-pop[data-active="true"] .tb-dot { background: var(--accent); }
-.bar-pop[data-pop="aa"] .tb-dot { display: none; }
 .bar-pop[data-pop="nav"] { font-size: 1rem; line-height: 1; }
 
 /* Below 1100px the trail is always ‹ parent › title. */
@@ -3108,7 +3114,6 @@ abbr[title] { text-decoration: underline dotted var(--faint); text-underline-off
   .crumb-back span { min-width: 0; }
   .bar-pop.mobile-only { display: inline-flex; }
   .bar-pop .tb-caret { display: none; }
-  .bar-pop[data-pop="aa"] .tb-dot { display: inline-block; }
   .bar-pop {
     min-width: 40px;
     justify-content: center;
@@ -3144,26 +3149,18 @@ abbr[title] { text-decoration: underline dotted var(--faint); text-underline-off
     bottom: 0;
     max-height: 50vh;
     max-height: 50dvh;
-    overflow: hidden;
     padding-bottom: env(safe-area-inset-bottom, 0px);
     border-width: 1px 0 0;
     border-radius: 0;
     box-shadow: 0 -8px 28px rgb(0 0 0 / 0.28);
   }
-  .tb-aa:not([hidden]) { display: flex; flex-direction: column; }
   .tb-aa-head {
     display: flex;
     align-items: center;
-    flex: none;
     min-height: 48px;
     padding-block: 0;
   }
-  .tb-aa-body {
-    gap: 0.75rem;
-    min-height: 0;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-  }
+  .tb-aa-body { gap: 0.75rem; }
   .tb-aa-close {
     position: absolute;
     top: 2px;

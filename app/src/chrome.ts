@@ -139,13 +139,12 @@ function applyLineHeight(leading: LineHeight): void {
   });
 }
 
-/** The accent dot on Highlight (and on Aa, where phones keep the Highlight section) shows while Marks or a form is on. */
+/** The accent dot on Aa, which holds the Highlights and grammar controls, shows while Marks or a form is on. */
 function syncHighlightDots(): void {
   const marks = document.getElementById("tb-hl-marks")?.getAttribute("aria-checked") === "true";
   const lens = Boolean((document.getElementById("tb-lens") as HTMLSelectElement | null)?.value);
-  document.querySelectorAll<HTMLElement>('.bar-pop[data-pop="highlight"], .bar-pop[data-pop="aa"]').forEach((btn) => {
-    btn.dataset.active = String(marks || lens);
-  });
+  const aa = document.querySelector<HTMLElement>('.bar-pop[data-pop="aa"]');
+  if (aa) aa.dataset.active = String(marks || lens);
 }
 
 /** Brings the popover controls in step with reader state changed outside them (keys, palette, vocabulary edits). */
@@ -262,7 +261,7 @@ export function renderTopbar(options: TopbarOptions): string {
     `<button class="bar-btn bar-pop" type="button" id="tb-btn-${name}" data-pop="${name}" data-active="${active}" aria-expanded="false" aria-haspopup="${haspopup}" aria-controls="tb-pop-${name}">`
     + `<span class="bar-pop-label">${label}</span>${dot ? '<span class="tb-dot" aria-hidden="true"></span>' : ""}<span class="tb-caret" aria-hidden="true">▾</span></button>`;
 
-  // Highlight: Marks switch with its legend, and the grammatical-form picker. Phones move this block into the Aa sheet.
+  // Highlights and grammar: Marks switch with its legend, and the grammatical-form picker, in Aa's closed expander.
   let highlightBody = "";
   if (reading) {
     const lensHtml = reading.lens.length
@@ -275,8 +274,7 @@ export function renderTopbar(options: TopbarOptions): string {
           <div class="tb-pop-foot"><span id="tb-hl-count" hidden></span><button class="text-action" type="button" id="tb-hl-clear" hidden>Clear ✕</button></div>
         </div>`
       : "";
-    highlightBody = `<div class="tb-hl-body" id="tb-hl-body">
-      <h2 class="tb-pop-title" id="tb-hl-title">Highlight in the text</h2>
+    highlightBody = `<div class="tb-hl-body">
       <div class="tb-pop-sec">
         <div class="tb-pop-row">
           <button class="tb-switch" type="button" id="tb-hl-marks" role="switch" aria-checked="${reading.marksOn}" title="Underline words you haven't learned (m)"><span class="tb-switch-track" aria-hidden="true"></span>Words I haven't learned</button>
@@ -343,7 +341,7 @@ export function renderTopbar(options: TopbarOptions): string {
   const curSize = getFontSize();
   const curLeading = getLineHeight();
   // One row per setting with its label on the left, so the panel stays short enough to preview the passage it changes.
-  // Phones show it as a bottom sheet; their Highlight block moves into the closed "Highlights and grammar" expander.
+  // Highlighting waits in a closed expander below them. Phones show the panel as a bottom sheet.
   const aaPop = `<div class="tb-pop tb-aa no-print" id="tb-pop-aa" role="dialog" aria-labelledby="tb-aa-title" hidden>
       <div class="tb-aa-head"><h2 class="tb-pop-title" id="tb-aa-title">Reading settings</h2></div>
       <div class="tb-aa-body">
@@ -367,13 +365,10 @@ export function renderTopbar(options: TopbarOptions): string {
           ${LINE_HEIGHTS.map((l) => `<button type="button" class="tb-seg-btn" data-leading-set="${l.id}" aria-pressed="${curLeading === l.id}">${l.label}</button>`).join("")}
         </div>
       </div>
-      ${reading ? '<details class="tb-aa-more" id="tb-aa-more" hidden><summary>Highlights and grammar</summary><div id="tb-aa-hl"></div></details>' : ""}
+      ${reading ? `<details class="tb-aa-more" id="tb-aa-more"><summary>Highlights and grammar</summary>${highlightBody}</details>` : ""}
       </div>
       <button type="button" class="tb-aa-close mobile-only" id="tb-aa-close" aria-label="Close reading settings">×</button>
     </div>`;
-  const highlightPop = reading
-    ? `<div class="tb-pop no-print" id="tb-pop-highlight" role="dialog" aria-labelledby="tb-hl-title" hidden>${highlightBody}</div>`
-    : "";
 
   const due = appState.bootInfo.dueReviewCount;
   const dueBadge = due ? ` <span class="due-count" aria-label="${due} due">${due}</span>` : "";
@@ -416,13 +411,11 @@ export function renderTopbar(options: TopbarOptions): string {
     <div class="topbar-right">
       ${readerNav}
       ${options.readerId && !reading ? `<span class="${showReaderNav ? "mobile-hide" : ""}">${review}</span>` : ""}
-      ${reading ? `<span class="bar-hl-slot mobile-hide">${popBtn("highlight", "dialog", "Highlight", true, active)}</span>` : ""}
       ${popBtn("aa", "dialog", "Aa", Boolean(reading), active)}
       <span class="bar-sep"></span>
       ${search}
       ${showReaderNav ? `<button class="bar-btn bar-pop mobile-only" type="button" id="tb-btn-nav" data-pop="nav" aria-expanded="false" aria-haspopup="menu" aria-controls="tb-pop-nav" aria-label="Go to" title="Go to">⋯</button>` : ""}
     </div>
-    ${highlightPop}
     ${aaPop}
     ${navMenu}
   </header>${storageBanner}`;
@@ -438,7 +431,7 @@ export function wireTopbar(options: {
   /** A Highlight lens choice: a grammar feature key, or "" for none. The handler reports the page count via syncReadingBar. */
   onLensChange?: (key: string) => void;
 }): () => void {
-  // Popovers (Highlight, Aa, ⋯): one open at a time, anchored under their trigger.
+  // Popovers (Aa, ⋯): one open at a time, anchored under their trigger.
   const triggers = [...document.querySelectorAll<HTMLButtonElement>(".bar-pop")];
   const popOf = (btn: HTMLElement) => document.getElementById(btn.getAttribute("aria-controls")!)!;
   const phone = window.matchMedia("(max-width: 760px)");
@@ -492,22 +485,16 @@ export function wireTopbar(options: {
 
   document.getElementById("tb-aa-close")?.addEventListener("click", () => closePop(true));
 
-  // On phones the Highlight block sits in the Aa sheet's expander instead of a popover of its own.
-  const hlBody = document.getElementById("tb-hl-body");
-  const hlHome = document.getElementById("tb-pop-highlight");
-  const hlSlot = document.getElementById("tb-aa-hl");
-  const aaMore = document.getElementById("tb-aa-more") as HTMLDetailsElement | null;
-  const placeHighlight = () => {
+  // Crossing the phone width moves the panel between popover and sheet, and phones stack the translation below.
+  const onViewportChange = () => {
     closePop();
-    if (hlBody && hlHome && hlSlot) (phone.matches ? hlSlot : hlHome).append(hlBody);
-    if (aaMore) aaMore.hidden = !phone.matches;
     const activeMode = document.querySelector<HTMLButtonElement>('[data-read-mode][aria-pressed="true"]')?.dataset.readMode as ReadingMode | undefined;
     const help = document.getElementById("tb-tr-help");
     if (help && activeMode) help.textContent = translationHelp(activeMode);
   };
-  placeHighlight();
-  phone.addEventListener("change", placeHighlight);
-  // The sheet is already at its height cap, so bring the opened controls up into view.
+  phone.addEventListener("change", onViewportChange);
+  const aaMore = document.getElementById("tb-aa-more") as HTMLDetailsElement | null;
+  // When the panel is at its height cap, bring the opened controls up into view.
   aaMore?.addEventListener("toggle", () => {
     if (!aaMore.open) return;
     const body = aaMore.parentElement!;
@@ -537,17 +524,14 @@ export function wireTopbar(options: {
     chooseLens();
     lens!.focus();
   });
-  // "Highlight a form…" in the palette: the Highlight popover (on phones, the Aa sheet that holds it) with the form picker focused.
-  const hlBtn = document.getElementById("tb-btn-highlight") as HTMLButtonElement | null;
+  // "Highlight a form…" in the palette: Aa with Highlights and grammar open and the form picker focused.
   const aaBtn = document.getElementById("tb-btn-aa") as HTMLButtonElement | null;
-  if (lens && hlBtn) {
+  if (lens && aaBtn && aaMore) {
     appState.paletteContext.onOpenHighlight = () => {
       // After the click that chose the command has finished bubbling, or the outside-click handler would close the popover again.
       setTimeout(() => {
-        const btn = phone.matches ? aaBtn : hlBtn;
-        if (!btn) return;
-        if (openBtn !== btn) openPop(btn);
-        if (phone.matches && aaMore) aaMore.open = true;
+        if (openBtn !== aaBtn) openPop(aaBtn);
+        aaMore.open = true;
         lens.focus();
       });
     };
@@ -648,7 +632,7 @@ export function wireTopbar(options: {
     document.removeEventListener("click", onDocClick);
     window.removeEventListener("resize", placePop);
     window.removeEventListener("glossa:review-updated", refreshReviewBadge);
-    phone.removeEventListener("change", placeHighlight);
+    phone.removeEventListener("change", onViewportChange);
   };
 }
 
@@ -871,7 +855,7 @@ export function openCommandPalette(): void {
         : []),
     ], 9);
 
-    // The reading desk: the controls of Highlight, Aa and the Outline button.
+    // The reading desk: the controls of Aa and the Outline button.
     const curTheme = getTheme();
     const themeActions: PaletteAction[] = PAPER_THEMES
       .filter((t) => t.id !== curTheme)
