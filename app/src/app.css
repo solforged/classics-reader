@@ -3171,6 +3171,20 @@ abbr[title] { text-decoration: underline dotted var(--faint); text-underline-off
     min-height: 28px;
   }
   .lnum { position: static; margin-inline-end: 0.45rem; }
+  /* Reserve the same right-hand track on every bayt, including those with no printed number. */
+  :is([lang="fa"], [lang="ar"]) .l[data-n]:has(.hem) {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    align-items: baseline;
+
+    & > .lnum {
+      grid-area: 1 / 1;
+      justify-self: start;
+      width: auto;
+      margin-inline-end: 0;
+    }
+    & > .hemi { grid-column: 2; }
+  }
   .conc-item { grid-template-columns: 1fr; gap: 0.15rem; }
   .fm-parse { grid-column: auto; }
 
