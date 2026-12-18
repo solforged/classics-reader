@@ -41,6 +41,7 @@ import {
   removeCollectionPack,
   savedLabel,
   toast,
+  wireReadingScroll,
   workHash,
 } from "../state";
 import { isRtlLang, scriptLangForText } from "../study";
@@ -909,36 +910,47 @@ export async function renderReaderContents(
   appState.paletteContext = { readerId, works: paletteWorks };
 
   const jumpBtns = [...root.querySelectorAll<HTMLButtonElement>("[data-jump]")];
-  let onTocScroll: (() => void) | null = null;
+  let unwireToc: (() => void) | undefined;
   if (jumpBtns.length) {
-    const syncTocActive = () => {
-      const topbar = document.querySelector<HTMLElement>(".topbar")?.getBoundingClientRect().bottom ?? 0;
-      let active = jumpBtns[0]!;
-      if (window.scrollY > 8) {
-        for (const btn of jumpBtns) {
-          const target = document.getElementById(btn.dataset.jump!);
-          if (target && target.getBoundingClientRect().top <= topbar + 48) active = btn;
+    let active: HTMLButtonElement | undefined;
+    let jumped = false;
+    const setActive = (btn: HTMLButtonElement) => {
+      if (active === btn) return;
+      active?.removeAttribute("aria-current");
+      btn.setAttribute("aria-current", "page");
+      active = btn;
+    };
+    const syncTocActive = (byHand: boolean) => {
+      if (byHand) jumped = false;
+      if (jumped) return;
+      const atBottom = window.scrollY > 0 && Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight;
+      if (atBottom || window.scrollY > 8) {
+        // At the bottom a short final section can never reach the usual activation line.
+        const line = atBottom ? window.innerHeight : (document.querySelector(".topbar")?.getBoundingClientRect().bottom ?? 0) + 48;
+        for (let i = jumpBtns.length - 1; i >= 0; i--) {
+          const btn = jumpBtns[i]!;
+          const target = document.getElementById(btn.dataset.jump!)!;
+          if (target.getBoundingClientRect().top < line) return setActive(btn);
         }
       }
-      for (const btn of jumpBtns) {
-        if (btn === active) btn.setAttribute("aria-current", "page");
-        else btn.removeAttribute("aria-current");
-      }
+      setActive(jumpBtns[0]!);
     };
-    onTocScroll = syncTocActive;
-    syncTocActive();
-    window.addEventListener("scroll", onTocScroll, { passive: true });
-  }
-  jumpBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const target = document.getElementById(btn.dataset.jump!)!;
-      if (target instanceof HTMLDetailsElement) target.open = true;
-      if (matchMedia("(max-width: 900px)").matches) btn.closest("details")!.open = false;
-      target.querySelector<HTMLElement>("summary, a, button")?.focus({ preventScroll: true });
-      target.scrollIntoView({ block: "start" });
-      onTocScroll?.();
+    const scroll = wireReadingScroll(syncTocActive);
+    unwireToc = scroll.dispose;
+    syncTocActive(false);
+    jumpBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = document.getElementById(btn.dataset.jump!)!;
+        scroll.reset();
+        jumped = true;
+        setActive(btn);
+        if (target instanceof HTMLDetailsElement) target.open = true;
+        if (matchMedia("(max-width: 900px)").matches) btn.closest("details")!.open = false;
+        target.querySelector<HTMLElement>("summary, a, button")?.focus({ preventScroll: true });
+        target.scrollIntoView({ block: "start" });
+      });
     });
-  });
+  }
 
   // Per-collection download, update, click-to-open, remove, and install-all handlers
   if (isSplit && catalogReader) {
@@ -1040,7 +1052,7 @@ export async function renderReaderContents(
   });
   if (about) root.querySelector(".index-edition")?.scrollIntoView({ block: "start" });
   return () => {
-    if (onTocScroll) window.removeEventListener("scroll", onTocScroll);
+    unwireToc?.();
     unwireTopbar();
     unwireManuscript?.();
   };
