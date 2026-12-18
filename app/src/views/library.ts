@@ -407,7 +407,13 @@ export function renderNeedsDownload(host: ViewHost, readerId: string, targetHash
 }
 
 /** Reader or collection contents, before and after individual collections are installed. */
-export async function renderReaderContents(host: ViewHost, readerId: string, collectionId?: string, order?: string | null): Promise<() => void> {
+export async function renderReaderContents(
+  host: ViewHost,
+  readerId: string,
+  collectionId?: string,
+  order?: string | null,
+  about = false,
+): Promise<() => void> {
   const { root } = host;
   const packId = packIdForReader(readerId);
   const catalogReader = findCatalogReader(readerId);
@@ -753,6 +759,7 @@ export async function renderReaderContents(host: ViewHost, readerId: string, col
   };
 
   const jumps: string[] = [];
+  let introsHtml = "";
   const jump = (id: string, title: string, count: string, nested: boolean) =>
     `<li${nested ? ' class="nested"' : ""}><button type="button" class="toc-nav-btn" data-jump="${esc(id)}">
       <span>${esc(title)}</span>${count ? `<small>${esc(count)}</small>` : ""}
@@ -790,11 +797,12 @@ export async function renderReaderContents(host: ViewHost, readerId: string, col
     }
     if (multiCol) jumps.push(jump(`toc-col-${sec.id}`, sec.title, workCountLabel, false));
     const collectionPlate = isManuscriptReader && !groups.some((g) => g.spec) ? renderCollectionPlate(readerId, sec.id, sec.intro) : "";
-    const introHtml = !collectionPlate && sec.intro
-      ? `<p class="muted toc-intro" style="margin:0.5rem 0 1rem;max-width:44rem;line-height:1.5">${sec.intro}</p>`
-      : "";
+    if (!collectionPlate && sec.intro) {
+      if (multiCol) introsHtml += `<h3 class="lib-kicker">${esc(sec.title)}</h3>`;
+      introsHtml += `<p>${sec.intro}</p>`;
+    }
     const bodyHtml = groups.length
-      ? collectionPlate + introHtml + groups.map(({ id, title, spec, works }, i) => {
+      ? groups.map(({ id, title, spec, works }, i) => {
         const gAttr = spec?.section ? manuscriptSectionAttr(readerId, sec.id, spec.section) : "";
         const gCount = countLabel(works, sec.id, sec.works);
         const gPlate = spec?.plate
@@ -812,17 +820,27 @@ export async function renderReaderContents(host: ViewHost, readerId: string, col
           ${renderWorks(sec, works, true)}
         </details>`;
       }).join("")
-      : collectionPlate + introHtml + renderWorks(sec, sec.works, false);
+      : renderWorks(sec, sec.works, false);
     return `<section class="toc-section" id="toc-col-${esc(sec.id)}"${sectionAttr}>
       <header class="lib-main-head${multiCol ? " toc-col-head" : ""}">
         <h2>${esc(multiCol ? sec.title : "Contents")}</h2>
         ${colControlsHtml}
       </header>
       ${isSplit ? dlSlot(sec.id) : ""}
+      ${collectionPlate}
       ${bodyHtml}
     </section>`;
   }).join("");
 
+  const edition = introsHtml || readerLede || readerCountNote || readerCredits
+    ? `<details class="index-edition"${about ? " open" : ""}><summary>Edition note</summary>
+      ${introsHtml}
+      ${!page && readerLede ? `<p>${escInlineHtml(readerLede)}</p>` : ""}
+      ${readerCountNote ? `<p>${readerCountNote}</p>` : ""}
+      ${page ? `<a href="#/${encodeURIComponent(readerId)}?about=1">Reader sources and counting →</a>`
+        : readerCredits ? `<p>${readerCredits}</p>` : ""}
+    </details>`
+    : "";
   const siblings = page ? `<details class="toc-siblings"${wide && !jumps.length ? " open" : ""}>
     <summary>Collections</summary>
     ${indexGroups.map(([heading, cols]) => `${heading ? `<h3 class="lib-kicker">${esc(heading)}</h3>` : ""}
@@ -832,8 +850,9 @@ export async function renderReaderContents(host: ViewHost, readerId: string, col
         </a>
       </li>`).join("")}</ul>`).join("")}
   </details>` : "";
-  const navigation = jumps.length || siblings ? `<nav class="contents-nav" aria-label="Contents navigation">
+  const navigation = !isIndex && (jumps.length || siblings || edition) ? `<nav class="contents-nav" aria-label="Contents navigation">
     ${jumps.length ? `<details${wide ? " open" : ""}><summary>On this page</summary><ul class="toc-nav">${jumps.join("")}</ul></details>` : ""}
+    ${edition}
     ${siblings}
   </nav>` : "";
 
@@ -873,10 +892,7 @@ export async function renderReaderContents(host: ViewHost, readerId: string, col
         ${contentsMainHtml}
       </div>
     </div>`}
-    ${((!page && readerLede) || readerCountNote || readerCredits) ? `<details class="index-edition"><summary>About this edition</summary>
-      ${!page && readerLede ? `<p>${escInlineHtml(readerLede)}</p>` : ""}
-      ${readerCountNote ? `<p>${readerCountNote}</p>` : ""}
-      ${readerCredits ? `<p>${readerCredits}</p>` : ""}</details>` : ""}
+    ${isIndex ? edition : ""}
   </main>`);
 
   document.getElementById("toc-storage")?.addEventListener("click", () => openStorageModal());
@@ -1027,6 +1043,7 @@ export async function renderReaderContents(host: ViewHost, readerId: string, col
     pack,
     onScriptChange: () => applyDisplayScript(root, readerId, pack),
   });
+  if (about) root.querySelector(".index-edition")?.scrollIntoView({ block: "start" });
   return () => {
     if (onTocScroll) window.removeEventListener("scroll", onTocScroll);
     unwireTopbar();

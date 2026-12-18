@@ -126,7 +126,9 @@ async function renderRoute(): Promise<void> {
       }
       await ensureManuscriptCss(readerId, collectionId);
       if (seq !== routeSeq) return;
-      finish(await renderReaderContents(hostFor(collectionId ? { readerId, collectionId } : indexMs), readerId, collectionId, params.get("order")));
+      finish(await renderReaderContents(
+        hostFor(collectionId ? { readerId, collectionId } : indexMs), readerId, collectionId, params.get("order"), params.has("about"),
+      ));
       return;
     }
 

@@ -222,8 +222,6 @@ export async function renderWorkView(
     const src = meta.work.sources[s.id];
     return src ? `<dt>${esc(s.label)}</dt><dd>${esc(src)}</dd>` : "";
   }).join("");
-  const creditsHtml = meta.site.credits ? `<p class="muted" style="margin:0.5rem 0 0;line-height:1.45">${meta.site.credits}</p>` : "";
-  const countNoteHtml = meta.site.countNote ? `<p class="muted" style="margin:0.35rem 0 0;line-height:1.45">${meta.site.countNote}</p>` : "";
 
   const notes = collection?.notes ?? meta.site.notes;
   const introHtml = meta.work.intro?.length
@@ -279,7 +277,11 @@ export async function renderWorkView(
             </div>
             ${meta.work.summary ? `<p class="summary">${escInlineHtml(meta.work.summary)}</p>` : ""}
             ${!workHasLemmas ? `<p class="ui-sans muted" style="margin-top:0.5rem">Word lookup is not annotated for this text.</p>` : ""}
-            ${sourcesHtml || creditsHtml || countNoteHtml ? `<details class="work-sources"><summary>Text sources</summary>${sourcesHtml ? `<dl>${sourcesHtml}</dl>` : ""}${creditsHtml}${countNoteHtml}</details>` : ""}
+            <details class="work-sources">
+              <summary>Text sources</summary>
+              ${sourcesHtml ? `<dl>${sourcesHtml}</dl>` : ""}
+              <a href="#/${encodeURIComponent(readerId)}?about=1">Reader sources and counting →</a>
+            </details>
             ${introHtml}
           </div>
           ${isManuscriptReader ? renderColophonPlate(readerId, meta.work.collection, slug) : ""}

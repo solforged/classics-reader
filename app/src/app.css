@@ -1037,8 +1037,9 @@ mark { background: var(--hit); color: inherit; padding: 0; border-radius: var(--
   background: var(--bg);
 }
 .index-group ul { margin: 0; padding: 0; list-style: none; }
-.index-edition { margin-top: 1.6rem; max-width: 44rem; color: var(--muted); }
-.index-edition summary { display: flex; gap: 0.7rem; width: fit-content; padding-block: 0.5rem; }
+.index-edition { scroll-margin-top: calc(var(--topbar-h) + 0.75rem); }
+.reader-index .index-edition { margin-top: 1.6rem; max-width: 44rem; color: var(--muted); }
+.reader-index .index-edition summary { display: flex; gap: 0.7rem; width: fit-content; padding-block: 0.5rem; }
 .index-sub { display: block; font-size: 1rem; margin-top: 0.12rem; }
 
 @media (max-width: 1070px) {
@@ -1163,6 +1164,15 @@ mark { background: var(--hit); color: inherit; padding: 0; border-radius: var(--
   line-height: 1.25;
 }
 .contents-nav details + details { margin-top: 0.55rem; }
+.contents-nav .index-edition p {
+  margin: 0.6rem 0;
+  max-width: 44rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.index-edition > a, .work-sources > a { display: inline-flex; align-items: center; min-height: 2.5rem; }
+.index-edition > a { font-size: 0.92rem; }
 .contents-nav .lib-kicker { margin: 0.7rem 0 0.1rem; }
 .contents-tools, .lib-main-head {
   display: flex;
@@ -2909,6 +2919,11 @@ abbr[title] { text-decoration: underline dotted var(--faint); text-underline-off
 }
 
 @media (max-width: 900px) {
+  .reader-contents .index-recent { padding-block: 0.1rem; }
+  .reader-contents .lib-aside-block { display: flex; align-items: center; flex-wrap: wrap; column-gap: 0.6rem; }
+  .reader-contents .ribbon-link { min-height: 2.5rem; align-items: center; }
+  .reader-contents .lib-main-head { padding-block: 0; min-height: 2.5rem; align-items: center; }
+  .toc-col-actions .text-action { min-height: 2.5rem; }
   .contents-layout:has(.contents-nav) { display: block; }
   .contents-nav {
     position: static;
@@ -2919,9 +2934,9 @@ abbr[title] { text-decoration: underline dotted var(--faint); text-underline-off
   }
   .contents-nav details + details { margin-top: 0; }
   .contents-nav details:not([open]) > summary { color: var(--accent); }
-  .contents-nav summary { font-size: 1.04rem; padding-block: 0.65rem; }
+  .contents-nav summary { font-size: 1.04rem; min-height: 2.5rem; padding-block: 0.5rem; }
   .toc-nav-btn, .toc-nav .nested .toc-nav-btn, .toc-row { padding-block: 0.6rem; }
-  .toc-group-head { padding-block: 0.65rem; }
+  .toc-group-head { min-height: 2.5rem; padding-block: 0.45rem; }
 }
 
 @media (max-width: 760px) {
