@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { pack as araPack } from "../../packs/ara";
 import { pack as fasPack } from "../../packs/fas";
 import { pack as latPack } from "../../packs/lat";
 import { pack as nonPack } from "../../packs/non";
@@ -121,6 +122,57 @@ describe("shared search-highlight", () => {
   test("keeps a matched letter's trailing vowel signs inside the highlight", () => {
     const hit = renderHighlightedSnippet("سُهرابِ گُرد", ["سهراب"], { foldFn: fasPack.searchKey });
     expect(hit).toBe("<mark>سُهرابِ</mark> گُرد");
+  });
+
+  test("expands Arabic-script matches to whole words automatically without swallowing punctuation", () => {
+    expect(renderHighlightedSnippet("قال العلماء في ذلك", ["علم"], {
+      foldFn: araPack.searchKey,
+    })).toBe("قال <mark>العلماء</mark> في ذلك");
+
+    expect(renderHighlightedSnippet("و بِخاکِ، افتاد", [fasPack.searchKey("خاک")], {
+      foldFn: fasPack.searchKey,
+    })).toBe("و <mark>بِخاکِ</mark>، افتاد");
+
+    expect(renderHighlightedSnippet("العلماء", ["علم", "ماء"], {
+      foldFn: araPack.searchKey,
+    })).toBe("<mark>العلماء</mark>");
+
+    expect(renderHighlightedSnippet("beginnings of conquest", ["con"], {
+      foldFn: foldTranslation,
+    })).toBe("beginnings of <mark>con</mark>quest");
+  });
+
+  test("snaps truncated snippet boundaries to whitespace and bounds giant tokens", () => {
+    expect(renderHighlightedSnippet("والحكم العادل في البلاد", ["غيرموجود"], {
+      foldFn: araPack.searchKey,
+      maxChars: 8,
+    })).toBe("والحكم …");
+
+    expect(renderHighlightedSnippet("beginnings of conquest", ["beg"], {
+      foldFn: foldTranslation,
+      maxChars: 17,
+    })).toBe("<mark>beg</mark>innings of …");
+
+    const giant = "a".repeat(120);
+    const trimmed = renderHighlightedSnippet(giant, ["zzz"], { foldFn: foldTranslation, maxChars: 20 });
+    expect(trimmed).toBe(`${"a".repeat(20)} …`);
+
+    const afterGiant = renderHighlightedSnippet(`${"a".repeat(100)} target tail`, ["target"], {
+      foldFn: foldTranslation,
+      maxChars: 60,
+    });
+    expect(afterGiant.startsWith("… ")).toBe(true);
+    expect(afterGiant).toContain("<mark>target</mark>");
+    expect(afterGiant.length).toBeLessThan(100);
+
+    const midMark = renderHighlightedSnippet("سُهراب", ["zzz"], { foldFn: fasPack.searchKey, maxChars: 1 });
+    expect(midMark).toBe("سُ …");
+
+    expect(renderHighlightedSnippet("hello world", ["zzz"], {
+      foldFn: foldTranslation,
+      maxChars: 8,
+      wholeWords: true,
+    })).toBe("hello world");
   });
 });
 
