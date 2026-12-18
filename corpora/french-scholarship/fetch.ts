@@ -11,9 +11,10 @@ export async function wiktionaryKeys(): Promise<Set<string>> {
 }
 
 async function main(): Promise<void> {
-  await checkFustel();
-  await checkSorel();
-  await FRENCH.keepExtract(process.argv.includes("--kaikki"), process.argv.includes("--force"));
+  const force = process.argv.includes("--force");
+  await checkFustel(force);
+  await checkSorel(force);
+  await FRENCH.keepExtract(process.argv.includes("--kaikki"), force);
 }
 
 if (import.meta.main) void main();

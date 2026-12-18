@@ -28,7 +28,7 @@ import { DISCORSI_SECTIONS } from "../corpora/italian/machiavelli/discorsi-sourc
 import { loadUnits, readEnglish, readNotes } from "../corpora/arabic/muqaddimah/lib/units";
 import { textData } from "../corpora/arabic/muqaddimah/lib/texts";
 import { TEXT_IDS } from "../corpora/arabic/muqaddimah/sources";
-import { readTextSync } from "./core/pins";
+import { hasReadable, readTextSync } from "./core/pins";
 import { EMPIRIOMONISM_WORKS } from "../corpora/russian-radicals/bogdanov/empiriomonism";
 import { missingTerms, type TermScope } from "../corpora/russian-radicals/bogdanov/lib/termbase";
 import { CONLLU_SHA as BOGDANOV_CONLLU, TEKTOLOGY_CONLLU_SHA } from "../corpora/russian-radicals/bogdanov/sources";
@@ -779,15 +779,21 @@ export const bogdanovHedges = (ru: string, en: string): string[] => unlicensedHe
 interface RussianCorpusSpec {
   name: string;
   label: string;
+  reader: string;
   /** Each unit's directory, its work's slug, and the term base scope its paragraphs are checked against, if any. */
   units: readonly { unit: string; dir: string; slug?: string; terms?: TermScope }[];
   chunked: boolean;
+  strictCache?: boolean;
   extraKeyRe?: RegExp;
   noteFiles: readonly { path: string; allowNonRowKeys?: RegExp; allowSoCalled?: boolean }[];
 }
 
 /** Shared offline audit for Russian CoNLL-U AI-translated corpora (Bogdanov, Mikhailovsky, Tkachev, Klyuchevsky). */
 function auditRussianCorpus(spec: RussianCorpusSpec): CheckResult {
+  if (spec.units.length > 0 && !spec.units.some(({ unit, dir }) => hasReadable(join(dir, "conllu", `${unit}.conllu`)))) {
+    const detail = `CoNLL-U absent; run READER=${spec.reader} bun run fetch`;
+    return { name: spec.name, status: spec.strictCache ? "fail" : "skip", detail, errors: spec.strictCache ? [`${spec.label}: ${detail}`] : [] };
+  }
   const errors: string[] = [];
   let rows = 0;
   let ruWords = 0;
@@ -893,11 +899,13 @@ function auditRussianCorpus(spec: RussianCorpusSpec): CheckResult {
 }
 
 /** Audit the Bogdanov edition's English against the vendored Russian CoNLL-U. */
-export function auditBogdanov(): CheckResult {
+export function auditBogdanov(strictCache = false): CheckResult {
   return auditRussianCorpus({
     name: "Bogdanov (AI-assisted English, notes & term base)",
     label: "Bogdanov",
+    reader: "russian-radicals",
     chunked: false,
+    strictCache,
     extraKeyRe: /^[hf]\d+$/u,
     units: [
       ...Object.keys(BOGDANOV_CONLLU).map((unit) => ({
@@ -930,14 +938,16 @@ function listUnits(dir: string, ...exts: string[]): string[] {
 }
 
 /** `path` is the corpus directory under corpora/, e.g. "klyuchevsky" or "russian-radicals/tkachev"; its last part labels the messages. */
-function auditChunkedRussian(path: string, name: string, allowNonRowKeys?: RegExp): CheckResult {
+function auditChunkedRussian(path: string, name: string, strictCache = false, allowNonRowKeys?: RegExp): CheckResult {
   const dir = join(ROOT, "corpora", path, "data");
   return auditRussianCorpus({
     name,
     label: basename(path),
+    reader: path.split("/")[0]!,
     chunked: true,
+    strictCache,
     extraKeyRe: /^h\d+$/u,
-    units: listUnits(join(dir, "conllu"), ".conllu.zst", ".conllu").map((unit) => ({ unit, dir })),
+    units: listUnits(join(dir, "en"), ".tsv").map((unit) => ({ unit, dir })),
     noteFiles: [{ path: join(dir, "notes.tsv"), allowNonRowKeys }],
   });
 }
@@ -1396,10 +1406,10 @@ export async function runAudit(opts: { fetchWikisource?: boolean; strictCache?: 
     auditDiscorsi(Boolean(opts.strictCache)),
     await auditArte(Boolean(opts.fetchWikisource), Boolean(opts.strictCache)),
     await auditMuqaddimah(),
-    auditBogdanov(),
-    auditChunkedRussian("russian-radicals/mikhailovsky", "Mikhailovsky (AI-assisted English + notes)"),
-    auditChunkedRussian("russian-radicals/tkachev", "Tkachev (AI-assisted English + notes)", /^[a-z0-9-]+:fn\d+$/u),
-    auditChunkedRussian("klyuchevsky", "Klyuchevsky (AI-assisted English + notes)"),
+    auditBogdanov(Boolean(opts.strictCache)),
+    auditChunkedRussian("russian-radicals/mikhailovsky", "Mikhailovsky (AI-assisted English + notes)", Boolean(opts.strictCache)),
+    auditChunkedRussian("russian-radicals/tkachev", "Tkachev (AI-assisted English + notes)", Boolean(opts.strictCache), /^[a-z0-9-]+:fn\d+$/u),
+    auditChunkedRussian("klyuchevsky", "Klyuchevsky (AI-assisted English + notes)", Boolean(opts.strictCache)),
     auditGermanCorpus({
       id: "gcr",
       name: "German Conservative Revolution (AI-assisted English + notes)",

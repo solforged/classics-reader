@@ -24,7 +24,7 @@ async function main(): Promise<void> {
     for (const [rel, urls] of Object.entries(fallbacks ?? {})) mirrors[join(id, rel)] = urls;
   }
   await fetchPinned({ reader: READER, sources, mirrors }, force);
-  for (const collection of COLLECTIONS) await collection.check();
+  for (const collection of COLLECTIONS) await collection.check(force);
   await keepExtract(process.argv.includes("--kaikki"), force);
 }
 

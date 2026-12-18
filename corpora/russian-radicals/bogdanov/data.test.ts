@@ -3,12 +3,15 @@ import { join } from "node:path";
 import { pack } from "../../../packs/rus";
 import { UDPIPE } from "../../../packs/rus/build/udpipe";
 import { parseConlluUnit } from "../../../scripts/core/conllu";
-import { readText } from "../../../scripts/core/pins";
+import { hasReadable, readText } from "../../../scripts/core/pins";
 import { CONLLU_SHA } from "./sources";
 
+const CONLLU_DIR = join(import.meta.dir, "data", "conllu");
+const HAS_CONLLU = Object.keys(CONLLU_SHA).some((unit) => hasReadable(join(CONLLU_DIR, `${unit}.conllu`)));
+
 describe("Bogdanov vendored CoNLL-U units", () => {
-  test("parse strictly and emit only labelled Russian UD morphologies", async () => {
-    const dir = join(import.meta.dir, "data", "conllu");
+  test.skipIf(!HAS_CONLLU)("parse strictly and emit only labelled Russian UD morphologies", async () => {
+    const dir = CONLLU_DIR;
     let totalTokens = 0;
     for (const unit of Object.keys(CONLLU_SHA)) {
       const text = await readText(join(dir, `${unit}.conllu`));

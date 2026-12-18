@@ -281,6 +281,64 @@ export async function fetchPinned(spec: PinnedSources, force: boolean): Promise<
   if (quiet) console.log(`ready   ${reader} (${files.length} files: ${done.fetched} fetched, ${done.cached} cached)`);
 }
 
+/** Default public base URL for content-addressed R2 source blobs (`<url>sha256/<sha256>.zst`). */
+export const DEFAULT_SOURCES_URL = "https://packs.solforged.io/sources/";
+
+/** Object key (relative to the R2 bucket/prefix) for a zstd-compressed blob keyed by uncompressed SHA-256. */
+export const r2BlobKey = (sha: string): string => `sources/sha256/${sha}.zst`;
+
+/** Resolves the public base URL for R2 source blobs from `SOURCES_URL`, `PACKS_URL`, or the default. */
+export function sourcesUrlFromEnv(env: Record<string, string | undefined> = process.env): string {
+  const explicit = env.SOURCES_URL?.trim();
+  if (explicit) return `${explicit.replace(/\/+$/, "")}/`;
+  const packs = env.PACKS_URL?.trim();
+  return packs ? `${packs.replace(/\/+$/, "")}/sources/` : DEFAULT_SOURCES_URL;
+}
+
+export interface R2BlobSpec {
+  reader: string;
+  /** Local directory receiving the `.zst` files. */
+  dir: string;
+  /** Relative `.zst` filename → uncompressed SHA-256 pin. */
+  files: Readonly<Record<string, string>>;
+  force?: boolean;
+  offline?: boolean;
+  attempts?: number;
+  concurrency?: number;
+  /** Overrides `sourcesUrlFromEnv()` (e.g. in tests or against a staging mirror). */
+  baseUrl?: string;
+}
+
+const decompressZst = (_rel: string, bytes: Uint8Array): Uint8Array => Bun.zstdDecompressSync(bytes);
+
+/** Ensures zstd-compressed pinned blobs exist under `dir`, verifying uncompressed SHA-256 and fetching missing ones from R2. */
+export async function fetchR2Blobs(spec: R2BlobSpec): Promise<void> {
+  const base = spec.baseUrl ? `${spec.baseUrl.replace(/\/+$/, "")}/` : sourcesUrlFromEnv();
+  const entries = Object.entries(spec.files);
+  const sources = Object.fromEntries(entries.map(([rel, sha]) => [rel, [`${base}sha256/${sha}.zst`, sha] as const]));
+  await fetchPinned({
+    reader: spec.reader,
+    dir: spec.dir,
+    sources,
+    verify: true,
+    offline: spec.offline,
+    attempts: spec.attempts ?? 3,
+    concurrency: spec.concurrency ?? (entries.length > 1 ? 8 : 1),
+    pinnedPart: decompressZst,
+  }, Boolean(spec.force));
+}
+
+/** Ensures `<unit>.conllu.zst` files for `shas` (unit → uncompressed SHA-256) exist under `conlluDir`. */
+export function fetchR2Conllu(
+  reader: string,
+  conlluDir: string,
+  shas: Readonly<Record<string, string>>,
+  force = false,
+): Promise<void> {
+  const files = Object.fromEntries(Object.entries(shas).map(([unit, sha]) => [`${unit}.conllu.zst`, sha]));
+  return fetchR2Blobs({ reader, dir: conlluDir, files, force });
+}
+
 export interface WiktionaryExtract {
   reader: string;
   /** The extract kept in the repository. */

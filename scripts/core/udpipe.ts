@@ -5,7 +5,7 @@ import { mkdir, rm } from "node:fs/promises";
 import { dirname, join, relative } from "node:path";
 import { parseConlluUnit, type UdpipeModel } from "./conllu";
 import { ROOT } from "./outputs";
-import { sha256 } from "./pins";
+import { sha256, SOURCE_ZSTD_LEVEL } from "./pins";
 import { parseSourceTsv } from "./source-tsv";
 
 const API = "https://lindat.mff.cuni.cz/services/udpipe/api/process";
@@ -191,8 +191,6 @@ export async function tagParagraphs(
   return { conllu, sentences: blocks.length };
 }
 
-const CONLLU_ZSTD_LEVEL = 12;
-
 /** Tags a unit's paragraphs into `path` (compressing when it ends with `.zst`) and prints the uncompressed SHA-256 to pin. */
 export async function tagToFile(
   path: string,
@@ -203,13 +201,15 @@ export async function tagToFile(
 ): Promise<void> {
   const { conllu, sentences } = await tagParagraphs(unit, paragraphs, model, concurrency);
   await mkdir(dirname(path), { recursive: true });
-  if (path.endsWith(".zst")) {
-    await Bun.write(path, Bun.zstdCompressSync(new TextEncoder().encode(conllu), { level: CONLLU_ZSTD_LEVEL }));
+  const compressed = path.endsWith(".zst");
+  if (compressed) {
+    await Bun.write(path, Bun.zstdCompressSync(new TextEncoder().encode(conllu), { level: SOURCE_ZSTD_LEVEL }));
     await rm(path.slice(0, -".zst".length), { force: true });
   } else {
     await Bun.write(path, conllu);
   }
-  console.log(`wrote ${relative(ROOT, path)} (${paragraphs.length} pars, ${sentences} sentences) SHA-256 ${sha256(conllu)}`);
+  const hint = compressed ? " (pin in sources.ts, then run `bun run publish:sources`)" : "";
+  console.log(`wrote ${relative(ROOT, path)} (${paragraphs.length} pars, ${sentences} sentences) SHA-256 ${sha256(conllu)}${hint}`);
 }
 
 /** Tags <dataDir>/<lang>/<unit>.tsv (source TSV, scripts/core/source-tsv.ts) for each unit into <dataDir>/conllu/<unit>.conllu.zst. */

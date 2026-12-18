@@ -3,15 +3,16 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { FRENCH } from "../../../packs/fra/build/reader";
 import { parseConlluUnit } from "../../../scripts/core/conllu";
-import { readTextSync } from "../../../scripts/core/pins";
+import { hasReadable, readTextSync } from "../../../scripts/core/pins";
 import { parseSourceTsv, parseTsvMap } from "../../../scripts/core/source-tsv";
 import { NOTE_MARK } from "./lib/works";
 import { WORK_SLUGS } from "./sources";
 
 const DATA = join(import.meta.dir, "data");
+const HAS_CONLLU = WORK_SLUGS.some((slug) => hasReadable(join(DATA, "conllu", `${slug}.conllu`)));
 
 describe("sorel corpus integrity", () => {
-  test("every work aligns French TSV, CoNLL-U, English TSV, and bilingual footnotes", () => {
+  test.skipIf(!HAS_CONLLU)("every work aligns French TSV, CoNLL-U, English TSV, and bilingual footnotes", () => {
     for (const slug of WORK_SLUGS) {
       const source = parseSourceTsv(readFileSync(join(DATA, "fr", `${slug}.tsv`), "utf8"), `data/fr/${slug}.tsv`);
       const conllu = parseConlluUnit(readTextSync(join(DATA, "conllu", `${slug}.conllu`)), slug, FRENCH.model);

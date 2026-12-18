@@ -4,7 +4,14 @@ import { existsSync, readFileSync } from "node:fs";
 
 const utf8 = new TextDecoder("utf-8", { fatal: true });
 
+/** Default zstd compression level for externalized source blobs (CoNLL-U, Wiktionary extracts). */
+export const SOURCE_ZSTD_LEVEL = 12;
+
 export const sha256 = (data: string | Uint8Array): string => new Bun.CryptoHasher("sha256").update(data).digest("hex");
+
+/** Returns whether `path` (or `${path}.zst`) exists on disk. */
+export const hasReadable = (path: string): boolean =>
+  existsSync(path) || (!path.endsWith(".zst") && existsSync(`${path}.zst`));
 
 /** Resolves `path` to `${path}.zst` when only the compressed copy exists; rejects a stale plain + `.zst` pair. */
 function resolveReadable(path: string): string {

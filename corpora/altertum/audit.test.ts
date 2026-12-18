@@ -7,13 +7,14 @@ import { join } from "node:path";
 import { pack } from "../../packs/deu";
 import { UDPIPE } from "../../packs/deu/build/udpipe";
 import { parseConlluUnit } from "../../scripts/core/conllu";
-import { readTextSync } from "../../scripts/core/pins";
+import { hasReadable, readTextSync } from "../../scripts/core/pins";
 import { parseSourceTsv, parseTsvMap } from "../../scripts/core/source-tsv";
 import { normalizeLemma } from "./lib/lemmas";
 import { site } from "./site";
 import { WORK_SLUGS } from "./sources";
 
 const DATA = join(import.meta.dir, "data");
+const HAS_CONLLU = WORK_SLUGS.some((slug) => hasReadable(join(DATA, "conllu", `${slug}.conllu`)));
 const read = (...path: string[]) => readFileSync(join(DATA, ...path), "utf8");
 const words = (s: string) => s.split(/\s+/u).filter((w) => /\p{L}/u.test(w)).length;
 const escapeRegex = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
@@ -52,7 +53,6 @@ function checkTerms(terms: Termbase, id: string, lemmas: Iterable<string>, enTex
 describe.each(WORK_SLUGS.map((slug) => [slug]))("%s", (slug) => {
   const source = parseSourceTsv(read("de", `${slug}.tsv`), `de/${slug}.tsv`);
   const english = parseTsvMap(read("en", `${slug}.tsv`), `en/${slug}.tsv`);
-  const conllu = new Map(parseConlluUnit(readTextSync(join(DATA, "conllu", `${slug}.conllu`)), slug, UDPIPE).map((p) => [p.par, p]));
   const notes = readNotes(slug);
   const terms = TERMS.get(site.works.find((w) => w.slug === slug)!.collection!)!;
 
@@ -71,7 +71,8 @@ describe.each(WORK_SLUGS.map((slug) => [slug]))("%s", (slug) => {
     expect(off).toEqual([]);
   });
 
-  test("the German terms of the termbase keep their English renderings", () => {
+  test.skipIf(!HAS_CONLLU)("the German terms of the termbase keep their English renderings", () => {
+    const conllu = new Map(parseConlluUnit(readTextSync(join(DATA, "conllu", `${slug}.conllu`)), slug, UDPIPE).map((p) => [p.par, p]));
     const misses: string[] = [];
     for (const p of source.paragraphs) {
       const found = new Set<string>();

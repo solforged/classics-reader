@@ -5,7 +5,7 @@ import type { Work } from "../../../scripts/core/types";
 import { tsvConlluWorks, type Words } from "../../../scripts/core/udpipe-reader";
 import { DATA } from "../fetch";
 import { site } from "../site";
-import { WORK_SLUGS } from "../sources";
+import { CONLLU_SHA, WORK_SLUGS } from "../sources";
 
 const NOTE_ID = /^\d+-(\d+|\*+)$/u;
 const NOTE_MARK = /\{(\d+-(?:\d+|\*+))\}/gu;
@@ -21,4 +21,5 @@ export const altertumWorks = (words: Words): Promise<Work[]> =>
     noteId: NOTE_ID,
     noteMark: NOTE_MARK,
     formatNoteLabel: (label, slug) => (BARE_NOTE_NUMBERS[COLLECTION_BY_SLUG.get(slug)!] ? label : `${label})`),
+    conlluSha: CONLLU_SHA,
   }, words);

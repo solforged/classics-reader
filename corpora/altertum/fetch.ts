@@ -3,9 +3,10 @@
 // (wiktionaryKeys).
 import { join } from "node:path";
 import { GERMAN } from "../../packs/deu/build/reader";
+import { fetchR2Conllu } from "../../scripts/core/fetch";
 import { conlluKeys } from "../../scripts/core/udpipe-reader";
 import { modernKey, normalizeLemma } from "./lib/lemmas";
-import { WORK_SLUGS } from "./sources";
+import { CONLLU_SHA, WORK_SLUGS } from "./sources";
 
 export const DATA = join(import.meta.dir, "data");
 
@@ -17,4 +18,10 @@ export const wiktionaryKeys = (): Promise<Set<string>> =>
     return modern ? [key, modern] : [key];
   });
 
-if (import.meta.main) void GERMAN.keepExtract(process.argv.includes("--kaikki"), process.argv.includes("--force"));
+async function main(): Promise<void> {
+  const force = process.argv.includes("--force");
+  await fetchR2Conllu("altertum", join(DATA, "conllu"), CONLLU_SHA, force);
+  await GERMAN.keepExtract(process.argv.includes("--kaikki"), force);
+}
+
+if (import.meta.main) void main();

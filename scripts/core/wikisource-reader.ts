@@ -15,13 +15,12 @@
 // for slips the text shows) and site.ts; run tools/tag.ts <slug> and pin the CoNLL-U; write en/<slug>.tsv and any
 // notes; run `fetch.ts --kaikki` and pin the new extract (packs/rus/build/wiktionary.ts); then build. The build names
 // whatever is missing.
-import { join, relative } from "node:path";
+import { join } from "node:path";
 import type { ReaderSite } from "../../src/sites/types";
 import { chunkSection } from "./chunks";
-import { cacheDir, fetchPinned } from "./fetch";
+import { cacheDir, fetchPinned, fetchR2Conllu } from "./fetch";
 import type { GlossaryItem } from "./glossary";
 import { esc } from "./html";
-import { ROOT } from "./outputs";
 import { readPinned } from "./pins";
 import { parseTsvMap } from "./source-tsv";
 import type { Row, SourceUnit, TextUnit, Work } from "./types";
@@ -88,20 +87,18 @@ export async function wikisourceKeys(reader: WikisourceCollection): Promise<Set<
   return keys;
 }
 
-/** Checks the cached pages and the vendored CoNLL-U of the works against their pins. */
-export async function checkWikisource(reader: WikisourceCollection): Promise<void> {
-  for (const work of reader.works) {
-    await loadWork(reader, work);
-    await loadConllu(reader, work.slug);
-    console.log(`checked ${relative(ROOT, join(reader.dir, "data", "conllu", `${work.slug}.conllu`))}`);
-  }
+/** Checks the cached pages and ensures each work's pinned CoNLL-U is present (fetching missing blobs from R2). */
+export async function checkWikisource(reader: WikisourceCollection, force = false): Promise<void> {
+  for (const work of reader.works) await loadWork(reader, work);
+  const label = reader.collection ? `${reader.site.id}/${reader.collection}` : reader.site.id;
+  await fetchR2Conllu(label, join(reader.dir, "data", "conllu"), reader.conllu, force);
 }
 
 /** fetch.ts: downloads the pinned pages and checks the vendored data; `--kaikki` rewrites the Wiktionary extract. */
 export async function fetchWikisourceReader(reader: WikisourceReader, argv: readonly string[]): Promise<void> {
   const force = argv.includes("--force");
   await fetchPinned({ reader: reader.site.id, sources: reader.sources }, force);
-  await checkWikisource(reader);
+  await checkWikisource(reader, force);
   await reader.language.keepExtract(argv.includes("--kaikki"), force);
 }
 

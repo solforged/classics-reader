@@ -57,4 +57,6 @@ deploy
 
 If [credentials](scripts/deploy-cloudflare.ts) are already supplied by your environment, run `bun run deploy:cloudflare` directly. Use `bun run deploy:cloudflare --stage-only` to build into `dist/cloudflare/` without credentials or uploads, or `--preview` with Pages credentials to deploy a preview without touching R2.
 
+Large pinned source blobs (UDPipe `*.conllu.zst` and the Greek/Latin Wiktionary extracts) live in the same R2 bucket under `sources/sha256/<uncompressed-sha256>.zst` and are downloaded on demand by `bun run fetch`. After adding or updating a pinned blob, upload it with `pass-cli run --env-file .env.production -- bun run publish:sources` (or `--check` to verify all pins are present in R2).
+
 Deploys also need the [sync database](docs/sync.md).

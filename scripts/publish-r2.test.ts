@@ -179,6 +179,7 @@ describe("publish-r2 helpers and sync", () => {
       ["packs/lang-non.aaaaaaaaaaaa.pack.zst", { body: langBytes }],
       ["packs/corpus-edda-old.000000000000.pack.zst", { body: new Uint8Array([99]) }],
       ["packs/README.txt", { body: new TextEncoder().encode("keep me") }],
+      ["packs/sources/sha256/deadbeef.zst", { body: new Uint8Array([1, 2]) }],
     ]);
     const putOrder: string[] = [];
     const deletedKeys: string[] = [];
@@ -282,6 +283,7 @@ describe("publish-r2 helpers and sync", () => {
       expect(JSON.parse(new TextDecoder().decode(objects.get("packs/catalog.json")!.body))).toEqual(catalog);
       expect(deletedKeys).toEqual(["packs/corpus-edda-old.000000000000.pack.zst"]);
       expect(objects.has("packs/README.txt")).toBe(true);
+      expect(objects.has("packs/sources/sha256/deadbeef.zst")).toBe(true);
     } finally {
       server.stop(true);
     }

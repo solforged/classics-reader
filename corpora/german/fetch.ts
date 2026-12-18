@@ -3,10 +3,10 @@
 // German reader, the German collections' CoNLL-U among them (wiktionaryKeys).
 import { join } from "node:path";
 import { GERMAN } from "../../packs/deu/build/reader";
-import { fetchPinned } from "../../scripts/core/fetch";
+import { fetchPinned, fetchR2Conllu } from "../../scripts/core/fetch";
 import { conlluKeys } from "../../scripts/core/udpipe-reader";
 import { lookupKeys, normalizeLemma } from "./lib/lemmas";
-import { GOETHE_MIRRORS, GOETHE_SOURCES } from "./sources";
+import { FAUST1_CONLLU_SHA, GOETHE_MIRRORS, GOETHE_SOURCES } from "./sources";
 
 export const FAUST1_CONLLU = join(import.meta.dir, "goethe", "data", "conllu", "faust-1.conllu");
 
@@ -21,6 +21,7 @@ async function main(): Promise<void> {
     sources: GOETHE_SOURCES,
     mirrors: GOETHE_MIRRORS,
   }, force);
+  await fetchR2Conllu("german", join(import.meta.dir, "goethe", "data", "conllu"), { "faust-1": FAUST1_CONLLU_SHA }, force);
   await GERMAN.keepExtract(process.argv.includes("--kaikki"), force);
 }
 

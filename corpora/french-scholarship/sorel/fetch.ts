@@ -3,6 +3,7 @@
 // every French reader, these works' among them (wiktionaryKeys).
 import { join } from "node:path";
 import { FRENCH } from "../../../packs/fra/build/reader";
+import { fetchR2Conllu } from "../../../scripts/core/fetch";
 import { readPinned } from "../../../scripts/core/pins";
 import { conlluKeys } from "../../../scripts/core/udpipe-reader";
 import { modernKey, normalizeLemma } from "./lib/lemmas";
@@ -18,18 +19,17 @@ export const wiktionaryKeys = (): Promise<Set<string>> =>
     return modern ? [key, modern] : [key];
   });
 
-export async function checkPinned(): Promise<void> {
+export async function checkPinned(force = false): Promise<void> {
   for (const slug of WORK_SLUGS) {
     await readPinned(join(DATA, "fr", `${slug}.tsv`), SOURCE_SHA[slug], `corpora/french-scholarship/sorel/data/fr/${slug}.tsv`);
     console.log(`checked corpora/french-scholarship/sorel/data/fr/${slug}.tsv`);
-    await readPinned(join(DATA, "conllu", `${slug}.conllu`), CONLLU_SHA[slug], `corpora/french-scholarship/sorel/data/conllu/${slug}.conllu`);
-    console.log(`checked corpora/french-scholarship/sorel/data/conllu/${slug}.conllu`);
   }
+  await fetchR2Conllu("french-scholarship/sorel", join(DATA, "conllu"), CONLLU_SHA, force);
 }
 
 async function main(): Promise<void> {
   const force = process.argv.includes("--force");
-  await checkPinned();
+  await checkPinned(force);
   await FRENCH.keepExtract(process.argv.includes("--kaikki"), force);
 }
 

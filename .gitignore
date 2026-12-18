@@ -9,3 +9,8 @@ dist/
 
 # Written by each reader's data build (scripts/core/outputs.ts)
 generated/
+
+# Content-addressed source blobs hosted in R2 (sources/sha256/<sha256>.zst)
+*.conllu.zst
+packs/grc/data/wiktionary.jsonl.zst
+packs/lat/data/wiktionary.jsonl.zst

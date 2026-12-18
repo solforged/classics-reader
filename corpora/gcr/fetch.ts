@@ -3,7 +3,7 @@
 // every German reader, these works' among them (wiktionaryKeys).
 import { join } from "node:path";
 import { GERMAN } from "../../packs/deu/build/reader";
-import { cacheDir } from "../../scripts/core/fetch";
+import { cacheDir, fetchR2Conllu } from "../../scripts/core/fetch";
 import { readPinned } from "../../scripts/core/pins";
 import { conlluKeys } from "../../scripts/core/udpipe-reader";
 import { normalizeLemma } from "./lib/lemmas";
@@ -21,9 +21,8 @@ async function main(): Promise<void> {
   for (const slug of WORK_SLUGS) {
     await readPinned(join(DATA, "de", `${slug}.tsv`), SOURCE_SHA[slug]!, `corpora/gcr/data/de/${slug}.tsv`);
     console.log(`checked corpora/gcr/data/de/${slug}.tsv`);
-    await readPinned(join(DATA, "conllu", `${slug}.conllu`), CONLLU_SHA[slug]!, `corpora/gcr/data/conllu/${slug}.conllu`);
-    console.log(`checked corpora/gcr/data/conllu/${slug}.conllu`);
   }
+  await fetchR2Conllu("gcr", join(DATA, "conllu"), CONLLU_SHA, force);
   await GERMAN.keepExtract(process.argv.includes("--kaikki"), force);
 }
 
