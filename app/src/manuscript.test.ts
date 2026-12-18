@@ -8,7 +8,7 @@ import { escInlineHtml } from "./render";
 describe("manuscript edition registry metadata", () => {
   test("recognizes all fourteen styled editions with their units", () => {
     for (const id of [
-      "edda", "muqaddimah", "greek", "latin",
+      "edda", "greek", "latin",
       "vulgate", "tanakh",
       "greek-bible", "gothic", "slavonic",
     ]) {
@@ -17,12 +17,15 @@ describe("manuscript edition registry metadata", () => {
     }
     expect(hasManuscript("italian", "dante")).toBe(true);
     expect(hasManuscript("italian", "machiavelli")).toBe(true);
+    expect(hasManuscript("arabic", "muqaddimah")).toBe(true);
+    expect(hasCollectionEditions("arabic")).toBe(true);
     expect(hasManuscript("french-history")).toBe(false);
     expect(hasManuscript(undefined)).toBe(false);
     expect(manuscriptUnitLabel("italian", "dante")).toBe("canto");
     expect(manuscriptUnitLabel("italian", "machiavelli")).toBe("work");
     expect(manuscriptUnitLabel("edda")).toBe("text");
-    expect(manuscriptUnitLabel("muqaddimah")).toBe("section");
+    expect(manuscriptUnitLabel("arabic", "muqaddimah")).toBe("section");
+    expect(manuscriptUnitLabel("arabic")).toBe("work");
     expect(manuscriptUnitLabel("greek")).toBe("work");
     expect(manuscriptUnitLabel("latin")).toBe("work");
     expect(manuscriptUnitLabel("vulgate")).toBe("book");

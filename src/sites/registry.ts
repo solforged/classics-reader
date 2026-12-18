@@ -34,11 +34,6 @@ export const SECTIONS = [
         subtitle: "Marxism, empiriomonism, proletarian culture, and revolutionary avant-garde",
       },
       {
-        id: "cosmism",
-        title: "Russian Cosmism",
-        subtitle: "Philosophy of the common task, cosmic evolution, and technoscientific futurism",
-      },
-      {
         id: "conservative-revolution",
         title: "German Conservative Revolution",
         subtitle: "Nietzsche-adjacent and Weimar-era conservative radicalism",
@@ -60,10 +55,8 @@ export const READERS = {
   german: { pack: "deu", shelf: "germanic" },
   sanskrit: { pack: "san", shelf: "indian" },
   chinese: { pack: "lzh", shelf: "chinese" },
-  shahnameh: { pack: "fas", shelf: "persian-arabic" },
-  muqaddimah: { pack: "ara", shelf: "persian-arabic" },
-  "wisdom-arabic": { pack: "ara", shelf: "persian-arabic" },
-  "wisdom-persian": { pack: "fas", shelf: "persian-arabic" },
+  persian: { pack: "fas", shelf: "persian-arabic" },
+  arabic: { pack: "ara", shelf: "persian-arabic" },
   italian: { pack: "ita", shelf: "romance" },
   spanish: { pack: "osp", shelf: "romance" },
   // The Bible: the originals, then the translations in the order they were made.
@@ -118,6 +111,10 @@ export const MOVED: Readonly<Record<string, { reader: ReaderId; collection: stri
   gita: { reader: "sanskrit", collection: "gita" },
   fustel: { reader: "french-scholarship", collection: "cite-antique" },
   sorel: { reader: "french-scholarship", collection: "ruine" },
+  muqaddimah: { reader: "arabic", collection: "muqaddimah" },
+  "wisdom-arabic": { reader: "arabic", collection: "house-of-wisdom" },
+  shahnameh: { reader: "persian", collection: "rostam-and-sohrab" },
+  "wisdom-persian": { reader: "persian", collection: "house-of-wisdom" },
 };
 
 /** The reader READER names (default "edda"); throws on an unknown id. */

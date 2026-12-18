@@ -2,7 +2,6 @@ import { join } from "node:path";
 import { READING_GLOSSARY } from "../../packs/reading-glossary";
 import { AnalysisTable } from "../../scripts/core/analyses";
 import { esc } from "../../scripts/core/html";
-import { Concordance, Outputs } from "../../scripts/core/outputs";
 import { readPinned } from "../../scripts/core/pins";
 import type { Piece, Row, Work } from "../../scripts/core/types";
 import type { LanguagePack } from "../../src/lang/types";
@@ -62,11 +61,16 @@ function englishFacing(edition: Edition, code: string, pieces: (line: string) =>
 // homographs folded together for search need not share a reading. Unglossed stretches stay ordinary text.
 const word = /\p{L}[\p{L}\p{M}]*(?:[\u200C\u200D][\p{L}\p{M}]+)*/gu;
 
-export async function build(site: ReaderSite, pack: LanguagePack, editions: ReadonlyMap<string, Edition>): Promise<void> {
+export async function buildWisdom(site: ReaderSite, pack: LanguagePack, editions: ReadonlyMap<string, Edition>): Promise<{
+  works: Work[];
+  dict: Map<string, DictHit>;
+  glosses: Map<string, string>;
+  summary: string[];
+}> {
   const dict = new Map<string, DictHit>();
   const glosses = new Map<string, string>();
-  const concordance = new Concordance(site.sides);
   const works: Work[] = [];
+  const summary: string[] = [];
   for (const { slug } of site.works) {
     const edition = slug === "tafhim" ? await loadTafhim(pack.code) : editions.get(slug);
     if (!edition) throw new Error(`${slug}: missing edition`);
@@ -105,12 +109,7 @@ export async function build(site: ReaderSite, pack: LanguagePack, editions: Read
     const intro = [esc(edition.source), edition.links.map(({ url, label }) =>
       `<a href="${esc(new URL(url).href).replaceAll('"', '&quot;')}">${esc(label)}</a>`).join(" · ")];
     works.push({ slug, rows, intro, notes, analyses: table.list });
-    const counts = concordance.addWork(slug, rows, table.list);
-    console.log(`${slug}: ${rows.length} aligned passages; ${used.size} glossed forms, ${counts.annotated} annotated occurrences`);
+    summary.push(`${slug}: ${rows.length} aligned passages; ${used.size} glossed forms`);
   }
-  const outputs = new Outputs(site.id);
-  await outputs.reset();
-  for (const work of works) await outputs.writeWork(work);
-  await outputs.writeShards("lex", dict);
-  await concordance.write(outputs, lemma => glosses.get(lemma)!);
+  return { works, dict, glosses, summary };
 }

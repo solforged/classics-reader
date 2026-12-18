@@ -38,7 +38,7 @@ export async function loadTafhim(code: string) {
           if (![q.question, q.answer, q.englishQuestion, q.englishAnswer].every(s => s.trim())) throw new Error(`Tafhīm ${id}: incomplete ${q.topic} reading`);
         }
         const [source, parallel] = arabic ? [a, p] : [p, a];
-        notes[id] = `${english("Arabic", a)}${english("Persian", p)}<p><a href="#/wisdom-${switchTo.toLowerCase()}/read/tafhim?cite=${id}">Read question ${id} with ${switchTo} word lookup</a></p>`;
+        notes[id] = `${english("Arabic", a)}${english("Persian", p)}<p><a href="#/${switchTo.toLowerCase()}/read/tafhim?cite=${id}">Read question ${id} with ${switchTo} word lookup</a></p>`;
         return { id, sides: {
           [code]: [
             { key: id, kind: "head", lines: [pieces(source.question)] },

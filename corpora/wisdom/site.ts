@@ -13,7 +13,7 @@ export function wisdomSite(language: "Arabic" | "Persian", lede: string, searchP
   return {
     id: `wisdom-${language.toLowerCase()}`, name, shortName: name,
     eyebrow: "House of Wisdom · Arabic and Persian readings",
-    lede: `${lede} In al-Bīrūnī’s <i>Tafhīm</i>, compare the Arabic and Persian versions of the same geometry questions. Read the <a href="#/wisdom-${other.toLowerCase()}/">${other} selections</a> on the same shelf.`,
+    lede: `${lede} In al-Bīrūnī’s <i>Tafhīm</i>, compare the Arabic and Persian versions of the same geometry questions. Read the <a href="#/${other.toLowerCase()}/house-of-wisdom">${other} selections</a> on the same shelf.`,
     credits: "New AI-assisted English drafts translated from the original texts. Open <i>About this edition</i> in each work for the source, reuse terms and editorial divisions. Selected terms have a reading gloss and word class; the texts are not fully parsed.",
     corpus: `the ${language} readings`, searchPlaceholder,
     searchHint: `Search the ${language} originals with or without vowel marks. The facing text is English except in the bilingual Tafhīm.`,

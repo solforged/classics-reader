@@ -34,9 +34,13 @@ const READER_META: Readonly<Record<string, ReaderEntryMeta>> = {
     unitLabel: "text",
     load: async () => (await import("./manuscript/edda")).eddaEdition,
   },
-  muqaddimah: {
-    unitLabel: "section",
-    load: async () => (await import("./manuscript/muqaddimah")).muqaddimahEdition,
+  arabic: {
+    collections: {
+      muqaddimah: {
+        unitLabel: "section",
+        load: async () => (await import("./manuscript/muqaddimah")).muqaddimahEdition,
+      },
+    },
   },
   greek: {
     unitLabel: "work",

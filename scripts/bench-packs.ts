@@ -3,7 +3,7 @@
 // hydration latency (ms), and lossless equivalence against any existing v1 `.db` / `.db.zst` baseline.
 //
 // Usage:
-//   bun scripts/bench-packs.ts                     benchmark representative set (greek, vulgate, tanakh, latin, muqaddimah)
+//   bun scripts/bench-packs.ts                     benchmark representative set (greek, vulgate, tanakh, latin, arabic)
 //   bun scripts/bench-packs.ts --all               benchmark every reader built under generated/
 //   bun scripts/bench-packs.ts greek italian       benchmark named readers
 //   bun scripts/bench-packs.ts --level 22          test another zstd compression level (default: 19)
@@ -49,7 +49,7 @@ const levelIdx = args.indexOf("--level");
 const zstdLevel = levelIdx >= 0 && args[levelIdx + 1] ? Number(args[levelIdx + 1]) : 19;
 const requested = args.filter((a, i) => !a.startsWith("--") && (levelIdx < 0 || i !== levelIdx + 1));
 
-const DEFAULT_SAMPLE: ReaderId[] = ["greek", "vulgate", "tanakh", "latin", "muqaddimah"];
+const DEFAULT_SAMPLE: ReaderId[] = ["greek", "vulgate", "tanakh", "latin", "arabic"];
 const allBuilt = (Object.keys(READERS) as ReaderId[]).filter((id) =>
   existsSync(join(ROOT, "generated", id, "data", "lexicon.json")),
 );
