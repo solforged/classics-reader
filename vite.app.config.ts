@@ -24,7 +24,7 @@ function walkRelativeFiles(root: string, rel = ""): string[] {
  *  Latin subset, which the local Latin/Cyrillic faces declared after it in app.css always shadow. */
 const SKIP_PRECACHE_RE = new RegExp([
   "(?:^|/)sqlite3-(?:worker1|opfs-async-proxy)-",
-  "(?:^|/)(?:im-fell-english|uncial-antiqua|tiro-devanagari-sanskrit|amiri|reem-kufi|cinzel|Junicode|Monomakh-Regular|NotoSansGothic)-",
+  "(?:^|/)(?:im-fell-english|uncial-antiqua|tiro-devanagari-sanskrit|amiri|reem-kufi|cinzel|Junicode|Monomakh-Regular|NotoSansGothic|NotoSerifHebrew)-",
   "(?:^|/)eb-garamond-(?:latin|latin-ext|greek|greek-ext|cyrillic|cyrillic-ext|vietnamese)-",
 ].join("|"), "i");
 
