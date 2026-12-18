@@ -6,17 +6,19 @@ Read the Eddas, Homer, the Bhagavadgītā, and more in the original language alo
 
 ## Run locally
 
-Enter the Nix dev shell (`direnv allow`, or `nix develop`), then build the Eddas and serve the app:
+With [mise](https://mise.jdx.dev/), install the toolchain, then build the Eddas and serve the app:
 
 ```sh
-bun install --frozen-lockfile
-bun run fetch
-bun run data
-bun run pack
-bun run dev
+mise trust
+mise install
+mise run setup
+mise run fetch
+mise run data
+mise run pack
+mise run dev
 ```
 
-`fetch` and `data` act on one [reader](src/sites/registry.ts), the Eddas unless `READER` names another (e.g. `export READER=greek`); `pack` packs every reader whose data is built, and `dev` serves the app with those packs. Run `bun run typecheck` and `bun run test` to check types and tests.
+`fetch` and `data` act on one [reader](src/sites/registry.ts), the Eddas unless `READER` names another (e.g. `export READER=greek`); `pack` packs every reader whose data is built, and `dev` serves the app with those packs. Use `mise tasks --no-global` to list project tasks, including `check` (type-check) and `test`; the `bun run` commands work directly as well.
 
 For **Michelet, Histoire de France**, use `READER=french-history`. Volumes I–XIX (1876–1877) are complete in French beside an AI-assisted English draft, with all their notes. Word help covers selected words in twelve opening paragraphs of volume I. The [Michelet reading and editorial guide](corpora/french-history/README.md) identifies the edition, gives starting citations and describes what still needs review.
 
@@ -40,23 +42,14 @@ Each edition’s credits are in its `corpora/<id>/site.ts` (`credits`) and its p
 
 Production deploys publish packs to R2 and the app to Cloudflare Pages. The catalog is built from locally generated data, so generate data for every reader you want to publish. Use `--no-pack` to reuse a complete `dist/packs/` instead. Before uploading anything, the publisher compares against the catalog in the target R2 bucket and refuses to drop existing readers or works. Use `--allow-catalog-removals` only for intentional removals.
 
-In the dev shell, `deploy` loads credentials from [Proton Pass](https://proton.me/pass) via `pass-cli` (masking secrets in output). Sign in once with `pass-cli login`, then create the gitignored `.env.production` with `pass://` references to your vault items:
+`mise run deploy` loads credentials via [fnox](https://fnox.jdx.dev/) (redacting secret values in redirected output). Configure a provider and references for `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, and `R2_SECRET_ACCESS_KEY` in the gitignored `fnox.local.toml`, then deploy (pass extra flags after `--`, such as `mise run deploy -- --no-pack` or `--preview`):
 
 ```sh
-CLOUDFLARE_API_TOKEN=pass://<vault>/<item>/<field>
-CLOUDFLARE_ACCOUNT_ID=pass://<vault>/<item>/<field>
-R2_ACCESS_KEY_ID=pass://<vault>/<item>/<field>
-R2_SECRET_ACCESS_KEY=pass://<vault>/<item>/<field>
+mise run deploy
 ```
 
-Then deploy (any flags, such as `--no-pack` or `--preview`, pass through to `deploy:cloudflare`):
+If [credentials](scripts/deploy-cloudflare.ts) are already supplied by your environment, run `mise run deploy:cloudflare` (or `bun run deploy:cloudflare`) directly. Use `mise run deploy:cloudflare -- --stage-only` to build into `dist/cloudflare/` without credentials or uploads, or `--preview` with Pages credentials to deploy a preview without touching R2.
 
-```sh
-deploy
-```
-
-If [credentials](scripts/deploy-cloudflare.ts) are already supplied by your environment, run `bun run deploy:cloudflare` directly. Use `bun run deploy:cloudflare --stage-only` to build into `dist/cloudflare/` without credentials or uploads, or `--preview` with Pages credentials to deploy a preview without touching R2.
-
-Large pinned source blobs (UDPipe `*.conllu.zst` and the Greek/Latin Wiktionary extracts) live in the same R2 bucket under `sources/sha256/<uncompressed-sha256>.zst` and are downloaded on demand by `bun run fetch`. After adding or updating a pinned blob, upload it with `fnox exec --only 'CLOUDFLARE_ACCOUNT_ID,R2_*' -- bun run publish:sources` (or `--check` to verify all pins are present in R2; store your provider mapping in gitignored `fnox.local.toml`, or use `pass-cli run --env-file .env.production -- …` if still on Proton Pass).
+Large pinned source blobs (UDPipe `*.conllu.zst` and the Greek/Latin Wiktionary extracts) live in the same R2 bucket under `sources/sha256/<uncompressed-sha256>.zst` and are downloaded on demand by `bun run fetch`. After adding or updating a pinned blob, upload it with `mise run publish:sources` (or `mise run publish:sources -- --check` to verify all pins are present in R2).
 
 Deploys also need the [sync database](docs/sync.md).

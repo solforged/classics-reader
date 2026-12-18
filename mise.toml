@@ -1,0 +1,52 @@
+[env]
+_.path = ["node_modules/.bin"]
+
+[tools]
+bun = "1.4"
+node = "26"
+wrangler = "4"
+fnox = "latest"
+
+[tasks.setup]
+description = "Install project dependencies from bun.lock"
+run = "bun install --frozen-lockfile"
+
+[tasks.fetch]
+description = "Fetch sources for READER (default: edda)"
+run = "bun run fetch"
+
+[tasks.data]
+description = "Generate data for READER (default: edda)"
+run = "bun run data"
+
+[tasks.pack]
+description = "Build offline packs from generated reader data"
+run = "bun run pack"
+
+[tasks.dev]
+description = "Serve the app locally with the packs in dist/packs/"
+run = "bun run dev"
+
+[tasks.build]
+description = "Build the app into dist/app/"
+run = "bun run build"
+
+[tasks.check]
+description = "Type-check the project"
+run = "bun run typecheck"
+
+[tasks.test]
+description = "Run the test suite"
+run = "bun run test"
+
+[tasks."publish:sources"]
+description = "Upload pinned source blobs to R2 with credentials from fnox"
+run = "fnox exec --only 'CLOUDFLARE_ACCOUNT_ID,R2_*' --if-missing error --redact -- bun run publish:sources"
+
+[tasks."deploy:cloudflare"]
+description = "Publish packs to R2 and deploy the app to Cloudflare Pages"
+run = "bun run deploy:cloudflare"
+
+[tasks.deploy]
+description = "Deploy to production with credentials from fnox"
+run = "fnox exec --only 'CLOUDFLARE_*,R2_*' --if-missing error --redact -- bun run deploy:cloudflare"

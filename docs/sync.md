@@ -15,14 +15,14 @@ Pages Functions under [`functions/api/`](../functions/api/) keep word and gramma
 Deploys refuse to run until the database exists. Create it once, put the printed `database_id` in [`wrangler.toml`](../wrangler.toml) in place of `local-only`, and give `CLOUDFLARE_API_TOKEN` the **D1: Edit** permission:
 
 ```sh
-pass-cli run --env-file .env.production -- wrangler d1 create classics-reader-sync
+fnox exec --only 'CLOUDFLARE_*' -- wrangler d1 create classics-reader-sync
 ```
 
 Each production deploy then applies [`server/migrations/`](../server/migrations/) before publishing the app. `--preview` deploys use the same database.
 
 ## Run it locally
 
-The dev shell's `wrangler` runs under Node (under Bun, `pages dev` cannot forward requests to the Functions):
+The mise-managed `wrangler` runs under Node (under Bun, `pages dev` cannot forward requests to the Functions):
 
 ```sh
 wrangler d1 migrations apply classics-reader-sync --local
