@@ -1804,7 +1804,8 @@ body.mode-source .row {
   padding-inline-start: 0;
   text-indent: 0;
 }
-.text[dir="rtl"] .col.source[lang="hbo"] .stanza:not(.stichic) .l::before { display: none; }
+.text[dir="rtl"] .row:has(> .col.source[lang="hbo"]) .stanza:not(.stichic) .l::before,
+.text[dir="rtl"] :is([lang="fa"], [lang="ar"]) .l:has(.hem)::before { display: none; }
 /* Sanskrit half-verses (marked by daṇḍas । / ॥) align flush with each other rather than staggering alternate lines. */
 .row:has(> .col.source:is(:lang(sa-Deva), :lang(sa-Latn))) .stanza:not(.stichic) .l:nth-child(even of .l) {
   padding-inline-start: 1.2em;
@@ -2058,6 +2059,7 @@ body.mode-veil .col.translation[aria-expanded="true"] {
   border-bottom: 1px solid var(--border);
   flex: none;
 }
+.scholia-head:has(#sc-title[dir="rtl"]) { flex-direction: row-reverse; }
 .scholia-head h2 {
   margin: 0;
   font-weight: 500;
@@ -2068,6 +2070,16 @@ body.mode-veil .col.translation[aria-expanded="true"] {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+/* Literata 3.103 polytonic Greek capitals have negative LSBs down to -0.394em (e.g. Ἠ, Ἕ, Ὓ). */
+.scholia-head h2:lang(grc),
+.outline-entries .otext:lang(grc),
+.scholia-back:lang(grc),
+.scholia-back:has(> [lang="grc"]),
+.crumbs > :last-child:lang(grc) {
+  padding-inline-start: 0.42em;
+  margin-inline-start: -0.42em;
+}
+.scholia-back:not([hidden]) + h2:lang(grc) { margin-inline-start: -0.22em; }
 .scholia-back {
   font-family: var(--sans);
   font-size: 0.74rem;
