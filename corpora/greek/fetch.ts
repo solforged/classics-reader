@@ -2,7 +2,7 @@
 // top, and each collection's texts and annotation (<collection>/sources.ts) under the collection's id. Each file is
 // checked against its SHA-256; Perseus's hopper truncates a download now and then, so a file whose hash differs is
 // fetched again (ATTEMPTS) before the fetch fails. Checks the Wiktionary extract all Ancient Greek readers share
-// (packs/grc/data/wiktionary.jsonl.gz); with --kaikki, rewrites it from kaikki.org's current dump
+// (packs/grc/data/wiktionary.jsonl.zst); with --kaikki, rewrites it from kaikki.org's current dump
 // (packs/grc/build/wiktionary.ts) for the lemmas of every Ancient Greek reader.
 import { join } from "node:path";
 import { GRC_SOURCES } from "../../packs/grc/build/sources";

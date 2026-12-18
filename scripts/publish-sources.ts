@@ -8,8 +8,8 @@
 //   bun run publish:sources --dry-run [group...]    verify local blobs and report the upload plan without writing
 //   bun run publish:sources --check [group...]      fail if any pinned blob is missing from R2
 //
-// With Proton Pass:
-//   pass-cli run --env-file .env.production -- bun run publish:sources
+// With fnox (configured in gitignored fnox.local.toml):
+//   fnox exec --only 'CLOUDFLARE_ACCOUNT_ID,R2_*' -- bun run publish:sources
 //
 // Environment: same as scripts/publish-r2.ts, defaulting R2_BUCKET to "classics-reader-packs" and falling back from
 // R2_ACCOUNT_ID to CLOUDFLARE_ACCOUNT_ID.
@@ -24,8 +24,8 @@ import { CONLLU_SHA as KLYUCHEVSKY_CONLLU } from "../corpora/klyuchevsky/sources
 import { CONLLU_SHA as BOGDANOV_CONLLU, TEKTOLOGY_CONLLU_SHA } from "../corpora/russian-radicals/bogdanov/sources";
 import { CONLLU_SHA as MIKHAILOVSKY_CONLLU } from "../corpora/russian-radicals/mikhailovsky/sources";
 import { CONLLU_SHA as TKACHEV_CONLLU } from "../corpora/russian-radicals/tkachev/sources";
-import { WIKTIONARY_SHA as GRC_WIKTIONARY_SHA } from "../packs/grc/build/wiktionary";
-import { WIKTIONARY_SHA as LAT_WIKTIONARY_SHA } from "../packs/lat/build/wiktionary";
+import { WIKTIONARY as GRC_WIKTIONARY, WIKTIONARY_SHA as GRC_WIKTIONARY_SHA } from "../packs/grc/build/wiktionary";
+import { WIKTIONARY as LAT_WIKTIONARY, WIKTIONARY_SHA as LAT_WIKTIONARY_SHA } from "../packs/lat/build/wiktionary";
 import { r2BlobKey } from "./core/fetch";
 import { ROOT } from "./core/outputs";
 import { sha256 } from "./core/pins";
@@ -51,8 +51,8 @@ const conlluEntries = (group: string, relDir: string, shas: Readonly<Record<stri
 
 /** Every pinned source blob managed outside git, collected directly from each pack's and corpus's pin exports. */
 export const PINNED_SOURCES: readonly PinnedSource[] = [
-  { group: "grc", path: join(ROOT, "packs", "grc", "data", "wiktionary.jsonl.zst"), sha: GRC_WIKTIONARY_SHA },
-  { group: "lat", path: join(ROOT, "packs", "lat", "data", "wiktionary.jsonl.zst"), sha: LAT_WIKTIONARY_SHA },
+  { group: "grc", path: GRC_WIKTIONARY, sha: GRC_WIKTIONARY_SHA },
+  { group: "lat", path: LAT_WIKTIONARY, sha: LAT_WIKTIONARY_SHA },
   ...conlluEntries("altertum", "corpora/altertum/data/conllu", ALTERTUM_CONLLU),
   ...conlluEntries("french-scholarship", "corpora/french-scholarship/fustel/data/conllu", FUSTEL_CONLLU),
   ...conlluEntries("french-scholarship", "corpora/french-scholarship/sorel/data/conllu", SOREL_CONLLU),
@@ -283,7 +283,7 @@ if (import.meta.main) {
     }
     throw new Error(
       "Set R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, and CLOUDFLARE_ACCOUNT_ID (or R2_ACCOUNT_ID), "
-      + "or run: pass-cli run --env-file .env.production -- bun run publish:sources",
+      + "or run: fnox exec --only 'CLOUDFLARE_ACCOUNT_ID,R2_*' -- bun run publish:sources",
     );
   }
   const cfg = r2ConfigFromEnv({
