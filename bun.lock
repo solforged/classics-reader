@@ -5,13 +5,8 @@
     "": {
       "name": "eddas-reader",
       "dependencies": {
-        "@fontsource-variable/eb-garamond": "^5.3.0",
         "@fontsource/amiri": "^5.3.0",
-        "@fontsource/cinzel": "^5.3.0",
-        "@fontsource/im-fell-english": "^5.3.0",
-        "@fontsource/reem-kufi": "^5.3.0",
         "@fontsource/tiro-devanagari-sanskrit": "^5.3.0",
-        "@fontsource/uncial-antiqua": "^5.3.0",
         "@sqlite.org/sqlite-wasm": "^3.54.1-build1",
         "fzstd": "^0.1.1",
       },
@@ -33,19 +28,9 @@
 
     "@emnapi/wasi-threads": ["@emnapi/wasi-threads@2.2.0", "", { "dependencies": { "tslib": "^2.4.0" } }, "sha512-JP7OYH38Q7+pyTAe14raZHLQIK7BDKbdwji+Xi3pcd/6QkJYQH3SX4wu6EplGrGJWRepoNzedfm0G3B9Z4e9Rw=="],
 
-    "@fontsource-variable/eb-garamond": ["@fontsource-variable/eb-garamond@5.3.0", "", {}, "sha512-656OJsA9Vv24yhqRZFEzXnzS2AYgKdEILLgHJYLzzXndgcWFKfSXFqzbRI5/6Yk1Yt7UfWrUeppE5nRQPQMwlQ=="],
-
     "@fontsource/amiri": ["@fontsource/amiri@5.3.0", "", {}, "sha512-i4SWJnVIphj8556EdVzNrEG/Qu82k6JXjXTtSUIohx3tHmo2GHw1Kv60TWo+xjk7Yf1Etb2Gskh0lUFclTKyUw=="],
 
-    "@fontsource/cinzel": ["@fontsource/cinzel@5.3.0", "", {}, "sha512-KEOYTsrRppW0uRIPWBDPrQgunCS6f8u4nzZxYRBfo9SCknKojLYjK7B0ZoVmJhyVLefz271ZQRF9EOpHZlfhRw=="],
-
-    "@fontsource/im-fell-english": ["@fontsource/im-fell-english@5.3.0", "", {}, "sha512-FcgdWfY9WeUM2gQkfmwhn4Ed9LVtlll8LSSZvHfbsUrnHK5tHHnGg6BgwAfHogp52adU3eE89J/3B52qV3b+Vw=="],
-
-    "@fontsource/reem-kufi": ["@fontsource/reem-kufi@5.3.0", "", {}, "sha512-LO5YIWIQeZWb4oSpm9eAoGqLHMLvBknVamRBFQHuz+suz3TjXiO5bhE/ITlCswENbNpYKMkMPcpf6yzWDWVJoQ=="],
-
     "@fontsource/tiro-devanagari-sanskrit": ["@fontsource/tiro-devanagari-sanskrit@5.3.0", "", {}, "sha512-zDuwAuRmU6deESJCN6TOgY8R7nbxTfGeEvQzne+DYngaE5XMAZyrnaPojLWFjzZDsCL6GIJfuzChsCDWO//mhQ=="],
-
-    "@fontsource/uncial-antiqua": ["@fontsource/uncial-antiqua@5.3.0", "", {}, "sha512-HA/cOSbmAt+RQniolOzckWYOzVUBg3YgczkVD01rRO61ErT9PYN3frgqvH7JqN5/7wg+W05EYY/7MbPdtgT0gw=="],
 
     "@napi-rs/wasm-runtime": ["@napi-rs/wasm-runtime@1.2.6", "", { "dependencies": { "@tybys/wasm-util": "^0.10.3" }, "peerDependencies": { "@emnapi/core": "^1.7.1 || 2.0.0-beta.2", "@emnapi/runtime": "^1.7.1 || 2.0.0-beta.2" } }, "sha512-mRyDmEw9/fCDXCGfL1sbgIw/GUK0PVxRW4YwgPN61F3LQ+fSyoBFarJVzgGyhF6kRzEQZ0FejDqm4WLXSeqQmw=="],
 
