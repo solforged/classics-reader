@@ -1052,6 +1052,24 @@ mark { background: var(--hit); color: inherit; padding: 0; border-radius: var(--
 .library-updates { margin-top: 2rem; }
 .index-title { padding-block: 1rem; }
 .index-title .bookplate { width: 7rem; }
+.index-title:has(.toc-col-actions) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  row-gap: 0.25rem;
+  padding-bottom: 0.5rem;
+}
+.index-title .cat-dl-slot, .toc-page-facts { grid-column: 1 / -1; }
+.toc-page-facts {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  font: 0.76rem/1.4 var(--sans);
+  color: var(--muted);
+  text-wrap: balance;
+}
+.toc-page-facts .toc-col-actions { flex: none; align-items: center; }
+.toc-draft { font: 0.8rem/1.45 var(--sans); color: var(--accent); margin: 0; padding-block: 0.28rem; border-bottom: 1px solid var(--rule); }
 .index-title h1 { font-size: clamp(1.85rem, 3vw, 2.5rem); margin: 0; }
 .index-title p { color: var(--muted); margin: 0.35rem 0 0; font: 0.8rem/1.45 var(--sans); }
 .index-recent { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 0.85rem 3rem; padding-block: 0.7rem; border-bottom: 1px solid var(--border); }
@@ -1068,10 +1086,22 @@ mark { background: var(--hit); color: inherit; padding: 0; border-radius: var(--
 }
 .index-group small { max-width: none; }
 .index-group .index-sub { grid-column: 1 / -1; margin: 0; line-height: 1.25; }
-.index-collection-title small { white-space: nowrap; }
 .index-book { display: block; overflow-wrap: anywhere; }
 .index-book i { display: block; color: var(--muted); font-size: 0.96rem; }
-.directory-link .index-book { grid-column: 1 / -1; font-size: 1rem; color: var(--fg); }
+.scholar-index { columns: 2 22rem; }
+.scholar-index .index-group > ul > li { padding-block: 0.3rem 0.75rem; border-bottom: 1px solid var(--rule); }
+.scholar-index .directory-link { font-size: 1.4rem; border: none; }
+.scholar-index .index-sub { color: var(--muted); }
+.scholar-index .index-book { font-size: 1.1rem; line-height: 1.35; }
+.scholar-index .index-openings a { min-height: 2.5rem; }
+.scholar-index .index-openings li:last-child a, .scholar-index div.index-openings a { border: none; }
+.index-volumes { width: 100%; border-collapse: collapse; margin-top: 0.55rem; }
+.index-volumes th { text-align: left; font: 1rem/1.2 var(--serif); padding: 0.2rem 0.5rem 0.2rem 0; }
+.index-volumes thead th { text-transform: uppercase; font: 0.7rem/1.4 var(--sans); color: var(--muted); }
+.index-volumes tr { border-bottom: 1px solid var(--border); }
+.index-volumes td { padding: 0; width: 10rem; white-space: nowrap; }
+.index-volumes a { display: inline-grid; place-items: center; width: 2.5rem; min-height: 2.5rem; font: 0.9rem var(--sans); }
+.index-volumes a:hover { background: var(--accent-soft); }
 .short-index .index-group {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1080,7 +1110,7 @@ mark { background: var(--hit); color: inherit; padding: 0; border-radius: var(--
 .short-index .index-group > h2 { grid-column: 1 / -1; }
 .short-index .index-group > ul > li + li { margin-top: 1.6rem; }
 .short-index .directory-link { font-size: 1.4rem; border-color: var(--rule); }
-.short-index .index-sub { font: 0.76rem/1.6 var(--sans); }
+.short-index .index-sub, .scholar-index .index-sub { font: 0.76rem/1.6 var(--sans); }
 .index-openings a {
   display: flex;
   align-items: baseline;
@@ -1182,6 +1212,8 @@ mark { background: var(--hit); color: inherit; padding: 0; border-radius: var(--
   .shelf-directory, .shelf-directory:has(.broad), .guide-index { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .shelf-section.broad { grid-column: auto; }
   .short-index .index-group { grid-template-columns: minmax(0, 1fr); }
+  .scholar-index { columns: auto; }
+  .scholar-index .directory-link { font-size: 1.2rem; }
   .guide .directory-link { display: block; }
   .guide .directory-link small { display: block; max-width: none; text-align: left; margin-top: 0.16rem; }
   .broad .shelf-groups { columns: auto; }
@@ -1256,6 +1288,7 @@ mark { background: var(--hit); color: inherit; padding: 0; border-radius: var(--
   margin-top: 0.75rem;
   scrollbar-width: thin;
 }
+.toc-current { display: none; }
 .contents-nav summary {
   display: flex;
   align-items: center;
@@ -1390,6 +1423,12 @@ mark { background: var(--hit); color: inherit; padding: 0; border-radius: var(--
 }
 .toc-group { scroll-margin-top: calc(var(--topbar-h) + 1rem); }
 .toc-group + .toc-group { margin-top: 0.55rem; }
+.toc-group[name="epics"][open] > .toc-group-head { border-color: var(--accent); }
+/* The engraving's meander is the inner edge of the mat. */
+:root[data-manuscript] .toc-group[name="epics"] .ms-cantica-woodcut {
+  border-color: var(--accent);
+  padding: 2px;
+}
 .toc-group-head {
   display: flex;
   align-items: baseline;
@@ -3247,6 +3286,13 @@ abbr[title] { text-decoration: underline dotted var(--faint); text-underline-off
 
 @media (max-width: 900px) {
   .reader-contents .index-recent { padding-block: 0.1rem; }
+  .index-title:has(.toc-col-actions) { padding-bottom: 0; row-gap: 0; }
+  .contents-nav details:not([open]) .toc-current {
+    display: block;
+    white-space: pre;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
   .reader-contents .lib-aside-block { display: flex; align-items: center; flex-wrap: wrap; column-gap: 0.6rem; }
   .reader-contents .ribbon-link { min-height: 2.5rem; align-items: center; }
   .reader-contents .lib-main-head { padding-block: 0; min-height: 2.5rem; align-items: center; }

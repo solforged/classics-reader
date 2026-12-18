@@ -677,7 +677,9 @@ export async function renderReaderContents(
 
   const multiCol = !page && sections.length > 1;
   const isManuscriptReader = hasManuscript(readerId, page?.id);
-  const frontMatter = /(?:^|-)(?:dedication|introduction|preface|prologue)$/;
+  const epicPage = readerId === "greek" && page?.id === "homer";
+  const meyerPage = readerId === "altertum" && page?.id === "meyer";
+  const frontMatter = /(?:^|-)(dedication|introduction|preface|prologue)$/;
   // These collections group by author, not book. Include unnumbered parts such as the Vorwort.
   const booksByWorks = readerId === "gcr"
     ? new Map(sections.map(({ works }) => [works, Map.groupBy(works, (w) => bookTitle(w.title))]))
@@ -696,9 +698,16 @@ export async function renderReaderContents(
     let unit = manuscriptUnitLabel(readerId, collectionId);
     let partUnit = "";
     let parts = 0;
+    let preliminary = "";
     for (const w of works) {
       const series = seriesFor(readerId, w.slug);
-      if (!series && unit === "work" && frontMatter.test(w.slug)) continue;
+      if (!series && unit === "work") {
+        const front = frontMatter.exec(w.slug)?.[1];
+        if (front) {
+          preliminary += `${front[0]!.toUpperCase()}${front.slice(1)} + `;
+          continue;
+        }
+      }
       titles.add(series?.title ?? w.slug);
       if (series) {
         parts++;
@@ -729,10 +738,35 @@ export async function renderReaderContents(
       n = parts;
       unit = partUnit;
     }
-    return `${n.toLocaleString("en")} ${unit === "entry" && n > 1 ? "entries" : unit + (n === 1 ? "" : "s")}`;
+    const prefix = !scopeWorks && titles.size === 1 && parts ? preliminary : "";
+    return `${prefix}${n.toLocaleString("en")} ${unit === "entry" && n > 1 ? "entries" : unit + (n === 1 ? "" : "s")}`;
   };
   // With only a handful of collections, also show the openings of their constituent works.
   const shortIndex = isIndex && sections.length <= 4;
+  const groupOpening = (sec: DisplayCollection, title: string, works: DisplayWork[]) =>
+    `<li><a href="${workHash(readerId, works[0]!.slug)}"><span>${esc(title)}</span>
+      <small>${works.length > 1 ? countLabel(works, sec.id, sec.works) : ""} →</small></a></li>`;
+
+  // Droysen names each book "Volume, Erstes Buch" etc. The preface and appendices are not books.
+  const volumeOpenings = (sec: DisplayCollection) => {
+    const volumes = new Map<string, DisplayWork[]>();
+    for (const [heading, works] of byIndexHeading(sec.works)) {
+      if (!heading.endsWith(" Buch")) continue;
+      const volume = heading.slice(0, heading.lastIndexOf(", "));
+      const books = volumes.get(volume);
+      if (books) books.push(works[0]!);
+      else volumes.set(volume, [works[0]!]);
+    }
+    return `<table class="index-volumes">
+      <thead><tr><th scope="col">Volume</th><th scope="col">Book</th></tr></thead>
+      <tbody>${Array.from(volumes, ([title, books]) => `<tr>
+        <th scope="row" lang="de">${esc(title)}</th>
+        <td>${books.map((w, i) =>
+          `<a href="${workHash(readerId, w.slug)}" aria-label="${esc(title)}, Book ${i + 1}">${i + 1}</a>`).join("")}</td>
+      </tr>`).join("")}</tbody>
+    </table>`;
+  };
+
   const openings = (sec: DisplayCollection) => {
     const books = booksByWorks?.get(sec.works);
     if (books) {
@@ -750,15 +784,11 @@ export async function renderReaderContents(
     const grouped = byIndexHeading(sec.works);
     const entries: [string, DisplayWork[]][] = grouped.length > 1 ? grouped
       : sec.works.map((w) => [compactWorkTitle(w.title, w.english), [w]]);
-    return `<ul class="index-openings">${entries.map(([title, works]) => {
-      const first = works[0]!;
-      return `<li><a href="${workHash(readerId, first.slug)}"><span>${esc(title)}</span>
-        <small>${works.length > 1 ? countLabel(works, sec.id, sec.works) : ""} →</small></a></li>`;
-    }).join("")}</ul>`;
+    return `<ul class="index-openings">${entries.map(([title, works]) => groupOpening(sec, title, works)).join("")}</ul>`;
   };
 
   const indexAuthors = isIndex && catalogReader ? authorsFor(catalogReader) : [];
-  const scholars = isIndex && readerId === "altertum" ? indexAuthors : undefined;
+  const scholars = isIndex && readerId === "altertum";
   // A reader split one collection per author gets a phone strip of surnames that reaches every author's block.
   const authorJumps = new Map<string, string>();
   // Work-level bylines (a preface's editor) carry a slug; only the collection's own author names it.
@@ -768,25 +798,29 @@ export async function renderReaderContents(
   const collectionEntry = (sec: DisplayCollection): string => {
     const update = sec.installed && collectionUpdateBytes(catalogReader!, sec.catalogCol!);
     const state = update ? "Update available" : sec.works.some((w) => w.progress) ? "Reading"
-      : sec.installed ? savedLabel() : countLabel(sec.works, sec.id);
+      : sec.installed ? savedLabel() : "";
     const label = collectionLabel(readerName, sec.title);
+    const firstOpen = () => `${formatBytes(downloadBytes(catalogReader!, sec.catalogCol!))} on first open`;
     let summary = sec.subtitle;
-    let dates = "";
-    let book = "";
     if (scholars) {
-      if (summary?.startsWith(`${label} (`)) {
-        dates = summary.slice(label.length + 1);
-        const preface = sec.works[0]!;
-        book = indexBook(bookTitle(preface.title), bookTitle(preface.english));
-      } else if (summary) {
-        const years = scholars.find((a) => a.collection === sec.id)?.dates;
-        if (years) dates = `(${years})`;
-        const [title, english] = summary.split(" · ");
-        book = indexBook(title!, english);
-      }
-      summary = "";
-    } else if (shortIndex) {
-      summary = sec.installed ? "" : `${formatBytes(downloadBytes(catalogReader!, sec.catalogCol!))} on first open`;
+      const first = sec.works[0]!;
+      const dated = summary?.startsWith(`${label} (`);
+      const dates = dated ? summary!.slice(label.length + 2, -1) : indexAuthors.find((a) => a.collection === sec.id)?.dates;
+      const [title, english] = dated ? [bookTitle(first.title), bookTitle(first.english)] : summary!.split(" · ");
+      const book = indexBook(title!, english);
+      const divisions = sec.id === "droysen" ? volumeOpenings(sec)
+        : sec.id === "meyer" ? `<ul class="index-openings">${byIndexHeading(sec.works)
+          .filter(([heading]) => heading.startsWith("Book "))
+          .map(([heading, works]) => groupOpening(sec, heading, works)).join("")}</ul>` : "";
+      return `<li id="idx-${esc(sec.id)}"><a class="directory-link" href="${collectionHash(readerId, sec.id)}">
+        <span class="index-collection-title">${esc(label)}</span><small>${esc(dates ?? "")}</small>
+        <span class="index-sub">${countLabel(sec.works, sec.id)} · ${esc(state || firstOpen())}</span>
+      </a>${divisions ? book + divisions
+        : `<div class="index-openings"><a href="${workHash(readerId, first.slug)}">${book}<small>→</small></a></div>`}</li>`;
+    }
+    if (shortIndex) {
+      // A separate introduction belongs in the count even when the status occupies the right column.
+      summary = !state ? firstOpen() : frontMatter.test(sec.works[0]!.slug) ? countLabel(sec.works, sec.id) : "";
     } else if (label === sec.title) {
       const titles = new Set<string>();
       for (const w of sec.works) {
@@ -797,8 +831,8 @@ export async function renderReaderContents(
       if (titles.size && titles.size <= 3 && !titles.has(sec.title)) summary = [...titles].join(" · ");
     }
     return `<li id="idx-${esc(sec.id)}"><a class="directory-link" href="${collectionHash(readerId, sec.id)}">
-      <span class="index-collection-title">${esc(label)}${dates ? ` <small>${esc(dates)}</small>` : ""}</span><small>${esc(state)}</small>
-      ${book || (summary ? `<bdi class="index-sub"${inlineLangAttr(summary)}>${esc(summary)}</bdi>` : "")}
+      <span class="index-collection-title">${esc(label)}</span><small>${esc(state || countLabel(sec.works, sec.id))}</small>
+      ${summary ? `<bdi class="index-sub"${inlineLangAttr(summary)}>${esc(summary)}</bdi>` : ""}
     </a>${shortIndex ? openings(sec) : ""}</li>`;
   };
 
@@ -828,7 +862,7 @@ export async function renderReaderContents(
       </div>
       ${jumpByAuthor ? `<nav class="index-jumps" aria-label="Authors">${groups.flatMap(([, cols]) => cols).map((sec) =>
         `<button type="button" data-index-jump="idx-${esc(sec.id)}">${esc(authorJumps.get(sec.id)!)}</button>`).join("")}</nav>` : ""}
-      <div class="${shortIndex ? "short-index" : "directory-columns"}">${groups.map(([heading, cols]) =>
+      <div class="${scholars ? "directory-columns scholar-index" : shortIndex ? "short-index" : "directory-columns"}">${groups.map(([heading, cols]) =>
         `<section class="index-group${heading ? " grouped" : ""}">
           ${heading ? `<h2>${esc(heading)}</h2>` : ""}
           <ul>${cols.map(collectionEntry).join("")}</ul>
@@ -837,6 +871,7 @@ export async function renderReaderContents(
 
   const jumps: string[] = [];
   let introsHtml = "";
+  let pageControls = "";
   const jump = (id: string, title: string, count: string, nested: boolean) =>
     `<li${nested ? ' class="nested"' : ""}><button type="button" class="toc-nav-btn" data-jump="${esc(id)}">
       <span>${esc(title)}</span>${count ? `<small>${esc(count)}</small>` : ""}
@@ -847,8 +882,7 @@ export async function renderReaderContents(
     let colControlsHtml = `<span class="ui-sans muted">${workCountLabel}</span>`;
     if (isSplit && sec.catalogCol && catalogReader) {
       const colUpdate = sec.installed ? collectionUpdateBytes(catalogReader, sec.catalogCol) : 0;
-      const dlBytes = downloadBytes(catalogReader, sec.catalogCol);
-      const parts: string[] = [`<span class="ui-sans muted">${workCountLabel}</span>`];
+      const parts: string[] = [];
       if (sec.installed) {
         if (colUpdate > 0) {
           parts.push(`<button class="text-action" type="button" data-col-install="${esc(sec.id)}">Update · ${formatBytes(colUpdate)}</button>`);
@@ -857,9 +891,25 @@ export async function renderReaderContents(
         }
         parts.push(`<button class="text-action muted-action" type="button" data-col-remove="${esc(sec.id)}">Remove</button>`);
       } else {
-        parts.push(`<button class="text-action" type="button" data-col-install="${esc(sec.id)}">Download · ${formatBytes(dlBytes)}</button>`);
+        parts.push(`<button class="text-action" type="button" data-col-install="${esc(sec.id)}">Download · ${formatBytes(downloadBytes(catalogReader, sec.catalogCol))}</button>`);
       }
-      colControlsHtml = `<span class="toc-col-actions">${parts.join(" · ")}</span>`;
+      if (page) {
+        const counts = [workCountLabel];
+        if (epicPage) counts.push(`${sec.works.length} books`);
+        if (sec.installed && !colUpdate) {
+          // Show the full transfer here, not the size on disk or the cost of an additional collection.
+          const language = appState.catalog?.languages[catalogReader.pack];
+          const total = sec.catalogCol.zstBytes + (language?.zstBytes ?? 0);
+          counts.push(`<span title="Full download including the shared language pack">${formatBytes(total)}</span>`);
+        }
+        counts.push(sec.catalogCol.lemmas ? `${sec.catalogCol.lemmas.toLocaleString("en")} lemmas` : "no indexed lemmas");
+        pageControls = `<div class="toc-page-facts">
+          <span>${counts.join(" · ")}</span>
+          <span class="toc-col-actions">${parts.join(" · ")}</span>
+        </div>${dlSlot(sec.id)}`;
+      } else {
+        colControlsHtml = `<span class="toc-col-actions">${colControlsHtml} · ${parts.join(" · ")}</span>`;
+      }
     }
     // Headings within a collection: the edition's own, with their plates, else the groups its works name.
     const editionGroups = (isManuscriptReader ? manuscriptGroupsForCollection(readerId, sec.id) : undefined)
@@ -878,6 +928,7 @@ export async function renderReaderContents(
       if (multiCol) introsHtml += `<h3 class="lib-kicker">${esc(sec.title)}</h3>`;
       introsHtml += `<p>${sec.intro}</p>`;
     }
+    const activeEpic = epicPage && recentWorks.length && groups.find((g) => g.works.some((w) => w.slug === recentWorks[0]!.slug));
     const bodyHtml = groups.length
       ? groups.map(({ id, title, spec, works }, i) => {
         const gAttr = spec?.section ? manuscriptSectionAttr(readerId, sec.id, spec.section) : "";
@@ -887,8 +938,9 @@ export async function renderReaderContents(
           : "";
         const groupId = `toc-grp-${sec.id}-${id}`;
         jumps.push(jump(groupId, title, multiCol ? "" : gCount, multiCol));
-        const open = wide || i === 0 || works.some((w) => w.progress);
-        return `<details class="toc-group" id="${esc(groupId)}"${gAttr}${open ? " open" : ""}>
+        const open = epicPage ? (activeEpic ? activeEpic.id === id : i === 0)
+          : wide || i === 0 || (meyerPage && title.startsWith("Book 1 ·")) || works.some((w) => w.progress);
+        return `<details class="toc-group" id="${esc(groupId)}"${gAttr}${epicPage ? ' name="epics"' : ""}${open ? " open" : ""}>
           <summary class="toc-group-head">
             <h3>${esc(title)}</h3>
             <span class="ui-sans muted">${gCount}</span>
@@ -899,11 +951,11 @@ export async function renderReaderContents(
       }).join("")
       : renderWorks(sec, sec.works, false);
     return `<section class="toc-section" id="toc-col-${esc(sec.id)}"${sectionAttr}>
-      <header class="lib-main-head${multiCol ? " toc-col-head" : ""}">
+      ${page ? "" : `<header class="lib-main-head${multiCol ? " toc-col-head" : ""}">
         <h2>${esc(multiCol ? sec.title : "Contents")}</h2>
         ${colControlsHtml}
-      </header>
-      ${isSplit ? dlSlot(sec.id) : ""}
+      </header>`}
+      ${isSplit && !page ? dlSlot(sec.id) : ""}
       ${collectionPlate}
       ${bodyHtml}
     </section>`;
@@ -928,17 +980,17 @@ export async function renderReaderContents(
       </li>`).join("")}</ul>`).join("")}
   </details>` : "";
   const navigation = !isIndex && (jumps.length || siblings || edition) ? `<nav class="contents-nav" aria-label="Contents navigation">
-    ${jumps.length ? `<details${wide ? " open" : ""}><summary>On this page</summary><ul class="toc-nav">${jumps.join("")}</ul></details>` : ""}
+    ${jumps.length ? `<details${wide ? " open" : ""}><summary>On this page<span class="toc-current"></span></summary><ul class="toc-nav">${jumps.join("")}</ul></details>` : ""}
     ${edition}
     ${siblings}
   </nav>` : "";
 
-  const lemmaCount = page ? page.catalogCol?.lemmas : catalogReader?.lemmas ?? home?.vocab.totalLemmas;
+  const lemmaCount = catalogReader?.lemmas ?? home?.vocab.totalLemmas;
   const facts = [
     !page && readerLangName !== readerName ? readerLangName : "",
     isSplit && !page ? `${sections.length} collections` : "",
     isSplit && !page && installedSections.length ? `${installedSections.length} ${savedLabel().toLowerCase()}` : "",
-    lemmaCount ? `${lemmaCount.toLocaleString("en")} lemmas` : (page?.catalogCol && page.catalogCol.lemmas === 0 ? "no indexed lemmas" : ""),
+    !page && lemmaCount ? `${lemmaCount.toLocaleString("en")} lemmas` : "",
     !page && hasVocabProgress && home ? `${home.vocab.known.toLocaleString("en")} known` : "",
   ].filter(Boolean);
   const subtitle = page ? page.subtitle : readerEyebrow && readerEyebrow.length <= 100 ? readerEyebrow : "";
@@ -960,8 +1012,10 @@ export async function renderReaderContents(
         ${facts.length ? `<p>${esc(facts.join(" · "))}</p>` : ""}
       </div>
       ${bookplate(readerId, plateSlug)}
+      ${pageControls}
     </header>
     ${readingBlockHtml || bookmarksAsideHtml ? `<div class="index-recent">${readingBlockHtml}${bookmarksAsideHtml}</div>` : ""}
+    ${meyerPage ? `<p class="toc-draft">Machine-aided drafts: German and English.</p>` : ""}
     ${isIndex ? renderIndex() : `<div class="contents-layout">
       ${navigation}
       <div class="contents-main">
@@ -999,16 +1053,20 @@ export async function renderReaderContents(
   const jumpBtns = [...root.querySelectorAll<HTMLButtonElement>("[data-jump]")];
   let unwireToc: (() => void) | undefined;
   if (jumpBtns.length) {
+    const current = root.querySelector<HTMLElement>(".toc-current")!;
+    const phone = matchMedia("(max-width: 900px)");
     let active: HTMLButtonElement | undefined;
     let jumped = false;
     const setActive = (btn: HTMLButtonElement) => {
       if (active === btn) return;
       active?.removeAttribute("aria-current");
       btn.setAttribute("aria-current", "page");
+      current.textContent = ` · ${btn.querySelector("span")!.textContent.split(" · ", 1)[0]}`;
       active = btn;
     };
     const syncTocActive = (byHand: boolean) => {
-      if (byHand) jumped = false;
+      // On phones the closed summary is above the target. Keep the selection when the reader returns to it.
+      if (byHand && !phone.matches) jumped = false;
       if (jumped) return;
       const atBottom = window.scrollY > 0 && Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight;
       if (atBottom || window.scrollY > 8) {
@@ -1022,17 +1080,25 @@ export async function renderReaderContents(
       }
       setActive(jumpBtns[0]!);
     };
-    const scroll = wireReadingScroll(syncTocActive);
-    unwireToc = scroll.dispose;
-    syncTocActive(false);
+    // The exclusive epic groups have one current heading, even when the folded sibling is in view.
+    const scroll = epicPage ? undefined : wireReadingScroll(syncTocActive);
+    unwireToc = scroll?.dispose;
+    if (scroll) syncTocActive(false);
     jumpBtns.forEach((btn) => {
+      const target = document.getElementById(btn.dataset.jump!)!;
+      if (epicPage) {
+        const syncEpic = () => {
+          if (target.hasAttribute("open")) setActive(btn);
+        };
+        syncEpic();
+        target.addEventListener("toggle", syncEpic);
+      }
       btn.addEventListener("click", () => {
-        const target = document.getElementById(btn.dataset.jump!)!;
-        scroll.reset();
+        scroll?.reset();
         jumped = true;
         setActive(btn);
         if (target instanceof HTMLDetailsElement) target.open = true;
-        if (matchMedia("(max-width: 900px)").matches) btn.closest("details")!.open = false;
+        if (phone.matches) btn.closest("details")!.open = false;
         target.querySelector<HTMLElement>("summary, a, button")?.focus({ preventScroll: true });
         target.scrollIntoView({ block: "start" });
       });

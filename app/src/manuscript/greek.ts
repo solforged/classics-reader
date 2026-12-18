@@ -25,13 +25,13 @@ const PLATES = {
     src: grcIliad,
     alt: "Classical Greek engraving inside a meander border showing beaked Achaean ships lined along the Trojan shore beneath Mount Ida, with a crested Corinthian helmet, Argive shield, and spear in the foreground",
     rubric: "Ὅμηρος · Ἰλιάς (Iliad)",
-    blurb: "The wrath of Achilles before the ships at Troy: Book I in Homeric Greek with Autenrieth’s lexicon and facing English.",
+    blurb: "The Achaean ships on the shore at Troy.",
   },
   odyssey: {
     src: grcOdyssey,
     alt: "Classical Greek engraving inside a meander border of a black-prowed Greek pentekonter ship sailing past steep Aegean cliffs with leaping dolphins, crescent moon, and Athena's owl aloft",
     rubric: "Ὅμηρος · Ὀδύσσεια (Odyssey)",
-    blurb: "The Council of the Gods and Athena’s journey to Ithaca to rouse Telemachus: Book I of the Odyssey.",
+    blurb: "A black-prowed ship passes the Aegean cliffs.",
   },
   hesiod: {
     src: grcHesiod,
