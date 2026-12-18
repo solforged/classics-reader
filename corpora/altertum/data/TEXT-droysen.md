@@ -340,11 +340,19 @@ Friedrich Andreas Perthes, 1878), from the University of California copy that Go
 half-volumes: Internet Archive item [`bub_gb_q8c_AQAAIAAJ`](https://archive.org/details/bub_gb_q8c_AQAAIAAJ). The book
 is in the public domain. It is cited *Hell.² III.1* and *Hell.² III.2* by half-volume, each paginated from 1.
 
-Included so far: Book One of the first half-volume (pp. 1–284): Droysen's survey of the Hellenistic world after the
-Diadochi, from its geographical foundation through Greek culture, Alexander's city foundations, the Lagid and Seleucid
-kingdoms, India, Asia Minor and the Galatians to Macedonia, the Greek leagues and the Greeks of Sicily and Italy;
-Pyrrhus' war in Italy and Sicily (280–275); and the years from the Gallic invasion of Asia Minor through the
-Chremonidean War to the First Syrian War and the death of Antiochus I (275–262).
+Included: the three books of the history and its two appendices. Book One (III.1, pp. 1–284): Droysen's survey of the
+Hellenistic world after the Diadochi, from its geographical foundation through Greek culture, Alexander's city
+foundations, the Lagid and Seleucid kingdoms, India, Asia Minor and the Galatians to Macedonia, the Greek leagues and
+the Greeks of Sicily and Italy; Pyrrhus' war in Italy and Sicily (280–275); and the years from the Gallic invasion of
+Asia Minor through the Chremonidean War to the First Syrian War and the death of Antiochus I (275–262). Book Two (III.1,
+pp. 285–452): the western system of states and the First Punic War, the Second Syrian War and the founding of Bactria
+and Parthia (262–247); and the Third Syrian War, Aratus and the Achaean League, and Agis' reforms and death (247–239).
+Book Three (III.2, pp. 1–186): Seleucus II's march to the east, the Demetrian War and Rome's first war against Illyria
+(239–227); and Cleomenes' reform of Sparta, his war against the Achaeans and Antigonus Doson, and the battle of Sellasia
+(227–221), with Droysen's closing remarks. *Beilage I* (III.2, pp. 187–358): Droysen's essay on the city foundations of
+Alexander and his successors, from the first edition, with the remarks H. Kiepert added for this one in square brackets,
+as printed. *Beilage II* (pp. 359–391): on the era of Aradus, with Theodor Mommsen's letter on it; the Macedonian
+king-list after Alexander in Eusebius; and the Macedonian chronological table, 337–146.
 
 The pages were made as those of Theil 2 were: each was transcribed from its image, starting from Tesseract 5
 (`frak2021`) on this copy, with Tesseract on the University of Michigan copy
@@ -353,27 +361,43 @@ as the third for the main text. The images are the scans' full-resolution JPEG 2
 transcription differs from two OCRs that agree was checked on the image, and the reprint, folded to modern spelling,
 has no passage the transcription lacks; it rewords three: on p. 85 it has *oder den Gründer* for the print's *oder der
 Gründer*, on p. 143 it moves the Bruttians of note 2 into the text, and on p. 231 it recasts the sentence on Byzantium.
-The transcription gives all three as the 1878 pages print them.
+The transcription gives all three as the 1878 pages print them. In Books Two and Three the reprint has no passage the
+transcription lacks. Of the appendices it has only the survey that closes Alexander's foundations in *Beilage I*
+(pp. 249–253), where it lacks nothing either; for the rest of them the two OCRs were the witnesses.
 
 In the first half-volume page *p* is leaf *p* + 9 of this copy and *p* + 7 of the Michigan copy, from p. 3 to Book
 Two's title page (p. 285); Book One's title page (p. 1) is leaf 11 of this copy and leaf 9 of the Michigan copy. Pp. 2
 and 286 are blank and were scanned in neither copy, so from p. 287 page *p* is leaf *p* + 8 of this copy and *p* + 6 of
-the Michigan copy.
+the Michigan copy. In the second half-volume page *p* is leaf *p* + 466 of this copy to *Beilage II*'s title page
+(p. 359), *p* + 465 for pp. 361–370 (the blank p. 360 was not scanned) and *p* + 467 from p. 371, two library leaves
+being bound in after p. 370. In the Michigan copy it is leaf *p* + 464 to p. 125; that copy lacks pp. 126–127, which
+were checked against this copy's OCR and the reprint alone, and page *p* is its leaf *p* + 462 for pp. 128–359,
+*p* + 461 for pp. 361–370 and, one leaf being bound in after p. 370, *p* + 462 from p. 371.
 
 Left out, as in Theils 1 and 2: the title pages and tables of contents, running heads (which carry the year on odd
-pages), page numbers and signatures, and the footnote markers in the German; the title page of Book One is given as a
-heading. A chapter opens with its title, the years it covers (*280 — 275.*; the survey of chapter 1 has none) and its
-summary, each given as a heading. Also left out is Alfred Schulz's index to all three volumes, bound at the end of the
+pages), page numbers and signatures, and the footnote markers in the German; the title page of each book is given as
+a heading. A chapter opens with its title, the years it covers (*280 — 275.*; the survey of chapter 1 has none) and its
+summary, each given as a heading. The appendices' title pages are given as headings, and so are the title of
+*Beilage I*, printed again above its text on p. 189 after Droysen's prefatory note, and the section headings of both.
+Also left out are Alfred Schulz's index to all three volumes and the genealogical tables, bound at the end of the
 second half-volume. The 1952/53 reprint adds Droysen's preface to the first edition of this volume (Kiel, 1843),
 addressed to Justus Olshausen; the 1878 edition does not print it, and it is not here.
 
-Some markers are misnumbered in print. On p. 45 the markers run ¹ ² ³ ⁵ ⁵ ⁶ for notes 1–5: the first ⁵, after
-*eingebüßt*, is note 4 (*Herod. II. 175. 177*). On p. 46 the notes are numbered 1, 2, 3, 5, 6 for markers 1–5, and on
-p. 56 all three notes are numbered 1; each is taken in the order of its marker. Droysen writes *förderative* on pp. 14–15
-beside *föderative* on pp. 14–16, and *Leonnorios* on p. 194 (as in Theil 2) beside *Leonorios* on pp. 188–191; these
-are given as printed.
+The chronological table of *Beilage II* (pp. 384–391) is given one year to a row, its eight columns parted by vertical
+bars ( | ), an empty cell as nothing between two bars: the year BC, the year of Abraham, the Olympiad year, Eusebius'
+and Jerome's Olympiad years, the Attic archon, the Macedonian king's year as Eusebius counts it, and the kings' true
+dates. The Olympiad years and the archons are printed half a line below the year in which they begin (an Olympic or
+Attic year runs from midsummer) and are given in that year's row; an entry printed above a page's first year stands
+alone in a row of its own. The column heads are repeated at the head of each page, as printed.
 
-Misprints corrected in Theil 3 (pages of the first half-volume):
+Some markers are misnumbered in print. On p. 45 the markers run ¹ ² ³ ⁵ ⁵ ⁶ for notes 1–5: the first ⁵, after
+*eingebüßt*, is note 4 (*Herod. II. 175. 177*). On p. 46 the notes are numbered 1, 2, 3, 5, 6 for markers 1–5; on
+p. 56 all three notes are numbered 1; on p. 155 of the second half-volume the marker of note 3 is printed ². Each is
+taken in the order of its marker. P. 301 of the first half-volume is numbered 130. Droysen writes *förderative* on
+pp. 14–15 beside *föderative* on pp. 14–16, and *Leonnorios* on p. 194 (as in Theil 2) beside *Leonorios* on
+pp. 188–191; these are given as printed.
+
+Misprints corrected in Theil 3, first half-volume:
 
 | Page | Print | Text |
 | --- | --- | --- |
@@ -405,3 +429,72 @@ Misprints corrected in Theil 3 (pages of the first half-volume):
 | 273 | *Kaunos nnd Tios* | *und* |
 | 275 | *überlegenenen* | *überlegenen* |
 | 279 | *Bestandttheilen* | *Bestandtheilen* |
+| 316 n. 1 | *vermuthen köunte* | *könnte* |
+| 319 n. 1 | *Φοινίκας* | *Φοίνικας* |
+| 321 n. 1 | *Aera m März* | *im* |
+| 325 n. 3 | *könute man* | *könnte* |
+| 329 | *dem äpyptischen Kriegsplan* | *ägyptischen* |
+| 340 | *auszukundschasten* | *auszukundschaften* |
+| 343 | *vor fünzehn Männer* | *fünfzehn* |
+| 352 n. 2 | *Diese erbündeten Könige* | *verbündeten* |
+| 372 | *(also bis zum Anfang der Sassaniden)“; in diesem Zeitraum* (al-Bîrûnî's words go on to *des Sohnes“* on p. 373 without a new opening mark) | *„in diesem* |
+| 381 n. 3 | *σχέδον* | *σχεδὸν* |
+| 388 n. 2 | *γεγράμμενα*; *Βασιλεῦς Σέλευκος* | *γεγραμμένα*; *Βασιλεύς* |
+| 394 | *Schicksal des Seuleukos* | *Seleukos* |
+| 397 n. 3 | *er dentet ihn* | *deutet* |
+| 398 | *seinem Brnder* | *Bruder* |
+| 400 | *die unatürliche Bildung* | *unnatürliche* |
+| 429 | *sich zu weuden* | *wenden* |
+| 434 | *uns zu zu glauben* | *uns zu glauben* |
+| 445 | *Entscheidungen des Gesammtheit* | *der* |
+| 448 | *gehabt hättten* | *hätten* |
+
+Misprints corrected in Theil 3, second half-volume:
+
+| Page | Print | Text |
+| --- | --- | --- |
+| 16 n. 1 | *Παφλαγανίας* | *Παφλαγονίας* |
+| 22 n. 1 | *der Anfang des Seleukos II.* (Antiochus III's brother) | *Seleukos III.* |
+| 24 n. 2 | *cheint (II. 12. 7)* | *scheint* |
+| 25 n. 3 | *Wider-pruch* | *Widerspruch* |
+| 56 n. 3 | *eutbehrend* | *entbehrend* |
+| 70 | *Griechenlaud* | *Griechenland* |
+| 90 n. 2 | *Augabe* | *Angabe* |
+| 104 n. 1 | *der Name der Ortes* | *des* |
+| 142 n. 1 | *begaun* | *begann* |
+| 191 | *δεῖ βασιλείειν* | *βασιλεύειν* |
+| 200 | *ehere Statue* | *eherne* |
+| 213 | *ἐνθα βασιλικαὶ* | *ἔνθα* |
+| 214 | *difffcilis aditu* | *difficilis* |
+| 221 | *Cunnigham* | *Cunningham* |
+| 228 | *oben mit* / *getheilter* (no hyphen at the line's end) | *mitgetheilter* |
+| 228 | *History of Grece VII* | *Greece* |
+| 256 n. 2 | *ἀντικρὶ Ἀστάκου* | *ἀντικρὺ* |
+| 257 | *ἐργον δὲ γέγονε* | *ἔργον* |
+| 268 | *Mamorbrüchen* | *Marmorbrüchen* |
+| 270 | *um 250 Laodikeia verstieß* (the queen) | *Laodike* |
+| 273 | *zu sei, den Liv.* | *sein* |
+| 275 | *Detleffsen* | *Detlefsen* |
+| 276 n. 1 | *ἀνφόδῳ* | *ἀμφόδῳ* |
+| 277 | *Σελεύκου τοῖ Νικάτορος* | *τοῦ* |
+| 284 | *Zeugnisse spätererer Zeit* | *späterer* |
+| 294 | *die Krssiotis eine übergroße Ausbehnung* | *Kassiotis*; *Ausdehnung* |
+| 295, 298, 332, 335, 338 | the relative pronoun *ἧν*, *ἧ* | *ἣν*, *ἣ* |
+| 299 | *Loadikeia am Libanon* | *Laodikeia* |
+| 300 | *τὰ στενὶ τὰ περὶ Βηρυτὸν* | *στενὰ* |
+| 311 | *gegesprochen* | *gesprochen* |
+| 314 | *ἡ τοῖ βασιλείου* | *τοῦ* |
+| 314 | *„ὑφ’ ἣν … χώρα, und* (the quotation is never closed) | *χώρα“* |
+| 317 | *ὑπ’ αὐτοῖ πόλεων* | *αὐτοῦ* |
+| 324 | *beuutzt* | *benutzt* |
+| 335 | *Antionoupolis* | *Antinoupolis* |
+| 338 | *τῇ ἀπ` τοῦ Νείλου* | *ἀπὸ* |
+| 342 | *Θεῶν σωτ΄ρων* | *σωτήρων* |
+| 342 | *Periplus ist Ptolemaios ein kleines Emporium* | *Ptolemais* |
+| 346 | *φροί-ριον* | *φρούριον* |
+| 366 | *ἐμαυτᾷ* | *ἐμαυτῷ* |
+| 367 | *vorkommmenden* | *vorkommenden* |
+| 368 | *λογίζεται δὲ αἰτῷ* | *αὐτῷ* |
+| 370 | *Seleukos 1. erstes Jahr*; *Sekeukos* | *I.*; *Seleukos* |
+| 380 | *1. Jannuar 286* | *Januar* |
+| 389 | *143. I* (Jerome's Olympiad year for 208) | *143. 1* |

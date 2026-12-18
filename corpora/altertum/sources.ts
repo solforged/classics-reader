@@ -116,6 +116,12 @@ export const WORK_SLUGS = [
   "hellenismus-grundlagen",
   "hellenismus-tarent",
   "hellenismus-chremonides",
+  "hellenismus-karthago",
+  "hellenismus-agis",
+  "hellenismus-illyrien",
+  "hellenismus-sellasia",
+  "hellenismus-staedte",
+  "hellenismus-zeittafel",
 ] as const;
 
 export type WorkSlug = (typeof WORK_SLUGS)[number];

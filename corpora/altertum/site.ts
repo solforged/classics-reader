@@ -31,6 +31,9 @@ const DIADOCHEN_3_GROUP = "II. Geschichte der Diadochen, Drittes Buch";
 const DIADOCHEN_4_GROUP = "II. Geschichte der Diadochen, Viertes Buch";
 const DIADOCHEN_BEILAGE_GROUP = "II. Geschichte der Diadochen, Beilage";
 const EPIGONEN_1_GROUP = "III. Geschichte der Epigonen, Erstes Buch";
+const EPIGONEN_2_GROUP = "III. Geschichte der Epigonen, Zweites Buch";
+const EPIGONEN_3_GROUP = "III. Geschichte der Epigonen, Drittes Buch";
+const EPIGONEN_BEILAGEN_GROUP = "III. Geschichte der Epigonen, Beilagen";
 const EDITION = "Theodor Mommsen, Römisches Staatsrecht, Bd. 1 (3rd ed., Leipzig: S. Hirzel, 1887)";
 const ROHDE_EDITION = "Erwin Rohde, Der griechische Roman und seine Vorläufer (Leipzig: Breitkopf und Härtel, 1876)";
 const MORPH_NOTE = "Morphology: UDPipe 2 (german-gsd-ud-2.17-251125), machine-tagged.";
@@ -250,13 +253,17 @@ export const site: ReaderSite = {
         "conclusion. Its appendix gives and explains six inscriptions of the period, from the return of the exiles " +
         "under Alexander and the tyrants of Eresus to the Ilian league of cities and the year of the archon Nicias; " +
         "the Greek of the inscriptions stands untranslated in both columns, one printed line to a row. From the " +
-        "third volume, the <i>Geschichte der Epigonen</i> (1878), follows Book One: Droysen’s survey of the " +
+        "third volume, the <i>Geschichte der Epigonen</i> (1878), follow its three books: Droysen’s survey of the " +
         "Hellenistic world, from its geographical foundation and Greek culture through Alexander’s city foundations, " +
         "the Lagid and Seleucid kingdoms, India, Asia Minor and the Galatians to Macedonia, the Greek leagues, " +
         "Epirus and the Greeks of Sicily and Italy; Pyrrhus’ war in Italy and Sicily, from the coalition of Tarentum " +
         "through Heraclea, Asculum and the siege of Lilybaeum to his defeat at Beneventum and all Italy Roman; and " +
         "the years from the Gallic invasion of Asia Minor through Antigonus Gonatas’ mastery of Macedonia, Pyrrhus’ " +
-        "death before Argos and the Chremonidean War to the First Syrian War and Antiochus’ death.",
+        "death before Argos and the Chremonidean War to the First Syrian War and Antiochus’ death; the western system " +
+        "of states and the First Punic War, the Second Syrian War and the rise of Bactria and Parthia; the Third " +
+        "Syrian War, Aratus and the Achaean League, and Agis’ reforms and death; Seleucus II’s march to the east, the " +
+        "Demetrian War and Rome’s first war against Illyria; and Cleomenes’ reform of Sparta, his war against the " +
+        "Achaeans and Antigonus Doson, and the battle of Sellasia, with Droysen’s closing remarks on the age.",
       notes: {
         credit: "Droysen’s footnote, in his German and in English.",
         introLabel: "About this text",
@@ -267,7 +274,8 @@ export const site: ReaderSite = {
     STAATSRECHT_GROUP, ROMAN_GROUP, EROTIK_GROUP, UTOPIEN_GROUP, SOPHISTIK_GROUP, ROMANE_GROUP, USENER_GROUP,
     USENER_GREEK_GROUP, USENER_LATE_GROUP, HELLENISMUS_GROUP, ALEXANDER_1_GROUP, ALEXANDER_2_GROUP, ALEXANDER_3_GROUP,
     ALEXANDER_4_GROUP, ALEXANDER_BEILAGEN_GROUP, DIADOCHEN_1_GROUP, DIADOCHEN_2_GROUP, DIADOCHEN_3_GROUP,
-    DIADOCHEN_4_GROUP, DIADOCHEN_BEILAGE_GROUP, EPIGONEN_1_GROUP,
+    DIADOCHEN_4_GROUP, DIADOCHEN_BEILAGE_GROUP, EPIGONEN_1_GROUP, EPIGONEN_2_GROUP, EPIGONEN_3_GROUP,
+    EPIGONEN_BEILAGEN_GROUP,
   ],
   works: [
     {
@@ -1140,6 +1148,73 @@ export const site: ReaderSite = {
         "Antiochus’ death; a survey of the lesser states.",
       group: EPIGONEN_1_GROUP,
     }, "pp. 185–284", "III.1"),
+    hellenismusChapter({
+      slug: "hellenismus-karthago",
+      title: "Das westliche Staatensystem — Gründung Baktriens, Parthiens",
+      english: "The Western System of States — The Founding of Bactria and Parthia",
+      summary: "Volume III, Book Two, chapter 1: the western system of states, Rome and Carthage; Sicily, Hiero and " +
+        "the Mamertines; the First Punic War; the eastern powers’ policy; Egypt’s wars in the south; Magas’ death; " +
+        "Antiochus II; the Bithynian war of succession; Antiochus in Thrace; the Second Syrian War, Demetrius the " +
+        "Fair in Cyrene, the affairs of Greece, the freedom of Ionia, Megalopolis and Sicyon, Demetrius’ death and " +
+        "the peace; the Seleucid east, Asoka’s kingdom, Atropatene, the founding of Bactria and Parthia.",
+      group: EPIGONEN_2_GROUP,
+    }, "pp. 287–373", "III.1"),
+    hellenismusChapter({
+      slug: "hellenismus-agis",
+      title: "Der dritte syrische Krieg — Agis Tod",
+      english: "The Third Syrian War — Agis’ Death",
+      summary: "Volume III, Book Two, chapter 2: the death of Antiochus II and Berenice’s murder; the Third Syrian " +
+        "War and the shattering of the Seleucid kingdom; Antiochus Hierax in Asia Minor and the war of the brothers " +
+        "to the peace of 239; freedom in Cyrene; the Macedonian-Egyptian war and Rhodes; the Achaean League, " +
+        "Aratus’ first generalship and the taking of Corinth; Agis’ reforms, his campaign with Aratus and his " +
+        "death; peace in Greece; Antigonus’ death; a political survey.",
+      group: EPIGONEN_2_GROUP,
+    }, "pp. 374–452", "III.1"),
+    hellenismusChapter({
+      slug: "hellenismus-illyrien",
+      title: "Seleukos Zug gen Osten — Rom gegen Illyrien",
+      english: "Seleucus’ March to the East — Rome against Illyria",
+      summary: "Volume III, Book Three, chapter 1: Seleucus’ march to the east and the revolt in Antioch; Attalus’ " +
+        "victory over the Galatians; the second war between Seleucus and Antiochus Hierax and Antiochus’ end; " +
+        "Acarnania appeals to Rome; the monarchy in Epirus overthrown; Demetrius against the Dardanians and the " +
+        "Demetrian War; Lydiadas; the Illyrians and their raids, Rome against Illyria; Demetrius’ death; the spread " +
+        "of the Achaeans and the constitution of their confederacy; the beginnings of Antigonus II; Caria.",
+      group: EPIGONEN_3_GROUP,
+    }, "pp. 3–73", "III.2"),
+    hellenismusChapter({
+      slug: "hellenismus-sellasia",
+      title: "Kleomenes König in Sparta — Schlacht bei Sellasia",
+      english: "Cleomenes King in Sparta — The Battle of Sellasia",
+      summary: "Volume III, Book Three, chapter 2: Cleomenes king in Sparta, his first war against the Achaeans, the " +
+        "battles at the Lycaeum and of Leuctra, his plan and his reform; discord in the confederacy and Aratus’ " +
+        "negotiations with Antigonus; the battle at the Hecatombaeum and the defection of the Achaean cities; " +
+        "Antigonus’ campaigns, Cleomenes’ alliance with Egypt and the fall of Megalopolis; the revolts in Media and " +
+        "Persis and the Coele-Syrian war; the battle of Sellasia, the restoration in Sparta, the unity of Greece and " +
+        "Cleomenes in Egypt; Droysen’s closing remarks.",
+      group: EPIGONEN_3_GROUP,
+    }, "pp. 74–186", "III.2"),
+    hellenismusChapter({
+      slug: "hellenismus-staedte",
+      title: "Beilage I: Die Städtegründungen Alexanders und seiner Nachfolger",
+      english: "Appendix I: The City Foundations of Alexander and His Successors",
+      summary: "Volume III, appendix I: Droysen’s essay of 1843, reprinted with H. Kiepert’s remarks in brackets, " +
+        "on the cities founded by Alexander and his successors, region by region: Alexander’s foundations from " +
+        "Egypt to the Jaxartes and the Indus; then the successors’ in Asia Minor, the Syrian lands, the lands on " +
+        "the Euphrates and Tigris, the Iranian plateau with India and Bactria, and Africa and Arabia; with the " +
+        "ancient sources in Greek and Latin and the evidence of coins, itineraries and modern travellers.",
+      group: EPIGONEN_BEILAGEN_GROUP,
+    }, "pp. 187–358", "III.2"),
+    hellenismusChapter({
+      slug: "hellenismus-zeittafel",
+      title: "Beilage II: Zur Chronologie — Makedonische Zeittafel",
+      english: "Appendix II: On Chronology — Macedonian Chronological Table",
+      summary: "Volume III, appendix II: on the era of Aradus, with Theodor Mommsen’s letter on Trajan’s titles; the " +
+        "Macedonian king-list after Alexander in Eusebius and Jerome, reign by reign from Philip Arrhidaeus to " +
+        "Perseus; and the Macedonian chronological table from 337 to 146, one row per year: the years BC and of " +
+        "Abraham, the Olympiad years (real, Eusebius’, Jerome’s), the Attic archons, the Macedonian kings as " +
+        "Eusebius counts them, and their true dates.",
+      group: EPIGONEN_BEILAGEN_GROUP,
+    }, "pp. 359–391", "III.2"),
   ],
   sourceNotes: {},
   notes: {
