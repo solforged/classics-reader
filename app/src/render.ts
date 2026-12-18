@@ -231,13 +231,17 @@ export function renderRowHtml(
     ? trUnits.length
     : 0;
 
+  const isTitle = row.cite === "t";
+  const cite = esc(row.cite);
   const bmCls = bookmarked ? "bm-btn is-saved" : "bm-btn";
-  return `<section class="${rowCls}${pairs ? " aligned" : ""}" data-cite="${esc(row.cite)}" data-ord="${row.ord}"${pairs ? ` style="--pairs: ${pairs}"` : ""}>
+  const bmLabel = isTitle ? "Bookmark title" : bookmarked ? "Remove bookmark" : "Bookmark passage";
+  const copyLabel = isTitle ? "Copy link to title" : `Copy link to passage ${cite}`;
+  return `<section class="${rowCls}${pairs ? " aligned" : ""}" data-cite="${cite}" data-ord="${row.ord}"${pairs ? ` style="--pairs: ${pairs}"` : ""}>
     <div class="row-gutter no-print">
-      <a class="cite" href="#" data-cite-copy="${esc(row.cite)}" title="Copy link to passage ${esc(row.cite)}">${esc(row.cite)}</a>
+      <a class="cite" href="#" data-cite-copy="${cite}" title="${copyLabel}"${isTitle ? ` aria-label="${copyLabel}"` : ""}>${isTitle ? "Title" : cite}</a>
       <div class="row-actions">
-        <button class="${bmCls}" type="button" data-bm="${esc(row.cite)}" title="${bookmarked ? "Remove bookmark" : "Bookmark passage"}" aria-pressed="${bookmarked}">${bookmarked ? "★" : "☆"}</button>
-        <button class="mark-known-btn" type="button" data-mark-known="${esc(row.cite)}" title="Mark untouched words in this passage known (k)">✓</button>
+        <button class="${bmCls}" type="button" data-bm="${cite}" title="${bmLabel}"${isTitle ? ` aria-label="${bmLabel}"` : ""} aria-pressed="${bookmarked}">${bookmarked ? "★" : "☆"}</button>
+        ${isTitle ? "" : `<button class="mark-known-btn" type="button" data-mark-known="${cite}" title="Mark untouched words in this passage known (k)">✓</button>`}
       </div>
     </div>
     ${cols.join("")}

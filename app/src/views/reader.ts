@@ -1153,7 +1153,8 @@ export async function renderWorkView(
       bmBtn.classList.toggle("is-saved", saved);
       bmBtn.setAttribute("aria-pressed", String(saved));
       bmBtn.textContent = saved ? "★" : "☆";
-      toast(saved ? `Bookmarked ${cite}` : `Removed bookmark ${cite}`);
+      const label = cite === "t" ? "title" : cite;
+      toast(saved ? `Bookmarked ${label}` : `Removed bookmark ${label}`);
       return;
     }
 
@@ -1174,7 +1175,7 @@ export async function renderWorkView(
       const cite = citeLink.dataset.citeCopy!;
       const url = `${location.origin}${location.pathname}#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(slug)}?cite=${encodeURIComponent(cite)}`;
       navigator.clipboard?.writeText(url).catch(() => {});
-      toast(`Copied link to ${formatCite(meta.work, cite)}`);
+      toast(`Copied link to ${cite === "t" ? "title" : formatCite(meta.work, cite)}`);
       return;
     }
 
@@ -1342,7 +1343,7 @@ export async function renderWorkView(
     } else if (e.key === "k" && !e.metaKey && !e.ctrlKey && !e.altKey) {
       const rowEl = focusedRowEl ?? textEl.querySelector<HTMLElement>(".row");
       const cite = rowEl?.dataset.cite;
-      if (cite) {
+      if (cite && cite !== "t") {
         void applyBulkVocab(
           { readerId, workSlug: slug, cite, status: VOCAB_KNOWN, onlyNew: true },
           `No untouched words left in ${cite}`,

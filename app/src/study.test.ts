@@ -615,7 +615,11 @@ describe("web shell pure HTML renderers", () => {
 
     // A translator's heading with nothing on the source side is marked so Source mode can hide it.
     const titleOnly: DecodedRow = { ...dupStanza, cite: "t", sourceUnits: [], translationSides: [[{ kind: "head", lines: ["GYLFAGINNING"] }]] };
-    expect(renderRowHtml(titleOnly, nonSite, nonPack, ["non", "en"], {}, {}, false, UNLISTED)).toContain('class="row no-source"');
+    const titleHtml = renderRowHtml(titleOnly, nonSite, nonPack, ["non", "en"], {}, {}, false, UNLISTED);
+    expect(titleHtml).toContain('class="row no-source"');
+    expect(titleHtml).toContain(">Title</a>");
+    expect(titleHtml).not.toContain(">t</a>");
+    expect(titleHtml).not.toContain("data-mark-known");
   });
 });
 
