@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { READER_VIEWS, READERS, type ReaderId } from "./registry";
+import { PACK_CODES, READER_VIEWS, READERS, type PackId, type ReaderId } from "./registry";
+import type { LanguagePack } from "../lang/types";
 import type { ReaderSite } from "./types";
 
 // Every reader's site, by id: the module paths come from READERS, so they are imported at run time.
@@ -19,4 +20,11 @@ describe("collections", () => {
     const partial = sites.filter((s) => s.collections.some((c) => c.group) && !s.collections.every((c) => c.group));
     expect(partial.map((s) => s.id)).toEqual([]);
   });
+});
+
+test("PACK_CODES matches every language pack's code", async () => {
+  for (const [id, code] of Object.entries(PACK_CODES) as [PackId, string][]) {
+    const mod: { pack: LanguagePack } = await import(`../../packs/${id}/index.ts`);
+    expect(mod.pack.code).toBe(code);
+  }
 });

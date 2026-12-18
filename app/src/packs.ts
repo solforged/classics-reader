@@ -1,9 +1,10 @@
 // Lazy code-split registry of all language packs + per-reader display script helper (e.g. Sanskrit Devanagari).
 import type { DisplayScript, LanguagePack } from "../../src/lang/types";
+import { resolvePackId, type PackId } from "../../src/sites/registry";
 
 type PackLoader = () => Promise<{ pack: LanguagePack }>;
 
-const PACK_LOADERS: Readonly<Record<string, PackLoader>> = {
+const PACK_LOADERS: Readonly<Record<PackId, PackLoader>> = {
   non: () => import("../../packs/non/index"),
   san: () => import("../../packs/san/index"),
   lat: () => import("../../packs/lat/index"),
@@ -23,37 +24,16 @@ const PACK_LOADERS: Readonly<Record<string, PackLoader>> = {
   osp: () => import("../../packs/osp/index"),
 };
 
-/** Maps BCP-47 language codes stored in corpus/user DBs back to pack ids. */
-const CODE_TO_PACK: Readonly<Record<string, string>> = {
-  non: "non",
-  "sa-Latn": "san",
-  la: "lat",
-  grc: "grc",
-  ang: "ang",
-  "lzh-Hant": "lzh",
-  hbo: "hbo",
-  it: "ita",
-  ar: "ara",
-  cu: "chu",
-  got: "got",
-  gmh: "gmh",
-  ru: "rus",
-  fa: "fas",
-  de: "deu",
-  fr: "fra",
-  osp: "osp",
-};
-
-const loaded = new Map<string, Promise<LanguagePack>>();
+const loaded = new Map<PackId, Promise<LanguagePack>>();
 
 export function loadLanguagePack(packIdOrCode: string): Promise<LanguagePack> {
-  const id = PACK_LOADERS[packIdOrCode] ? packIdOrCode : CODE_TO_PACK[packIdOrCode];
-  if (!id || !PACK_LOADERS[id]) {
+  const id = resolvePackId(packIdOrCode);
+  if (!id) {
     return Promise.reject(new Error(`Unknown language pack "${packIdOrCode}"`));
   }
   let p = loaded.get(id);
   if (!p) {
-    p = PACK_LOADERS[id]!()
+    p = PACK_LOADERS[id]()
       .then((m) => m.pack)
       .catch((err) => {
         loaded.delete(id);

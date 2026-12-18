@@ -44,6 +44,38 @@ export const SECTIONS = [
 
 export type ShelfId = (typeof SECTIONS)[number]["shelves"][number]["id"];
 
+/** Every language pack id mapped to its stored BCP-47 language code (matches `packs/<id>/index.ts`). */
+export const PACK_CODES = {
+  ang: "ang",
+  ara: "ar",
+  chu: "cu",
+  deu: "de",
+  fas: "fa",
+  fra: "fr",
+  gmh: "gmh",
+  got: "got",
+  grc: "grc",
+  hbo: "hbo",
+  ita: "it",
+  lat: "la",
+  lzh: "lzh-Hant",
+  non: "non",
+  osp: "osp",
+  rus: "ru",
+  san: "sa-Latn",
+} as const;
+
+export type PackId = keyof typeof PACK_CODES;
+
+const CODE_TO_PACK: Readonly<Record<string, PackId>> = Object.fromEntries(
+  (Object.entries(PACK_CODES) as [PackId, string][]).flatMap(([id, code]) => [[id, id], [code, id]]),
+);
+
+/** Resolves either a pack id (`"lat"`) or a stored BCP-47 code (`"la"`) to its `PackId`. */
+export function resolvePackId(idOrCode: string): PackId | undefined {
+  return Object.hasOwn(CODE_TO_PACK, idOrCode) ? CODE_TO_PACK[idOrCode] : undefined;
+}
+
 // Every reader. A reader `id` lives in corpora/<id>/ (site.ts, build.ts, fetch.ts) and reads its language through
 // packs/<pack>/. READER picks the reader for the data build (scripts/run.ts); scripts/pack.ts packs every built one.
 export const READERS = {
@@ -71,7 +103,7 @@ export const READERS = {
   "french-scholarship": { pack: "fra", shelf: "scholarship" },
   "russian-radicals": { pack: "rus", shelf: "left" },
   gcr: { pack: "deu", shelf: "conservative-revolution" },
-} as const satisfies Readonly<Record<string, { pack: string; shelf: ShelfId }>>;
+} as const satisfies Readonly<Record<string, { pack: PackId; shelf: ShelfId }>>;
 
 export type ReaderId = keyof typeof READERS;
 
@@ -117,8 +149,8 @@ export const MOVED: Readonly<Record<string, { reader: ReaderId; collection: stri
   "wisdom-persian": { reader: "persian", collection: "house-of-wisdom" },
 };
 
-/** The reader READER names (default "edda"); throws on an unknown id. */
-export function readerId(id: string = process.env.READER ?? "edda"): ReaderId {
+/** Validates a reader id against `READERS`; throws on an unknown id. */
+export function readerId(id: string): ReaderId {
   if (!Object.hasOwn(READERS, id)) throw new Error(`unknown reader "${id}"; expected one of ${Object.keys(READERS).join(", ")}`);
   return id as ReaderId;
 }

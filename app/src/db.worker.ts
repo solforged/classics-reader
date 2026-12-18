@@ -52,7 +52,7 @@ import {
   type PackSqlQueryTarget,
 } from "../../src/lib/pack-wire";
 import { isParadigmSpellingCompatible, type Paradigm } from "../../src/lib/paradigm";
-import { MOVED } from "../../src/sites/registry";
+import { MOVED, resolvePackId, type PackId } from "../../src/sites/registry";
 import { searchSql } from "./search-sql";
 import type {
   AnalysisSummary,
@@ -151,33 +151,23 @@ interface CorpusHandleCache {
 /** Cached parsed site/works/schema metadata per open corpus DB handle. */
 const corpusHandleCache = new Map<string, CorpusHandleCache>();
 
-const SPELLING_BY_LANG: Readonly<Record<string, HydrationSpelling>> = {
+const SPELLING_BY_PACK: Readonly<Record<PackId, HydrationSpelling>> = {
   ang: { fold: foldAng, searchKey: searchKeyAng },
-  ar: { fold: foldAra, searchKey: searchKeyAra },
   ara: { fold: foldAra, searchKey: searchKeyAra },
-  cu: { fold: foldChu, searchKey: searchKeyChu },
   chu: { fold: foldChu, searchKey: searchKeyChu },
-  de: { fold: foldDeu, searchKey: searchKeyDeu },
   deu: { fold: foldDeu, searchKey: searchKeyDeu },
-  fa: { fold: foldFas, searchKey: searchKeyFas },
   fas: { fold: foldFas, searchKey: searchKeyFas },
-  fr: { fold: foldFra, searchKey: searchKeyFra },
   fra: { fold: foldFra, searchKey: searchKeyFra },
   gmh: { fold: foldGmh, searchKey: searchKeyGmh },
   got: { fold: foldGot, searchKey: searchKeyGot },
   grc: { fold: foldGrc, searchKey: searchKeyGrc },
   hbo: { fold: foldHbo, searchKey: searchKeyHbo },
-  it: { fold: foldIta, searchKey: searchKeyIta },
   ita: { fold: foldIta, searchKey: searchKeyIta },
-  la: { fold: foldLat, searchKey: searchKeyLat },
   lat: { fold: foldLat, searchKey: searchKeyLat },
-  "lzh-Hant": { fold: foldLzh, searchKey: searchKeyLzh },
   lzh: { fold: foldLzh, searchKey: searchKeyLzh },
   non: { fold: foldNon, searchKey: searchKeyNon },
   osp: { fold: foldOsp, searchKey: searchKeyOsp },
-  ru: { fold: foldRus, searchKey: searchKeyRus },
   rus: { fold: foldRus, searchKey: searchKeyRus },
-  "sa-Latn": { fold: foldSan, searchKey: searchKeySan, searchContext: searchContextSan },
   san: { fold: foldSan, searchKey: searchKeySan, searchContext: searchContextSan },
 };
 
@@ -187,7 +177,8 @@ const DEFAULT_SPELLING: HydrationSpelling = {
 };
 
 function spellingForLang(langCode: string): HydrationSpelling {
-  return SPELLING_BY_LANG[langCode] ?? DEFAULT_SPELLING;
+  const id = resolvePackId(langCode);
+  return id ? SPELLING_BY_PACK[id] : DEFAULT_SPELLING;
 }
 
 function foldForLang(langCode: string, text: string): string {
@@ -1111,7 +1102,7 @@ async function syncReaderSiteMeta(
   if (getPackMeta(corpusFile).site_sha256 === siteSha256) return;
   const url = `${packsBaseUrl.replace(/\/?$/, "/")}${encodeURIComponent(siteFile)}`;
   const res = await fetch(url);
-  if (!res.ok) throw new HttpStatusError(res.status, url);
+  if (!res.ok) throw new PackHttpError(res.status, url);
   const bytes = new Uint8Array(await res.arrayBuffer());
   const digest = await sha256Hex(bytes);
   if (digest && digest !== siteSha256) throw new Error(`Checksum mismatch for ${siteFile}`);

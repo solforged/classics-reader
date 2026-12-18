@@ -3,7 +3,7 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "typecheck": "tsc --noEmit -p .",
+    "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p .",
     "test": "bun test",
     "audit:translations": "bun scripts/audit-translations.ts",
     "dev": "vite --config vite.app.config.ts",

@@ -9,6 +9,6 @@ if (step !== "fetch" && step !== "build") {
   console.error("usage: READER=<id> bun scripts/run.ts fetch|build [args]");
   process.exit(2);
 }
-const script = join(import.meta.dir, "..", "corpora", readerId(), `${step}.ts`);
+const script = join(import.meta.dir, "..", "corpora", readerId(process.env.READER ?? "edda"), `${step}.ts`);
 const child = Bun.spawn([process.execPath, script, ...args], { stdio: ["inherit", "inherit", "inherit"] });
 process.exit(await child.exited);

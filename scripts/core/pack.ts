@@ -13,8 +13,6 @@ import { basename, dirname, join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { deflateRawSync, inflateRawSync } from "node:zlib";
 import type { LanguagePack } from "../../src/lang/types";
-import { EPIC as GRC_EPIC, sameForm as grcSameForm } from "../../packs/grc/paradigm";
-import { sameForm as itaSameForm } from "../../packs/ita/paradigm";
 import type { DictHit } from "../../src/lib/dict";
 import { parseMorph } from "../../src/lib/morph";
 import { buildWorkOutline } from "../../src/lib/outline";
@@ -292,76 +290,50 @@ export function collectCollectionParadigmAttestations(
   if (!sourceSideIds.length) return out;
 
   // Map (fold -> lemma -> kind -> attested)
+  const rules = pack.tables.attestation;
   const byFold = new Map<string, Map<string, Paradigm["attested"]>>();
-  const personalAttested: Paradigm["attested"] = {};
-  const usedPersonalLemmas = new Set<string>();
+  const sharedAttested: Paradigm["attested"] = {};
+  const sharedLemmas = new Set<string>();
 
   const refOf = (lemma: string, kind: string): Paradigm | undefined =>
     readerPara.get(pack.fold(lemma))?.find((p) => p.lemma === lemma && p.kind === kind);
 
-  const disambiguateCells = (cells: string[], form: string, ref: Paradigm | undefined): string[] => {
-    if (!ref || cells.length <= 1 || !Object.keys(ref.cells).length) return cells;
-    if (pack.code === "grc") {
-      const formsOf = (c: string) => [...(ref.cells[c] ?? []), ...(ref.cells[GRC_EPIC + c] ?? [])];
-      const filled = cells.filter((c) => formsOf(c).length > 0);
-      const listed = filled.filter((c) => formsOf(c).some((f) => grcSameForm(f, form)));
-      return listed.length ? listed : filled.length ? filled : cells;
-    }
-    if (pack.code === "it") {
-      const filled = cells.filter((c) => (ref.cells[c]?.length ?? 0) > 0);
-      const listed = filled.filter((c) => ref.cells[c]!.some((f) => itaSameForm(form, f)));
-      return listed.length ? listed : filled.length ? filled : cells;
-    }
-    if (pack.code === "ang") {
-      const filled = cells.filter((c) => (ref.cells[c]?.length ?? 0) > 0);
-      const listed = filled.filter((c) => ref.cells[c]!.some((f) => pack.fold(f) === pack.fold(form)));
-      return listed.length ? listed : filled.length ? filled : cells;
-    }
-    return cells;
-  };
+  const disambiguateCells = (cells: string[], form: string, ref: Paradigm | undefined): string[] =>
+    !ref || cells.length <= 1 || !Object.keys(ref.cells).length || !rules?.disambiguate
+      ? cells
+      : rules.disambiguate(cells, form, ref);
 
   const normalizeForm = (lemma: string, kind: string, surface: string, seg?: string): string | null => {
+    if (rules?.normalizeForm) return rules.normalizeForm(lemma, kind, surface, seg);
     const own = seg ?? surface;
-    if (pack.code === "it") {
-      const form = own.toLowerCase().replace(/[\u2019\u2018\u02bc]/gu, "'");
-      if (!/\p{L}/u.test(form)) return null;
-      if (seg !== undefined && !pack.searchKey(surface).includes(pack.searchKey(seg))) return null;
-      return form;
-    }
-    if (pack.code === "ang") {
-      return /^\p{Lu}/u.test(lemma) && kind === "noun" ? own : own.toLowerCase();
-    }
     return /^\p{Lu}/u.test(lemma) ? own : own.toLowerCase();
   };
 
   const attestToken = (surface: string, work: Work, ids: readonly number[]): void => {
-    const seen = pack.code === "non" ? new Set<string>() : null;
+    const seen = rules?.dedupePerToken ? new Set<string>() : null;
     for (const localId of ids) {
       const an = work.analyses[localId];
       if (!an || an[2] !== "e") continue;
       const [lemma, morph, , seg] = an;
-      if (pack.code === "non" && (seg === "" || (seg === undefined && morph.includes("Clitic=Yes")))) continue;
+      if (rules?.skip?.(morph, seg)) continue;
       const kind = pack.tables!.kind(morph, lemma);
       if (!kind) continue;
       let cells = [...new Set(pack.tables!.cells(morph, lemma))];
       if (!cells.length) continue;
       const form = normalizeForm(lemma, kind, surface, seg);
       if (!form) continue;
-      // Old Norse proper names map definite tags onto plain indefinite cells.
-      if (pack.code === "non" && kind === "noun" && /^\p{Lu}/u.test(lemma)) {
-        cells = [...new Set(cells.map((c) => (/^\|[nadg][sp]d$/.test(c) ? `${c.slice(0, -1)}i` : c)))];
-      }
+      if (rules?.mapCells) cells = rules.mapCells(cells, lemma, kind);
       const ref = refOf(lemma, kind);
       cells = disambiguateCells(cells, form, ref);
-      if (pack.code === "non" && kind === "personal") {
-        usedPersonalLemmas.add(lemma);
+      if (rules?.sharedKind && kind === rules.sharedKind) {
+        sharedLemmas.add(lemma);
         for (const cell of cells) {
           if (seen) {
-            const pk = `personal\t${cell}`;
+            const pk = `${kind}\t${cell}`;
             if (seen.has(pk)) continue;
             seen.add(pk);
           }
-          const counts = (personalAttested[cell] ??= {});
+          const counts = (sharedAttested[cell] ??= {});
           counts[form] = (counts[form] ?? 0) + 1;
         }
         continue;
@@ -434,14 +406,16 @@ export function collectCollectionParadigmAttestations(
     flushPending();
   }
 
-  for (const lemma of usedPersonalLemmas) {
-    const foldKey = pack.fold(lemma);
-    let map = byFold.get(foldKey);
-    if (!map) {
-      map = new Map();
-      byFold.set(foldKey, map);
+  if (rules?.sharedKind) {
+    for (const lemma of sharedLemmas) {
+      const foldKey = pack.fold(lemma);
+      let map = byFold.get(foldKey);
+      if (!map) {
+        map = new Map();
+        byFold.set(foldKey, map);
+      }
+      map.set(`${lemma}\0${rules.sharedKind}`, structuredClone(sharedAttested));
     }
-    map.set(`${lemma}\0personal`, structuredClone(personalAttested));
   }
 
   for (const [foldKey, map] of byFold) {

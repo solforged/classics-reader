@@ -64,6 +64,22 @@ export interface TableOptions {
   counts?: boolean;
 }
 
+/** Language-specific rules for tallying per-collection paradigm attestations during packing (`scripts/core/pack.ts`). */
+export interface TableAttestation {
+  /** Picks the matching cells when an analysis spans several and `ref` has canonical forms. */
+  disambiguate?(cells: string[], form: string, ref: Paradigm): string[];
+  /** Normalizes a surface form (or `seg`) before tallying; returns null to skip. */
+  normalizeForm?(lemma: string, kind: string, surface: string, seg?: string): string | null;
+  /** Skips an analysis before tallying (e.g. empty or clitic segments). */
+  skip?(morph: string, seg?: string): boolean;
+  /** Rewrites resolved cells before disambiguation (e.g. proper-noun definite -> indefinite). */
+  mapCells?(cells: string[], lemma: string, kind: string): string[];
+  /** Deduplicate `(lemma, kind, cell)` within one written token. */
+  dedupePerToken?: boolean;
+  /** Shares one attested table across every lemma of this kind. */
+  sharedKind?: string;
+}
+
 /** Inflection tables (src/lib/paradigm.ts shards) for packs whose build writes them. */
 export interface Tables {
   /** Table kind for an analysis, or undefined for classes without tables. */
@@ -73,6 +89,7 @@ export interface Tables {
   /** Heading of the panel's table block, e.g. "Declension". */
   heading(kind: string): string;
   html(paradigm: Paradigm, options: TableOptions): string;
+  attestation?: TableAttestation;
 }
 
 /** Another writing system the reader can show source-language text in (app/src/packs.ts). */
