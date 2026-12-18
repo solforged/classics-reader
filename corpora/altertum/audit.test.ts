@@ -6,10 +6,11 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { pack } from "../../packs/deu";
 import { UDPIPE } from "../../packs/deu/build/udpipe";
-import { parseConlluUnit } from "../../scripts/core/conllu";
+import { parseConlluUnit, type Sentence } from "../../scripts/core/conllu";
 import { hasReadable, readTextSync } from "../../scripts/core/pins";
 import { parseSourceTsv, parseTsvMap } from "../../scripts/core/source-tsv";
 import { normalizeLemma } from "./lib/lemmas";
+import { loadVolume } from "./meyer/volume";
 import { site } from "./site";
 import { WORK_SLUGS } from "./sources";
 
@@ -50,6 +51,29 @@ function checkTerms(terms: Termbase, id: string, lemmas: Iterable<string>, enTex
   }
 }
 
+// Meyer's notes are ordinary annotated blocks, not separate per-work footnotes.
+const meyerPath = join(DATA, "conllu", "meyer.conllu");
+test.skipIf(!hasReadable(meyerPath))("Meyer and Dümichen keep the termbase renderings across both paginations", () => {
+  const { rows } = loadVolume();
+  const tagged = parseConlluUnit(readTextSync(meyerPath), "meyer", UDPIPE);
+  const misses: string[] = [];
+  for (const { par, sentences } of tagged) {
+    const { id, en } = rows[par - 1]!;
+    checkTerms(TERMS.get("meyer")!, id, paragraphLemmas(sentences), en, misses);
+  }
+  expect(misses).toEqual([]);
+});
+
+function paragraphLemmas(sentences: readonly Sentence[]): Set<string> {
+  const found = new Set<string>();
+  for (const sentence of sentences) {
+    for (const surface of sentence.surfaces) {
+      for (const w of surface.words) found.add(pack.fold(normalizeLemma(w.lemma, w.form)));
+    }
+  }
+  return found;
+}
+
 describe.each(WORK_SLUGS.map((slug) => [slug]))("%s", (slug) => {
   const source = parseSourceTsv(read("de", `${slug}.tsv`), `de/${slug}.tsv`);
   const english = parseTsvMap(read("en", `${slug}.tsv`), `en/${slug}.tsv`);
@@ -75,12 +99,7 @@ describe.each(WORK_SLUGS.map((slug) => [slug]))("%s", (slug) => {
     const conllu = new Map(parseConlluUnit(readTextSync(join(DATA, "conllu", `${slug}.conllu`)), slug, UDPIPE).map((p) => [p.par, p]));
     const misses: string[] = [];
     for (const p of source.paragraphs) {
-      const found = new Set<string>();
-      for (const sentence of conllu.get(p.par)?.sentences ?? []) {
-        for (const surface of sentence.surfaces) {
-          for (const w of surface.words) found.add(pack.fold(normalizeLemma(w.lemma, w.form)));
-        }
-      }
+      const found = paragraphLemmas(conllu.get(p.par)?.sentences ?? []);
       checkTerms(terms, p.rowId, found, english.get(String(p.par)) ?? "", misses);
     }
     for (const [id, deText, enText] of notes) {

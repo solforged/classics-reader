@@ -1,9 +1,10 @@
-// The rows of the scholarship texts (Mommsen, Rohde, Usener, Droysen), from the German source TSVs (data/de/<work>.tsv)
-// checked against UDPipe 2 CoNLL-U, paired with English and bilingual footnotes marked as {<page>-<n>}.
+// The first four collections use per-work TSVs and note markers. Meyer keeps a
+// single page inventory, with the bilingual notes in the reading order.
 import { GERMAN } from "../../../packs/deu/build/reader";
 import type { Work } from "../../../scripts/core/types";
 import { tsvConlluWorks, type Words } from "../../../scripts/core/udpipe-reader";
 import { DATA } from "../fetch";
+import { meyerWorks } from "../meyer/works";
 import { site } from "../site";
 import { CONLLU_SHA, WORK_SLUGS } from "../sources";
 
@@ -13,8 +14,8 @@ const NOTE_MARK = /\{(\d+-(?:\d+|\*+))\}/gu;
 const BARE_NOTE_NUMBERS: Readonly<Record<string, true>> = { usener: true };
 const COLLECTION_BY_SLUG = new Map(site.works.map((w) => [w.slug, w.collection]));
 
-export const altertumWorks = (words: Words): Promise<Work[]> =>
-  tsvConlluWorks({
+export async function altertumWorks(words: Words): Promise<Work[]> {
+  const works = await tsvConlluWorks({
     language: GERMAN,
     dataDir: DATA,
     slugs: WORK_SLUGS,
@@ -23,3 +24,6 @@ export const altertumWorks = (words: Words): Promise<Work[]> =>
     formatNoteLabel: (label, slug) => (BARE_NOTE_NUMBERS[COLLECTION_BY_SLUG.get(slug)!] ? label : `${label})`),
     conlluSha: CONLLU_SHA,
   }, words);
+  works.push(...await meyerWorks(words));
+  return works;
+}

@@ -5,6 +5,7 @@ import { normalizeGermanMorph } from "./morph";
 export const UDPIPE: UdpipeModel = {
   name: "german-gsd-ud-2.17-251125",
   // GSD handles ASCII " cleanly but can glue typographic German quotes onto adjacent tokens, corrupting lemmas.
-  quotes: /[„“»«‹›]/gu,
+  // Keep straight closing quotes in the restoration sequence too (e.g. Meyer’s „Gerichtshof").
+  quotes: /["„“»«‹›]/gu,
   morph: normalizeGermanMorph,
 };

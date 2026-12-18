@@ -1,10 +1,6 @@
-// German scholarship on antiquity: founding works of nineteenth-century classical scholarship in German beside new
-// English translations. Its collections are Theodor Mommsen's Römisches Staatsrecht (3rd ed., 1887), from the prefaces
-// through the opening chapters of Die Magistratur, Erwin Rohde's Der griechische Roman und seine Vorläufer (1876), its
-// preface, introduction and four parts, Hermann Usener's Götternamen (1896), its preface and all twenty-two sections, and
-// Johann Gustav Droysen's Geschichte des Hellenismus (2nd ed., 1877–1878), from the preface through the four books and
-// the two appendices of the Geschichte Alexanders des Großen, and the first chapter of the Geschichte der Diadochen.
+// Nineteenth-century German scholarship on antiquity beside new English translations.
 import type { ReaderSite, WorkInfo } from "../../src/sites/types";
+import { meyerCollection } from "./meyer/site";
 
 const BY_SA = '<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>';
 const BY_NC_SA = '<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>';
@@ -120,37 +116,35 @@ const hellenismusChapter = (
   };
 };
 
+const meyer = meyerCollection(MORPH_NOTE);
+
 export const site: ReaderSite = {
   id: "altertum",
   name: "German Scholarship on Antiquity",
   shortName: "German Scholarship",
-  eyebrow: "Römisches Staatsrecht · Der griechische Roman · Götternamen · Geschichte des Hellenismus",
-  lede: "Founding works of nineteenth-century classical scholarship in their original German beside new English " +
-    "translations: Theodor Mommsen’s <i>Römisches Staatsrecht</i>, the systematic account of the Roman constitution " +
-    "that still underlies its study, in the third edition of 1887, Erwin Rohde’s <i>Der griechische Roman und " +
-    "seine Vorläufer</i> (1876), the first history of the ancient Greek novel, Hermann Usener’s " +
-    "<i>Götternamen</i> (1896), which seeks in the names of gods how the idea of a god was formed, and Johann Gustav " +
-    "Droysen’s <i>Geschichte des Hellenismus</i>, the history of Alexander and his successors that gave the " +
-    "Hellenistic age its name, in the second edition of 1877–1878. Click any German word for its lemma, grammar, " +
-    "Wiktionary entry, and, for the authors’ terms and the names they cite, a glossary. Rows follow the printed " +
-    "pages, so a row’s number cites the page as scholars do.",
+  eyebrow: "Römisches Staatsrecht · Der griechische Roman · Götternamen · Geschichte des Hellenismus · " +
+    "Geschichte des alten Aegyptens",
+  lede: "Read nineteenth-century scholarship in German beside new English translations. Theodor Mommsen studies " +
+    "the Roman constitution, Erwin Rohde the origins of the Greek novel, and Hermann Usener the names of gods. " +
+    "Johann Gustav Droysen’s <i>Geschichte des Hellenismus</i> follows Alexander and his successors. Eduard Meyer’s " +
+    "<i>Geschichte des alten Aegyptens</i> opens with Johannes Dümichen’s account of Egypt’s geography, writing " +
+    "and language. Click a German word for its lemma, grammar and available glossary and Wiktionary entries.",
   credits: `German text: ${EDITION}, transcribed from the University of Michigan copy scanned by Google ` +
     `(Internet Archive), ${ROHDE_EDITION}, transcribed from a copy scanned by Google (Internet Archive), ` +
     `${USENER_EDITION}, transcribed from the Harvard copy scanned by Google (Internet Archive), and ` +
     `${DROYSEN_EDITION}, ${DROYSEN_EDITION_II} and ${DROYSEN_EDITION_III}, each transcribed from the University of ` +
-    "California copy scanned " +
-    "by Google (Internet Archive); " +
-    "all checked against the page images. Lemmas and morphology: " +
+    `California copy scanned by Google (Internet Archive). All checked against the page images. ${meyer.credits} ` +
+    "Lemmas and morphology: " +
     `<a href="https://lindat.mff.cuni.cz/services/udpipe/">UDPipe 2</a> (<code>german-gsd-ud-2.17-251125</code>, ${BY_NC_SA}). ` +
     `Dictionary: Wiktionary’s German entries via <a href="https://kaikki.org/">kaikki.org</a> (${BY_SA} and GFDL), ` +
-    "with a glossary of Roman constitutional terms, of Rohde’s literary terms and names, of Usener’s terms and " +
-    "the gods he names, and of the peoples, places and persons of Droysen’s history. English: a new translation " +
-    "drafted for this reader directly from the German; not a published translation.",
+    "with a glossary of selected terms, people, places and gods. The English translations are drafts made " +
+    "for this reader directly from the German, not published translations.",
   corpus: "the scholarship texts",
-  searchHint: "Umlauts, capitals, and <i>ß</i>/<i>ss</i> are optional: <i>romisch</i> finds <i>römisch</i>. The " +
-    "spelling is that of 1876, 1877–1878, 1887 and 1896: search <i>Theil</i>, <i>Litteratur</i>, <i>Competenz</i>, " +
-    "<i>Königthum</i>. Usener writes nouns in lower case; search finds them either way.",
-  searchPlaceholder: "e.g. Imperium, Collegialität, Novelle, Göttername, Königthum",
+  searchHint: "Umlauts, capitals and <i>ß</i>/<i>ss</i> are optional: <i>romisch</i> finds <i>römisch</i>. " +
+    "Try the printed spellings <i>Theil</i>, <i>Litteratur</i>, <i>Competenz</i>, <i>Königthum</i> and " +
+    "<i>Aegypten</i>. For Akhenaten, search Meyer’s <i>Chuenaten</i>. Usener writes nouns in lower case; " +
+    "search finds them either way.",
+  searchPlaceholder: "e.g. Imperium, Novelle, Göttername, Königthum, Aegypten",
   countNote: "Counts use UDPipe 2’s German GSD lemmas, repaired where it misreads the older spelling. " +
     "Preposition-article contractions (<i>im</i> = <i>in</i> + <i>dem</i>) count once for each word. Glosses come from " +
     "the reader’s glossary and Wiktionary’s German entries.",
@@ -269,6 +263,7 @@ export const site: ReaderSite = {
         introLabel: "About this text",
       },
     },
+    meyer.info,
   ],
   groups: [
     STAATSRECHT_GROUP, ROMAN_GROUP, EROTIK_GROUP, UTOPIEN_GROUP, SOPHISTIK_GROUP, ROMANE_GROUP, USENER_GROUP,
@@ -276,6 +271,7 @@ export const site: ReaderSite = {
     ALEXANDER_4_GROUP, ALEXANDER_BEILAGEN_GROUP, DIADOCHEN_1_GROUP, DIADOCHEN_2_GROUP, DIADOCHEN_3_GROUP,
     DIADOCHEN_4_GROUP, DIADOCHEN_BEILAGE_GROUP, EPIGONEN_1_GROUP, EPIGONEN_2_GROUP, EPIGONEN_3_GROUP,
     EPIGONEN_BEILAGEN_GROUP,
+    ...meyer.groups,
   ],
   works: [
     {
@@ -1215,6 +1211,7 @@ export const site: ReaderSite = {
         "Eusebius counts them, and their true dates.",
       group: EPIGONEN_BEILAGEN_GROUP,
     }, "pp. 359–391", "III.2"),
+    ...meyer.works,
   ],
   sourceNotes: {},
   notes: {

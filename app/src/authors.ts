@@ -24,6 +24,7 @@ const arrian = { name: "Arrian", native: "Ἀρριανός" };
 const vyasa = { name: "Vyāsa (traditional)", native: "व्यास" };
 const fustel = { name: "Numa Denis Fustel de Coulanges", sort: "Fustel de Coulanges" };
 const jullian = { name: "Camille Jullian", sort: "Jullian" };
+const dumichen = { name: "Johannes Dümichen", sort: "Dümichen" };
 const paul = { name: "Paul of Tarsus", native: "Παῦλος" };
 const patmos = { name: "John of Patmos", native: "Ἰωάννης" };
 const biblicalWorks = {
@@ -158,7 +159,12 @@ const CREDITS: Partial<Record<ReaderId, Credits>> = {
       ["rohde", /^Gr\. Rom\./, { name: "Erwin Rohde", sort: "Rohde" }],
       ["usener", /^Götternamen/, { name: "Hermann Usener", sort: "Usener" }],
       ["droysen", /^Hell\.²/, { name: "Johann Gustav Droysen", sort: "Droysen" }],
+      ["meyer", /^Äg\. /, { name: "Eduard Meyer", sort: "Meyer" }],
     ],
+    works: {
+      "meyer-dumichen-title": [dumichen], "meyer-nile": [dumichen], "meyer-geography": [dumichen],
+      "meyer-upper": [dumichen], "meyer-lower": [dumichen], "meyer-writing": [dumichen],
+    },
   },
   "french-scholarship": {
     collections: [

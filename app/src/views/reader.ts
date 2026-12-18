@@ -1366,7 +1366,8 @@ export async function renderWorkView(
     },
   });
 
-  const unwireManuscript = isManuscriptReader ? wireManuscriptInteractions(root) : null;
+  // Ordinary readers can also have facsimiles, including in later chunks.
+  const unwireManuscript = wireManuscriptInteractions(root);
 
   // Scroll to initial target citation if supplied in URL
   if (targetCite) {
@@ -1387,7 +1388,7 @@ export async function renderWorkView(
     unmounted = true;
     lookupSeq++;
     unwireTopbar();
-    unwireManuscript?.();
+    unwireManuscript();
     nextObs.disconnect();
     narrowObs.disconnect();
     sheetMq.removeEventListener("change", onSheetChange);

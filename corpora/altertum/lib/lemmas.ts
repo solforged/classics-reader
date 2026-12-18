@@ -3992,6 +3992,23 @@ export const LEMMA_ALIASES: Readonly<Record<string, string>> = {
   Hülfslinien: "Hülfslinie",
   Olympiadenjahre: "Olympiadenjahr",
   synchronistischen: "synchronistisch",
+  // Dümichen and Meyer
+  Gaues: "Gau",
+  Unterägyptens: "Unterägypten",
+  Oberägyptens: "Oberägypten",
+  Mittelägyptens: "Mittelägypten",
+  oberägyptischen: "oberägyptisch",
+  unterägyptischen: "unterägyptisch",
+  mittelägyptischen: "mittelägyptisch",
+  Altägyptischen: "altägyptisch",
+  Aegyptischen: "ägyptisch",
+  Koptischen: "koptisch",
+  Memphitischen: "memphitisch",
+  manethonischen: "manethonisch",
+  Manethos: "Manetho",
+  Kuschiten: "Kuschit",
+  Hyksoskönige: "Hyksoskönig",
+  Streifscharen: "Streifschar",
 };
 
 /** Lemmas UDPipe gets wrong only for one written form, keyed "form lemma". */
@@ -4052,6 +4069,8 @@ const FORM_ALIASES: Readonly<Record<string, string>> = {
   // Droysen, Epigonen, Beilage II
   "reges reg": "reges",
   "Reges reg": "reges",
+  // Meyer
+  "hinwiese hinwieser": "hinweisen",
 };
 
 export const normalizeLemma = (lemma: string, form?: string): string =>

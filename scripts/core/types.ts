@@ -9,7 +9,7 @@ export type UnitKind = "stanza" | "prose" | "head" | "figure";
 
 /** The image a unit of kind "figure" shows in place of lines (which it has none of), and its text alternative. */
 export interface Figure {
-  /** A data: URI, so that packs carry the image with the text. */
+  /** A data: URI for inline figures, or a shell asset path for on-demand facsimiles. */
   src: string;
   alt: string;
 }

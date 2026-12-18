@@ -138,6 +138,8 @@ export function ensureManuscriptCss(readerId: string | undefined, collectionId?:
 }
 
 export function manuscriptUnitLabel(readerId: string | undefined, collectionId?: string): string {
+  // Each German Scholarship collection divides a single title into separately addressable sections.
+  if (readerId === "altertum") return "section";
   return editionMeta(readerId, collectionId)?.unitLabel ?? "work";
 }
 
@@ -299,7 +301,7 @@ function openFigureLightbox(opts: {
       </div>
     </div>
     <div class="fig-lb-stage">
-      <img class="fig-lb-img${monoCls}${rotCls}" id="fig-lb-img" src="${opts.src}" alt="${esc(opts.caption || opts.title)}" />
+      <img class="fig-lb-img${monoCls}${rotCls}" id="fig-lb-img" src="${esc(opts.src)}" alt="${esc(opts.caption || opts.title)}" />
     </div>
     ${opts.caption || opts.credit
       ? `<div class="fig-lb-foot">
@@ -322,9 +324,25 @@ function openFigureLightbox(opts: {
   });
   dlg.querySelector("#fig-lb-close")?.addEventListener("click", () => dlg.close());
   const lbRot = dlg.querySelector<HTMLButtonElement>("#fig-lb-rot");
-  const lbImg = dlg.querySelector<HTMLImageElement>("#fig-lb-img");
+  const lbImg = dlg.querySelector<HTMLImageElement>("#fig-lb-img")!;
+  lbImg.addEventListener("error", () => {
+    lbImg.replaceWith("Image unavailable. Check your connection and reopen the image.");
+  });
+  // Full-size scans need to be legible even on a narrow screen.
+  lbImg.addEventListener("load", () => {
+    if (lbImg.naturalWidth <= lbImg.clientWidth) return;
+    const zoom = document.createElement("button");
+    zoom.type = "button";
+    zoom.className = "hist-fig-btn";
+    zoom.textContent = "Full size";
+    zoom.addEventListener("click", () => {
+      const full = lbImg.classList.toggle("is-full-size");
+      zoom.textContent = full ? "Fit" : "Full size";
+    });
+    dlg.querySelector(".fig-lb-controls")!.prepend(zoom);
+  });
   lbRot?.addEventListener("click", () => {
-    const next = lbImg?.classList.toggle("is-rotated") ?? false;
+    const next = lbImg.classList.toggle("is-rotated");
     lbRot.setAttribute("aria-pressed", String(next));
     lbRot.textContent = next ? (opts.rotateB ?? "") : (opts.rotateA ?? "");
   });

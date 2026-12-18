@@ -1,5 +1,5 @@
-// Sources for the scholarship texts: Mommsen's Staatsrecht, Rohde's Der griechische Roman, Usener's Götternamen and
-// Droysen's Geschichte des Hellenismus.
+// The first four collections use one CoNLL-U unit per TSV work. For Dümichen and Meyer, meyer/pages.tsv orders
+// every block in the volume, including notes and plates; meyer/scans.py pins the Internet Archive witnesses.
 //
 // German text: Theodor Mommsen, Römisches Staatsrecht, Bd. 1 (3rd ed., Leipzig: S. Hirzel, 1887), Erwin Rohde, Der
 // griechische Roman und seine Vorläufer (Leipzig: Breitkopf und Härtel, 1876), Hermann Usener, Götternamen (Bonn:
@@ -22,6 +22,7 @@ export const SCANS = {
   droysenII: { item: "bub_gb_McM_AQAAIAAJ", url: "https://archive.org/details/bub_gb_McM_AQAAIAAJ" },
 } as const;
 
+/** Works with individual data/de, data/en and data/notes files. */
 export const WORK_SLUGS = [
   "staatsrecht-vorwort",
   "staatsrecht-amt",
@@ -126,8 +127,8 @@ export const WORK_SLUGS = [
 
 export type WorkSlug = (typeof WORK_SLUGS)[number];
 
-/** SHA-256 of each work’s uncompressed UDPipe 2 CoNLL-U, data/conllu/<slug>.conllu. */
-export const CONLLU_SHA: Readonly<Record<WorkSlug, string>> = {
+/** SHA-256 of each unit’s uncompressed UDPipe 2 CoNLL-U, data/conllu/<unit>.conllu. */
+export const CONLLU_SHA: Readonly<Record<WorkSlug | "meyer", string>> = {
   "staatsrecht-vorwort": "86f2737a12fe499c4d5a399ae1fe5b1de373319b40c7338357203f8af7f3966b",
   "staatsrecht-amt": "5c8b03e68de97e57497ba39938f11894c923f0fb4efe79984d54ac9d12afc54d",
   "staatsrecht-magistratus": "b0fa981f15452b6e0c3496c6ec95b283f96676daf672c003b3253492b4acd903",
@@ -227,4 +228,5 @@ export const CONLLU_SHA: Readonly<Record<WorkSlug, string>> = {
   "hellenismus-sellasia": "630d5ee3df286e7f1066dd4c6d81db3296860747ee36867240fa76157e3a431b",
   "hellenismus-staedte": "fd2118ea9fc8bf599034617bdeaf0c5a0d09f4c619283c678e94609e74ebf153",
   "hellenismus-zeittafel": "28d45cd2cc5ff78e5f7755d44832a5024474f706c8fab792c73784071c8d1b27",
+  meyer: "1b8027e7e11f686e62a794c47e7286103f19173073350e97f7f6924c9d9f9e40",
 };

@@ -1,4 +1,4 @@
-// Builds the scholarship texts (Mommsen, Rohde, Usener) into generated/altertum/. Run `READER=altertum bun run fetch`
+// Builds German Scholarship on Antiquity into generated/altertum/. Run `READER=altertum bun run fetch`
 // first.
 //
 // Reads the German source TSVs against their UDPipe 2 CoNLL-U and the English (lib/works.ts), and looks up every lemma
@@ -18,7 +18,12 @@ await buildUdpipeReader({
   language: GERMAN,
   glossary: readGlossaryJsonl(join(DATA, "glossary.jsonl")),
   minCoverage: 0.94,
-  repair: ({ lemma, form, morph }) => ({ lemma: normalizeLemma(lemma, form), morph }),
+  repair: ({ lemma, form, morph }) => {
+    // GSD interprets die/der Hyksos as a feminine singular. Keep genuine singulars (des Hyksos).
+    if (form === "Hyksos") morph = morph.replace("Gender=Fem|Number=Sing", "Number=Plur");
+    if (form === "hinwiese") morph = morph.replace("Mood=Ind", "Mood=Sub");
+    return { lemma: normalizeLemma(lemma, form), morph };
+  },
   // The author's spelling first, then the modern one (Function → Funktion, Theil → Teil), except for names and Latin
   // (capitales ↛ Kapitales).
   lookupKeys: (key, native) => [key, ...(native ? [modernKey(key)] : [])].filter((k) => k !== undefined),

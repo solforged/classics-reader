@@ -37,8 +37,8 @@ export const guides: readonly {
   },
   {
     id: "egypt",
-    title: "Egypt through Greek and Arabic sources",
-    intro: "Greek and Arabic authors describe the Nile flood, the pyramids at Giza and the districts of Alexandria.",
+    title: "Egypt in Greek, Arabic and German",
+    intro: "Accounts of the Nile flood, the pyramids at Giza and the districts of Alexandria. Meyer compares Manetho’s account of the Hyksos with Egyptian records.",
     passages: [
       { reader: "greek", slug: "herodotus-2", cite: "2.19.1", label: "Herodotus on the annual flooding of the Nile" },
       { reader: "arabic", slug: "futuh-35", cite: "6", label: "Ibn ʿAbd al-Ḥakam: ʿUmar’s letter to the Nile" },
@@ -47,6 +47,7 @@ export const guides: readonly {
       { reader: "greek", slug: "geography-17-1", cite: "17.1.8", label: "Strabo on the layout of Alexandria" },
       { reader: "greek", slug: "against-flaccus", cite: "55", label: "Philo on the displacement of Alexandria’s Jews" },
       { reader: "greek", slug: "against-apion-1", cite: "1.75", label: "Josephus quoting Manetho on the Hyksos" },
+      { reader: "altertum", slug: "meyer-2-6", cite: "m206.3", label: "Eduard Meyer: did the Hyksos rule all of Egypt?" },
       { reader: "greek", slug: "plutarch-isis-and-osiris", cite: "14", label: "Plutarch: Isis searches for Osiris" },
     ],
   },

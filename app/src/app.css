@@ -1749,6 +1749,11 @@ body.mode-source .row {
   hyphens: auto;
   hyphenate-limit-chars: 7 3 3;
 }
+.prose-label {
+  font: 600 0.72rem var(--sans);
+  color: var(--muted);
+  margin-inline-end: 0.3rem;
+}
 /* Line drawings scanned black on white blend onto light/sepia paper and keep their white ground in dark mode. */
 .fig { margin: 0 0 0.7rem; }
 .fig:last-child { margin-bottom: 0; }
@@ -3235,6 +3240,8 @@ dialog.fig-lightbox::backdrop {
   height: auto;
   transition: transform 240ms ease;
 }
+.fig-lb-stage:has(.is-full-size) { display: block; }
+.fig-lb-img.is-full-size { max-width: none; max-height: none; margin: auto; }
 .fig-lb-img.is-rotated { transform: rotate(180deg); }
 .fig-lb-img.is-mono {
   mix-blend-mode: multiply;

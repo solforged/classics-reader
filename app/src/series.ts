@@ -79,7 +79,7 @@ export function seriesFor(readerId: string, slug: string): { title: string; part
   if (reader === "chinese" && /^mencius-\d+[ab]$/.test(slug)) {
     return { title: "Mencius", part: slug.slice(8).toUpperCase(), unit: "part" };
   }
-  const compound = /^(odes|ramayana|mahabharata|ifada)-(\d+)-(\d+)$/.exec(slug);
+  const compound = /^(odes|ramayana|mahabharata|ifada|meyer)-(\d+)-(\d+)$/.exec(slug);
   if (compound) {
     const part = `${compound[2]}.${compound[3]}`;
     switch (`${reader}/${compound[1]}`) {
@@ -87,6 +87,7 @@ export function seriesFor(readerId: string, slug: string): { title: string; part
       case "sanskrit/ramayana": return { title: "Rāmāyaṇa", part, unit: "canto" };
       case "sanskrit/mahabharata": return { title: "Mahābhārata", part, unit: "chapter" };
       case "arabic/ifada": return { title: "Kitāb al-Ifāda wa-l-iʿtibār", part, unit: "chapter" };
+      case "altertum/meyer": return { title: "Geschichte des alten Aegyptens", part, unit: "chapter" };
     }
   }
   const match = /^(.+)-(\d+)$/.exec(slug);

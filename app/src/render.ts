@@ -97,7 +97,7 @@ function renderSourceUnit(
     return label || text ? `<h3 class="rubric">${label}${text}</h3>` : "";
   }
   if (u.kind === "prose") {
-    return `<p class="prose">${speakerCue(u)}${u.lines.map(pieces).join(" ")}</p>`;
+    return `<p class="prose">${proseLabel(u)}${speakerCue(u)}${u.lines.map(pieces).join(" ")}</p>`;
   }
   const label = u.label && !isRedundantStanzaLabel(u.label, rowCite, labeledStanzaCount)
     ? `<span class="slabel">${esc(u.label)}</span>`
@@ -117,9 +117,19 @@ function renderSourceUnit(
   return `<div class="stanza">${label}${speaker}${u.lines.map((l) => `<div class="l">${pieces(l)}</div>`).join("")}</div>`;
 }
 
-/** A figure unit's image (Tektology's diagrams). The source side's copy is decorative when it has no alt text. */
-const figureHtml = (u: { figure?: { src: string; alt: string } }): string =>
-  u.figure ? `<figure class="fig"><img src="${esc(u.figure.src)}" alt="${esc(u.figure.alt)}"></figure>` : "";
+const proseLabel = (u: Pick<SourceUnit, "label">): string =>
+  u.label ? `<span class="prose-label">${esc(u.label)}</span> ` : "";
+
+/** Keep diagrams inline. Labeled plates open on demand, without downloading a scan for every row in view. */
+function figureHtml({ figure, label }: Pick<SourceUnit, "figure" | "label">): string {
+  if (!figure) return "";
+  const src = esc(figure.src);
+  const alt = esc(figure.alt);
+  if (label) {
+    return `<button type="button" class="hist-fig-btn no-print" data-zoom-src="${src}" data-zoom-title="${alt}" data-zoom-kind="color" aria-label="${alt}">${esc(label)}</button>`;
+  }
+  return `<figure class="fig"><img src="${src}" alt="${alt}"></figure>`;
+}
 
 const plainTrText = (s: string): string =>
   esc(s).replace(/ \| /g, '<span class="cz" aria-hidden="true"></span>');
@@ -156,7 +166,7 @@ function renderTextUnit(u: Omit<TextUnit, "key">, rowCite: string, labeledStanza
     return `<h3 class="rubric">${label}${label && text ? " " : ""}${text}${notes}</h3>`;
   }
   if (u.kind === "prose") {
-    return `<p class="prose">${speakerCue(u)}${u.lines.map(plainTrText).join(" ")}${notes}</p>`;
+    return `<p class="prose">${proseLabel(u)}${speakerCue(u)}${u.lines.map(plainTrText).join(" ")}${notes}</p>`;
   }
   const label = u.label && !isRedundantStanzaLabel(u.label, rowCite, labeledStanzaCount)
     ? `<span class="slabel">${esc(u.label)}</span>`

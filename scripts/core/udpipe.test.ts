@@ -52,6 +52,18 @@ describe("tagParagraphs", () => {
     expect(parseConlluUnit(conllu, "u", UDPIPE)[0]!.text).toBe("Er sagt „ja“.");
   });
 
+  test("preserves a straight closing mark paired with a German opening quote", async () => {
+    serve([
+      HEADER,
+      '# text = "Gerichtshof"',
+      row(1, '"', '"', "PUNCT", "SpaceAfter=No"),
+      row(2, "Gerichtshof", "Gerichtshof", "NOUN", "SpaceAfter=No"),
+      row(3, '"', '"', "PUNCT"),
+    ].join("\n"));
+    const { conllu } = await tagParagraphs("u", [{ n: 1, text: '„Gerichtshof"' }], UDPIPE);
+    expect(conllu).toContain('3\t"\t"\tPUNCT');
+  });
+
   test("joins a sentence the service split without whitespace into the one before it", async () => {
     serve([
       "# text = Das (usw.)",

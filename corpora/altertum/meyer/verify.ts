@@ -1,13 +1,26 @@
-// bun corpora/altertum/meyer/verify.ts — checks the existing local import, never rebuilds it.
+// bun corpora/altertum/meyer/verify.ts [packs directory] — verify the same download the reader installs.
 import { Database } from "bun:sqlite";
 import { strict as assert } from "node:assert";
 import { readFileSync } from "node:fs";
-import { decodeRowSource, decodeRowTranslations } from "../../../src/lib/pack-codec";
-import { loadVolume, outPath, scans } from "./volume";
+import { join } from "node:path";
+import { deflateRawSync } from "node:zlib";
+import * as spelling from "../../../packs/deu/spelling";
+import { ROOT } from "../../../scripts/core/outputs";
+import { bunSqlTarget } from "../../../scripts/core/pack";
+import { sha256 } from "../../../scripts/core/pins";
+import { decodeRowSource, decodeRowTranslations, type PackCatalog } from "../../../src/lib/pack-codec";
+import { hydrateCorpusPack } from "../../../src/lib/pack-wire";
+import { loadVolume, scans } from "./volume";
 
 const { rows, parts, pageCount } = loadVolume();
 scans(true);
-const db = new Database(outPath, { readonly: true });
+const dir = process.argv[2] ?? join(ROOT, "dist/packs");
+const catalog: PackCatalog = await Bun.file(join(dir, "catalog.json")).json();
+const item = catalog.readers.find((r) => r.id === "altertum")?.collections?.find((c) => c.id === "meyer");
+assert(item, "Meyer missing from German Scholarship");
+const wire = Bun.zstdDecompressSync(await Bun.file(join(dir, item.zstFile)).bytes());
+assert.equal(sha256(wire), item.sha256, item.zstFile);
+const db = new Database(":memory:");
 interface StoredRow {
   slug: string;
   cite: string;
@@ -19,6 +32,8 @@ interface StoredRow {
   tr_layout_json: string | null;
 }
 try {
+  const stats = await hydrateCorpusPack(bunSqlTarget(db), wire, spelling, deflateRawSync);
+  assert(stats.analyses && stats.tokens && stats.postings, "Meyer missing word analyses or concordance");
   const works = db.query<{ slug: string }, []>("SELECT slug FROM works ORDER BY id").all();
   assert.deepEqual(works.map((w) => w.slug), parts.map((part) => part.slug), "wrong or missing works");
   const stored = db.query<StoredRow, []>(`SELECT slug, cite, continues, src_text, tr_text, tok_blob, layout_json, tr_layout_json
@@ -35,7 +50,9 @@ try {
     const [translation] = decodeRowTranslations(entry.tr_text, entry.tr_layout_json, 1);
     assert.equal(source.length, picture ? 2 : 1, id);
     assert.equal(translation?.length, 1, id);
-    assert.deepEqual(source[0]?.lines, [[de]], `German ${id}`);
+    const pieces = source[0]!.lines[0]!;
+    assert.equal(pieces.map((p) => typeof p === "string" ? p : p[0]).join(""), de, `German ${id}`);
+    if (/[a-zäöü]{3}/iu.test(de)) assert(pieces.some((p) => typeof p !== "string" && p[1].length), `untagged ${id}`);
     assert.deepEqual(translation?.[0]?.lines, [en], `English ${id}`);
     for (const unit of [source[0], translation?.[0]]) {
       assert.equal(unit?.kind, type === "H" ? "head" : "prose", id);
@@ -44,8 +61,8 @@ try {
     if (type === "N") notes++;
     if (picture) {
       const image = source[1]?.figure;
-      assert(image && image.src.startsWith("data:image/webp;base64,") && image.alt, id);
-      const data = Buffer.from(image.src.slice(image.src.indexOf(",") + 1), "base64");
+      assert(image && image.alt && source[1]?.label === "Facsimile", id);
+      const data = readFileSync(join(ROOT, "app/public", image.src));
       assert(data.toString("ascii", 8, 12) === "WEBP" && data.equals(readFileSync(picture)), `facsimile ${id}`);
       images++;
     }
