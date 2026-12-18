@@ -9,7 +9,7 @@ import tanKetuvim from "../assets/manuscript/tan-ketuvim.webp?url";
 import tanNeviim from "../assets/manuscript/tan-neviim.webp?url";
 import tanTorah from "../assets/manuscript/tan-torah.webp?url";
 import { esc } from "../render";
-import { decorateOpeningWord } from "./helpers";
+import { decorateOpeningWord, noDivider, noExtraCss, renderExplicitHtml } from "./helpers";
 import type { ContentsGroupSpec, EditionVisuals, HistoricalFigureSpec, PlateSpec } from "./types";
 
 const TORAH = new Set(["genesis", "exodus", "leviticus", "numbers", "deuteronomy"]);
@@ -28,7 +28,7 @@ const PLATES = {
     src: tanTorah,
     alt: "Strictly aniconic Sephardi-Masoretic monochrome engraving of the seven-branched Temple Menorah flanked by crowned Torah scrolls and olive boughs beneath a starred arch inside an interlaced geometric strapwork border",
     rubric: "Torah · Chamishah Chumshei Torah (The Five Books of Moses)",
-    blurb: "Bereshit, Shemot, Vayikra, Bemidbar, and Devarim — the Westminster Leningrad Codex vocalized and accented with the Open Scriptures Hebrew Bible alongside the 1917 JPS English.",
+    blurb: "Bereshit, Shemot, Vayikra, Bemidbar, and Devarim — the Westminster Leningrad Codex vocalized with the Open Scriptures Hebrew Bible alongside the 1917 JPS English.",
   },
   neviim: {
     src: tanNeviim,
@@ -99,41 +99,6 @@ function tanakhPlateForWork(col?: string, slug?: string): PlateSpec | undefined 
   return undefined;
 }
 
-/** Strictly aniconic Masoretic geometric rosette divider (no human or animal imagery). */
-function renderTanakhDivider(section: string): string {
-  const center = section === "torah"
-    ? `<polygon points="120,4.2 125.6,14.2 114.4,14.2" fill="none" stroke="currentColor" stroke-width="1" opacity="0.86"/>
-       <polygon points="120,17.8 125.6,7.8 114.4,7.8" fill="none" stroke="currentColor" stroke-width="1" opacity="0.86"/>
-       <circle cx="120" cy="11" r="1.45" fill="currentColor" opacity="0.9"/>`
-    : `<rect x="115.4" y="6.4" width="9.2" height="9.2" fill="none" stroke="currentColor" stroke-width="1" opacity="0.86"/>
-       <rect x="115.4" y="6.4" width="9.2" height="9.2" transform="rotate(45 120 11)" fill="none" stroke="currentColor" stroke-width="1" opacity="0.86"/>
-       <circle cx="120" cy="11" r="1.5" fill="currentColor" opacity="0.9"/>`;
-  return `<div class="ms-only ms-divider" aria-hidden="true">
-    <svg viewBox="0 0 240 22" width="240" height="22">
-      <line x1="8" y1="9.6" x2="94" y2="9.6" stroke="currentColor" stroke-width="0.8" opacity="0.38"/>
-      <line x1="22" y1="12.4" x2="94" y2="12.4" stroke="currentColor" stroke-width="0.65" opacity="0.24"/>
-      <line x1="146" y1="9.6" x2="232" y2="9.6" stroke="currentColor" stroke-width="0.8" opacity="0.38"/>
-      <line x1="146" y1="12.4" x2="218" y2="12.4" stroke="currentColor" stroke-width="0.65" opacity="0.24"/>
-      <rect x="102.5" y="9.2" width="3.6" height="3.6" transform="rotate(45 104.3 11)" fill="currentColor" opacity="0.55"/>
-      <rect x="133.9" y="9.2" width="3.6" height="3.6" transform="rotate(45 135.7 11)" fill="currentColor" opacity="0.55"/>
-      ${center}
-    </svg>
-  </div>`;
-}
-
-function renderTanakhTailpiece(workTitle: string): string {
-  return `<div class="ms-only ms-tailpiece" aria-hidden="true">
-    <svg viewBox="0 0 200 22" width="200" height="22">
-      <line x1="14" y1="11" x2="76" y2="11" stroke="currentColor" stroke-width="0.85" opacity="0.38"/>
-      <polygon points="100,4.8 105.2,14 94.8,14" fill="none" stroke="currentColor" stroke-width="0.95" opacity="0.82"/>
-      <polygon points="100,17.2 105.2,8 94.8,8" fill="none" stroke="currentColor" stroke-width="0.95" opacity="0.82"/>
-      <circle cx="100" cy="11" r="1.4" fill="currentColor" opacity="0.88"/>
-      <line x1="124" y1="11" x2="186" y2="11" stroke="currentColor" stroke-width="0.85" opacity="0.38"/>
-    </svg>
-    <span class="ms-explicit-label"><span lang="hbo" dir="rtl">חָזָק</span> · ${esc(workTitle)}</span>
-  </div>`;
-}
-
 const NEVIIM_GROUPS: readonly ContentsGroupSpec[] = [
   {
     id: "former-prophets",
@@ -178,12 +143,10 @@ const KETUVIM_GROUPS: readonly ContentsGroupSpec[] = [
   },
 ];
 
-let cssPromise: Promise<unknown> | undefined;
-
 export const tanakhEdition: EditionVisuals = {
   theme: "tanakh",
   sectionAttr: "realm",
-  loadCss: () => (cssPromise ??= import("../manuscript-tanakh.css")),
+  loadCss: noExtraCss,
   resolveSection: resolveTanakhSection,
   plateForWork: tanakhPlateForWork,
   plateForCollection: (col) => tanakhPlateForWork(col, col),
@@ -198,8 +161,8 @@ export const tanakhEdition: EditionVisuals = {
     if (slug === "isaiah") return [GREAT_ISAIAH_SCROLL_FIGURE];
     return [];
   },
-  renderDivider: renderTanakhDivider,
-  renderTailpiece: renderTanakhTailpiece,
+  renderDivider: noDivider,
+  renderTailpiece: (workTitle) => renderExplicitHtml(`<span lang="hbo" dir="rtl">חָזָק</span> · ${esc(workTitle)}`),
   decorateText: (textEl) => decorateOpeningWord(textEl, {
     selector: ".stanza:first-of-type .l:first-child, .prose:first-of-type",
   }),

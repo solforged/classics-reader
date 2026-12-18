@@ -11,7 +11,7 @@ import machDiscorsi2 from "../assets/manuscript/mach-discorsi-2.webp?url";
 import machDiscorsi3 from "../assets/manuscript/mach-discorsi-3.webp?url";
 import machPrincipe from "../assets/manuscript/mach-principe.webp?url";
 import { esc } from "../render";
-import { decorateOpeningInitial } from "./helpers";
+import { noDivider, noExtraCss, renderExplicitHtml } from "./helpers";
 import type { EditionVisuals, HistoricalFigureSpec, PlateSpec } from "./types";
 
 const PLATES = {
@@ -120,44 +120,10 @@ function resolveMachiavelliSection(_col?: string, slug?: string): "principe" | "
   return "index";
 }
 
-function renderMachiavelliDivider(section: string): string {
-  const emblem = section === "arte"
-    ? `<polygon points="120,4.5 125.5,11 120,17.5 114.5,11" fill="none" stroke="currentColor" stroke-width="1.15" opacity="0.86"/>
-       <line x1="120" y1="2.5" x2="120" y2="19.5" stroke="currentColor" stroke-width="0.9" opacity="0.72"/>
-       <line x1="111.5" y1="11" x2="128.5" y2="11" stroke="currentColor" stroke-width="0.9" opacity="0.72"/>`
-    : `<path d="M120 4 C122 8, 125.5 9.5, 125.5 12.2 C125.5 14.5, 123 15.5, 121.2 14.2 L120 18 L118.8 14.2 C117 15.5, 114.5 14.5, 114.5 12.2 C114.5 9.5, 118 8, 120 4 Z" fill="none" stroke="currentColor" stroke-width="1.05" opacity="0.86"/>
-       <circle cx="120" cy="11.2" r="1.4" fill="currentColor" opacity="0.84"/>`;
-  return `<div class="ms-only ms-divider" aria-hidden="true">
-    <svg viewBox="0 0 240 22" width="240" height="22">
-      <line x1="8" y1="10" x2="98" y2="10" stroke="currentColor" stroke-width="0.9" opacity="0.4"/>
-      <line x1="28" y1="12.6" x2="98" y2="12.6" stroke="currentColor" stroke-width="0.65" opacity="0.24"/>
-      <line x1="142" y1="10" x2="232" y2="10" stroke="currentColor" stroke-width="0.9" opacity="0.4"/>
-      <line x1="142" y1="12.6" x2="212" y2="12.6" stroke="currentColor" stroke-width="0.65" opacity="0.24"/>
-      <rect x="104.5" y="9.5" width="3" height="3" transform="rotate(45 106 11)" fill="currentColor" opacity="0.58"/>
-      <rect x="132.5" y="9.5" width="3" height="3" transform="rotate(45 134 11)" fill="currentColor" opacity="0.58"/>
-      ${emblem}
-    </svg>
-  </div>`;
-}
-
-function renderMachiavelliTailpiece(workTitle: string): string {
-  return `<div class="ms-only ms-tailpiece" aria-hidden="true">
-    <svg viewBox="0 0 180 20" width="180" height="20">
-      <line x1="12" y1="10" x2="68" y2="10" stroke="currentColor" stroke-width="0.85" opacity="0.38"/>
-      <rect x="86" y="6" width="8" height="8" transform="rotate(45 90 10)" fill="none" stroke="currentColor" stroke-width="1.05" opacity="0.78"/>
-      <circle cx="90" cy="10" r="1.5" fill="currentColor" opacity="0.85"/>
-      <line x1="112" y1="10" x2="168" y2="10" stroke="currentColor" stroke-width="0.85" opacity="0.38"/>
-    </svg>
-    <span class="ms-explicit-label">FINIS · ${esc(workTitle)}</span>
-  </div>`;
-}
-
-let cssPromise: Promise<unknown> | undefined;
-
 export const machiavelliEdition: EditionVisuals = {
   theme: "machiavelli",
   sectionAttr: "realm",
-  loadCss: () => (cssPromise ??= import("../manuscript-machiavelli.css")),
+  loadCss: noExtraCss,
   resolveSection: resolveMachiavelliSection,
   plateForWork: (_col, slug) => {
     if (slug === "principe") return PLATES.principe;
@@ -195,9 +161,6 @@ export const machiavelliEdition: EditionVisuals = {
       ]
     : undefined),
   figuresForWork: (slug) => (slug === "arte-della-guerra" ? ARTE_FIGURES : []),
-  renderDivider: renderMachiavelliDivider,
-  renderTailpiece: renderMachiavelliTailpiece,
-  decorateText: (textEl) => decorateOpeningInitial(textEl, {
-    selector: ".prose:first-of-type",
-  }),
+  renderDivider: noDivider,
+  renderTailpiece: (workTitle) => renderExplicitHtml(`FINIS · ${esc(workTitle)}`),
 };

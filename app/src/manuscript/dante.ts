@@ -14,7 +14,7 @@ import purgFire from "../assets/manuscript/purg-fire.webp?url";
 import purgGate from "../assets/manuscript/purg-gate.webp?url";
 import purgatorioWoodcut from "../assets/manuscript/purgatorio.webp?url";
 import { esc } from "../render";
-import { decorateOpeningInitial } from "./helpers";
+import { decorateTercetInitials, noDivider, noExtraCss, renderExplicitHtml } from "./helpers";
 import type { EditionVisuals, HistoricalFigureSpec, PlateSpec } from "./types";
 
 /** The cantiche's plates: the headings of the collection's three groups, and the plates of the cantos that open each. */
@@ -145,68 +145,12 @@ function dantePlateForWork(_col?: string, slug?: string): PlateSpec | undefined 
   return undefined;
 }
 
-function renderDanteDivider(key: string): string {
-  let center: string;
-  if (key === "cocytus") {
-    // Six-pointed ice crystal for frozen Lake Cocytus (Inf. XXXI–XXXIV)
-    center = `<path d="M120 3.5 V18.5 M113.5 7.25 L126.5 14.75 M126.5 7.25 L113.5 14.75" stroke="currentColor" stroke-width="1.05" opacity="0.82"/>
-      <circle cx="120" cy="11" r="2.2" fill="none" stroke="currentColor" stroke-width="0.95" opacity="0.85"/>
-      <circle cx="103" cy="11" r="1.25" fill="currentColor" opacity="0.5"/>
-      <circle cx="137" cy="11" r="1.25" fill="currentColor" opacity="0.5"/>`;
-  } else if (key === "purgatorio" || key === "eden") {
-    center = `<path d="M120 3 L122.4 8.6 L128 11 L122.4 13.4 L120 19 L117.6 13.4 L112 11 L117.6 8.6 Z" fill="currentColor" opacity="0.82"/>
-      <circle cx="102" cy="11" r="1.4" fill="currentColor" opacity="0.55"/>
-      <circle cx="138" cy="11" r="1.4" fill="currentColor" opacity="0.55"/>`;
-  } else if (key === "paradiso" || key === "empyrean") {
-    center = `<circle cx="120" cy="11" r="5.2" fill="none" stroke="currentColor" stroke-width="1.1" opacity="0.82"/>
-      <circle cx="120" cy="11" r="1.7" fill="currentColor" opacity="0.85"/>
-      <path d="M120 3.2 V5.6 M120 16.4 V18.8 M112.2 11 H114.6 M125.4 11 H127.8" stroke="currentColor" stroke-width="1" opacity="0.72"/>
-      <circle cx="103" cy="11" r="1.3" fill="currentColor" opacity="0.55"/>
-      <circle cx="137" cy="11" r="1.3" fill="currentColor" opacity="0.55"/>`;
-  } else {
-    center = `<path d="M120 5 L125.5 11 L120 17 L114.5 11 Z" fill="none" stroke="currentColor" stroke-width="1.15" opacity="0.82"/>
-      <circle cx="120" cy="11" r="1.7" fill="currentColor" opacity="0.85"/>
-      <path d="M103 11 Q107 7.5 111 11 Q107 14.5 103 11 Z M129 11 Q133 7.5 137 11 Q133 14.5 129 11 Z" fill="currentColor" opacity="0.45"/>`;
-  }
-  return `<div class="ms-only ms-divider" aria-hidden="true">
-    <svg viewBox="0 0 240 22" width="240" height="22">
-      <line x1="8" y1="11" x2="94" y2="11" stroke="currentColor" stroke-width="0.9" opacity="0.38"/>
-      <line x1="146" y1="11" x2="232" y2="11" stroke="currentColor" stroke-width="0.9" opacity="0.38"/>
-      ${center}
-    </svg>
-  </div>`;
-}
-
-function renderDanteTailpiece(workTitle: string): string {
-  return `<div class="ms-only ms-tailpiece" aria-hidden="true">
-    <svg viewBox="0 0 180 20" width="180" height="20">
-      <line x1="14" y1="10" x2="66" y2="10" stroke="currentColor" stroke-width="0.85" opacity="0.35"/>
-      <path d="M90 4.5 L94.5 10 L90 15.5 L85.5 10 Z" fill="none" stroke="currentColor" stroke-width="1.1" opacity="0.72"/>
-      <circle cx="90" cy="10" r="1.4" fill="currentColor" opacity="0.8"/>
-      <circle cx="76" cy="10" r="1.2" fill="currentColor" opacity="0.48"/>
-      <circle cx="104" cy="10" r="1.2" fill="currentColor" opacity="0.48"/>
-      <line x1="114" y1="10" x2="166" y2="10" stroke="currentColor" stroke-width="0.85" opacity="0.35"/>
-    </svg>
-    <span class="ms-explicit-label">Explicit ${esc(workTitle)}</span>
-  </div>`;
-}
-
-// Minified single-line SVG (no whitespace text nodes inside `.w` so readOriginalText stays exact).
-const FILIGREE_SVG = '<svg class="ms-only ms-init-filigree" viewBox="0 0 18 80" aria-hidden="true">'
-  + '<path d="M16 14 C9 14, 11 4, 5 6 C2 7, 3 12, 7 11 M16 22 C7 23, 6 32, 12 35 C7 38, 8 48, 16 49 M16 56 C9 58, 11 68, 6 73 C4 75, 7 78, 10 75" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" opacity="0.6"/>'
-  + '<circle cx="5" cy="18" r="1.2" fill="currentColor" opacity="0.48"/>'
-  + '<circle cx="7" cy="42" r="1.2" fill="currentColor" opacity="0.48"/>'
-  + '<circle cx="9" cy="64" r="1.15" fill="currentColor" opacity="0.44"/>'
-  + "</svg>";
-
 const CANTICHE = [["inferno", "Inferno"], ["purgatorio", "Purgatorio"], ["paradiso", "Paradiso"]] as const;
-
-let cssPromise: Promise<unknown> | undefined;
 
 export const danteEdition: EditionVisuals = {
   theme: "dante",
   sectionAttr: "cantica",
-  loadCss: () => (cssPromise ??= import("../manuscript.css")),
+  loadCss: noExtraCss,
   resolveSection: resolveDanteSection,
   plateForWork: dantePlateForWork,
   // The cantiche's plates head the collection's groups.
@@ -225,10 +169,7 @@ export const danteEdition: EditionVisuals = {
     if (slug === "inferno-1") return [{ ...BOTTICELLI_HELL_BASE, workSlug: slug }];
     return [];
   },
-  renderDivider: renderDanteDivider,
-  renderTailpiece: renderDanteTailpiece,
-  decorateText: (textEl) => decorateOpeningInitial(textEl, {
-    selector: ".stanza:first-child .l:first-child",
-    ornamentSvg: FILIGREE_SVG,
-  }),
+  renderDivider: noDivider,
+  renderTailpiece: (workTitle) => renderExplicitHtml(`Explicit ${esc(workTitle)}`),
+  decorateText: decorateTercetInitials,
 };

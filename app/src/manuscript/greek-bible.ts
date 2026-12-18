@@ -17,7 +17,7 @@ import lxxLaw from "../assets/manuscript/lxx-law.webp?url";
 import lxxProphets from "../assets/manuscript/lxx-prophets.webp?url";
 import lxxWisdom from "../assets/manuscript/lxx-wisdom.webp?url";
 import { esc } from "../render";
-import { decorateOpeningInitial } from "./helpers";
+import { noDivider, noExtraCss, renderExplicitHtml } from "./helpers";
 import type { ContentsGroupSpec, EditionVisuals, HistoricalFigureSpec, PlateSpec } from "./types";
 
 type Realm = "law" | "histories" | "wisdom" | "prophets" | "gospels" | "epistles" | "revelation";
@@ -178,64 +178,6 @@ function resolveGreekBibleSection(col?: string, slug?: string): Realm {
   return realmOfBook(slug) ?? (col === "new-testament" ? "gospels" : "law");
 }
 
-/** The ornament at the centre of each realm's divider: the Septuagint's, then the New Testament's (which flank it with two dots). */
-const DIVIDER_CENTERS: Readonly<Record<Realm, string>> = (() => {
-  const lxx = `<path d="M120 4.2 L125.8 11 L120 17.8 L114.2 11 Z" fill="none" stroke="currentColor" stroke-width="1.05" opacity="0.86"/>
-       <circle cx="120" cy="11" r="1.6" fill="currentColor" opacity="0.9"/>
-       <circle cx="105" cy="11" r="1.35" fill="currentColor" opacity="0.54"/>
-       <circle cx="135" cy="11" r="1.35" fill="currentColor" opacity="0.54"/>`;
-  const dots = `<circle cx="105" cy="11" r="1.35" fill="currentColor" opacity="0.54"/>
-      <circle cx="135" cy="11" r="1.35" fill="currentColor" opacity="0.54"/>`;
-  const gospels = `${dots}
-      <path d="M120 3.2 L121.6 9.2 L127.8 11 L121.6 12.8 L120 18.8 L118.4 12.8 L112.2 11 L118.4 9.2 Z" fill="none" stroke="currentColor" stroke-width="1.05" opacity="0.86"/>
-       <circle cx="120" cy="11" r="1.7" fill="currentColor" opacity="0.92"/>`;
-  return {
-    law: lxx,
-    histories: lxx,
-    wisdom: lxx,
-    prophets: `<circle cx="120" cy="11" r="5.6" fill="none" stroke="currentColor" stroke-width="1.05" opacity="0.86"/>
-       <path d="M120 3.8 V18.2 M112.8 11 H127.2" stroke="currentColor" stroke-width="0.95" opacity="0.78"/>
-       <circle cx="120" cy="11" r="1.6" fill="currentColor" opacity="0.9"/>`,
-    gospels,
-    epistles: gospels,
-    revelation: `${dots}
-       <circle cx="120" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.78"/>
-       <path d="M120 3.6 L121.6 9.3 L127.2 11 L121.6 12.7 L120 18.4 L118.4 12.7 L112.8 11 L118.4 9.3 Z" fill="currentColor" opacity="0.88"/>`,
-  };
-})();
-
-function renderGreekBibleDivider(section: string): string {
-  const center = DIVIDER_CENTERS[section as Realm] ?? DIVIDER_CENTERS.law;
-  return `<div class="ms-only ms-divider" aria-hidden="true">
-    <svg viewBox="0 0 240 22" width="240" height="22">
-      <line x1="8" y1="9.6" x2="96" y2="9.6" stroke="currentColor" stroke-width="0.85" opacity="0.38"/>
-      <line x1="24" y1="12.4" x2="96" y2="12.4" stroke="currentColor" stroke-width="0.65" opacity="0.24"/>
-      <line x1="144" y1="9.6" x2="232" y2="9.6" stroke="currentColor" stroke-width="0.85" opacity="0.38"/>
-      <line x1="144" y1="12.4" x2="216" y2="12.4" stroke="currentColor" stroke-width="0.65" opacity="0.24"/>
-      ${center}
-    </svg>
-  </div>`;
-}
-
-/** The tailpiece holds both Testaments' marks; manuscript-greek-bible.css shows the one of the page's realm. */
-function renderGreekBibleTailpiece(workTitle: string): string {
-  return `<div class="ms-only ms-tailpiece" aria-hidden="true">
-    <svg viewBox="0 0 180 20" width="180" height="20">
-      <line x1="12" y1="10" x2="68" y2="10" stroke="currentColor" stroke-width="0.85" opacity="0.38"/>
-      <g class="ms-tail-lxx">
-        <path d="M90 4.6 L95.4 10 L90 15.4 L84.6 10 Z" fill="none" stroke="currentColor" stroke-width="1.05" opacity="0.82"/>
-        <circle cx="90" cy="10" r="1.4" fill="currentColor" opacity="0.88"/>
-      </g>
-      <g class="ms-tail-nt">
-        <path d="M90 4.2 V15.8 M84.2 10 H95.8" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" opacity="0.86"/>
-        <circle cx="90" cy="10" r="1.5" fill="currentColor" opacity="0.9"/>
-      </g>
-      <line x1="112" y1="10" x2="168" y2="10" stroke="currentColor" stroke-width="0.85" opacity="0.38"/>
-    </svg>
-    <span class="ms-explicit-label">ΤΕΛΟΣ · ${esc(workTitle)}</span>
-  </div>`;
-}
-
 const LXX_GROUPS: readonly ContentsGroupSpec[] = [
   { id: "law", title: "The Law · Ὁ Νόμος", section: "law", match: (slug) => LAW.has(slug), plate: PLATES.law },
   { id: "histories", title: "The Histories · Τὰ Ἱστορικά", section: "histories", match: (slug) => HISTORIES.has(slug), plate: PLATES.histories },
@@ -250,12 +192,10 @@ const GNT_GROUPS: readonly ContentsGroupSpec[] = [
   { id: "revelation", title: "Revelation · Ἀποκάλυψις Ἰωάννου", section: "revelation", match: (slug) => slug === "revelation", plate: PLATES.revelation },
 ];
 
-let cssPromise: Promise<unknown> | undefined;
-
 export const greekBibleEdition: EditionVisuals = {
   theme: "greek-bible",
   sectionAttr: "realm",
-  loadCss: () => (cssPromise ??= import("../manuscript-greek-bible.css")),
+  loadCss: noExtraCss,
   resolveSection: resolveGreekBibleSection,
   plateForWork: (col, slug) => PLATES[resolveGreekBibleSection(col, slug)],
   plateForCollection: (col) => PLATES[resolveGreekBibleSection(col, col)],
@@ -268,9 +208,6 @@ export const greekBibleEdition: EditionVisuals = {
     if (slug === "1-john") return [ALEXANDRINUS_1JOHN_FIGURE];
     return [];
   },
-  renderDivider: renderGreekBibleDivider,
-  renderTailpiece: renderGreekBibleTailpiece,
-  decorateText: (textEl) => decorateOpeningInitial(textEl, {
-    selector: ".prose:first-of-type, .stanza:first-of-type .l:first-child",
-  }),
+  renderDivider: noDivider,
+  renderTailpiece: (workTitle) => renderExplicitHtml(`ΤΕΛΟΣ · ${esc(workTitle)}`),
 };

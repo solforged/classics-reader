@@ -1,66 +1,14 @@
-/* Shared manuscript structural layout layer.
-   Lazy-loaded once when opening any styled edition. Individual themes supply palettes, fonts,
-   and tradition-specific bookcraft flourishes via CSS custom properties and :root[data-manuscript="<theme>"]. */
+/* Lazy-loaded edition styling: plates, restrained shelf accents, Dante realms,
+   Codex Argenteus dark Gothic, and whole-word initial panels (Tanakh & Gothic). */
 
-/* Defaults overridden by each edition theme */
-:root[data-manuscript] {
-  --ms-display: var(--serif);
-  --ms-grain-opacity: 0.034;
-  --ms-grain-opacity-dark: 0.028;
-  --ms-plate-sepia: 0.3;
-  --ms-plate-contrast: 1.06;
-  --ms-plate-dark-sepia: 0.32;
-}
-
-/* Subtle procedural paper-tooth grain (0 image bytes) */
-:root[data-manuscript] body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  pointer-events: none;
-  opacity: var(--ms-grain-opacity);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-:root[data-theme="dark"][data-manuscript] body::before {
-  opacity: var(--ms-grain-opacity-dark);
-}
-
-/* Soft folio edge atmosphere */
-:root[data-manuscript] body {
-  background-image: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--bg) 62%, transparent), color-mix(in srgb, var(--surface) 44%, transparent) 120%);
-  background-attachment: fixed;
-}
-
-/* ------------------------------------------------------------------ Top Bar */
-:root[data-manuscript] .topbar {
-  border-bottom: 1px solid var(--rule);
-  box-shadow: 0 1px 0 color-mix(in srgb, var(--ms-illum-2) 18%, transparent);
-}
-
-/* ------------------------------------------------------------------ Engraved / Woodblock Plates */
+/* ------------------------------------------------------------------ Woodblock Plates */
 :root[data-manuscript] .ms-woodcut-frame {
   margin: 0;
-  padding: 5px;
-  background: color-mix(in srgb, var(--bg) 66%, var(--surface));
-  border: 1px solid color-mix(in srgb, var(--ms-illum) 44%, var(--rule));
-  box-shadow:
-    inset 0 0 0 2px var(--bg),
-    inset 0 0 0 3px color-mix(in srgb, var(--ms-illum-2) 44%, var(--rule));
-}
-:root[data-manuscript] .ms-woodcut-frame.is-unframed {
-  padding: 0;
+  border: 1px solid var(--border);
   background: transparent;
-  border: 0;
-  box-shadow: none;
 }
-:root[data-manuscript] .ms-woodcut-frame.is-medallion {
-  padding: 6px;
-  border-color: color-mix(in srgb, var(--ms-illum-2) 60%, var(--rule));
-  box-shadow:
-    inset 0 0 0 2px var(--bg),
-    inset 0 0 0 3.5px color-mix(in srgb, var(--ms-illum) 52%, var(--rule));
-}
+:root[data-manuscript] .ms-woodcut-frame.is-unframed { border: 0; }
+:root[data-manuscript] .ms-woodcut-frame.is-medallion { border-color: var(--rule); }
 :root[data-manuscript] .ms-plate-btn {
   display: block;
   width: 100%;
@@ -72,314 +20,220 @@
   width: 100%;
   height: auto;
   mix-blend-mode: multiply;
-  filter: sepia(var(--ms-plate-sepia)) contrast(var(--ms-plate-contrast));
-  opacity: 0.92;
+  filter: contrast(1.06);
+  opacity: 0.94;
   transition: opacity 150ms ease;
 }
-:root[data-manuscript] .ms-plate-btn:hover .ms-woodcut {
-  opacity: 0.99;
-}
-:root[data-theme="dark"][data-manuscript] .ms-woodcut-frame {
-  background: color-mix(in srgb, var(--surface) 75%, var(--bg));
-  border-color: color-mix(in srgb, var(--ms-illum-2) 46%, var(--rule));
-}
-:root[data-theme="dark"][data-manuscript] .ms-woodcut-frame.is-unframed {
-  background: transparent;
-}
+:root[data-manuscript] .ms-plate-btn:hover .ms-woodcut { opacity: 1; }
+:root[data-theme="sepia"][data-manuscript] .ms-woodcut { filter: sepia(0.18) contrast(1.06); }
 :root[data-theme="dark"][data-manuscript] .ms-woodcut {
   mix-blend-mode: screen;
-  filter: invert(0.88) sepia(var(--ms-plate-dark-sepia)) saturate(0.75) contrast(1.05);
-  opacity: 0.84;
+  filter: invert(0.88) contrast(1.06);
+  opacity: 0.86;
+}
+:root[data-theme="dark"][data-manuscript="gothic"]:not([data-realm="palimpsest"]) .ms-woodcut {
+  filter: invert(0.92) contrast(1.08);
+  opacity: 0.9;
 }
 
-/* ------------------------------------------------------------------ Reading Desk Colophon */
+/* ------------------------------------------------------------------ Colophon & Contents Plates */
 :root[data-manuscript] .work-colophon {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) min(20.5rem, 42%);
+  grid-template-columns: minmax(0, 1fr) min(17.5rem, 36%);
   align-items: center;
-  gap: 0.9rem 2rem;
-  padding-bottom: 1.15rem;
-  margin-bottom: 0.35rem;
-  border-bottom: 0;
+  gap: 0.65rem 1.75rem;
 }
-:root[data-manuscript] .work-colophon:not(:has(.ms-woodcut-frame)) {
-  grid-template-columns: 1fr;
-}
-:root[data-manuscript] .work-colophon-text {
-  min-width: 0;
-}
-:root[data-manuscript] .work-colophon-figures {
-  grid-column: 1 / -1;
-}
-:root[data-manuscript] .work-colophon-kicker {
-  font-family: var(--ms-display);
-  font-variant-caps: small-caps;
-  letter-spacing: 0.08em;
-  font-size: 0.88rem;
-  color: var(--ms-rubric);
-}
-:root[data-manuscript] .work-colophon h1 {
-  font-family: var(--ms-display);
-  font-weight: 400;
-  font-size: clamp(2rem, 3.7vw, 2.65rem);
-  line-height: 1.14;
-}
-:root[data-manuscript] .work-colophon .english {
-  font-family: var(--ms-display);
-  font-style: italic;
-  font-size: 1.12rem;
-  color: color-mix(in srgb, var(--fg) 76%, var(--muted));
-  margin-top: 0.28rem;
-}
-:root[data-manuscript] .work-colophon .summary {
-  font-size: 0.93rem;
-  color: var(--muted);
-  margin-top: 0.5rem;
-}
+:root[data-manuscript] .work-colophon:not(:has(.ms-woodcut-frame)) { grid-template-columns: 1fr; }
+:root[data-manuscript] .work-colophon-text { min-width: 0; }
+:root[data-manuscript] .work-colophon-figures { grid-column: 1 / -1; }
+:root[data-manuscript] .work-colophon-kicker { color: var(--accent); }
 
-/* Ornamental SVG Divider & Tailpiece */
-:root[data-manuscript] .ms-divider {
-  display: flex;
-  justify-content: center;
-  color: var(--ms-illum);
-  margin: 0.1rem 0 1.25rem;
-}
-:root[data-manuscript] .ms-divider svg {
-  width: min(17.5rem, 74%);
-  height: auto;
-}
-:root[data-manuscript] .ms-tailpiece {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.28rem;
-  color: var(--ms-rubric);
-  margin: 1.85rem 0 0.65rem;
-}
-:root[data-manuscript] .ms-explicit-label {
-  font-family: var(--ms-display);
-  font-style: italic;
-  font-size: 0.85rem;
-  letter-spacing: 0.04em;
-  color: color-mix(in srgb, var(--ms-rubric) 84%, var(--muted));
-}
-
-/* ------------------------------------------------------------------ Outline Rail & Facing Text */
-:root[data-manuscript] .outline-rail {
-  border-right: 3px double var(--border);
-  background: color-mix(in srgb, var(--surface) 44%, var(--bg));
-}
-:root[data-manuscript] .outline-label {
-  font-family: var(--ms-display);
-  font-variant-caps: small-caps;
-  color: var(--ms-rubric);
-  font-size: 0.92rem;
-  letter-spacing: 0.06em;
-}
-:root[data-manuscript] .outline-works a[aria-current="page"],
-:root[data-manuscript] .outline-entries a.is-here {
-  color: var(--ms-rubric);
-}
-
-:root[data-manuscript] .row {
-  gap: 0 1.65rem;
-  border-bottom: 1px solid color-mix(in srgb, var(--rule) 34%, transparent);
-}
-:root[data-manuscript] .row:last-child {
-  border-bottom: 0;
-}
-
-/* Vertical plummet / jadwāl ruling separating source and translation (LTR & RTL safe) */
-@media (min-width: 761px) {
-  :root[data-manuscript] .text:not(.single):not([dir="rtl"]) .col.translation {
-    padding-left: 1.5rem;
-    border-left: 1px solid color-mix(in srgb, var(--rule) 52%, transparent);
-  }
-  :root[data-manuscript] .text:not(.single)[dir="rtl"] .col.translation {
-    padding-right: 1.5rem;
-    border-right: 1px solid color-mix(in srgb, var(--rule) 52%, transparent);
-  }
-}
-
-/* Rubrics & gutter citations */
-:root[data-manuscript] .col .rubric {
-  color: var(--ms-rubric);
-  font-weight: 500;
-}
-:root[data-manuscript] .col .rubric .chap {
-  color: var(--ms-illum-2);
-}
-:root[data-manuscript] .row-gutter .cite {
-  font-family: var(--ms-display);
-  font-style: italic;
-  font-size: 0.8rem;
-  color: color-mix(in srgb, var(--ms-rubric) 64%, var(--faint));
-}
-:root[data-manuscript] .row-gutter .cite:hover {
-  color: var(--ms-rubric);
-}
-:root[data-manuscript] .bm-btn.is-saved {
-  color: var(--ms-rubric);
-}
-
-/* Active word ink underline (overridden by Dante's quill wave) */
-:root[data-manuscript] .w.is-active {
-  background: color-mix(in srgb, var(--ms-illum) 11%, transparent);
-  box-shadow: inset 0 -1.5px color-mix(in srgb, var(--ms-rubric) 78%, transparent);
-}
-
-/* Warm parchment veil mode */
-:root[data-manuscript] body.mode-veil .col.translation {
-  opacity: 0.14;
-  filter: blur(2.6px) sepia(0.42);
-}
-:root[data-manuscript] body.mode-veil .row.is-peeked .col.translation {
-  opacity: 1;
-  filter: none;
-}
-@media (hover: hover) {
-  :root[data-manuscript] body.mode-veil .col.translation:hover {
-    opacity: 1;
-    filter: none;
-  }
-}
-
-/* Enhanced historical figures */
-:root[data-manuscript] .hist-figure {
-  border-color: color-mix(in srgb, var(--ms-illum) 36%, var(--rule));
-  background: color-mix(in srgb, var(--surface) 64%, var(--bg));
-}
-:root[data-manuscript] .hist-fig-tag {
-  font-family: var(--ms-display);
-  color: var(--ms-rubric);
-}
-:root[data-manuscript] .hist-fig-frame {
-  border-color: color-mix(in srgb, var(--ms-illum-2) 42%, var(--rule));
-  box-shadow: inset 0 0 0 2px var(--bg), inset 0 0 0 3px color-mix(in srgb, var(--rule) 45%, transparent);
-}
-
-/* ------------------------------------------------------------------ Scholia Apparatus Margin */
-:root[data-manuscript] .scholia {
-  border-left: 3px double var(--rule);
-  background: var(--surface);
-}
-:root[data-manuscript] .scholia-head {
-  border-bottom: 1px solid var(--rule);
-  background: color-mix(in srgb, var(--surface-2) 48%, var(--surface));
-}
-:root[data-manuscript] .scholia-head h2 {
-  font-weight: 500;
-  font-size: 1.38rem;
-}
-:root[data-manuscript] .dict h4,
-:root[data-manuscript] .dict h2 {
-  color: var(--ms-rubric);
-  letter-spacing: 0.06em;
-}
-:root[data-manuscript] .name-entry {
-  border-left: 2px solid color-mix(in srgb, var(--ms-illum-2) 70%, var(--rule));
-  padding-left: 0.72rem;
-  margin-top: 0.35rem;
-}
-
-@keyframes ms-ink-reveal {
-  from {
-    opacity: 0.25;
-    transform: translateY(3px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-:root[data-manuscript] .scholia-body .an,
-:root[data-manuscript] .scholia-body .sandhi-strip,
-:root[data-manuscript] .scholia-body .wp-note {
-  animation: ms-ink-reveal 185ms ease-out;
-}
-@media (prefers-reduced-motion: reduce) {
-  :root[data-manuscript] .scholia-body .an,
-  :root[data-manuscript] .scholia-body .sandhi-strip,
-  :root[data-manuscript] .scholia-body .wp-note {
-    animation: none;
-  }
-}
-
-/* ------------------------------------------------------------------ Reader Contents Plates (#/<reader>) */
-:root[data-manuscript] .index-title .index-sub,
-:root[data-manuscript] .lib-kicker {
-  color: var(--ms-rubric);
-}
-:root[data-manuscript] .toc-col-head {
-  border-bottom: 1.5px solid var(--ms-illum);
-}
-:root[data-manuscript] .toc-col-head h2 {
-  font-family: var(--ms-display);
-  font-size: 1.36rem;
-  color: var(--ms-illum);
-}
-:root[data-manuscript] .toc-group-head {
-  border-bottom-color: color-mix(in srgb, var(--ms-illum) 42%, var(--border));
-}
-:root[data-manuscript] .toc-group-head h3 {
-  font-family: var(--ms-display);
-  font-size: 1.18rem;
-  color: var(--ms-illum);
-}
 :root[data-manuscript] .ms-cantica-plate {
   display: grid;
-  grid-template-columns: min(11rem, 28%) minmax(0, 1fr);
+  grid-template-columns: min(9.5rem, 24%) minmax(0, 1fr);
   align-items: center;
-  gap: 0.75rem 1.2rem;
-  padding: 0.75rem 0;
+  gap: 0.65rem 1.15rem;
+  padding: 0.65rem 0;
   border-bottom: 1px solid var(--border);
 }
 :root[data-manuscript] .ms-cantica-rubric {
-  margin: 0 0 0.35rem;
-  font-family: var(--ms-display);
+  margin: 0 0 0.28rem;
   font-variant-caps: small-caps;
-  letter-spacing: 0.08em;
-  font-size: 0.9rem;
-  color: var(--ms-rubric);
+  letter-spacing: 0.05em;
+  font-size: 0.88rem;
+  color: var(--accent);
 }
 :root[data-manuscript] .ms-cantica-intro {
   margin: 0;
-  font-size: 0.94rem;
-  line-height: 1.52;
+  font-size: 0.92rem;
+  line-height: 1.5;
   color: var(--muted);
 }
-:root[data-manuscript] .folio-head h1 {
-  font-family: var(--ms-display);
+
+:root[data-manuscript] .ms-tailpiece {
+  display: flex;
+  justify-content: center;
+  margin: 1.6rem 0 0.6rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border);
 }
-:root[data-manuscript] .work-foot {
+:root[data-manuscript] .ms-explicit-label {
+  font-style: italic;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+:root[data-manuscript] .ms-explicit-label:is([lang="ar"], [lang="hbo"]),
+:root[data-manuscript] .ms-explicit-label :is([lang="ar"], [lang="hbo"], [lang="cu"]) {
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+/* ------------------------------------------------------------------ Edition Accents (all >= 4.5:1) */
+:root[data-manuscript="greek"] { --accent: #1f563d; }
+:root[data-theme="sepia"][data-manuscript="greek"] { --accent: #1b4d36; }
+:root[data-theme="dark"][data-manuscript="greek"] { --accent: #7dc09e; }
+
+:root[data-manuscript="latin"],
+:root[data-manuscript="machiavelli"] { --accent: #7f2620; }
+:root[data-theme="sepia"][data-manuscript="latin"],
+:root[data-theme="sepia"][data-manuscript="machiavelli"] { --accent: #73201b; }
+:root[data-theme="dark"][data-manuscript="latin"],
+:root[data-theme="dark"][data-manuscript="machiavelli"] { --accent: #e2867a; }
+
+/* Dante: subtle cantica & sub-realm tints + uppercase-only alternating tercet initials */
+:root[data-manuscript="dante"] { --ms-rubric: #7f2620; --ms-tercet-alt: #204076; --accent: var(--ms-rubric); }
+:root[data-theme="sepia"][data-manuscript="dante"] { --ms-rubric: #73201b; --ms-tercet-alt: #1c396b; }
+:root[data-theme="dark"][data-manuscript="dante"] { --ms-rubric: #e2867a; --ms-tercet-alt: #88aee4; }
+
+:root[data-manuscript="dante"][data-cantica="cocytus"],
+:root[data-manuscript="dante"] [data-cantica="cocytus"] {
+  --accent: #2d4c64; --ms-tercet-alt: #2d4c64; --ms-rubric: #7f2620;
+  --bg: #eef1f3; --surface: #e4e9ec; --surface-2: #d9e0e4;
+  --fg: #1a1e22; --muted: #4b535b; --faint: #5c646d;
+  --border: #cbd3d8; --rule: #aeb9c1; --control-border: #798188;
+}
+:root[data-theme="sepia"][data-manuscript="dante"][data-cantica="cocytus"],
+:root[data-theme="sepia"][data-manuscript="dante"] [data-cantica="cocytus"] {
+  --accent: #29465c; --ms-tercet-alt: #29465c; --ms-rubric: #73201b;
+  --bg: #eceee9; --surface: #e2e5de; --surface-2: #d7dbd2;
+  --fg: #1d201d; --muted: #4c514b; --faint: #5c625b;
+  --border: #c9cec4; --rule: #adb4a7; --control-border: #787e76;
+}
+:root[data-theme="dark"][data-manuscript="dante"][data-cantica="cocytus"],
+:root[data-theme="dark"][data-manuscript="dante"] [data-cantica="cocytus"] {
+  --accent: #8bb4cf; --ms-tercet-alt: #8bb4cf; --ms-rubric: #e2867a;
+  --bg: #12171b; --surface: #182026; --surface-2: #202a32;
+  --fg: #e5eaee; --muted: #a2adb6; --faint: #88949e;
+  --border: #2a353e; --rule: #3e4d59; --control-border: #67737e;
+}
+
+:root[data-manuscript="dante"][data-cantica="purgatorio"],
+:root[data-manuscript="dante"] [data-cantica="purgatorio"] { --accent: #205248; --ms-tercet-alt: #205248; }
+:root[data-theme="sepia"][data-manuscript="dante"][data-cantica="purgatorio"],
+:root[data-theme="sepia"][data-manuscript="dante"] [data-cantica="purgatorio"] { --accent: #1c4940; --ms-tercet-alt: #1c4940; }
+:root[data-theme="dark"][data-manuscript="dante"][data-cantica="purgatorio"],
+:root[data-theme="dark"][data-manuscript="dante"] [data-cantica="purgatorio"] { --accent: #74baa5; --ms-tercet-alt: #74baa5; }
+
+:root[data-manuscript="dante"][data-cantica="eden"],
+:root[data-manuscript="dante"] [data-cantica="eden"] { --accent: #1f563d; --ms-tercet-alt: #1f563d; }
+:root[data-theme="sepia"][data-manuscript="dante"][data-cantica="eden"],
+:root[data-theme="sepia"][data-manuscript="dante"] [data-cantica="eden"] { --accent: #1b4d36; --ms-tercet-alt: #1b4d36; }
+:root[data-theme="dark"][data-manuscript="dante"][data-cantica="eden"],
+:root[data-theme="dark"][data-manuscript="dante"] [data-cantica="eden"] { --accent: #7dc09e; --ms-tercet-alt: #7dc09e; }
+
+:root[data-manuscript="dante"][data-cantica="paradiso"],
+:root[data-manuscript="dante"] [data-cantica="paradiso"] { --accent: #204076; --ms-tercet-alt: #204076; }
+:root[data-theme="sepia"][data-manuscript="dante"][data-cantica="paradiso"],
+:root[data-theme="sepia"][data-manuscript="dante"] [data-cantica="paradiso"] { --accent: #1c396b; --ms-tercet-alt: #1c396b; }
+:root[data-theme="dark"][data-manuscript="dante"][data-cantica="paradiso"],
+:root[data-theme="dark"][data-manuscript="dante"] [data-cantica="paradiso"] { --accent: #88aee4; --ms-tercet-alt: #88aee4; }
+
+:root[data-manuscript="dante"][data-cantica="empyrean"],
+:root[data-manuscript="dante"] [data-cantica="empyrean"] { --accent: #744e0c; }
+:root[data-theme="sepia"][data-manuscript="dante"][data-cantica="empyrean"],
+:root[data-theme="sepia"][data-manuscript="dante"] [data-cantica="empyrean"] { --accent: #684508; }
+:root[data-theme="dark"][data-manuscript="dante"][data-cantica="empyrean"],
+:root[data-theme="dark"][data-manuscript="dante"] [data-cantica="empyrean"] { --accent: #e2be68; }
+
+:root[data-manuscript] :is([data-cantica], [data-realm]) {
+  --accent-soft: color-mix(in srgb, var(--accent) 10%, transparent);
+  --accent-line: color-mix(in srgb, var(--accent) 42%, transparent);
+}
+:root[data-manuscript="dante"] .ms-tercet-a::first-letter { color: var(--ms-rubric); font-weight: 600; }
+:root[data-manuscript="dante"] .ms-tercet-b::first-letter { color: var(--ms-tercet-alt); font-weight: 600; }
+
+/* Gothic: Tyrian purple accent in light/sepia; Codex Argenteus plum/silver/gold in dark */
+:root[data-manuscript="gothic"] { --accent: #5c224f; }
+:root[data-theme="sepia"][data-manuscript="gothic"] { --accent: #521c46; }
+:root[data-manuscript="gothic"][data-realm="palimpsest"] { --accent: #63401c; }
+:root[data-theme="sepia"][data-manuscript="gothic"][data-realm="palimpsest"] { --accent: #583717; }
+:root[data-theme="dark"][data-manuscript="gothic"] {
+  --bg: #19111b; --surface: #221726; --surface-2: #2c1e31;
+  --fg: #eeeaf3; --muted: #b7abc2; --faint: #9a8da6;
+  --border: #3f2c46; --rule: #5f456a; --control-border: #7a6686;
+  --accent: #c8bfe0; --ms-gold: #e0bc66;
+  --mark-learning: #e0bc66; --mark-grammar-fg: #94d4b0;
+  --hit: #54431f; --ok: #78c09d; --err: #e68591;
+}
+:root[data-theme="dark"][data-manuscript="gothic"][data-realm="palimpsest"] {
+  --bg: #161412; --surface: #1f1c18; --surface-2: #29251f;
+  --fg: #ece5d8; --muted: #b2a99a; --faint: #968d7f;
+  --border: #353028; --rule: #50483b; --control-border: #756d61;
+  --accent: #d8b262; --mark-learning: #d8b262; --mark-grammar-fg: #92d2ae;
+  --ok: #76bc96; --err: #e2847c;
+}
+
+/* ------------------------------------------------------------------ Text-Level Edition Craft */
+/* Whole-word initial panel (Tanakh teivat peticha & Gothic incipit) */
+:root[data-manuscript] .w.ms-init-word {
+  display: inline-block;
+  text-indent: 0;
+  line-height: 1.3;
+  padding: 0.04em 0.36em 0.08em;
+  margin-inline-end: 0.22em;
+  border: 1px solid color-mix(in srgb, var(--accent) 62%, var(--rule));
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+:root[data-theme="dark"][data-manuscript="gothic"]:not([data-realm="palimpsest"]) .w.ms-init-word {
+  color: var(--ms-gold);
+  border-color: color-mix(in srgb, var(--ms-gold) 65%, var(--rule));
+}
+:root[data-manuscript="tanakh"] .w.ms-init-word.has-maqaf {
+  margin-inline-end: 0;
+  padding-inline-end: 0.2em;
+}
+
+/* Subtle single-rule chapter breaks on biblical editions */
+:root:is([data-manuscript="tanakh"], [data-manuscript="greek-bible"], [data-manuscript="vulgate"], [data-manuscript="gothic"]) .row[data-cite$=".1"]:not([data-ord="0"]) {
+  margin-top: 0.45rem;
   border-top: 1px solid var(--rule);
 }
-
-/* ------------------------------------------------------------------ Shared Responsive Rules */
-@media (max-width: 1119px) {
-  :root[data-manuscript] .outline-rail {
-    border-right: 1px solid var(--rule);
-    background: var(--bg);
-  }
-  :root[data-manuscript] .scholia {
-    border-left: 0;
-    border-top: 3px double var(--rule);
-  }
+:root:is([data-manuscript="tanakh"], [data-manuscript="greek-bible"], [data-manuscript="vulgate"], [data-manuscript="gothic"]) .row[data-cite$=".1"]:not([data-ord="0"]) .row-gutter .cite {
+  color: var(--accent);
+  font-weight: 600;
+}
+:root[data-theme="dark"][data-manuscript="gothic"]:not([data-realm="palimpsest"]) .row[data-cite$=".1"]:not([data-ord="0"]) .row-gutter .cite {
+  color: var(--ms-gold);
 }
 
+/* Poetic Edda prose bridges */
+:root[data-manuscript="edda"]:is([data-realm="myth"], [data-realm="hero"]) .col.source > .prose {
+  padding-inline-start: 0.8rem;
+  border-inline-start: 2px solid color-mix(in srgb, var(--accent) 45%, var(--rule));
+}
+
+/* Compact mobile colophon so text starts above the fold */
 @media (max-width: 760px) {
   :root[data-manuscript] .work-colophon {
-    grid-template-columns: 1fr;
-    gap: 0.9rem;
+    grid-template-columns: minmax(0, 1fr) 5.5rem;
+    align-items: start;
+    gap: 0.4rem 0.85rem;
+    padding-bottom: 0.85rem;
+    margin-bottom: 1rem;
   }
-  :root[data-manuscript] .work-colophon .ms-woodcut-frame,
-  :root[data-manuscript] .ms-cantica-woodcut {
-    max-width: 22rem;
-  }
+  :root[data-manuscript] .work-colophon .ms-woodcut-frame { max-height: 7.5rem; overflow: hidden; }
   :root[data-manuscript] .ms-cantica-plate { display: flow-root; }
-  :root[data-manuscript] .ms-cantica-woodcut { float: left; width: 32%; margin: 0 0.8rem 0.3rem 0; }
-  :root[data-manuscript] .col.translation {
-    padding-top: 0.38rem;
-    border-top: 1px dotted color-mix(in srgb, var(--rule) 50%, transparent);
-  }
+  :root[data-manuscript] .ms-cantica-woodcut { float: left; width: 30%; margin: 0 0.8rem 0.3rem 0; }
 }

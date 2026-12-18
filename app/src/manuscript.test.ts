@@ -286,6 +286,8 @@ describe("edition section, plate, and historical figure resolvers", () => {
       ].map(([col, slug]) => greekEdition.plateForWork(col, slug)?.rubric),
     );
     expect(plates.size).toBe(11);
+    expect(greekEdition.plateForWork("homer", "odyssey-2")?.rubric).toBe(greekEdition.plateForWork("homer", "odyssey-1")?.rubric);
+    expect(greekEdition.plateForWork("homer", "odyssey-24")?.rubric).toBe(greekEdition.plateForWork("homer", "odyssey-1")?.rubric);
 
     const homerGroups = greekEdition.groupsForCollection?.("homer") ?? [];
     expect(homerGroups.map((g) => g.id)).toEqual(["iliad", "odyssey"]);
@@ -374,6 +376,8 @@ describe("edition section, plate, and historical figure resolvers", () => {
       ].map(([col, slug]) => tanakhEdition.plateForWork(col, slug)?.rubric),
     );
     expect(plates.size).toBe(3);
+    expect(tanakhEdition.plateForCollection("torah")?.blurb).toContain("vocalized");
+    expect(tanakhEdition.plateForCollection("torah")?.blurb).not.toContain("accented");
 
     expect(tanakhEdition.groupsForCollection?.("torah")).toBeUndefined();
     expect(tanakhEdition.groupsForCollection?.("neviim")?.map((g) => g.id)).toEqual([
@@ -428,17 +432,15 @@ describe("edition section, plate, and historical figure resolvers", () => {
     expect(greekBibleEdition.figuresForWork?.("1-john")[0]?.inColophon).toBe(true);
   });
 
-  test("Greek Bible dividers give each realm its own centre, and the tailpiece carries both Testaments' marks", async () => {
+  test("editions omit SVG dividers and render quiet explicit tailpieces", async () => {
     const { greekBibleEdition } = await import("./manuscript/greek-bible");
-    const dividers = new Set(
-      ["law", "histories", "wisdom", "prophets", "gospels", "epistles", "revelation"].map((section) => greekBibleEdition.renderDivider(section)),
-    );
-    expect(dividers.size).toBe(4);
-    expect(greekBibleEdition.renderDivider("law")).toBe(greekBibleEdition.renderDivider("wisdom"));
-    expect(greekBibleEdition.renderDivider("gospels")).toBe(greekBibleEdition.renderDivider("epistles"));
-    expect(greekBibleEdition.renderTailpiece("Genesis")).toContain("ms-tail-lxx");
-    expect(greekBibleEdition.renderTailpiece("Genesis")).toContain("ms-tail-nt");
-    expect(greekBibleEdition.renderTailpiece("Genesis")).toContain("ΤΕΛΟΣ · Genesis");
+    const { muqaddimahEdition } = await import("./manuscript/muqaddimah");
+    expect(greekBibleEdition.renderDivider("law")).toBe("");
+    expect(greekBibleEdition.renderDivider("gospels")).toBe("");
+    const tail = greekBibleEdition.renderTailpiece("Genesis");
+    expect(tail).toContain("ΤΕΛΟΣ · Genesis");
+    expect(tail).not.toContain("<svg");
+    expect(muqaddimahEdition.renderTailpiece("المقدمة")).not.toContain("❖");
   });
 
   test("Gothic Bible resolves Codex Argenteus & Ambrosian Palimpsest realms, Ravenna plates, and 2 Uppsala folios", async () => {

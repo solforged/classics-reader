@@ -1,68 +1,66 @@
-// Shared DOM helpers for edition opening initials and expandable historical figures.
+// Shared DOM helpers for edition opening-word panels, Dante tercet initials, and historical figures.
 import { esc } from "../render";
 import type { HistoricalFigureSpec } from "./types";
 
-/**
- * Decorates the first letter of the first source word in row ord=0 inside its `.w` token so it renders as
- * a historical drop-cap (Trecento fleuronné, Renaissance woodblock capolettera, or Norse Lombardic initial)
- * while staying a single clickable word token.
- */
-export function decorateOpeningInitial(
-  textEl: HTMLElement,
-  options: {
-    /** CSS selector relative to `.row[data-ord="0"] .col.source` for the opening line/paragraph. */
-    selector: string;
-    /** Optional minified single-line SVG appended inside `.ms-init` (no whitespace text nodes!). */
-    ornamentSvg?: string;
-  },
-): void {
-  const target = textEl.querySelector<HTMLElement>(`.row[data-ord="0"] .col.source ${options.selector}`);
-  if (!target || target.querySelector(".ms-init") || target.querySelector(":scope > .speaker")) return;
+const RESOLVED_CSS = Promise.resolve();
+export const noExtraCss = (): Promise<unknown> => RESOLVED_CSS;
+export const noDivider = (): string => "";
 
-  const firstWord = target.querySelector<HTMLElement>(".w");
-  if (!firstWord) return;
-
-  const prev = firstWord.previousSibling;
-  if (prev && prev.nodeType === Node.TEXT_NODE && prev.textContent && /[«“‘"']/.test(prev.textContent)) {
-    const qSpan = document.createElement("span");
-    qSpan.className = "ms-init-punct";
-    qSpan.textContent = prev.textContent;
-    prev.parentNode?.replaceChild(qSpan, prev);
-  }
-
-  const walker = document.createTreeWalker(firstWord, NodeFilter.SHOW_TEXT);
-  const firstText = walker.nextNode() as Text | null;
-  if (!firstText || !firstText.data.length) return;
-
-  const chars = [...firstText.data];
-  const initial = chars[0]!;
-  const rest = chars.slice(1).join("");
-
-  const wrap = document.createElement("span");
-  wrap.className = "ms-init";
-  wrap.innerHTML = `<span class="ms-init-box"><span class="ms-init-letter">${esc(initial)}</span></span>${options.ornamentSvg ?? ""}`;
-
-  firstText.data = rest;
-  firstText.parentNode?.insertBefore(wrap, firstText);
+/** Quiet centered explicit label at the close of an edition work. */
+export function renderExplicitHtml(labelHtml: string, attrs = ""): string {
+  return `<div class="ms-only ms-tailpiece" aria-hidden="true"><span class="ms-explicit-label"${attrs ? ` ${attrs}` : ""}>${labelHtml}</span></div>`;
 }
 
 /**
- * Marks the opening word token in row ord=0 as a traditional framed initial-word panel (used for Hebrew
- * Masoretic Bibles, where splitting a letter would sever combining niqqud and cantillation marks).
- * Keeps the word a single clickable `.w` token and has zero visual effect in Critical Edition mode.
+ * Marks the opening word token in row ord=0 as a whole-word initial panel (Tanakh teivat peticha
+ * and Gothic incipit). Keeps the word a single clickable `.w` token without splitting combining
+ * marks or display-script text nodes, skips lacuna-prefixed openings (e.g. Gothic Matt 5:15 `...ak`),
+ * and marks words directly followed by a Hebrew maqaf (`־`) so no gap opens before it.
  */
 export function decorateOpeningWord(
   textEl: HTMLElement,
   options: { selector: string },
 ): void {
-  const target = textEl.querySelector<HTMLElement>(`.row[data-ord="0"] .col.source ${options.selector}`);
-  if (!target || target.querySelector(".ms-init-word")) return;
+  const scoped = options.selector
+    .split(",")
+    .map((part) => `.row[data-ord="0"] .col.source ${part.trim()}`)
+    .join(", ");
+  const target = textEl.querySelector<HTMLElement>(scoped);
+  if (!target || target.querySelector(".ms-init-word") || target.querySelector(":scope > .speaker")) return;
   const firstWord = target.querySelector<HTMLElement>(".w");
   if (!firstWord) return;
+
+  const walker = document.createTreeWalker(target, NodeFilter.SHOW_TEXT);
+  let leading = "";
+  let node: Node | null;
+  while ((node = walker.nextNode())) {
+    if (firstWord.contains(node)) break;
+    leading += node.textContent ?? "";
+  }
+  if (/\.{2,}|…/.test(leading)) return;
+
   firstWord.classList.add("ms-init-word");
+  const next = firstWord.nextSibling;
+  if (next?.nodeType === Node.TEXT_NODE && next.textContent?.startsWith("\u05BE")) {
+    firstWord.classList.add("has-maqaf");
+  }
 }
 
-/** Renders an expandable `<details class="hist-figure">` panel for a historical diagram, map, or manuscript plate. */
+/**
+ * Flags Dante tercet-opening lines whose first letter is uppercase for alternating red/blue
+ * rubrication via `::first-letter`, without splitting `.w` text nodes or coloring lowercase starts.
+ */
+export function decorateTercetInitials(textEl: HTMLElement): void {
+  for (const line of textEl.querySelectorAll<HTMLElement>(".row .col.source .stanza .l:first-child")) {
+    if (line.classList.contains("ms-tercet-a") || line.classList.contains("ms-tercet-b")) continue;
+    const match = (line.textContent ?? "").match(/\p{L}/u);
+    if (!match || !/\p{Lu}/u.test(match[0])) continue;
+    const ord = Number(line.closest<HTMLElement>(".row")?.dataset.ord ?? 0);
+    line.classList.add(ord % 2 === 0 ? "ms-tercet-a" : "ms-tercet-b");
+  }
+}
+
+/** Renders a compact expandable `<details class="hist-figure">` disclosure for a historical plate or map. */
 export function renderHistoricalFigureHtml(fig: HistoricalFigureSpec, inline: boolean): string {
   const monoCls = fig.kind === "monochrome" ? " is-mono" : "";
   const rotateBtn = fig.rotatable
@@ -70,11 +68,8 @@ export function renderHistoricalFigureHtml(fig: HistoricalFigureSpec, inline: bo
     : "";
   return `<details class="hist-figure${inline ? " hist-figure-inline" : ""}" dir="ltr" data-hist-fig="${esc(fig.id)}">
     <summary>
-      <span class="hist-fig-label">
-        <span class="hist-fig-tag">Historical figure</span>
-        <span class="hist-fig-title">${esc(fig.summary)}</span>
-      </span>
       <span class="hist-fig-caret" aria-hidden="true">▸</span>
+      <span class="hist-fig-label"><span class="hist-fig-title">${esc(fig.summary)}</span></span>
     </summary>
     <div class="hist-fig-body">
       <figure class="hist-fig-frame">

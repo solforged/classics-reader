@@ -14,7 +14,7 @@ import latSeneca from "../assets/manuscript/lat-seneca.webp?url";
 import latVergilItaly from "../assets/manuscript/lat-vergil-italy.webp?url";
 import latVergil from "../assets/manuscript/lat-vergil.webp?url";
 import { esc } from "../render";
-import { decorateOpeningInitial } from "./helpers";
+import { noDivider, noExtraCss, renderExplicitHtml } from "./helpers";
 import type { EditionVisuals, HistoricalFigureSpec, PlateSpec } from "./types";
 
 const PLATES = {
@@ -149,55 +149,15 @@ function latinPlateForWork(col?: string, slug?: string): PlateSpec | undefined {
   return undefined;
 }
 
-function renderLatinDivider(section: string): string {
-  let center: string;
-  if (section === "ravenna") {
-    // Eight-spoked Wheel of Fortune & celestial ring
-    center = `<circle cx="120" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="1.05" opacity="0.86"/>
-      <path d="M120 5 V17 M114 11 H126 M115.8 6.8 L124.2 15.2 M124.2 6.8 L115.8 15.2" stroke="currentColor" stroke-width="0.8" opacity="0.72"/>
-      <circle cx="120" cy="11" r="1.5" fill="currentColor" opacity="0.9"/>`;
-  } else if (section === "scholastic") {
-    // Eight-pointed Dominican star of St. Thomas
-    center = `<path d="M120 3.2 L121.8 9.2 L127.8 11 L121.8 12.8 L120 18.8 L118.2 12.8 L112.2 11 L118.2 9.2 Z" fill="currentColor" opacity="0.84"/>
-      <path d="M115.5 6.5 L124.5 15.5 M124.5 6.5 L115.5 15.5" stroke="currentColor" stroke-width="0.8" opacity="0.58"/>`;
-  } else {
-    // Classical Roman laurel diamond & twin cornice stars
-    center = `<path d="M120 4.5 L125.5 11 L120 17.5 L114.5 11 Z" fill="none" stroke="currentColor" stroke-width="1.1" opacity="0.86"/>
-      <circle cx="120" cy="11" r="1.6" fill="currentColor" opacity="0.88"/>
-      <circle cx="105" cy="11" r="1.3" fill="currentColor" opacity="0.55"/>
-      <circle cx="135" cy="11" r="1.3" fill="currentColor" opacity="0.55"/>`;
-  }
-  return `<div class="ms-only ms-divider" aria-hidden="true">
-    <svg viewBox="0 0 240 22" width="240" height="22">
-      <line x1="8" y1="9.8" x2="96" y2="9.8" stroke="currentColor" stroke-width="0.9" opacity="0.4"/>
-      <line x1="26" y1="12.4" x2="96" y2="12.4" stroke="currentColor" stroke-width="0.6" opacity="0.22"/>
-      <line x1="144" y1="9.8" x2="232" y2="9.8" stroke="currentColor" stroke-width="0.9" opacity="0.4"/>
-      <line x1="144" y1="12.4" x2="214" y2="12.4" stroke="currentColor" stroke-width="0.6" opacity="0.22"/>
-      ${center}
-    </svg>
-  </div>`;
-}
-
 function renderLatinTailpiece(workTitle: string): string {
   const isMedieval = /Consolation|Summa|De ente|De principiis/.test(workTitle);
-  const label = isMedieval ? `EXPLICIT · ${workTitle}` : `FINIS · ${workTitle}`;
-  return `<div class="ms-only ms-tailpiece" aria-hidden="true">
-    <svg viewBox="0 0 180 20" width="180" height="20">
-      <line x1="12" y1="10" x2="68" y2="10" stroke="currentColor" stroke-width="0.85" opacity="0.38"/>
-      <rect x="86" y="6" width="8" height="8" transform="rotate(45 90 10)" fill="none" stroke="currentColor" stroke-width="1.05" opacity="0.8"/>
-      <circle cx="90" cy="10" r="1.4" fill="currentColor" opacity="0.86"/>
-      <line x1="112" y1="10" x2="168" y2="10" stroke="currentColor" stroke-width="0.85" opacity="0.38"/>
-    </svg>
-    <span class="ms-explicit-label">${esc(label)}</span>
-  </div>`;
+  return renderExplicitHtml(esc(isMedieval ? `EXPLICIT · ${workTitle}` : `FINIS · ${workTitle}`));
 }
-
-let cssPromise: Promise<unknown> | undefined;
 
 export const latinEdition: EditionVisuals = {
   theme: "latin",
   sectionAttr: "realm",
-  loadCss: () => (cssPromise ??= import("../manuscript-latin.css")),
+  loadCss: noExtraCss,
   resolveSection: resolveLatinSection,
   plateForWork: latinPlateForWork,
   plateForCollection: (col) => latinPlateForWork(col, col),
@@ -249,9 +209,6 @@ export const latinEdition: EditionVisuals = {
     if (slug === "summa-theologiae-i") return [AQUINAS_SUMMA_FIGURE];
     return [];
   },
-  renderDivider: renderLatinDivider,
+  renderDivider: noDivider,
   renderTailpiece: renderLatinTailpiece,
-  decorateText: (textEl) => decorateOpeningInitial(textEl, {
-    selector: ".stanza:first-of-type .l:first-child, .prose:first-of-type",
-  }),
 };

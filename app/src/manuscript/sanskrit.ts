@@ -11,6 +11,7 @@ import upChandogya from "../assets/manuscript/up-chandogya.webp?url";
 import upKatha from "../assets/manuscript/up-katha.webp?url";
 import upMundaka from "../assets/manuscript/up-mundaka.webp?url";
 import { esc } from "../render";
+import { noDivider, noExtraCss, renderExplicitHtml } from "./helpers";
 import type { EditionVisuals, PlateSpec } from "./types";
 
 /**
@@ -116,52 +117,14 @@ function gitaRealm(workSlug?: string): "kurukshetra" | "vishvarupa" | "ashvattha
   return "ashvattha";
 }
 
-function renderSanskritDivider(realm: string): string {
-  const motif = realm === "dawn" || realm === "vishvarupa"
-    ? `<circle cx="120" cy="11" r="5.8" fill="none" stroke="currentColor" stroke-width="1.1" opacity="0.85"/>
-       <circle cx="120" cy="11" r="1.8" fill="currentColor" opacity="0.88"/>
-       <path d="M120 2.6 V5.2 M120 16.8 V19.4 M111.6 11 H114.2 M125.8 11 H128.4 M114.1 5.1 L115.9 6.9 M124.1 15.1 L125.9 16.9 M125.9 5.1 L124.1 6.9 M115.9 15.1 L114.1 16.9" stroke="currentColor" stroke-width="0.95" opacity="0.72"/>`
-    : `<path d="M120 3.5 C122.4 7, 122.4 15, 120 18.5 C117.6 15, 117.6 7, 120 3.5 Z" fill="none" stroke="currentColor" stroke-width="1.05" opacity="0.86"/>
-       <path d="M111.5 11 C115 8.2, 118 8.2, 120 11 C118 13.8, 115 13.8, 111.5 11 Z M128.5 11 C125 8.2, 122 8.2, 120 11 C122 13.8, 125 13.8, 128.5 11 Z" fill="none" stroke="currentColor" stroke-width="1" opacity="0.72"/>
-       <circle cx="120" cy="11" r="1.4" fill="currentColor" opacity="0.88"/>`;
-  return `<div class="ms-only ms-divider" aria-hidden="true">
-    <svg viewBox="0 0 240 22" width="240" height="22">
-      <line x1="8" y1="9.5" x2="96" y2="9.5" stroke="currentColor" stroke-width="0.75" opacity="0.34"/>
-      <line x1="20" y1="12.5" x2="96" y2="12.5" stroke="currentColor" stroke-width="0.75" opacity="0.24"/>
-      <line x1="144" y1="9.5" x2="232" y2="9.5" stroke="currentColor" stroke-width="0.75" opacity="0.34"/>
-      <line x1="144" y1="12.5" x2="220" y2="12.5" stroke="currentColor" stroke-width="0.75" opacity="0.24"/>
-      <circle cx="104" cy="11" r="1.35" fill="currentColor" opacity="0.52"/>
-      <circle cx="136" cy="11" r="1.35" fill="currentColor" opacity="0.52"/>
-      ${motif}
-    </svg>
-  </div>`;
-}
-
-function renderSanskritTailpiece(workTitle: string): string {
-  return `<div class="ms-only ms-tailpiece" aria-hidden="true">
-    <svg viewBox="0 0 200 22" width="200" height="22">
-      <line x1="16" y1="11" x2="72" y2="11" stroke="currentColor" stroke-width="0.85" opacity="0.36"/>
-      <line x1="80" y1="5" x2="80" y2="17" stroke="currentColor" stroke-width="1.15" opacity="0.78"/>
-      <line x1="84" y1="5" x2="84" y2="17" stroke="currentColor" stroke-width="1.15" opacity="0.78"/>
-      <path d="M100 5.2 L105.2 11 L100 16.8 L94.8 11 Z" fill="none" stroke="currentColor" stroke-width="1.05" opacity="0.82"/>
-      <circle cx="100" cy="11" r="1.5" fill="currentColor" opacity="0.88"/>
-      <line x1="116" y1="5" x2="116" y2="17" stroke="currentColor" stroke-width="1.15" opacity="0.78"/>
-      <line x1="120" y1="5" x2="120" y2="17" stroke="currentColor" stroke-width="1.15" opacity="0.78"/>
-      <line x1="128" y1="11" x2="184" y2="11" stroke="currentColor" stroke-width="0.85" opacity="0.36"/>
-    </svg>
-    <span class="ms-explicit-label">॥ iti · ${esc(workTitle)} ॥</span>
-  </div>`;
-}
-
-let cssPromise: Promise<unknown> | undefined;
-const loadSanskritCss = () => (cssPromise ??= import("../manuscript-sanskrit.css"));
+const renderSanskritTailpiece = (workTitle: string): string => renderExplicitHtml(`॥ iti · ${esc(workTitle)} ॥`);
 
 /** The edition of each collection, by collection id. */
 export const sanskritEditions: Readonly<Record<"rigveda" | "gita" | "upanishads", EditionVisuals>> = {
   rigveda: {
     theme: "sanskrit",
     sectionAttr: "realm",
-    loadCss: loadSanskritCss,
+    loadCss: noExtraCss,
     resolveSection: (_col, slug) => rigvedaRealm(slug),
     plateForWork: (_col, slug) => {
       const key = rigvedaRealm(slug);
@@ -181,26 +144,26 @@ export const sanskritEditions: Readonly<Record<"rigveda" | "gita" | "upanishads"
           { id: "mandala-10", title: "Maṇḍala X", section: "dawn", plate: { ...RV_PLATES.dawn, blurb: BLURBS.dawn }, match: (slug: string) => slug === "mandala-10" },
         ]
       : undefined),
-    renderDivider: renderSanskritDivider,
+    renderDivider: noDivider,
     renderTailpiece: renderSanskritTailpiece,
   },
   gita: {
     theme: "sanskrit",
     sectionAttr: "realm",
-    loadCss: loadSanskritCss,
+    loadCss: noExtraCss,
     resolveSection: (_col, slug) => gitaRealm(slug),
     plateForWork: (_col, slug) => {
       const key = gitaRealm(slug);
       return key === "index" ? undefined : GITA_PLATES[key];
     },
     plateForCollection: (col) => (col === "gita" ? { ...GITA_PLATES.kurukshetra, rubric: "Mahābhārata · Bhīṣmaparvan" } : undefined),
-    renderDivider: renderSanskritDivider,
+    renderDivider: noDivider,
     renderTailpiece: renderSanskritTailpiece,
   },
   upanishads: {
     theme: "sanskrit",
     sectionAttr: "realm",
-    loadCss: loadSanskritCss,
+    loadCss: noExtraCss,
     resolveSection: (_col, slug) => upanishadRealm(slug),
     plateForWork: (_col, slug) => {
       if (slug?.startsWith("chandogya-")) return UPANISHAD_PLATES.chandogya;
@@ -222,7 +185,7 @@ export const sanskritEditions: Readonly<Record<"rigveda" | "gita" | "upanishads"
           },
         ]
       : undefined),
-    renderDivider: renderSanskritDivider,
+    renderDivider: noDivider,
     renderTailpiece: renderSanskritTailpiece,
   },
 };

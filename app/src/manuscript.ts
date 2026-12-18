@@ -1,5 +1,6 @@
 // Edition manuscripts: lazy-loaded historical bookcraft registry, monochrome woodblock plates,
 // expandable historical figures, and zoom lightbox.
+import { READERS, type ReaderId } from "../../src/sites/registry";
 import { renderHistoricalFigureHtml } from "./manuscript/helpers";
 import type { ContentsGroupSpec, EditionVisuals, PlateSpec } from "./manuscript/types";
 import { esc, escInlineHtml } from "./render";
@@ -159,6 +160,11 @@ export function applyManuscriptAttrs(readerId: string | undefined, collectionId?
   const ed = loadedEdition(readerId, collectionId);
   delete html.dataset.cantica;
   delete html.dataset.realm;
+  if (readerId && Object.hasOwn(READERS, readerId)) {
+    html.dataset.shelf = READERS[readerId as ReaderId].shelf;
+  } else {
+    delete html.dataset.shelf;
+  }
   if (ed) {
     html.dataset.manuscript = ed.theme;
     html.dataset[ed.sectionAttr] = ed.resolveSection(collectionId, workSlug);
@@ -168,6 +174,7 @@ export function applyManuscriptAttrs(readerId: string | undefined, collectionId?
 }
 
 export function clearManuscriptAttrs(): void {
+  delete document.documentElement.dataset.shelf;
   delete document.documentElement.dataset.manuscript;
   delete document.documentElement.dataset.cantica;
   delete document.documentElement.dataset.realm;

@@ -10,7 +10,7 @@ import eddaYggdrasill from "../assets/manuscript/edda-yggdrasill.webp?url";
 import histGylfi from "../assets/manuscript/hist/hist-edda-gylfi.webp?url";
 import histRamsund from "../assets/manuscript/hist/hist-edda-ramsund.webp?url";
 import { esc } from "../render";
-import { decorateOpeningInitial } from "./helpers";
+import { noDivider, noExtraCss, renderExplicitHtml } from "./helpers";
 import type { EditionVisuals, HistoricalFigureSpec, PlateSpec } from "./types";
 
 const SNORRI_SLUGS = new Set(["prologue", "gylfaginning", "skaldskaparmal", "hattatal"]);
@@ -138,41 +138,10 @@ function eddaPlateForWork(col?: string, slug?: string): PlateSpec | undefined {
   return PLATES.yggdrasill;
 }
 
-function renderEddaDivider(section: string): string {
-  // Interlaced Norse Borre/Urnes ring-chain & Valknut-inspired geometric center
-  const center = section === "hero"
-    ? `<polygon points="120,3.2 125.6,12.8 114.4,12.8" fill="none" stroke="currentColor" stroke-width="1.05" opacity="0.88"/>
-       <polygon points="116,7.6 121.6,17.2 110.4,17.2" fill="none" stroke="currentColor" stroke-width="1" opacity="0.72"/>
-       <polygon points="124,7.6 129.6,17.2 118.4,17.2" fill="none" stroke="currentColor" stroke-width="1" opacity="0.72"/>`
-    : `<path d="M111 11 C114.5 5.5, 118 5.5, 120 11 C122 16.5, 125.5 16.5, 129 11 C125.5 5.5, 122 5.5, 120 11 C118 16.5, 114.5 16.5, 111 11 Z" fill="none" stroke="currentColor" stroke-width="1.1" opacity="0.86"/>
-       <circle cx="120" cy="11" r="1.5" fill="currentColor" opacity="0.85"/>`;
-  return `<div class="ms-only ms-divider" aria-hidden="true">
-    <svg viewBox="0 0 240 22" width="240" height="22">
-      <line x1="8" y1="11" x2="96" y2="11" stroke="currentColor" stroke-width="0.95" opacity="0.4"/>
-      <line x1="144" y1="11" x2="232" y2="11" stroke="currentColor" stroke-width="0.95" opacity="0.4"/>
-      <path d="M100 11 L104 8 L108 11 L104 14 Z M132 11 L136 8 L140 11 L136 14 Z" fill="none" stroke="currentColor" stroke-width="0.9" opacity="0.62"/>
-      ${center}
-    </svg>
-  </div>`;
-}
-
-function renderEddaTailpiece(workTitle: string): string {
-  return `<div class="ms-only ms-tailpiece" aria-hidden="true">
-    <svg viewBox="0 0 180 20" width="180" height="20">
-      <line x1="14" y1="10" x2="68" y2="10" stroke="currentColor" stroke-width="0.9" opacity="0.38"/>
-      <path d="M78 10 C82 5.5, 86 5.5, 90 10 C94 14.5, 98 14.5, 102 10 C98 5.5, 94 5.5, 90 10 C86 14.5, 82 14.5, 78 10 Z" fill="none" stroke="currentColor" stroke-width="1.05" opacity="0.8"/>
-      <line x1="112" y1="10" x2="166" y2="10" stroke="currentColor" stroke-width="0.9" opacity="0.38"/>
-    </svg>
-    <span class="ms-explicit-label">Hér lýkr · ${esc(workTitle)}</span>
-  </div>`;
-}
-
-let cssPromise: Promise<unknown> | undefined;
-
 export const eddaEdition: EditionVisuals = {
   theme: "edda",
   sectionAttr: "realm",
-  loadCss: () => (cssPromise ??= import("../manuscript-edda.css")),
+  loadCss: noExtraCss,
   resolveSection: resolveEddaSection,
   plateForWork: eddaPlateForWork,
   plateForCollection: (col) => {
@@ -204,9 +173,6 @@ export const eddaEdition: EditionVisuals = {
     if (slug === "gylfaginning") return [SAM66_GYLFI_FIGURE];
     return [];
   },
-  renderDivider: renderEddaDivider,
-  renderTailpiece: renderEddaTailpiece,
-  decorateText: (textEl) => decorateOpeningInitial(textEl, {
-    selector: ".stanza:first-of-type .l:first-child, .prose:first-of-type",
-  }),
+  renderDivider: noDivider,
+  renderTailpiece: (workTitle) => renderExplicitHtml(`Hér lýkr · ${esc(workTitle)}`),
 };

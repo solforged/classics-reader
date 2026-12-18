@@ -16,7 +16,7 @@ import histAlexios from "../assets/manuscript/hist/hist-grc-alexios-i.webp?url";
 import histThucydidesMosaic from "../assets/manuscript/hist/hist-grc-thucydides-mosaic.webp?url";
 import histTownleyIliad from "../assets/manuscript/hist/hist-grc-townley-iliad.webp?url";
 import { esc } from "../render";
-import { decorateOpeningInitial } from "./helpers";
+import { noDivider, noExtraCss, renderExplicitHtml } from "./helpers";
 import type { EditionVisuals, HistoricalFigureSpec, PlateSpec } from "./types";
 
 const HISTORY_COLS = new Set(["herodotus", "thucydides", "xenophon", "plutarch"]);
@@ -159,9 +159,8 @@ function resolveGreekSection(col?: string, slug?: string): "archaic" | "history"
 }
 
 function greekPlateForWork(col?: string, slug?: string): PlateSpec | undefined {
-  if (slug === "iliad-1") return PLATES.iliad;
-  if (slug === "odyssey-1") return PLATES.odyssey;
-  if (col === "homer") return PLATES.iliad;
+  if (slug?.startsWith("odyssey")) return PLATES.odyssey;
+  if (slug?.startsWith("iliad") || col === "homer") return PLATES.iliad;
   if (col === "hesiod" || slug === "works-and-days" || slug === "theogony") return PLATES.hesiod;
   if (col === "pindar" || slug?.startsWith("olympian") || slug?.startsWith("pythian") || slug?.startsWith("nemean") || slug?.startsWith("isthmian")) return PLATES.pindar;
   if (col === "herodotus" || slug?.startsWith("herodotus")) return PLATES.herodotus;
@@ -174,47 +173,10 @@ function greekPlateForWork(col?: string, slug?: string): PlateSpec | undefined {
   return undefined;
 }
 
-function renderGreekDivider(section: string): string {
-  const center = section === "byzantine"
-    ? `<path d="M120 4.5 V17.5 M113.5 11 H126.5" stroke="currentColor" stroke-width="1.35" opacity="0.9"/>
-       <circle cx="120" cy="11" r="1.7" fill="currentColor" opacity="0.95"/>
-       <circle cx="115.8" cy="6.8" r="1.05" fill="currentColor" opacity="0.65"/>
-       <circle cx="124.2" cy="6.8" r="1.05" fill="currentColor" opacity="0.65"/>
-       <circle cx="115.8" cy="15.2" r="1.05" fill="currentColor" opacity="0.65"/>
-       <circle cx="124.2" cy="15.2" r="1.05" fill="currentColor" opacity="0.65"/>`
-    : `<rect x="116" y="7" width="8" height="8" transform="rotate(45 120 11)" fill="none" stroke="currentColor" stroke-width="1.1" opacity="0.86"/>
-       <circle cx="120" cy="11" r="1.5" fill="currentColor" opacity="0.88"/>
-       <path d="M104 11 H110 V8 H107 V14 H113" fill="none" stroke="currentColor" stroke-width="0.85" opacity="0.6"/>
-       <path d="M136 11 H130 V8 H133 V14 H127" fill="none" stroke="currentColor" stroke-width="0.85" opacity="0.6"/>`;
-  return `<div class="ms-only ms-divider" aria-hidden="true">
-    <svg viewBox="0 0 240 22" width="240" height="22">
-      <line x1="8" y1="10" x2="98" y2="10" stroke="currentColor" stroke-width="0.9" opacity="0.4"/>
-      <line x1="24" y1="12.6" x2="98" y2="12.6" stroke="currentColor" stroke-width="0.6" opacity="0.22"/>
-      <line x1="142" y1="10" x2="232" y2="10" stroke="currentColor" stroke-width="0.9" opacity="0.4"/>
-      <line x1="142" y1="12.6" x2="216" y2="12.6" stroke="currentColor" stroke-width="0.6" opacity="0.22"/>
-      ${center}
-    </svg>
-  </div>`;
-}
-
-function renderGreekTailpiece(workTitle: string): string {
-  return `<div class="ms-only ms-tailpiece" aria-hidden="true">
-    <svg viewBox="0 0 180 20" width="180" height="20">
-      <line x1="12" y1="10" x2="68" y2="10" stroke="currentColor" stroke-width="0.85" opacity="0.38"/>
-      <rect x="86" y="6" width="8" height="8" transform="rotate(45 90 10)" fill="none" stroke="currentColor" stroke-width="1.05" opacity="0.8"/>
-      <circle cx="90" cy="10" r="1.4" fill="currentColor" opacity="0.85"/>
-      <line x1="112" y1="10" x2="168" y2="10" stroke="currentColor" stroke-width="0.85" opacity="0.38"/>
-    </svg>
-    <span class="ms-explicit-label">Τέλος · ${esc(workTitle)}</span>
-  </div>`;
-}
-
-let cssPromise: Promise<unknown> | undefined;
-
 export const greekEdition: EditionVisuals = {
   theme: "greek",
   sectionAttr: "realm",
-  loadCss: () => (cssPromise ??= import("../manuscript-greek.css")),
+  loadCss: noExtraCss,
   resolveSection: resolveGreekSection,
   plateForWork: greekPlateForWork,
   plateForCollection: (col) => greekPlateForWork(col, col),
@@ -230,9 +192,6 @@ export const greekEdition: EditionVisuals = {
     if (slug === "alexiad-prologue" || slug === "alexiad-1") return [{ ...ALEXIOS_FIGURE_BASE, workSlug: slug }];
     return [];
   },
-  renderDivider: renderGreekDivider,
-  renderTailpiece: renderGreekTailpiece,
-  decorateText: (textEl) => decorateOpeningInitial(textEl, {
-    selector: ".stanza:first-of-type .l:first-child, .prose:first-of-type",
-  }),
+  renderDivider: noDivider,
+  renderTailpiece: (workTitle) => renderExplicitHtml(`Τέλος · ${esc(workTitle)}`),
 };

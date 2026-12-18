@@ -1,4 +1,4 @@
-// Shared types for the individual manuscript editions: each reader's permanent look.
+// Shared types for edition visuals (plates, historical figures, and subtle section accents).
 
 export type ManuscriptTheme =
   | "dante"
@@ -60,6 +60,7 @@ export interface EditionVisuals {
   theme: ManuscriptTheme;
   /** HTML data-* attribute used for section-level pigment shifts. */
   sectionAttr: "cantica" | "realm";
+  /** No-op when all styling lives in manuscript-base.css. */
   loadCss: () => Promise<unknown>;
   resolveSection: (collectionId?: string, workSlug?: string) => string;
   plateForWork: (collectionId?: string, workSlug?: string) => PlateSpec | undefined;

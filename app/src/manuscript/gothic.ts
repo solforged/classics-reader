@@ -7,7 +7,7 @@ import histArgenteusMark from "../assets/manuscript/hist/hist-got-argenteus-mark
 import gotArgenteus from "../assets/manuscript/got-argenteus.webp?url";
 import gotEpistles from "../assets/manuscript/got-epistles.webp?url";
 import { esc } from "../render";
-import { decorateOpeningWord } from "./helpers";
+import { decorateOpeningWord, noDivider, noExtraCss, renderExplicitHtml } from "./helpers";
 import type { EditionVisuals, HistoricalFigureSpec, PlateSpec } from "./types";
 
 const GOSPELS = new Set(["matthew", "mark", "luke", "john"]);
@@ -64,43 +64,10 @@ function gothicPlateForWork(col?: string, slug?: string): PlateSpec | undefined 
   return resolveGothicSection(col, slug) === "palimpsest" ? PLATES.epistles : PLATES.argenteus;
 }
 
-/** Ravenna arcade & cross divider echoing the silver canon tables of Codex Argenteus. */
-function renderGothicDivider(section: string): string {
-  const center = section === "argenteus"
-    ? `<path d="M108 17 V10 A12 12 0 0 1 132 10 V17" fill="none" stroke="currentColor" stroke-width="1" opacity="0.72"/>
-       <path d="M120 5.5 V16.5 M114.5 11 H125.5" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" opacity="0.9"/>
-       <circle cx="120" cy="11" r="1.5" fill="currentColor" opacity="0.92"/>`
-    : `<rect x="115.8" y="6.8" width="8.4" height="8.4" transform="rotate(45 120 11)" fill="none" stroke="currentColor" stroke-width="1.05" opacity="0.82"/>
-       <circle cx="120" cy="11" r="1.5" fill="currentColor" opacity="0.88"/>`;
-  return `<div class="ms-only ms-divider" aria-hidden="true">
-    <svg viewBox="0 0 240 22" width="240" height="22">
-      <line x1="8" y1="9.8" x2="96" y2="9.8" stroke="currentColor" stroke-width="0.85" opacity="0.38"/>
-      <line x1="24" y1="12.4" x2="96" y2="12.4" stroke="currentColor" stroke-width="0.65" opacity="0.24"/>
-      <line x1="144" y1="9.8" x2="232" y2="9.8" stroke="currentColor" stroke-width="0.85" opacity="0.38"/>
-      <line x1="144" y1="12.4" x2="216" y2="12.4" stroke="currentColor" stroke-width="0.65" opacity="0.24"/>
-      ${center}
-    </svg>
-  </div>`;
-}
-
-function renderGothicTailpiece(workTitle: string): string {
-  return `<div class="ms-only ms-tailpiece" aria-hidden="true">
-    <svg viewBox="0 0 180 20" width="180" height="20">
-      <line x1="12" y1="10" x2="68" y2="10" stroke="currentColor" stroke-width="0.85" opacity="0.38"/>
-      <path d="M90 4.5 V15.5 M84.5 10 H95.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.84"/>
-      <circle cx="90" cy="10" r="1.5" fill="currentColor" opacity="0.9"/>
-      <line x1="112" y1="10" x2="168" y2="10" stroke="currentColor" stroke-width="0.85" opacity="0.38"/>
-    </svg>
-    <span class="ms-explicit-label">USTAUH · ${esc(workTitle)}</span>
-  </div>`;
-}
-
-let cssPromise: Promise<unknown> | undefined;
-
 export const gothicEdition: EditionVisuals = {
   theme: "gothic",
   sectionAttr: "realm",
-  loadCss: () => (cssPromise ??= import("../manuscript-gothic.css")),
+  loadCss: noExtraCss,
   resolveSection: resolveGothicSection,
   plateForWork: gothicPlateForWork,
   plateForCollection: (col) => gothicPlateForWork(col, col),
@@ -109,8 +76,8 @@ export const gothicEdition: EditionVisuals = {
     if (slug === "john") return [ARGENTEUS_JOHN_FIGURE];
     return [];
   },
-  renderDivider: renderGothicDivider,
-  renderTailpiece: renderGothicTailpiece,
+  renderDivider: noDivider,
+  renderTailpiece: (workTitle) => renderExplicitHtml(`USTAUH · ${esc(workTitle)}`),
   // Frame the opening word token without splitting its Text node so toggling Latin <-> Gothic script stays intact.
   decorateText: (textEl) => decorateOpeningWord(textEl, {
     selector: ".prose:first-of-type, .stanza:first-of-type .l:first-child",

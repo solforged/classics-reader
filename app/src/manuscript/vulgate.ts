@@ -14,7 +14,7 @@ import vulgPentateuch from "../assets/manuscript/vulg-pentateuch.webp?url";
 import vulgProphets from "../assets/manuscript/vulg-prophets.webp?url";
 import vulgWisdom from "../assets/manuscript/vulg-wisdom.webp?url";
 import { esc } from "../render";
-import { decorateOpeningInitial } from "./helpers";
+import { noDivider, noExtraCss, renderExplicitHtml } from "./helpers";
 import type { ContentsGroupSpec, EditionVisuals, HistoricalFigureSpec, PlateSpec } from "./types";
 
 const PENTATEUCH = new Set(["genesis", "exodus", "leviticus", "numbers", "deuteronomy"]);
@@ -136,15 +136,6 @@ const DURER_CANDLESTICKS_FIGURE: HistoricalFigureSpec = {
   kind: "monochrome",
 };
 
-/** Delicate crimson-and-gold fleuronné scroll appended inside the opening uncial initial. */
-const VULGATE_FILIGREE_SVG =
-  '<svg class="ms-init-filigree" viewBox="0 0 14 68" width="14" height="68" aria-hidden="true">' +
-  '<path d="M12 5 C7 5, 6 10, 10 12 C6 15, 7 22, 11 26 C6 31, 6 39, 10 44 C6 49, 7 56, 11 60 C8 63, 10 66, 13 65" fill="none" stroke="currentColor" stroke-width="0.95" stroke-linecap="round" opacity="0.62"/>' +
-  '<circle cx="7.5" cy="18" r="1.15" fill="currentColor" opacity="0.58"/>' +
-  '<circle cx="6.8" cy="35" r="1.25" fill="currentColor" opacity="0.56"/>' +
-  '<circle cx="8" cy="52" r="1.1" fill="currentColor" opacity="0.5"/>' +
-  "</svg>";
-
 function resolveVulgateSection(col?: string, slug?: string): "law" | "wisdom" | "prophets" | "gospels" | "apocalypse" | "index" {
   if (slug === "apocalypse") return "apocalypse";
   if (slug && (GOSPELS.has(slug) || EPISTLES.has(slug))) return "gospels";
@@ -167,50 +158,6 @@ function vulgatePlateForWork(col?: string, slug?: string): PlateSpec | undefined
   if (col === "new-testament") return PLATES.gospels;
   if (col === "old-testament") return PLATES.pentateuch;
   return undefined;
-}
-
-function renderVulgateDivider(section: string): string {
-  let center: string;
-  if (section === "gospels") {
-    // Gothic cross fleury
-    center = `<path d="M120 3.2 V18.8 M112.2 11 H127.8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.88"/>
-      <circle cx="120" cy="3.2" r="1.3" fill="currentColor" opacity="0.84"/>
-      <circle cx="120" cy="18.8" r="1.3" fill="currentColor" opacity="0.84"/>
-      <circle cx="112.2" cy="11" r="1.3" fill="currentColor" opacity="0.84"/>
-      <circle cx="127.8" cy="11" r="1.3" fill="currentColor" opacity="0.84"/>
-      <circle cx="120" cy="11" r="1.9" fill="currentColor" opacity="0.92"/>`;
-  } else if (section === "apocalypse") {
-    // Seven-pointed Patmos star within a halo ring
-    center = `<circle cx="120" cy="11" r="6.2" fill="none" stroke="currentColor" stroke-width="0.95" opacity="0.72"/>
-      <path d="M120 3.6 L121.7 9.2 L127.2 11 L121.7 12.8 L120 18.4 L118.3 12.8 L112.8 11 L118.3 9.2 Z" fill="currentColor" opacity="0.86"/>
-      <circle cx="105" cy="11" r="1.35" fill="currentColor" opacity="0.58"/>
-      <circle cx="135" cy="11" r="1.35" fill="currentColor" opacity="0.58"/>`;
-  } else {
-    // Gothic quatrefoil rose
-    center = `<path d="M120 4.2 C123 7.6, 123 14.4, 120 17.8 C117 14.4, 117 7.6, 120 4.2 Z M113.2 11 C116.6 8, 123.4 8, 126.8 11 C123.4 14, 116.6 14, 113.2 11 Z" fill="none" stroke="currentColor" stroke-width="1.05" opacity="0.86"/>
-      <circle cx="120" cy="11" r="1.7" fill="currentColor" opacity="0.9"/>`;
-  }
-  return `<div class="ms-only ms-divider" aria-hidden="true">
-    <svg viewBox="0 0 240 22" width="240" height="22">
-      <line x1="8" y1="9.6" x2="96" y2="9.6" stroke="currentColor" stroke-width="0.85" opacity="0.38"/>
-      <line x1="24" y1="12.4" x2="96" y2="12.4" stroke="currentColor" stroke-width="0.65" opacity="0.24"/>
-      <line x1="144" y1="9.6" x2="232" y2="9.6" stroke="currentColor" stroke-width="0.85" opacity="0.38"/>
-      <line x1="144" y1="12.4" x2="216" y2="12.4" stroke="currentColor" stroke-width="0.65" opacity="0.24"/>
-      ${center}
-    </svg>
-  </div>`;
-}
-
-function renderVulgateTailpiece(workTitle: string): string {
-  return `<div class="ms-only ms-tailpiece" aria-hidden="true">
-    <svg viewBox="0 0 180 20" width="180" height="20">
-      <line x1="12" y1="10" x2="68" y2="10" stroke="currentColor" stroke-width="0.85" opacity="0.38"/>
-      <path d="M90 4.5 V15.5 M84.5 10 H95.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.84"/>
-      <circle cx="90" cy="10" r="1.5" fill="currentColor" opacity="0.9"/>
-      <line x1="112" y1="10" x2="168" y2="10" stroke="currentColor" stroke-width="0.85" opacity="0.38"/>
-    </svg>
-    <span class="ms-explicit-label">EXPLICIT · ${esc(workTitle)}</span>
-  </div>`;
 }
 
 const OT_GROUPS: readonly ContentsGroupSpec[] = [
@@ -268,12 +215,10 @@ const NT_GROUPS: readonly ContentsGroupSpec[] = [
   },
 ];
 
-let cssPromise: Promise<unknown> | undefined;
-
 export const vulgateEdition: EditionVisuals = {
   theme: "vulgate",
   sectionAttr: "realm",
-  loadCss: () => (cssPromise ??= import("../manuscript-vulgate.css")),
+  loadCss: noExtraCss,
   resolveSection: resolveVulgateSection,
   plateForWork: vulgatePlateForWork,
   plateForCollection: (col) => vulgatePlateForWork(col, col),
@@ -289,10 +234,6 @@ export const vulgateEdition: EditionVisuals = {
     if (slug === "apocalypse") return [DURER_CANDLESTICKS_FIGURE];
     return [];
   },
-  renderDivider: renderVulgateDivider,
-  renderTailpiece: renderVulgateTailpiece,
-  decorateText: (textEl) => decorateOpeningInitial(textEl, {
-    selector: ".prose:first-of-type, .stanza:first-of-type .l:first-child",
-    ornamentSvg: VULGATE_FILIGREE_SVG,
-  }),
+  renderDivider: noDivider,
+  renderTailpiece: (workTitle) => renderExplicitHtml(`EXPLICIT · ${esc(workTitle)}`),
 };

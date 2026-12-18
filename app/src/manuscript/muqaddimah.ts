@@ -7,6 +7,7 @@ import muqClimes from "../assets/manuscript/muq-climes.webp?url";
 import muqShamsa from "../assets/manuscript/muq-shamsa.webp?url";
 import muqUmran from "../assets/manuscript/muq-umran.webp?url";
 import { esc } from "../render";
+import { noDivider, noExtraCss, renderExplicitHtml } from "./helpers";
 import type { EditionVisuals, HistoricalFigureSpec, PlateSpec } from "./types";
 
 const PLATES = {
@@ -74,48 +75,10 @@ function muqaddimahPlateForWork(_col?: string, slug?: string): PlateSpec | undef
   return undefined;
 }
 
-/** Eight-pointed Maghribi rubʿ al-ḥizb geometric divider (strictly aniconic). */
-function renderMuqaddimahDivider(section: string): string {
-  const star = section === "climes"
-    ? `<circle cx="120" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.86"/>
-       <rect x="116" y="7" width="8" height="8" fill="none" stroke="currentColor" stroke-width="0.9" opacity="0.72"/>
-       <rect x="116" y="7" width="8" height="8" transform="rotate(45 120 11)" fill="none" stroke="currentColor" stroke-width="0.9" opacity="0.72"/>
-       <circle cx="120" cy="11" r="1.4" fill="currentColor" opacity="0.9"/>`
-    : `<rect x="115.2" y="6.2" width="9.6" height="9.6" fill="none" stroke="currentColor" stroke-width="1.05" opacity="0.88"/>
-       <rect x="115.2" y="6.2" width="9.6" height="9.6" transform="rotate(45 120 11)" fill="none" stroke="currentColor" stroke-width="1.05" opacity="0.88"/>
-       <circle cx="120" cy="11" r="1.6" fill="currentColor" opacity="0.9"/>`;
-  return `<div class="ms-only ms-divider" aria-hidden="true">
-    <svg viewBox="0 0 240 22" width="240" height="22">
-      <line x1="8" y1="9.6" x2="94" y2="9.6" stroke="currentColor" stroke-width="0.8" opacity="0.38"/>
-      <line x1="22" y1="12.4" x2="94" y2="12.4" stroke="currentColor" stroke-width="0.7" opacity="0.25"/>
-      <line x1="146" y1="9.6" x2="232" y2="9.6" stroke="currentColor" stroke-width="0.8" opacity="0.38"/>
-      <line x1="146" y1="12.4" x2="218" y2="12.4" stroke="currentColor" stroke-width="0.7" opacity="0.25"/>
-      <rect x="102.5" y="9.2" width="3.6" height="3.6" transform="rotate(45 104.3 11)" fill="currentColor" opacity="0.56"/>
-      <rect x="133.9" y="9.2" width="3.6" height="3.6" transform="rotate(45 135.7 11)" fill="currentColor" opacity="0.56"/>
-      ${star}
-    </svg>
-  </div>`;
-}
-
-function renderMuqaddimahTailpiece(workTitle: string): string {
-  return `<div class="ms-only ms-tailpiece" aria-hidden="true">
-    <svg viewBox="0 0 200 22" width="200" height="22">
-      <line x1="14" y1="11" x2="76" y2="11" stroke="currentColor" stroke-width="0.85" opacity="0.38"/>
-      <rect x="95.5" y="6.5" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1" opacity="0.82"/>
-      <rect x="95.5" y="6.5" width="9" height="9" transform="rotate(45 100 11)" fill="none" stroke="currentColor" stroke-width="1" opacity="0.82"/>
-      <circle cx="100" cy="11" r="1.5" fill="currentColor" opacity="0.88"/>
-      <line x1="124" y1="11" x2="186" y2="11" stroke="currentColor" stroke-width="0.85" opacity="0.38"/>
-    </svg>
-    <span class="ms-explicit-label" lang="ar" dir="rtl">❖ ${esc(workTitle)} ❖</span>
-  </div>`;
-}
-
-let cssPromise: Promise<unknown> | undefined;
-
 export const muqaddimahEdition: EditionVisuals = {
   theme: "muqaddimah",
   sectionAttr: "realm",
-  loadCss: () => (cssPromise ??= import("../manuscript-muqaddimah.css")),
+  loadCss: noExtraCss,
   resolveSection: resolveMuqaddimahSection,
   plateForWork: muqaddimahPlateForWork,
   plateForCollection: (col) => (col === "muqaddimah" ? PLATES.shamsa : undefined),
@@ -138,6 +101,6 @@ export const muqaddimahEdition: EditionVisuals = {
       ]
     : undefined),
   figuresForWork: (slug) => (slug === "discussion-2" ? [IDRISI_MAP_FIGURE] : []),
-  renderDivider: renderMuqaddimahDivider,
-  renderTailpiece: renderMuqaddimahTailpiece,
+  renderDivider: noDivider,
+  renderTailpiece: (workTitle) => renderExplicitHtml(esc(workTitle), 'lang="ar" dir="rtl"'),
 };

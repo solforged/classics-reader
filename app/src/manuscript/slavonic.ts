@@ -7,7 +7,7 @@ import histOstromir from "../assets/manuscript/hist/hist-ocs-ostromir.webp?url";
 import ocsEvangelists from "../assets/manuscript/ocs-evangelists.webp?url";
 import ocsGospels from "../assets/manuscript/ocs-gospels.webp?url";
 import { esc } from "../render";
-import { decorateOpeningInitial } from "./helpers";
+import { noDivider, noExtraCss, renderExplicitHtml } from "./helpers";
 import type { EditionVisuals, HistoricalFigureSpec, PlateSpec } from "./types";
 
 const PLATES = {
@@ -61,44 +61,10 @@ function slavonicPlateForWork(_col?: string, slug?: string): PlateSpec | undefin
   return PLATES.gospels;
 }
 
-/** Braided Slavonic pletenka diamond & cross divider. */
-function renderSlavonicDivider(section: string): string {
-  const center = section === "johannine"
-    ? `<path d="M120 3.2 V18.8 M113.2 8.2 H126.8 M115.6 15.2 L124.4 12.8" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" opacity="0.88"/>
-       <circle cx="120" cy="8.2" r="1.4" fill="currentColor" opacity="0.9"/>`
-    : `<rect x="115.2" y="6.2" width="9.6" height="9.6" transform="rotate(45 120 11)" fill="none" stroke="currentColor" stroke-width="1.1" opacity="0.88"/>
-       <rect x="106.4" y="8" width="6" height="6" transform="rotate(45 109.4 11)" fill="none" stroke="currentColor" stroke-width="0.95" opacity="0.64"/>
-       <rect x="127.6" y="8" width="6" height="6" transform="rotate(45 130.6 11)" fill="none" stroke="currentColor" stroke-width="0.95" opacity="0.64"/>
-       <circle cx="120" cy="11" r="1.7" fill="currentColor" opacity="0.92"/>`;
-  return `<div class="ms-only ms-divider" aria-hidden="true">
-    <svg viewBox="0 0 240 22" width="240" height="22">
-      <line x1="8" y1="9.6" x2="94" y2="9.6" stroke="currentColor" stroke-width="0.85" opacity="0.38"/>
-      <line x1="22" y1="12.4" x2="94" y2="12.4" stroke="currentColor" stroke-width="0.65" opacity="0.24"/>
-      <line x1="146" y1="9.6" x2="232" y2="9.6" stroke="currentColor" stroke-width="0.85" opacity="0.38"/>
-      <line x1="146" y1="12.4" x2="218" y2="12.4" stroke="currentColor" stroke-width="0.65" opacity="0.24"/>
-      ${center}
-    </svg>
-  </div>`;
-}
-
-function renderSlavonicTailpiece(workTitle: string): string {
-  return `<div class="ms-only ms-tailpiece" aria-hidden="true">
-    <svg viewBox="0 0 180 20" width="180" height="20">
-      <line x1="12" y1="10" x2="68" y2="10" stroke="currentColor" stroke-width="0.85" opacity="0.38"/>
-      <rect x="86" y="6" width="8" height="8" transform="rotate(45 90 10)" fill="none" stroke="currentColor" stroke-width="1.05" opacity="0.84"/>
-      <circle cx="90" cy="10" r="1.5" fill="currentColor" opacity="0.9"/>
-      <line x1="112" y1="10" x2="168" y2="10" stroke="currentColor" stroke-width="0.85" opacity="0.38"/>
-    </svg>
-    <span class="ms-explicit-label"><span lang="cu">КОНЬЦЬ</span> · ${esc(workTitle)}</span>
-  </div>`;
-}
-
-let cssPromise: Promise<unknown> | undefined;
-
 export const slavonicEdition: EditionVisuals = {
   theme: "slavonic",
   sectionAttr: "realm",
-  loadCss: () => (cssPromise ??= import("../manuscript-slavonic.css")),
+  loadCss: noExtraCss,
   resolveSection: resolveSlavonicSection,
   plateForWork: slavonicPlateForWork,
   plateForCollection: () => PLATES.gospels,
@@ -107,9 +73,6 @@ export const slavonicEdition: EditionVisuals = {
     if (slug === "luke") return [OSTROMIR_FIGURE];
     return [];
   },
-  renderDivider: renderSlavonicDivider,
-  renderTailpiece: renderSlavonicTailpiece,
-  decorateText: (textEl) => decorateOpeningInitial(textEl, {
-    selector: ".prose:first-of-type, .stanza:first-of-type .l:first-child",
-  }),
+  renderDivider: noDivider,
+  renderTailpiece: (workTitle) => renderExplicitHtml(`<span lang="cu">КОНЬЦЬ</span> · ${esc(workTitle)}`),
 };
