@@ -733,16 +733,6 @@ mark { background: var(--hit); color: inherit; padding: 0; border-radius: var(--
   font-size: 0.76rem;
   color: var(--muted);
 }
-.partial-note {
-  margin: 0 0 1.4rem;
-  padding: 0.7rem 0.9rem;
-  border-left: 2px solid var(--accent);
-  background: color-mix(in srgb, var(--accent) 6%, transparent);
-  font-family: var(--sans);
-  font-size: 0.8rem;
-  color: var(--muted);
-}
-.partial-note p { margin: 0 0 0.35rem; }
 
 /* ------------------------------------------------------------------ Library and reader indexes */
 .library-home, .library-bar {
@@ -3301,4 +3291,65 @@ dialog.fig-lightbox::backdrop {
   body.mode-veil .col.translation { opacity: 1 !important; filter: none !important; }
   html { background: #fff; }
   body { background: #fff; color: #000; font-size: 11pt; }
+}
+
+/* ------------------------------------------------------------------ Reference headers */
+.folio-head:has(> .folio-row) {
+  container-type: inline-size;
+  padding-bottom: 0.65rem;
+  margin-bottom: 1rem;
+}
+.folio-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  column-gap: 0.7rem;
+  overflow-wrap: anywhere;
+}
+.folio-title {
+  grid-area: 1 / 1 / 3 / 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.7rem;
+}
+.folio-title h1:not([lang]) { font-size: clamp(1.9rem, 4cqi, 2.4rem); }
+.folio-title .folio-meta { margin: 0; }
+.folio-title .folio-meta:empty { display: none; }
+
+/* Keep summaries beside the title and give each open note its own full row. */
+.folio-row .partial-coverage, .folio-row details { display: contents; }
+.folio-row details::details-content { display: contents; }
+.folio-row details:not([open]) > p { display: none; }
+.folio-row summary {
+  cursor: pointer;
+  color: var(--accent);
+  font: 0.78rem/1.5 var(--sans);
+  padding-block: 0.22rem;
+}
+.folio-row summary:hover { text-decoration: underline; }
+.folio-note summary { grid-area: 1 / 2 / 2 / -1; justify-self: end; }
+.partial-coverage summary { grid-area: 2 / 2; color: var(--muted); }
+.partial-coverage .text-action { grid-area: 2 / 3; }
+.folio-row details > p, .partial-coverage .cat-dl-slot {
+  grid-column: 1 / -1;
+  flex-basis: 100%;
+  order: 1;
+}
+.folio-row details > p {
+  margin: 0.6rem 0 0;
+  border-top: 1px solid var(--rule);
+  padding-top: 0.6rem;
+  color: var(--muted);
+  font: 0.8rem/1.6 var(--sans);
+}
+
+@media (max-width: 760px) {
+  .folio-row { display: flex; flex-wrap: wrap; }
+  .folio-title { display: block; flex-basis: 100%; }
+  .folio-title .folio-meta { margin-top: 0.25rem; }
+  .folio-row summary, .partial-coverage .text-action {
+    min-height: 40px;
+    padding-block: 0.65rem;
+  }
 }

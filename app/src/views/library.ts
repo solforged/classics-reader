@@ -109,27 +109,25 @@ const dlSlot = (readerId: string) => `<div class="cat-dl-slot" data-dl-slot="${e
   </div>`;
 
 /**
- * The note under a lexicon, search or study heading when a collection-split reader has collections not yet
- * downloaded: those views read only the downloaded ones. Empty when every collection is installed.
- * When `requireLemmas` is true (Lexicon), suppresses the download CTA if every remaining collection has 0 lemmas.
+ * Coverage in the reference and study headers. Empty when every collection is installed.
+ * Lexicon views don't offer a download if none of the missing collections have indexed lemmas.
  */
 export function partialCoverageHtml(readerId: string, options?: { requireLemmas?: boolean }): string {
   const reader = findCatalogReader(readerId);
   const cols = reader?.collections ?? [];
   const missing = cols.filter((c) => !isCollectionInstalled(readerId, c.id));
   if (!reader || !missing.length) return "";
-  const names = missing.map((c) => c.title);
-  const listed = names.length <= 3 ? names.join(", ") : `${names.slice(0, 2).join(", ")} and ${names.length - 2} more`;
-  const noRemainingLemmas = Boolean(options?.requireLemmas) && missing.every((c) => c.lemmas === 0);
-  if (noRemainingLemmas) {
-    return `<div class="partial-note" role="note">
-      <p>Includes ${cols.length - missing.length} of ${cols.length} collections downloaded. The remaining ${missing.length} ${missing.length === 1 ? "collection has" : "collections have"} text and translation only (no indexed lemmas).</p>
-    </div>`;
-  }
-  return `<div class="partial-note" role="note">
-    <p>Includes ${cols.length - missing.length} of ${cols.length} collections, the ones downloaded. Not yet downloaded: ${esc(listed)}.</p>
-    <button class="text-action" type="button" id="partial-install">Download the rest · ${formatBytes(remainingCollectionsWireBytes(reader))}</button>
-    ${dlSlot("__partial__")}
+  const noRemainingLemmas = options?.requireLemmas && missing.every((c) => c.lemmas === 0);
+  const explanation = noRemainingLemmas
+    ? ` The remaining ${missing.length} ${missing.length === 1 ? "collection has" : "collections have"} text and translation only (no indexed lemmas).`
+    : "";
+  return `<div class="partial-coverage" role="note">
+    <details>
+      <summary>${cols.length - missing.length}/${cols.length} collections</summary>
+      <p>Not yet downloaded: ${esc(missing.map((c) => c.title).join(", "))}.${explanation}</p>
+    </details>
+    ${noRemainingLemmas ? "" : `<button class="text-action" type="button" id="partial-install">Download the rest · ${formatBytes(remainingCollectionsWireBytes(reader))}</button>
+    ${dlSlot("__partial__")}`}
   </div>`;
 }
 

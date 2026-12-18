@@ -34,11 +34,15 @@ export async function renderLexicon(host: ViewHost, readerId: string, initialQue
   })}
   <main class="folio wide">
     <header class="folio-head">
-      <h1>Lexicon · ${esc(home.site.shortName)}</h1>
-      <p class="folio-meta" id="lex-summary">${home.vocab.totalLemmas.toLocaleString("en")} lemmas</p>
-      ${home.site.countNote ? `<p class="folio-meta">${home.site.countNote}</p>` : ""}
+      <div class="folio-row">
+        <div class="folio-title">
+          <h1>Lexicon · ${esc(home.site.shortName)}</h1>
+          <p class="folio-meta" id="lex-summary">${home.vocab.totalLemmas.toLocaleString("en")} lemmas</p>
+        </div>
+        ${home.site.countNote ? `<details class="folio-note"><summary>How counted</summary><p>${home.site.countNote}</p></details>` : ""}
+        ${partialCoverageHtml(readerId, { requireLemmas: true })}
+      </div>
     </header>
-    ${partialCoverageHtml(readerId, { requireLemmas: true })}
     <div class="search-line">
       <input type="search" id="lex-q" value="${esc(query)}" placeholder="Filter by lemma or gloss…" autocomplete="off" spellcheck="false" dir="auto" />
     </div>
@@ -90,7 +94,8 @@ export async function renderLexicon(host: ViewHost, readerId: string, initialQue
       limit: pageSize,
     });
     if (unmounted || seq !== lexSeq) return;
-    summaryEl.textContent = `${page.filtered.toLocaleString("en")} of ${page.total.toLocaleString("en")} lemmas · ${page.totalOccurrences.toLocaleString("en")} occurrences`;
+    const filtered = page.filtered === page.total ? "" : `${page.filtered.toLocaleString("en")} of `;
+    summaryEl.textContent = `${filtered}${page.total.toLocaleString("en")} lemmas · ${page.totalOccurrences.toLocaleString("en")} occurrences`;
     pageNewIds = page.rows.filter((r) => r.status === VOCAB_NEW).map((r) => r.id);
     markPageBtn.hidden = pageNewIds.length === 0;
     if (pageNewIds.length) {
@@ -263,15 +268,19 @@ export async function renderLemmaDetail(host: ViewHost, readerId: string, lemmaI
   })}
   <main class="folio">
     <header class="folio-head">
-      <h1 lang="${esc(pack.code)}">${esc(data.lemma.lemma)}</h1>
+      <div class="folio-row">
+        <div class="folio-title">
+          <h1 lang="${esc(pack.code)}">${esc(data.lemma.lemma)}</h1>
+          <p class="folio-meta">${data.lemma.count.toLocaleString("en")} occurrence${data.lemma.count === 1 ? "" : "s"}${data.vocab.lookups ? ` · looked up ${data.vocab.lookups}×` : ""}</p>
+        </div>
+        ${partialCoverageHtml(readerId, { requireLemmas: true })}
+      </div>
       <p class="folio-sub">${data.dict?.reading ? `<span class="reading">${esc(data.dict.reading)}</span> · ` : ""}${esc(morphLabel.pos)}${data.lemma.gloss ? ` — ${esc(data.lemma.gloss)}` : ""}</p>
-      <p class="folio-meta">${data.lemma.count.toLocaleString("en")} occurrence${data.lemma.count === 1 ? "" : "s"}${data.vocab.lookups ? ` · looked up ${data.vocab.lookups}×` : ""}</p>
       ${byWorkHtml}
       <div class="wp-learn-bar" style="margin-top:0.9rem;margin-bottom:0">
         ${renderVocabStatusBar(data.langCode, data.lemma.lemma, data.lemma.homograph, data.lemma.id, data.vocab.status)}
       </div>
     </header>
-    ${partialCoverageHtml(readerId)}
 
     <section class="dict">${dictHtml}</section>
     ${paradigmsHtml}
@@ -360,11 +369,15 @@ export async function renderSearch(host: ViewHost, readerId: string, initialQuer
   })}
   <main class="folio">
     <header class="folio-head">
-      <h1>Search · ${esc(home.site.shortName)}</h1>
-      ${home.site.searchHint ? `<p class="folio-meta">${home.site.searchHint}</p>` : ""}
-      ${formExamples.length ? `<p class="folio-meta"><a href="#/${encodeURIComponent(readerId)}/forms">Search by grammatical form</a>: ${formExamples.map((f) => `every ${esc(f)}`).join(", ")}</p>` : ""}
+      <div class="folio-row">
+        <div class="folio-title">
+          <h1>Search · ${esc(home.site.shortName)}</h1>
+          <p class="folio-meta" id="sr-count"></p>
+        </div>
+        ${home.site.searchHint ? `<details class="folio-note"><summary>Search tips</summary><p>${home.site.searchHint}</p></details>` : ""}
+        ${partialCoverageHtml(readerId)}
+      </div>
     </header>
-    ${partialCoverageHtml(readerId)}
     <div class="search-line">
       <input type="search" id="sr-q" value="${esc(rawQuery)}" placeholder="${esc(home.site.searchPlaceholder || "Search source or translation…")}" autocomplete="off" spellcheck="false" dir="auto" />
     </div>
@@ -386,7 +399,7 @@ export async function renderSearch(host: ViewHost, readerId: string, initialQuer
             </select>
           </label>`
         : ""}
-      <span id="sr-count" class="num"></span>
+      ${formExamples.length ? `<a href="#/${encodeURIComponent(readerId)}/forms" title="${formExamples.map((f) => `every ${esc(f)}`).join(", ")}">Search by grammatical form</a>` : ""}
     </div>
     <div id="sr-results"></div>
   </main>`);

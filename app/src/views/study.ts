@@ -91,10 +91,14 @@ export async function renderStudyRoom(
   })}
   <main class="folio wide">
     <header class="folio-head">
-      <h1>Study · ${esc(home.site.shortName)}</h1>
-      <p class="folio-meta">${esc(home.langName)} · ${home.vocab.known} of ${home.vocab.totalLemmas.toLocaleString("en")} lemmas known${home.vocab.learning ? ` · ${home.vocab.learning} learning` : ""}</p>
+      <div class="folio-row">
+        <div class="folio-title">
+          <h1>Study · ${esc(home.site.shortName)}</h1>
+          <p class="folio-meta">${esc(home.langName)} · ${home.vocab.known} of ${home.vocab.totalLemmas.toLocaleString("en")} lemmas known${home.vocab.learning ? ` · ${home.vocab.learning} learning` : ""}</p>
+        </div>
+        ${partialCoverageHtml(readerId)}
+      </div>
     </header>
-    ${partialCoverageHtml(readerId)}
     <div class="tab-strip" role="tablist" id="study-tabs">
       ${validTabs.map((t) => `<button class="tab-btn" type="button" role="tab" data-tab="${t}" aria-selected="${t === activeTab}">${tabLabel[t]}</button>`).join("")}
     </div>
