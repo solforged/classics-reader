@@ -202,16 +202,25 @@ async function renderPassagesTab(
     </tbody>
   </table>`;
 
-  const started = coverage
-    .filter((c) => c.knownUnique > 0 || c.learningUnique > 0)
-    .sort((a, b) => b.tokenCoverage - a.tokenCoverage || b.knownUnique - a.knownUnique);
-  const unstarted = coverage.filter((c) => c.knownUnique === 0 && c.learningUnique === 0);
+  const opened = new Set<number>();
+  for (const work of home.works) {
+    if (work.progress) opened.add(work.id);
+  }
+  const started: typeof coverage = [];
+  const unstarted: typeof coverage = [];
+  for (const row of coverage) {
+    (opened.has(row.workId) ? started : unstarted).push(row);
+  }
+  started.sort((a, b) => b.tokenCoverage - a.tokenCoverage || b.knownUnique - a.knownUnique);
+
+  const coverageHeading = `Coverage by work · ${started.length.toLocaleString("en")} of ${coverage.length.toLocaleString("en")} works opened`;
 
   const startedCovHtml = coverage.length > 1 && started.length > 0
     ? `<section style="margin-bottom:2.2rem">
-        <p class="lang-heading">Coverage by work</p>
+        <p class="lang-heading">${coverageHeading}</p>
         ${renderCovTable(started)}
       </section>`
+    // A single-work reader has nothing to collapse, so its one line shows whether or not it has been opened.
     : (coverage.length === 1 && coverage[0]
       ? `<p class="ui-sans muted" style="margin:0 0 1.4rem">
           ${Math.round(coverage[0].tokenCoverage * 100)}% of running words known ·
@@ -221,7 +230,7 @@ async function renderPassagesTab(
 
   const unstartedCovHtml = coverage.length > 1 && unstarted.length > 0
     ? `<details class="index-edition" style="margin-top:2rem;max-width:none">
-        <summary>${started.length ? `Unstarted works (${unstarted.length.toLocaleString("en")})` : `Coverage by work (${unstarted.length.toLocaleString("en")} at 0%)`}</summary>
+        <summary>${started.length ? `Unstarted works (${unstarted.length.toLocaleString("en")})` : coverageHeading}</summary>
         ${renderCovTable(unstarted)}
       </details>`
     : "";
