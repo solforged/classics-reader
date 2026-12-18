@@ -154,7 +154,13 @@ function isRepeatedHeadLabel(label: string, rowCite: string, sourceHeadLabel: st
   return sameNumber(label, rowCite) || (sourceHeadLabel !== undefined && sameNumber(label, sourceHeadLabel));
 }
 
-function renderTextUnit(u: Omit<TextUnit, "key">, rowCite: string, labeledStanzaCount: number, sourceHeadLabel?: string): string {
+function renderTextUnit(
+  u: Omit<TextUnit, "key">,
+  rowCite: string,
+  labeledStanzaCount: number,
+  sourceHeadLabel?: string,
+  stanzaTranslator?: string,
+): string {
   const notes = (u.notes ?? [])
     .map((k) => `<button class="note-btn" type="button" data-note="${esc(k)}" title="Translator’s note">n</button>`)
     .join("");
@@ -168,8 +174,9 @@ function renderTextUnit(u: Omit<TextUnit, "key">, rowCite: string, labeledStanza
   if (u.kind === "prose") {
     return `<p class="prose">${proseLabel(u)}${speakerCue(u)}${u.lines.map(plainTrText).join(" ")}${notes}</p>`;
   }
+  const credit = stanzaTranslator && u.label !== rowCite ? `${stanzaTranslator} ` : "";
   const label = u.label && !isRedundantStanzaLabel(u.label, rowCite, labeledStanzaCount)
-    ? `<span class="slabel">${esc(u.label)}</span>`
+    ? `<span class="slabel">${credit}${esc(u.label)}</span>`
     : "";
   const speaker = u.speaker ? `<span class="speaker">${esc(u.speaker)}</span>` : "";
   return `<div class="${u.stichic ? "stanza stichic" : "stanza"}">${label}${speaker}${u.lines.map((l) =>
@@ -184,7 +191,7 @@ export function renderRowHtml(
   analyses: Readonly<Record<number, AnalysisSummary>>,
   vocabStatuses: Readonly<Record<number, VocabStatus>>,
   bookmarked: boolean,
-  work: Pick<WorkInfo, "levels" | "paragraphMarks">,
+  work: Pick<WorkInfo, "levels" | "paragraphMarks" | "sources">,
 ): string {
   const listed = work.levels.some((l) => l.list);
   // A row with nothing on the source side (a translator's heading) is empty in Source mode, which hides it.
@@ -213,7 +220,11 @@ export function renderRowHtml(
       const dir = side.dir ?? (side.lang && isRtlLang(side.lang) ? "rtl" : pack.dir ? "ltr" : undefined);
       const dirAttr = dir ? ` dir="${dir}"` : "";
       const langAttr = side.lang ? ` lang="${esc(side.lang)}"` : "";
-      const inner = units.map((u) => renderTextUnit(u, row.cite, trLabeled, sourceHead?.label)).join("");
+      // Even within the Poetic Edda, Gróttasöngr is Brodeur's translation rather than Bellows's.
+      const stanzaTranslator = site.id === "edda" && trLabeled
+        ? work.sources[side.id]?.match(/\b(?:Bellows|Brodeur)\b/)?.[0]
+        : undefined;
+      const inner = units.map((u) => renderTextUnit(u, row.cite, trLabeled, sourceHead?.label, stanzaTranslator)).join("");
       cols.push(`<div class="col translation" data-side="${esc(side.id)}"${langAttr}${dirAttr}>${inner}</div>`);
     }
   }

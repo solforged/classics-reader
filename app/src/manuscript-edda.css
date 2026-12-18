@@ -27,6 +27,10 @@
 :root[data-manuscript="edda"] :is(.outline-label, .rubric) {
   font-family: var(--ed-display);
 }
+:root[data-manuscript="edda"] .col.translation .slabel {
+  color: var(--ed-rubric-ink);
+  font-weight: 600;
+}
 
 /* Poetic Edda prose bridges */
 :root[data-manuscript="edda"]:is([data-realm="myth"], [data-realm="hero"]) .col.source > .prose {

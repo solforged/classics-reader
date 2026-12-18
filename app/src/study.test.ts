@@ -228,9 +228,9 @@ describe("web shell pure HTML renderers", () => {
     sourceNotes: {},
   };
   /** A work's rows as renderRowHtml needs them: listed in the outline or not, with paragraph marks or not. */
-  const PROSE = { levels: [{ name: "Chapter" }], paragraphMarks: true } as const;
-  const UNLISTED = { levels: [{ name: "Line" }] };
-  const LISTED = { levels: [{ name: "Chapter", list: true }] };
+  const PROSE = { levels: [{ name: "Chapter" }], paragraphMarks: true, sources: {} } as const;
+  const UNLISTED = { levels: [{ name: "Line" }], sources: {} };
+  const LISTED = { levels: [{ name: "Chapter", list: true }], sources: {} };
 
   test("renderRowHtml emits vocab status attributes, token indices, and bookmark button", () => {
     const row: DecodedRow = {
@@ -556,7 +556,8 @@ describe("web shell pure HTML renderers", () => {
       sourceUnits: [{ kind: "stanza", label: "1", lines: [[["Hljóðs", [1]]]] }],
       translationSides: [[{ kind: "stanza", label: "1", lines: ["Hearing I ask"] }]],
     };
-    const dupHtml = renderRowHtml(dupStanza, nonSite, nonPack, ["non", "en"], {}, {}, false, UNLISTED);
+    const bellows = { ...UNLISTED, sources: { en: "Henry Adams Bellows (1923)" } };
+    const dupHtml = renderRowHtml(dupStanza, nonSite, nonPack, ["non", "en"], {}, {}, false, bellows);
     expect(dupHtml).not.toContain('class="slabel"');
 
     // Trailing verse number matching row.cite (Genesis 1.2 -> label "2") is also suppressed.
@@ -575,9 +576,12 @@ describe("web shell pure HTML renderers", () => {
       ],
       translationSides: [[{ kind: "stanza", label: "16", lines: ["translated"] }]],
     };
-    const shiftedHtml = renderRowHtml(shifted, nonSite, nonPack, ["non", "en"], {}, {}, false, UNLISTED);
+    const shiftedHtml = renderRowHtml(shifted, nonSite, nonPack, ["non", "en"], {}, {}, false, bellows);
     expect(shiftedHtml).toContain('<span class="slabel">15</span>');
     expect(shiftedHtml).toContain('<span class="slabel">16</span>');
+    expect(shiftedHtml).toContain('<span class="slabel">Bellows 16</span>');
+    const brodeur = { ...UNLISTED, sources: { en: "Arthur Gilchrist Brodeur (1916)" } };
+    expect(renderRowHtml(shifted, nonSite, nonPack, ["non", "en"], {}, {}, false, brodeur)).toContain("Brodeur 16");
 
     // Stichic tercet starting on a multiple of 5 that matches row.cite (Inf. 5.115) omits duplicate .lnum 115,
     // while mid-tercet multiples of 5 (Inf. 5.109 -> 110) remain visible.
