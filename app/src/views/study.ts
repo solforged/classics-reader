@@ -179,78 +179,69 @@ async function renderPassagesTab(
   const coverage = await db.call("getWorkCoverage", { readerId });
   let selectedWork = "";
 
-  const renderCovTable = (rows: typeof coverage) => `<table class="ruled-table">
-    <thead>
-      <tr>
-        <th>Work</th>
-        <th class="num">Running words known</th>
-        <th class="num">Lemmas</th>
-        <th class="num">i+1 passages</th>
-      </tr>
-    </thead>
-    <tbody>
-      ${rows.map((c) => {
-        const wLang = scriptLangForText(c.workTitle, pack.code);
-        const wAttrs = wLang ? ` lang="${esc(wLang)}"${isRtlLang(wLang) ? ' dir="auto"' : ""}` : "";
-        return `<tr>
-          <td><a href="#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(c.workSlug)}"${wAttrs}>${esc(c.workTitle)}</a></td>
-          <td class="num">${Math.round(c.tokenCoverage * 100)}%</td>
-          <td class="num">${c.knownUnique.toLocaleString("en")} / ${c.uniqueLemmas.toLocaleString("en")}</td>
-          <td class="num">${c.iPlusOneRows.toLocaleString("en")}</td>
-        </tr>`;
-      }).join("")}
-    </tbody>
-  </table>`;
+  const workCoverage = (c: (typeof coverage)[number], cite?: string) => {
+    const lang = scriptLangForText(c.workTitle, pack.code);
+    const href = `#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(c.workSlug)}${cite ? `?cite=${encodeURIComponent(cite)}` : ""}`;
+    return `<a href="${href}"><bdi${lang ? ` lang="${esc(lang)}"` : ""}>${esc(c.workTitle)}</bdi>${cite ? ` · ${esc(cite)}` : ""}</a>
+      <div class="passage-stats">${Math.round(c.tokenCoverage * 100)}% known · ${c.knownUnique.toLocaleString("en")}/${c.uniqueLemmas.toLocaleString("en")} lemmas</div>
+      <div class="passage-stats">${c.iPlusOneRows.toLocaleString("en")} i+1 ${c.iPlusOneRows === 1 ? "passage" : "passages"}</div>`;
+  };
 
-  const opened = new Set<number>();
+  let opened = 0;
+  let latest: ReaderHomeData["works"][number] | undefined;
   for (const work of home.works) {
-    if (work.progress) opened.add(work.id);
+    if (!work.progress) continue;
+    opened++;
+    if (!latest?.progress || work.progress.updatedAt > latest.progress.updatedAt) latest = work;
   }
-  const started: typeof coverage = [];
-  const unstarted: typeof coverage = [];
-  for (const row of coverage) {
-    (opened.has(row.workId) ? started : unstarted).push(row);
-  }
-  started.sort((a, b) => b.tokenCoverage - a.tokenCoverage || b.knownUnique - a.knownUnique);
-
-  const coverageHeading = `Coverage by work · ${started.length.toLocaleString("en")} of ${coverage.length.toLocaleString("en")} works opened`;
-
-  const startedCovHtml = coverage.length > 1 && started.length > 0
-    ? `<section style="margin-bottom:2.2rem">
-        <p class="lang-heading">${coverageHeading}</p>
-        ${renderCovTable(started)}
-      </section>`
-    // A single-work reader has nothing to collapse, so its one line shows whether or not it has been opened.
-    : (coverage.length === 1 && coverage[0]
-      ? `<p class="ui-sans muted" style="margin:0 0 1.4rem">
+  const current = latest && coverage.find((c) => c.workId === latest.id);
+  const count = coverage.length.toLocaleString("en");
+  const progress = coverage.length > 1
+    ? `<aside class="ps-progress">
+        <h2>Reading progress</h2>
+        <div class="passage-stats ps-count">
+          <span>${opened.toLocaleString("en")} of ${count} works opened</span>
+          <span>${opened.toLocaleString("en")} ${opened === 1 ? "work" : "works"} opened${latest?.progress
+            ? ` · <a href="#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(latest.slug)}?cite=${encodeURIComponent(latest.progress.lastCite)}">${esc(formatCite(latest.meta, latest.progress.lastCite))}</a>`
+            : ""}</span>
+        </div>
+        ${current && latest?.progress ? `<div class="ps-current">${workCoverage(current, latest.progress.lastCite)}</div>` : ""}
+        <details>
+          <summary>All ${count} works</summary>
+          <ul class="passage-list"></ul>
+        </details>
+      </aside>`
+    : coverage[0]
+      ? `<p class="ui-sans muted">
           ${Math.round(coverage[0].tokenCoverage * 100)}% of running words known ·
           ${coverage[0].fluentRows.toLocaleString("en")} fluent passages · ${coverage[0].iPlusOneRows.toLocaleString("en")} i+1 passages
         </p>`
-      : "");
-
-  const unstartedCovHtml = coverage.length > 1 && unstarted.length > 0
-    ? `<details class="index-edition" style="margin-top:2rem;max-width:none">
-        <summary>${started.length ? `Unstarted works (${unstarted.length.toLocaleString("en")})` : coverageHeading}</summary>
-        ${renderCovTable(unstarted)}
-      </details>`
-    : "";
+      : "";
 
   const workFilterHtml = home.works.length > 1
-    ? `<div class="filter-strip">
-        <label>Work
-          <select id="ps-work">
-            <option value="">All works</option>
-            ${home.works.map((w) => `<option value="${esc(w.slug)}">${esc(w.meta.title)}</option>`).join("")}
-          </select>
-        </label>
-      </div>`
+    ? `<label><span>Work</span>
+        <select id="ps-work" aria-label="Work">
+          <option value="">All works</option>
+          ${home.works.map((w) => `<option value="${esc(w.slug)}">${esc(w.meta.title)}</option>`).join("")}
+        </select>
+      </label>`
     : "";
 
-  pane.innerHTML = `${startedCovHtml}
-    <p class="lang-heading">Recommended passages</p>
-    ${workFilterHtml}
+  pane.innerHTML = `<div class="ps-layout">
+    <div class="filter-strip ps-heading">
+      <h2>Recommended passages</h2>
+      ${workFilterHtml}
+    </div>
+    ${progress}
     <div id="ps-list"></div>
-    ${unstartedCovHtml}`;
+  </div>`;
+
+  const allWorks = pane.querySelector<HTMLDetailsElement>(".ps-progress details");
+  allWorks?.addEventListener("toggle", () => {
+    const list = allWorks.querySelector("ul")!;
+    list.innerHTML = coverage.map((c) => `<li class="passage-item">${workCoverage(c)}</li>`).join("");
+    applyDisplayScript(list, readerId, pack);
+  }, { once: true });
 
   const listEl = pane.querySelector<HTMLElement>("#ps-list")!;
   const loadPassages = async () => {
@@ -916,8 +907,10 @@ async function renderReviewPane(pane: HTMLElement, options: { lang?: string; hom
               <a href="${readHref}">Open passage</a>
               <button class="text-action muted-action" type="button" id="rv-delete">Remove card</button>
             </div>
-            <div class="rate-strip">
-              ${ratings.map((x) => `<button class="rate-btn" type="button" data-rate="${x.r}">${x.label}<small>${practiceAll ? x.r : `${x.r} · ${x.ivl}`}</small></button>`).join("")}
+            <div class="rate-strip${trExpanded ? " docked" : ""}">
+              ${ratings.map((x) => `<button class="rate-btn" type="button" data-rate="${x.r}">${x.label}${
+                practiceAll ? `<small class="rate-key">${x.r}</small>` : `<small><span class="rate-key">${x.r} · </span>${x.ivl}</small>`
+              }</button>`).join("")}
             </div>
           </div>`}
     </div>`;

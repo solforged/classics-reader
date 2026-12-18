@@ -66,17 +66,25 @@ export async function renderMyWords(host: ViewHost, readerId: string): Promise<(
   })}
   <main class="folio wide">
     <header class="folio-head">
-      <h1>My words · ${esc(data.site.shortName)}</h1>
-      <p class="folio-meta" id="mw-summary"></p>
+      <div class="folio-row">
+        <div class="folio-title">
+          <h1>My words · ${esc(data.site.shortName)}</h1>
+          <p class="folio-meta" id="mw-summary"></p>
+        </div>
+        ${data.grammar.length ? "" : `<details class="folio-note">
+          <summary>Grammar you track (0)</summary>
+          <p>None yet. In the word panel, click a form’s feature (optative, dative, aorist) to track it in every word.</p>
+        </details>`}
+      </div>
     </header>
-    <section class="mw-section">
+    ${data.grammar.length ? `<section class="mw-section">
       <p class="lang-heading">Grammar you track</p>
       <div id="mw-grammar"></div>
-    </section>
+    </section>` : ""}
     <div class="search-line">
       <input type="search" id="mw-q" placeholder="Filter by word, gloss or note…" autocomplete="off" spellcheck="false" dir="auto" />
     </div>
-    <div class="filter-strip">
+    <div class="filter-strip mw-filters">
       <label>Words
         <select id="mw-status">
           <option value="learning">Learning</option>
@@ -121,7 +129,7 @@ export async function renderMyWords(host: ViewHost, readerId: string): Promise<(
   appState.paletteContext = { readerId };
 
   const summaryEl = document.getElementById("mw-summary")!;
-  const grammarEl = document.getElementById("mw-grammar")!;
+  const grammarEl = document.getElementById("mw-grammar");
   const grammarFilterEl = document.getElementById("mw-grammar-filter") as HTMLSelectElement;
   const wordsEl = document.getElementById("mw-words")!;
   const cardsEl = document.getElementById("mw-cards")!;
@@ -163,14 +171,14 @@ export async function renderMyWords(host: ViewHost, readerId: string): Promise<(
   const renderSummary = () => {
     const count = (st: VocabStatus) => data.words.filter((w) => w.status === st).length;
     const tracked = data.grammar.filter((g) => g.status !== VOCAB_NEW).length;
-    summaryEl.textContent = `${data.langName} · ${count(VOCAB_LEARNING)} learning · ${count(VOCAB_KNOWN)} known · `
-      + `${count(VOCAB_NEW)} looked up · ${tracked} grammar ${tracked === 1 ? "feature" : "features"} · ${data.cards.length} review ${data.cards.length === 1 ? "card" : "cards"}`;
+    summaryEl.textContent = (data.langName === data.site.shortName ? "" : `${data.langName} · `)
+      + `${count(VOCAB_LEARNING)} learning · ${count(VOCAB_KNOWN)} known · ${count(VOCAB_NEW)} looked up · `
+      + (data.grammar.length ? `${tracked} grammar ${tracked === 1 ? "feature" : "features"} · ` : "")
+      + `${data.cards.length} review ${data.cards.length === 1 ? "card" : "cards"}`;
   };
 
   const renderGrammar = () => {
-    if (!data.grammar.length) {
-      grammarEl.innerHTML = `<p class="muted">None yet. In the word panel, click a form’s feature (optative, dative, aorist) to track it in every word.</p>`;
-    } else {
+    if (grammarEl) {
       const base = `#/${encodeURIComponent(readerId)}`;
       grammarEl.innerHTML = `<div class="gchips">${data.grammar.map((g) => {
         const label = featureLabel(g.feat);
@@ -252,7 +260,7 @@ export async function renderMyWords(host: ViewHost, readerId: string): Promise<(
   };
   renderAll();
 
-  grammarEl.addEventListener("click", async (e) => {
+  grammarEl?.addEventListener("click", async (e) => {
     const chip = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-gfeat]");
     if (!chip) return;
     const entry = data.grammar.find((g) => g.feat === chip.dataset.gfeat)!;
