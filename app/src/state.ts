@@ -327,6 +327,60 @@ export function go(hash: string): void {
   else location.hash = hash;
 }
 
+/**
+ * A scroll event alone can't distinguish a reader's movement from scrollTo or layout anchoring.
+ * Count vertical page movement after a wheel, one-finger pan, scroll key or scrollbar drag.
+ * A jump resets the gesture; scrollend ends momentum. Expire unused input (e.g. scrolling a panel)
+ * and keep following momentum in browsers without scrollend.
+ */
+export function wireReadingScroll(onScroll: (byHand: boolean) => void): { reset: () => void; dispose: () => void } {
+  const controller = new AbortController();
+  const options = { passive: true, signal: controller.signal };
+  const keys = ["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "];
+  let lastY = window.scrollY;
+  let inputUntil = 0;
+  let dragging = false;
+  const arm = () => { inputUntil = performance.now() + 200; };
+  const reset = () => {
+    inputUntil = 0;
+    dragging = false;
+  };
+  window.addEventListener("wheel", (e) => {
+    if (e.deltaY && !e.ctrlKey) arm();
+  }, options);
+  window.addEventListener("touchmove", (e) => {
+    if (e.touches.length === 1) arm();
+  }, options);
+  window.addEventListener("keydown", (e) => {
+    reset();
+    if (e.defaultPrevented || !keys.includes(e.key)) return;
+    const target = e.target as HTMLElement | null;
+    if (target?.isContentEditable || target?.closest("input, textarea, select")) return;
+    if (e.key === " " && target?.closest("button, summary")) return;
+    arm();
+  }, options);
+  window.addEventListener("pointerdown", (e) => {
+    reset();
+    const root = document.documentElement;
+    dragging = e.pointerType === "mouse" && e.button === 0 && (e.target === root || e.clientX >= root.clientWidth);
+  }, options);
+  const release = () => {
+    if (dragging) arm();
+    dragging = false;
+  };
+  window.addEventListener("pointerup", release, options);
+  window.addEventListener("pointercancel", release, options);
+  window.addEventListener("scrollend", reset, options);
+  window.addEventListener("scroll", () => {
+    const y = window.scrollY;
+    const byHand = y !== lastY && (dragging || performance.now() < inputUntil);
+    lastY = y;
+    if (byHand) arm();
+    onScroll(byHand);
+  }, options);
+  return { reset, dispose: () => controller.abort() };
+}
+
 export function readerEntryHash(reader: Pick<CatalogReader, "id" | "works">): string {
   return reader.works.length === 1 ? workHash(reader.id, reader.works[0]!.slug) : `#/${encodeURIComponent(reader.id)}`;
 }

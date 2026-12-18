@@ -40,6 +40,7 @@ import {
   setOutlineOpen,
   setReadingMode,
   toast,
+  wireReadingScroll,
   type ReadingMode,
 } from "../state";
 import {
@@ -138,16 +139,9 @@ export async function renderWorkView(
     for (const [name, on] of Object.entries(bodyFlags())) document.body.classList.toggle(name, on);
   };
 
-  // Resolve starting row window only when an explicit targetCite is requested.
-  let initialCite = targetCite;
-  let startOrd = 0;
-  if (initialCite) {
-    const found = await db.call("findRowOrd", { readerId, slug, cite: initialCite });
-    if (found) {
-      initialCite = found.cite;
-      startOrd = Math.max(0, found.ord - 6);
-    }
-  }
+  // Keep the requested citation distinct from the row that contains it.
+  const initialTarget = targetCite ? await db.call("findRowOrd", { readerId, slug, cite: targetCite }) : null;
+  const startOrd = initialTarget ? Math.max(0, initialTarget.ord - 6) : 0;
   const initialChunk = await db.call("getWorkRows", { readerId, slug, startOrd, limit: CHUNK_SIZE });
   const catalogReader = findCatalogReader(readerId);
   const catalogCol = catalogReader?.collections?.find((c) => c.id === meta.work.collection);
@@ -865,41 +859,41 @@ export async function renderWorkView(
   // The row under the reading line, two fifths down, is the one being read: progress, the outline and `k` follow it.
   const readingLineY = () => Math.max(140, window.innerHeight * 0.4);
   let reaimToken = 0;
-  /** Brings `el` just above the reading line, so the passage jumped to is the one progress and the outline then show. */
+  /** Center a short line on the reading line; keep the start of a longer passage just above it. */
   const scrollToReadingLine = (el: HTMLElement, instant: boolean) => {
     const topbar = document.querySelector<HTMLElement>(".topbar")?.getBoundingClientRect().bottom ?? 0;
-    const offset = Math.max(topbar + 16, readingLineY() - 48);
     const behavior = instant ? "auto" : "smooth";
-    const aim = () => el.getBoundingClientRect().top + window.scrollY - offset;
+    const aim = () => {
+      const rect = el.getBoundingClientRect();
+      const offset = Math.max(topbar + 16, readingLineY() - Math.min(48, rect.height / 2));
+      return rect.top + window.scrollY - offset;
+    };
     let aimed = aim();
     window.scrollTo({ top: aimed, behavior });
     // Rows skipped by content-visibility are laid out at an estimated height until they are first drawn; when the rows
     // between here and the passage get their real heights it moves, so keep re-aiming until it holds still. A newer
     // jump or the reader scrolling by hand ends it, so it never pulls the page back from under them.
-    const token = ++reaimToken;
+    const token = reaimToken;
     let frames = 0;
     let still = 0;
-    let userMoved = false;
-    const onUser = () => { userMoved = true; };
-    const userEvents = ["wheel", "touchstart", "keydown", "pointerdown"] as const;
-    for (const t of userEvents) window.addEventListener(t, onUser, { passive: true, once: true });
-    const stop = () => { for (const t of userEvents) window.removeEventListener(t, onUser); };
     const reaim = () => {
-      if (unmounted || userMoved || token !== reaimToken || ++frames > 90) return stop();
+      if (unmounted || token !== reaimToken || ++frames > 90) return;
       const now = aim();
       if (Math.abs(now - aimed) > 1) {
         aimed = now;
         still = 0;
         window.scrollTo({ top: aimed, behavior });
-      } else if (++still >= 15) return stop();
+      } else if (++still >= 15) return;
       requestAnimationFrame(reaim);
     };
     requestAnimationFrame(reaim);
   };
 
   // Jump to any citation in the current work (re-windowing if outside loaded range).
-  const jumpToCite = async (cite: string, highlightWord?: string, instant = false) => {
-    const found = await db.call("findRowOrd", { readerId, slug, cite });
+  const jumpToCite = async (cite: string, initial = false) => {
+    const token = ++reaimToken;
+    const found = initial ? initialTarget : await db.call("findRowOrd", { readerId, slug, cite });
+    if (unmounted || token !== reaimToken) return;
     if (!found) {
       toast(`Passage “${cite}” not found`);
       return;
@@ -907,6 +901,7 @@ export async function renderWorkView(
     if (found.ord < loadedStart || found.ord >= loadedEnd) {
       const winStart = Math.max(0, found.ord - 6);
       const chunk = await db.call("getWorkRows", { readerId, slug, startOrd: winStart, limit: CHUNK_SIZE });
+      if (unmounted || token !== reaimToken) return;
       Object.assign(analysesCache, chunk.analyses);
       loadedStart = winStart;
       loadedEnd = winStart + chunk.rows.length;
@@ -929,9 +924,11 @@ export async function renderWorkView(
         ? rowEl.querySelector<HTMLElement>(`.l[data-n="${CSS.escape(String(found.line))}"]`)
         : null;
       (lineEl ?? rowEl).classList.add("is-focus");
-      scrollToReadingLine(lineEl ?? rowEl, instant);
-      if (highlightWord) {
-        const key = pack.searchKey(highlightWord);
+      pageScroll.reset();
+      recordProgress(rowEl, cite);
+      scrollToReadingLine(lineEl ?? rowEl, initial);
+      if (initial && targetWord) {
+        const key = pack.searchKey(targetWord);
         const searchIn = lineEl ?? rowEl;
         const wordEl = [...searchIn.querySelectorAll<HTMLElement>(".w")].find((w) => pack.searchKey(readOriginalText(w)) === key)
           ?? (lineEl ? [...rowEl.querySelectorAll<HTMLElement>(".w")].find((w) => pack.searchKey(readOriginalText(w)) === key) : undefined);
@@ -1269,38 +1266,42 @@ export async function renderWorkView(
   );
   nextObs.observe(loadNextBar);
 
-  let progressTimer: number | null = null;
+  const rows = textEl.getElementsByClassName("row") as HTMLCollectionOf<HTMLElement>;
+  const rowAtReadingLine = () => {
+    let current = rows[0];
+    if (window.scrollY <= 8 && loadedStart === 0) return current;
+    const line = readingLineY();
+    const hit = document.elementFromPoint(window.innerWidth / 2, line)?.closest<HTMLElement>(".row");
+    if (hit && textEl.contains(hit)) return hit;
+    // Between passages (e.g. a plate) or behind a panel, use the last visible row above the line.
+    for (const row of rows) {
+      const rect = row.getBoundingClientRect();
+      if (rect.top > line) break;
+      if (rect.height) current = row;
+    }
+    return current;
+  };
+
+  let progressTimer: number | undefined;
+  let pendingRow: HTMLElement | undefined;
   let lastSavedCite = "";
-  const recordProgress = () => {
-    progressTimer = null;
-    if (unmounted) return;
-    const rows = textEl.querySelectorAll<HTMLElement>(".row");
-    let current: HTMLElement | null = null;
-    if (window.scrollY <= 8 && loadedStart === 0) {
-      current = rows[0] ?? null;
-    } else {
-      const readingLine = readingLineY();
-      for (const r of rows) {
-        const top = r.getBoundingClientRect().top;
-        if (top <= readingLine) current = r;
-        else break;
-      }
-    }
-    if (!current) current = rows[0] ?? null;
-    if (!current) return;
+  let furthestOrd = meta.progress?.furthestOrd ?? 0;
+  const recordProgress = (current: HTMLElement, cite = current.dataset.cite!) => {
+    window.clearTimeout(progressTimer);
+    progressTimer = undefined;
+    pendingRow = undefined;
     focusedRowEl = current;
-    const cite = current.dataset.cite!;
-    const ord = Number(current.dataset.ord ?? 0);
-    if (cite !== lastSavedCite) {
-      lastSavedCite = cite;
-      void db.call("saveProgress", { corpusId: readerId, workSlug: slug, cite, ord }).catch(() => {});
-      const rec = { corpusId: readerId, workSlug: slug, lastCite: cite, furthestOrd: ord, updatedAt: Date.now() };
-      appState.bootInfo.latestProgress = rec;
-      appState.bootInfo.recentProgress = [
-        rec,
-        ...(appState.bootInfo.recentProgress ?? []).filter((p) => !(p.corpusId === readerId && p.workSlug === slug)),
-      ].slice(0, 5);
-    }
+    if (cite === lastSavedCite) return;
+    lastSavedCite = cite;
+    const ord = Number(current.dataset.ord);
+    void db.call("saveProgress", { corpusId: readerId, workSlug: slug, cite, ord }).catch(() => {});
+    furthestOrd = Math.max(furthestOrd, ord);
+    const rec = { corpusId: readerId, workSlug: slug, lastCite: cite, furthestOrd, updatedAt: Date.now() };
+    appState.bootInfo.latestProgress = rec;
+    appState.bootInfo.recentProgress = [
+      rec,
+      ...(appState.bootInfo.recentProgress ?? []).filter((p) => !(p.corpusId === readerId && p.workSlug === slug)),
+    ].slice(0, 5);
     // Highlight matching outline entry
     const outlineLinks = document.querySelectorAll<HTMLAnchorElement>("#outline-rail [data-jump-ord]");
     let activeLink: HTMLAnchorElement | null = null;
@@ -1311,17 +1312,18 @@ export async function renderWorkView(
     (activeLink as HTMLAnchorElement | null)?.classList.add("is-here");
   };
   const flushProgress = () => {
-    if (progressTimer === null) return;
-    clearTimeout(progressTimer);
-    recordProgress();
+    if (pendingRow) recordProgress(pendingRow);
   };
-  const onScroll = () => {
+  const onScroll = (byHand: boolean) => {
     if (!selBarEl.hidden) scheduleSelUpdate();
-    if (progressTimer !== null) return;
-    progressTimer = window.setTimeout(recordProgress, 350);
+    if (!byHand) return;
+    reaimToken++;
+    // Capture the row now. A later layout shift or programmatic scroll must not change what a pause saves.
+    pendingRow = rowAtReadingLine();
+    if (pendingRow) progressTimer ??= window.setTimeout(flushProgress, 350);
   };
   const unsubPause = db.onBeforePause(flushProgress);
-  window.addEventListener("scroll", onScroll, { passive: true });
+  const pageScroll = wireReadingScroll(onScroll);
 
   // Keyboard ergonomics on the reading desk
   const onDeskKey = (e: KeyboardEvent) => {
@@ -1394,18 +1396,12 @@ export async function renderWorkView(
   // Ordinary readers can also have facsimiles, including in later chunks.
   const unwireManuscript = wireManuscriptInteractions(root);
 
-  // Scroll to initial target citation if supplied in URL
+  // Record the opening even when the destination is already in view and no scroll event fires.
   if (targetCite) {
-    requestAnimationFrame(() => void jumpToCite(targetCite, targetWord, true));
+    void jumpToCite(targetCite, true);
   } else {
-    // Highlight the first outline entry right away at y=0, and record the opening as reading.
-    const firstOrd = Number(textEl.querySelector<HTMLElement>(".row")?.dataset.ord ?? 0);
-    let initialActive: HTMLAnchorElement | null = null;
-    document.querySelectorAll<HTMLAnchorElement>("#outline-rail [data-jump-ord]").forEach((a) => {
-      if (Number(a.dataset.jumpOrd) <= firstOrd) initialActive = a;
-    });
-    (initialActive as HTMLAnchorElement | null)?.classList.add("is-here");
-    onScroll();
+    const openingRow = rowAtReadingLine();
+    if (openingRow) recordProgress(openingRow);
   }
   if (outlineOpen) requestAnimationFrame(scrollActiveOutlineIntoView);
 
@@ -1419,7 +1415,7 @@ export async function renderWorkView(
     nextObs.disconnect();
     narrowObs.disconnect();
     sheetMq.removeEventListener("change", onSheetChange);
-    window.removeEventListener("scroll", onScroll);
+    pageScroll.dispose();
     document.removeEventListener("keydown", onDeskKey);
     document.removeEventListener("selectionchange", scheduleSelUpdate);
     if (selRaf) cancelAnimationFrame(selRaf);

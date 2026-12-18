@@ -78,12 +78,9 @@ function byIndexHeading<T extends { group?: string }>(cols: readonly T[]): [stri
   return cols.every((c) => c.group) ? [...Map.groupBy(cols, (c) => c.group!)] : [["", [...cols]]];
 }
 
-/**
- * Where Continue reading resumes, cited as its work cites it ("Vsp 11", "Aen. 1.742"); "Start" while the reader has not
- * got past the first row (a title row's "t"). Without the work (gone from the catalogue) the bare cite is all there is.
- */
-const resumeLabel = (p: Pick<ProgressRecord, "lastCite" | "furthestOrd">, work: CiteWork | undefined): string =>
-  p.furthestOrd > 0 ? (work ? formatCite(work, p.lastCite) : p.lastCite) : "Start";
+/** A numbered line may be inside the first row. Only a title row's "t" stands for the start. */
+const resumeLabel = (p: Pick<ProgressRecord, "lastCite">, work: CiteWork | undefined): string =>
+  p.lastCite === "t" ? "Start" : work ? formatCite(work, p.lastCite) : p.lastCite;
 
 /** The download bar under a catalogue card, shown, and the progress callback that fills it. */
 function cardProgress(slot: HTMLElement | null): (p: InstallProgress) => void {
