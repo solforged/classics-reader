@@ -1611,7 +1611,8 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
   getSectionVocab({ readerId, slug, fromOrd, toOrd }): SectionVocab {
     const corpusFile = `corpus-${readerId}.db`;
     const corpusDb = getPackDb(corpusFile);
-    const workRow = getCorpusCache(corpusFile).worksBySlug.get(slug);
+    const { meta, worksBySlug } = getCorpusCache(corpusFile);
+    const workRow = worksBySlug.get(slug);
     if (!workRow) return { tokens: 0, words: [] };
 
     // Count each word once per token; a written form that joins several words (a compound, an enclitic) counts for each.
@@ -1666,7 +1667,9 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
         });
       }
     }
-    words.sort((a, b) => b.sectionCount - a.sectionCount || b.count - a.count || a.lemma.localeCompare(b.lemma));
+    const locale = meta.lang_code === "hbo" ? "he" : meta.lang_code!;
+    const compare = new Intl.Collator(locale).compare;
+    words.sort((a, b) => b.sectionCount - a.sectionCount || b.count - a.count || compare(a.lemma, b.lemma));
     return { tokens, words };
   },
 
@@ -1963,7 +1966,8 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
     }
 
     if (sort === "alpha") {
-      filtered.sort((a, b) => a.lemma.localeCompare(b.lemma) || b.count - a.count);
+      const compare = new Intl.Collator(langCode === "hbo" ? "he" : langCode).compare;
+      filtered.sort((a, b) => compare(a.lemma, b.lemma) || b.count - a.count);
     }
 
     return {

@@ -3,7 +3,7 @@
 import type { Piece, SourceUnit, TextUnit } from "../../scripts/core/types";
 import type { LanguagePack } from "../../src/lang/types";
 import type { DictHit } from "../../src/lib/dict";
-import { dictionaryHtmlFor } from "../../src/lib/entry-html";
+import { briefGlossFor, dictionaryHtmlFor, isRtlLang } from "../../src/lib/entry-html";
 import { renderReadingsHtml as renderSharedReadingsHtml } from "../../src/lib/morph";
 import type { PackedSiteMeta } from "../../src/lib/pack-codec";
 import { selectParadigm, type Paradigm } from "../../src/lib/paradigm";
@@ -194,12 +194,13 @@ export function renderRowHtml(
     if (side.role === "source") {
       const srcLabeled = row.sourceUnits.filter((u) => u.kind === "stanza" && u.label).length;
       const inner = row.sourceUnits.map((u) => renderSourceUnit(u, listed, row.cite, srcLabeled, tokCursor, analyses, vocabStatuses)).join("");
-      cols.push(`<div class="col source" data-side="${esc(side.id)}" lang="${esc(pack.code)}">${inner}</div>`);
+      const srcDirAttr = pack.dir || isRtlLang(pack.code) ? ' dir="rtl"' : "";
+      cols.push(`<div class="col source" data-side="${esc(side.id)}" lang="${esc(pack.code)}"${srcDirAttr}>${inner}</div>`);
     } else {
       const trIdx = trSides.findIndex((s) => s.id === side.id);
       const units = row.translationSides[trIdx] ?? [];
       const trLabeled = units.filter((u) => u.kind === "stanza" && u.label).length;
-      const dir = side.dir ?? (pack.dir ? "ltr" : undefined);
+      const dir = side.dir ?? (side.lang && isRtlLang(side.lang) ? "rtl" : pack.dir ? "ltr" : undefined);
       const dirAttr = dir ? ` dir="${dir}"` : "";
       const langAttr = side.lang ? ` lang="${esc(side.lang)}"` : "";
       const inner = units.map((u) => renderTextUnit(u, row.cite, trLabeled, sourceHead?.label)).join("");
@@ -295,12 +296,13 @@ export function renderSectionVocabBody(
   if (!unknown.length) {
     return `<div class="prep">${summary}<p class="wp-empty">${vocab.words.length ? "You know every word here." : "No annotated words in this section."}</p></div>`;
   }
+  const dirAttr = pack.dir || isRtlLang(pack.code) ? ' dir="rtl"' : "";
   const rows = unknown.map((w) => {
     const status = statusOf(w.lemmaId);
     const pos = pack.describeMorph(w.morph).pos;
     return `<li><label>
         <input type="checkbox" data-prep-lemma="${w.lemmaId}"${status === VOCAB_NEW ? " checked" : ""} />
-        <span class="prep-word"><a href="#/${esc(readerId)}/lemma/${w.lemmaId}" lang="${esc(pack.code)}">${esc(w.lemma)}</a>`
+        <span class="prep-word"><a href="#/${esc(readerId)}/lemma/${w.lemmaId}" lang="${esc(pack.code)}"${dirAttr}>${esc(w.lemma)}</a>`
       + `${w.homograph ? `<sup>${esc(w.homograph)}</sup>` : ""}${pos ? ` <span class="pos">${esc(pos)}</span>` : ""}`
       + `${w.gloss ? ` <span class="prep-gloss">${esc(w.gloss)}</span>` : ""}</span>
         <span class="prep-count" title="${w.sectionCount}× here, ${w.count}× in the reader">${w.sectionCount}×</span>
@@ -416,6 +418,35 @@ export interface WordPanelRenderInput {
   sourceNotes?: Readonly<Record<string, string>>;
 }
 
+const ACUTE = "\u0301";
+const RUSSIAN_STRESS = /[\u0300\u0301]/gu;
+const RTL_RUN = /[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]+(?:[.\s]+[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]+)*/gu;
+
+/** Uses Wiktionary's unambiguous stressed headword (e.g. `общежи́тие`) when a Russian lemma lacks `U+0301`. */
+function displayLemmaFor(pack: LanguagePack, lemma: string, hit: DictHit | undefined): string {
+  if (pack.code !== "ru" || !hit || lemma.includes(ACUTE)) return lemma;
+  const norm = lemma.normalize("NFC").replace(RUSSIAN_STRESS, "").toLowerCase();
+  const stressed = new Set<string>();
+  for (const id of ["wikt", "glossary"]) {
+    for (const article of hit.entries[id] ?? []) {
+      const nfc = article.head.normalize("NFC");
+      if (nfc.includes(ACUTE) && nfc.replace(RUSSIAN_STRESS, "").toLowerCase() === norm) {
+        stressed.add(nfc.toLowerCase());
+      }
+    }
+    if (stressed.size) break;
+  }
+  if (stressed.size !== 1) return lemma;
+  const [head] = stressed;
+  return /^\p{Lu}/u.test(lemma) ? head!.replace(/^\p{L}/u, (c) => c.toLocaleUpperCase("ru")) : head!;
+}
+
+/** Tags RTL runs inside a mixed reading (such as Arabic `root ع.ب.د`) with `lang` and `dir="rtl"`. */
+function formatReadingHtml(reading: string, pack: LanguagePack, rtl: boolean): string {
+  const escaped = esc(reading);
+  return rtl ? escaped.replace(RTL_RUN, (run) => `<span lang="${esc(pack.code)}" dir="rtl">${run}</span>`) : escaped;
+}
+
 export function renderWordPanelBody(input: WordPanelRenderInput): string {
   const { readerId, workSlug, cite, tokIdx, word, contextGloss, site, pack, analyses, dicts, partDicts, paradigms, vocab, cards, grammar, showTranslit, sourceNotes } = input;
   const sourceBadges = sourceNotes ?? site.sourceNotes;
@@ -439,6 +470,8 @@ export function renderWordPanelBody(input: WordPanelRenderInput): string {
   const combined = segmented || editionLemmas.size;
   const enclitic = combined > 1;
   const candidates = analyses.some((a) => a.src === "a" || a.src === "w");
+  const rtl = pack.dir === "rtl" || isRtlLang(pack.code);
+  const dirAttr = rtl ? ' dir="rtl"' : "";
   const partsMap = new Map<string, DictHit | undefined>(Object.entries(partDicts).map(([k, v]) => [k, v ?? undefined]));
 
   const blocks = groups.map((readings, i) => {
@@ -458,8 +491,9 @@ export function renderWordPanelBody(input: WordPanelRenderInput): string {
       ? [...new Set(readings.flatMap((r) => pack.describeMorph(r.morph, { tableLabel: paradigm.label }).props))]
       : [...new Set(morphs.flatMap((m) => m.props))];
 
+    const openParadigm = i === 0 && paradigm?.kind !== "verb";
     const paradigmHtml = tables && paradigm
-      ? `<details class="paradigm-details"${i === 0 ? " open" : ""}><summary>${tables.heading(paradigm.kind)}</summary>`
+      ? `<details class="paradigm-details"${openParadigm ? " open" : ""}><summary>${tables.heading(paradigm.kind)}</summary>`
         + tables.html(paradigm, {
           id: `word-paradigm-${i}`,
           highlight: readings.flatMap((r) => tables.cells(r.morph, r.lemma)),
@@ -494,11 +528,18 @@ export function renderWordPanelBody(input: WordPanelRenderInput): string {
     const cardBtns = `<span class="card-save-group">${cardBtn("word")}${grammarFeaturesOf(first.morph).length ? cardBtn("form") : ""}</span>`;
 
     const lemmaHref = `#/${esc(readerId)}/lemma/${first.lemmaId}`;
+    const displayLemma = displayLemmaFor(pack, first.lemma, hit);
     const readingTag = hit?.reading
-      ? ` <span class="reading">${esc(hit.reading)}</span>`
+      ? ` <span class="reading">${formatReadingHtml(hit.reading, pack, rtl)}</span>`
       : (showTranslit ? ` <span class="reading translit">${esc(first.lemma)}</span>` : "");
+    const quickGloss = i === 0 && contextGloss
+      ? ""
+      : briefGlossFor(pack, hit, { lemma: first.lemma, morph: first.morph, work: workSlug, properNoun: first.src === "n" });
+    const quickGlossHtml = quickGloss
+      ? `<span class="wp-gloss" lang="en">${pos ? " — " : " "}${esc(quickGloss)}</span>`
+      : "";
     const seg = words.length
-      ? `<div class="seg"><span lang="${esc(pack.code)}">${esc(words.join(" / "))}</span>${showTranslit ? ` <span class="translit">${esc(words.join(" / "))}</span>` : ""}</div>`
+      ? `<div class="seg"><span lang="${esc(pack.code)}"${dirAttr}>${esc(words.join(" / "))}</span>${showTranslit ? ` <span class="translit">${esc(words.join(" / "))}</span>` : ""}</div>`
       : "";
     const occurs = first.count
       ? `<div class="meta">${first.count.toLocaleString("en")} occurrence${first.count === 1 ? "" : "s"} · `
@@ -508,7 +549,7 @@ export function renderWordPanelBody(input: WordPanelRenderInput): string {
       : (lookups > 0 ? `<div class="meta">looked up ${lookups}×</div>` : "");
 
     return `<div class="an" data-i="${i}">
-      ${seg}<div><span class="lemma" lang="${esc(pack.code)}"><a href="${lemmaHref}">${esc(first.lemma)}</a></span>${readingTag} <span class="pos">${esc(pos)}</span>${sourceBadges[first.src] ?? ""}</div>
+      ${seg}<div><span class="lemma" lang="${esc(pack.code)}"${dirAttr}><a href="${lemmaHref}">${esc(displayLemma)}</a></span>${readingTag} <span class="pos">${esc(pos)}</span>${sourceBadges[first.src] ?? ""}${quickGlossHtml}</div>
       ${renderReadingsHtml(readings, pack)}
       ${props.length ? `<div class="props">${esc(props.join(" · "))}</div>` : ""}
       ${grammar ? renderGrammarChips(readings.map((r) => r.morph), pack, grammar) : ""}
@@ -517,8 +558,8 @@ export function renderWordPanelBody(input: WordPanelRenderInput): string {
         ${renderVocabStatusBar(pack.code, first.lemma, first.homograph, first.lemmaId, status)}
         ${cardBtns}
       </div>
-      ${paradigmHtml}
       ${dictBlock}
+      ${paradigmHtml}
     </div>`;
   });
 
@@ -526,8 +567,8 @@ export function renderWordPanelBody(input: WordPanelRenderInput): string {
     ? analyses.map((a) => a.seg || a.lemma).filter(Boolean)
     : [];
   const sandhiStrip = segParts.length > 1
-    ? `<div class="sandhi-strip" aria-label="Word breakdown">
-        <span class="sandhi-parts">${segParts.map((p) => `<span lang="${esc(pack.code)}">${esc(p)}</span>`).join('<span class="sandhi-plus" aria-hidden="true"> + </span>')}</span>
+    ? `<div class="sandhi-strip" aria-label="Word breakdown"${dirAttr}>
+        <span class="sandhi-parts">${segParts.map((p) => `<span lang="${esc(pack.code)}"${dirAttr}>${esc(p)}</span>`).join('<span class="sandhi-plus" aria-hidden="true"> + </span>')}</span>
         ${showTranslit ? `<span class="sandhi-translit">${esc(segParts.join(" + "))}</span>` : ""}
       </div>`
     : "";
