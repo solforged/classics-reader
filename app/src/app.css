@@ -1409,7 +1409,7 @@ mark { background: var(--hit); color: inherit; padding: 0; border-radius: var(--
   color: var(--muted);
   text-decoration: none;
 }
-.outline-entries a { flex: 1; min-width: 0; }
+.outline-entries a { flex: 1; min-width: 0; gap: 0.3rem; }
 .outline-prep {
   flex: none;
   border: 0;
@@ -1421,6 +1421,16 @@ mark { background: var(--hit); color: inherit; padding: 0; border-radius: var(--
   cursor: pointer;
 }
 .outline-prep:hover { color: var(--accent); }
+@media (hover: hover) and (pointer: fine) {
+  /* Keep the action's track fixed. The incipit can extend over it until the action appears. */
+  .outline-entries li:has(.outline-prep) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .outline-prep { grid-area: 1 / 2; }
+  .outline-entries li:not(:hover, :focus-within) a:not(.is-here) { grid-area: 1 / 1 / 2 / -1; }
+  .outline-entries li:not(:hover, :focus-within) a:not(.is-here) + .outline-prep { opacity: 0; }
+}
 .outline-entries a:hover,
 .outline-works a:hover { color: var(--fg); }
 .outline-entries a.is-here,
