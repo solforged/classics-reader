@@ -125,6 +125,13 @@ const AUTHORITIES: Readonly<Record<string, string>> = {
 };
 
 export const DICTIONARIES: readonly Dictionary[] = [
+  READING_GLOSSARY,
+  {
+    id: "wikt",
+    title: "Wiktionary",
+    fullTitle: "Wiktionary, Arabic entries (via kaikki.org)",
+    style: "article",
+  },
   {
     id: "lane",
     title: "Lane",
@@ -132,11 +139,4 @@ export const DICTIONARIES: readonly Dictionary[] = [
     style: "article",
     abbreviations: { ...TERMS, ...AUTHORITIES },
   },
-  {
-    id: "wikt",
-    title: "Wiktionary",
-    fullTitle: "Wiktionary, Arabic entries (via kaikki.org)",
-    style: "article",
-  },
-  READING_GLOSSARY,
 ];
