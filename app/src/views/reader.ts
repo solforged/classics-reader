@@ -19,6 +19,7 @@ import type { AnalysisSummary, CardKind, SectionVocab } from "../protocol";
 import {
   cardButtonLabel,
   esc,
+  escInlineHtml,
   grammarChipTitle,
   grammarInventoryGroups,
   renderRowHtml,
@@ -43,8 +44,10 @@ import {
 } from "../state";
 import {
   createGrammarMatcher,
+  isRtlLang,
   learningGrammarKeys,
   nextVocabStatus,
+  scriptLangForText,
   VOCAB_KNOWN,
   VOCAB_LEARNING,
   VOCAB_NEW,
@@ -52,6 +55,45 @@ import {
 } from "../study";
 
 const CHUNK_SIZE = 45;
+const UNANNOTATED_SKIP = ".w, .speaker, .slabel, .lnum, .chap, .prose-label, .note-btn, .source-notes, .hist-fig-btn";
+
+/** True when a click target inside `.col.source` sits on plain, unannotated letter text. */
+function clickedUnannotatedWord(target: HTMLElement, srcCol: HTMLElement, x: number, y: number): boolean {
+  const block = target.closest<HTMLElement>(".prose, .l, .rubric");
+  if (!block || !srcCol.contains(block)) return false;
+  const doc = document as Document & {
+    caretPositionFromPoint?: (px: number, py: number) => { offsetNode: Node; offset: number } | null;
+    caretRangeFromPoint?: (px: number, py: number) => Range | null;
+  };
+  let node: Node | null = null;
+  let offset = 0;
+  const pos = doc.caretPositionFromPoint?.(x, y);
+  if (pos) {
+    node = pos.offsetNode;
+    offset = pos.offset;
+  } else {
+    const range = doc.caretRangeFromPoint?.(x, y);
+    if (range) {
+      node = range.startContainer;
+      offset = range.startOffset;
+    }
+  }
+  if (node) {
+    if (node.nodeType !== Node.TEXT_NODE) return false;
+    if (node.parentElement?.closest(UNANNOTATED_SKIP)) return false;
+    const text = node.textContent ?? "";
+    const ch = text[offset] ?? "";
+    const prev = text[offset - 1] ?? "";
+    return /\p{L}/u.test(ch) || /\p{L}/u.test(prev);
+  }
+  const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const t = walker.currentNode as Text;
+    if (t.parentElement?.closest(UNANNOTATED_SKIP)) continue;
+    if (/\p{L}{2,}/u.test(t.data)) return true;
+  }
+  return false;
+}
 
 export async function renderWorkView(
   host: ViewHost,
@@ -107,6 +149,13 @@ export async function renderWorkView(
     }
   }
   const initialChunk = await db.call("getWorkRows", { readerId, slug, startOrd, limit: CHUNK_SIZE });
+  const catalogReader = findCatalogReader(readerId);
+  const catalogCol = catalogReader?.collections?.find((c) => c.id === meta.work.collection);
+  let workHasLemmas = Object.keys(initialChunk.analyses).length > 0;
+  if (!workHasLemmas && catalogCol?.lemmas !== 0 && catalogReader?.lemmas !== 0) {
+    const cov = await db.call("getWorkCoverage", { readerId, workSlug: slug, includePassages: false });
+    workHasLemmas = (cov[0]?.uniqueLemmas ?? 0) > 0;
+  }
 
   let loadedStart = startOrd;
   let loadedEnd = startOrd + initialChunk.rows.length;
@@ -133,23 +182,37 @@ export async function renderWorkView(
     });
   };
 
+  const titleAttrsFor = (text: string): string => {
+    const lang = scriptLangForText(text, pack.code);
+    return lang ? ` lang="${esc(lang)}"${isRtlLang(lang) ? ' dir="auto"' : ""}` : "";
+  };
+  const titleLangAttr = titleAttrsFor(meta.work.title);
+
   // Outline HTML
   const outlineHtml = hasOutline
     ? `<aside class="outline-rail no-print" id="outline-rail" aria-label="Outline">
         ${meta.outline.length
-          ? `<p class="outline-label">${esc(meta.work.title)}</p>
+          ? `<p class="outline-label"${titleLangAttr}>${esc(meta.work.title)}</p>
              <ol class="outline-entries">
-               ${meta.outline.map((entry, i) => `<li><a href="#" data-jump-cite="${esc(entry.cite)}" data-jump-ord="${entry.ord}">
-                 <span class="onum">${esc(entry.num)}</span>
-                 <span class="otext" lang="${esc(pack.code)}" dir="auto">${esc(entry.text)}</span>
-               </a><button type="button" class="outline-prep" data-prep="${i}" title="Words to learn before reading this section"
-                 aria-label="Words in ${esc(entry.num)}">Words</button></li>`).join("")}
+               ${meta.outline.map((entry, i) => {
+                 const entryLang = pack.dir === "rtl" && !scriptLangForText(entry.text, pack.code) ? "" : ` lang="${esc(pack.code)}"`;
+                 const prepBtn = workHasLemmas
+                   ? `<button type="button" class="outline-prep" data-prep="${i}" title="Words to learn before reading this section" aria-label="Words in ${esc(entry.num)}">Words</button>`
+                   : "";
+                 return `<li><a href="#" data-jump-cite="${esc(entry.cite)}" data-jump-ord="${entry.ord}">
+                   <span class="onum">${esc(entry.num)}</span>
+                   <span class="otext"${entryLang} dir="auto">${esc(entry.text)}</span>
+                 </a>${prepBtn}</li>`;
+               }).join("")}
              </ol>`
           : ""}
         ${siblings.length > 1
           ? `<p class="outline-label">${esc(collection?.title ?? meta.site.shortName)}</p>
              <ol class="outline-works">
-               ${siblings.map((w) => `<li><a href="#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(w.slug)}" dir="auto"${w.slug === slug ? ' aria-current="page"' : ""}>${esc(w.title)}</a></li>`).join("")}
+               ${siblings.map((w) => {
+                 const wLang = scriptLangForText(w.title, pack.code);
+                 return `<li><a href="#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(w.slug)}"${wLang ? ` lang="${esc(wLang)}"` : ""} dir="auto"${w.slug === slug ? ' aria-current="page"' : ""}>${esc(w.title)}</a></li>`;
+               }).join("")}
              </ol>`
           : ""}
       </aside>`
@@ -159,6 +222,8 @@ export async function renderWorkView(
     const src = meta.work.sources[s.id];
     return src ? `<dt>${esc(s.label)}</dt><dd>${esc(src)}</dd>` : "";
   }).join("");
+  const creditsHtml = meta.site.credits ? `<p class="muted" style="margin:0.5rem 0 0;line-height:1.45">${meta.site.credits}</p>` : "";
+  const countNoteHtml = meta.site.countNote ? `<p class="muted" style="margin:0.35rem 0 0;line-height:1.45">${meta.site.countNote}</p>` : "";
 
   const notes = collection?.notes ?? meta.site.notes;
   const introHtml = meta.work.intro?.length
@@ -166,7 +231,7 @@ export async function renderWorkView(
     : "";
 
   // Where a reader's collections have pages, the work sits under its collection's: Ancient Greek › Plutarch › Theseus.
-  const collectionCrumb = collection && hasCollectionPages(findCatalogReader(readerId))
+  const collectionCrumb = collection && hasCollectionPages(catalogReader)
     ? [{ label: collection.title, href: collectionHash(readerId, collection.id) }]
     : [];
   const crumbs = meta.works.length > 1 || meta.site.collections.length > 1
@@ -178,8 +243,22 @@ export async function renderWorkView(
     ]
     : [...libraryCrumbs(), { label: meta.work.title }];
 
-  const titleLangAttr = /[\u0590-\u06FF]/u.test(meta.work.title) ? ` lang="${esc(pack.code)}" dir="auto"` : "";
+  const activeSides = meta.site.sides.filter((s) => activeSideIds.includes(s.id));
+  const activeTrSides = activeSides.filter((s) => s.role === "translation");
+  const isRtlFacing = hasTranslation && activeTrSides.some((s) => s.dir === "rtl" || isRtlLang(s.lang));
+  const isNonEnglishParallel = hasTranslation && activeTrSides.some((s) => {
+    const base = s.lang?.toLowerCase().split("-")[0];
+    return Boolean(base && base !== "en");
+  });
+  const colHeadersHtml = isNonEnglishParallel
+    ? `<div class="col-headers" id="col-headers" style="--cols:${activeSideIds.length}"${meta.langDir ? ` dir="${meta.langDir}"` : ""}${readingMode === "source" ? " hidden" : ""}>${activeSides.map((s) => `<span class="col-head">${esc(s.label)}</span>`).join("")}</div>`
+    : "";
+  const footLinkTitle = (title: string) => {
+    const lang = scriptLangForText(title, pack.code);
+    return `<bdi${lang ? ` lang="${esc(lang)}"` : ""}>${esc(title)}</bdi>`;
+  };
   const colophonFiguresHtml = isManuscriptReader ? renderColophonFigures(readerId, meta.work.collection, slug) : "";
+  const deskCls = `desk${outlineOpen ? " has-outline" : ""}${meta.langDir === "rtl" ? " is-rtl" : ""}${isRtlFacing ? " is-rtl-facing" : ""}`;
 
   host.commit(`${renderTopbar({
     crumbs,
@@ -187,7 +266,7 @@ export async function renderWorkView(
     pack,
     reading: { hasTranslation, mode: readingMode, marksOn, hasLearned: Object.values(vocabStatuses).some((st) => st !== VOCAB_NEW), outlineOpen, hasOutline, lens: grammarInventoryGroups(inventory, pack) },
   })}
-  <div class="desk${outlineOpen ? " has-outline" : ""}" id="reading-desk">
+  <div class="${deskCls}" id="reading-desk">
     ${outlineHtml}
     <main class="desk-main">
       <div class="desk-inner">
@@ -196,8 +275,9 @@ export async function renderWorkView(
             <p class="work-colophon-kicker">${esc(collection ? `${collection.title} · ` : "")}${esc(meta.work.abbr)}</p>
             <h1${titleLangAttr}>${esc(meta.work.title)}</h1>
             ${meta.work.english && meta.work.english !== meta.work.title ? `<p class="english">${esc(meta.work.english)}</p>` : ""}
-            ${meta.work.summary ? `<p class="summary">${esc(meta.work.summary)}</p>` : ""}
-            ${sourcesHtml ? `<details class="work-sources"><summary>Text sources</summary><dl>${sourcesHtml}</dl></details>` : ""}
+            ${meta.work.summary ? `<p class="summary">${escInlineHtml(meta.work.summary)}</p>` : ""}
+            ${!workHasLemmas ? `<p class="ui-sans muted" style="margin-top:0.5rem">Word lookup is not annotated for this text.</p>` : ""}
+            ${sourcesHtml || creditsHtml || countNoteHtml ? `<details class="work-sources"><summary>Text sources</summary>${sourcesHtml ? `<dl>${sourcesHtml}</dl>` : ""}${creditsHtml}${countNoteHtml}</details>` : ""}
             ${introHtml}
           </div>
           ${isManuscriptReader ? renderColophonPlate(readerId, meta.work.collection, slug) : ""}
@@ -209,6 +289,7 @@ export async function renderWorkView(
           <button class="text-action" type="button" id="load-prev-btn">Load earlier passages</button>
         </div>
 
+        ${colHeadersHtml}
         <div class="text${hasTranslation ? "" : " single"}" id="text-container" style="--cols:${activeSideIds.length}"${meta.langDir ? ` dir="${meta.langDir}"` : ""}>
           ${initialChunk.rows.map((r) =>
             renderRowHtml(r, meta.site, pack, activeSideIds, analysesCache, vocabStatuses, bookmarks.has(r.cite), meta.work),
@@ -220,14 +301,14 @@ export async function renderWorkView(
         </div>
         ${isManuscriptReader ? renderExplicitTailpiece(readerId, meta.work.collection, meta.work.title) : ""}
 
-        <div class="work-complete-bar no-print">
+        ${workHasLemmas ? `<div class="work-complete-bar no-print">
           <button class="rule-btn" type="button" id="mark-work-known">Mark remaining untouched words known</button>
           <span class="ui-sans muted">Keeps Learning words untouched</span>
-        </div>
+        </div>` : ""}
 
         <nav class="work-foot no-print" aria-label="Adjacent works">
-          <span>${prevWork ? `<a href="#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(prevWork.slug)}">← ${esc(prevWork.title)}</a>` : ""}</span>
-          <span>${nextWork ? `<a href="#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(nextWork.slug)}">${esc(nextWork.title)} →</a>` : ""}</span>
+          <span>${prevWork ? `<a href="#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(prevWork.slug)}">← ${footLinkTitle(prevWork.title)}</a>` : ""}</span>
+          <span>${nextWork ? `<a href="#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(nextWork.slug)}">${footLinkTitle(nextWork.title)} →</a>` : ""}</span>
         </nav>
       </div>
     </main>
@@ -266,16 +347,132 @@ export async function renderWorkView(
   const narrowObs = new ResizeObserver((entries) => deskMain.classList.toggle("is-narrow", entries[0]!.contentRect.width <= 640));
   narrowObs.observe(deskMain);
 
+  const sheetMq = window.matchMedia("(max-width: 1119px)");
+  const colHeadersEl = document.getElementById("col-headers");
+  const sideById = new Map(meta.site.sides.map((s) => [s.id, s]));
+  const noteBtnTitle = notes?.credit?.trim() || "Note";
+
+  const syncRowVeilAndNotes = (scope: ParentNode) => {
+    const veil = hasTranslation && readingMode === "veil";
+    const sourceOnly = hasTranslation && readingMode === "source";
+    scope.querySelectorAll<HTMLElement>(".col.translation").forEach((col) => {
+      const side = col.dataset.side ? sideById.get(col.dataset.side) : undefined;
+      if (side?.lang && !col.getAttribute("lang")) col.setAttribute("lang", side.lang);
+      if (side && (side.dir === "rtl" || isRtlLang(side.lang)) && col.dir !== "rtl") col.dir = "rtl";
+      const row = col.closest<HTMLElement>(".row");
+      if (veil) {
+        col.tabIndex = 0;
+        col.setAttribute("role", "button");
+        col.setAttribute("aria-label", "Toggle translation");
+        col.setAttribute("aria-expanded", String(Boolean(row?.classList.contains("is-peeked"))));
+      } else {
+        col.removeAttribute("tabindex");
+        col.removeAttribute("role");
+        col.removeAttribute("aria-label");
+        col.removeAttribute("aria-expanded");
+      }
+    });
+    scope.querySelectorAll<HTMLElement>(".source-notes").forEach((tray) => {
+      tray.hidden = !sourceOnly;
+    });
+  };
+
+  const renumberSourceNotes = (scope: ParentNode) => {
+    scope.querySelectorAll<HTMLElement>(".source-notes").forEach((tray) => {
+      tray.querySelectorAll<HTMLButtonElement>(".note-btn").forEach((btn, i) => {
+        btn.textContent = String(i + 1);
+      });
+    });
+  };
+
+  /** Numbers note buttons per row, mirrors them into `.col.source` for Source mode, and syncs Veil/RTL attrs. */
+  const decorateRows = (scope: ParentNode) => {
+    scope.querySelectorAll<HTMLElement>(".row").forEach((row) => {
+      const trNotes = [...row.querySelectorAll<HTMLButtonElement>(".col.translation .note-btn")];
+      trNotes.forEach((btn, i) => {
+        const num = String(i + 1);
+        btn.textContent = num;
+        btn.title = noteBtnTitle;
+        btn.setAttribute("aria-label", `Note ${num}`);
+      });
+      if (trNotes.length && !row.querySelector(".source-notes")) {
+        const srcCol = row.querySelector<HTMLElement>(".col.source");
+        if (srcCol) {
+          const tray = document.createElement("div");
+          tray.className = "source-notes no-print";
+          tray.style.marginTop = "0.35rem";
+          tray.hidden = !hasTranslation || readingMode !== "source";
+          trNotes.forEach((btn, i) => {
+            const num = String(i + 1);
+            const clone = document.createElement("button");
+            clone.type = "button";
+            clone.className = "note-btn";
+            clone.dataset.note = btn.dataset.note ?? "";
+            clone.title = noteBtnTitle;
+            clone.setAttribute("aria-label", `Note ${num}`);
+            clone.style.verticalAlign = "baseline";
+            clone.style.margin = "0";
+            clone.style.marginInlineEnd = "0.25rem";
+            clone.textContent = num;
+            tray.append(clone);
+          });
+          srcCol.append(tray);
+        }
+      }
+    });
+    syncRowVeilAndNotes(scope);
+  };
+
+  const scrollActiveOutlineIntoView = () => {
+    const rail = document.getElementById("outline-rail");
+    if (!rail || rail.scrollHeight <= rail.clientHeight) return;
+    const active = rail.querySelector<HTMLElement>(".outline-entries a.is-here, .outline-works a[aria-current='page']");
+    if (!active) return;
+    const rr = rail.getBoundingClientRect();
+    const ar = active.getBoundingClientRect();
+    if (ar.top < rr.top || ar.bottom > rr.bottom) {
+      rail.scrollTop += ar.top - rr.top - (rr.height - ar.height) / 2;
+    }
+  };
+
+  const togglePeek = (rowEl: HTMLElement, force?: boolean) => {
+    const peeked = force === undefined ? rowEl.classList.toggle("is-peeked") : (rowEl.classList.toggle("is-peeked", force), force);
+    rowEl.querySelectorAll<HTMLElement>(".col.translation").forEach((col) => {
+      if (col.hasAttribute("aria-expanded")) col.setAttribute("aria-expanded", String(peeked));
+    });
+    return peeked;
+  };
+
   applyDisplayScript(root, readerId, pack);
   markGrammar(textEl);
+  decorateRows(textEl);
   if (isManuscriptReader) decorateManuscriptText(readerId, meta.work.collection, textEl, slug);
 
-  const setDeskOutline = (open: boolean) => {
+  let lookupSeq = 0;
+  let unmounted = false;
+
+  const closeScholia = () => {
+    lookupSeq++;
+    scholiaOpen = false;
+    deskEl.classList.remove("has-scholia");
+    textEl.querySelector(".w.is-active")?.classList.remove("is-active");
+  };
+
+  const setDeskOutline = (open: boolean, persist = true) => {
     outlineOpen = hasOutline && open;
-    setOutlineOpen(outlineOpen);
+    if (persist) setOutlineOpen(outlineOpen);
     deskEl.classList.toggle("has-outline", outlineOpen);
     document.getElementById("tb-outline")?.setAttribute("aria-pressed", String(outlineOpen));
+    if (outlineOpen) {
+      if (sheetMq.matches && scholiaOpen) closeScholia();
+      requestAnimationFrame(scrollActiveOutlineIntoView);
+    }
   };
+
+  const onSheetChange = () => {
+    if (sheetMq.matches && outlineOpen) setDeskOutline(false, false);
+  };
+  sheetMq.addEventListener("change", onSheetChange);
 
   const setDeskMode = (mode: ReadingMode) => {
     if (!hasTranslation) return;
@@ -283,7 +480,9 @@ export async function renderWorkView(
     setReadingMode(mode);
     syncBodyClasses();
     syncReadingBar({ mode });
-    if (mode === "veil") toast("Translation set to Peek — hover or tap a passage to reveal it");
+    if (colHeadersEl) colHeadersEl.hidden = mode === "source";
+    syncRowVeilAndNotes(textEl);
+    if (mode === "veil") toast("Translation set to Peek — hover, focus, or tap a passage to reveal it");
     else if (mode === "source") toast("Translation hidden — choose Shown in Aa to bring it back");
   };
 
@@ -294,20 +493,13 @@ export async function renderWorkView(
     syncReadingBar({ marksOn });
   };
 
-  let lookupSeq = 0;
-  let unmounted = false;
-
   const openScholia = () => {
+    if (outlineOpen && (sheetMq.matches || (hasTranslation && readingMode !== "source" && window.innerWidth < 1280))) {
+      setDeskOutline(false, false);
+    }
     scholiaOpen = true;
     deskEl.classList.toggle("is-rtl", textEl.dir === "rtl");
     deskEl.classList.add("has-scholia");
-  };
-
-  const closeScholia = () => {
-    lookupSeq++;
-    scholiaOpen = false;
-    deskEl.classList.remove("has-scholia");
-    textEl.querySelector(".w.is-active")?.classList.remove("is-active");
   };
 
   // Refresh data-s attributes on rendered tokens & any open scholia pills whenever vocab statuses change.
@@ -347,6 +539,7 @@ export async function renderWorkView(
     const seq = ++lookupSeq;
     textEl.querySelector(".w.is-active")?.classList.remove("is-active");
     scholiaTitle.removeAttribute("lang");
+    scholiaTitle.title = "";
     scholiaTitle.innerHTML = `Words in <span lang="${esc(pack.code)}">${esc(entry.text || entry.num)}</span>`;
     scholiaBack.hidden = true;
     scholiaBody.innerHTML = `<p class="wp-empty">Counting words…</p>`;
@@ -411,7 +604,6 @@ export async function renderWorkView(
     }
   };
 
-  const sheetMq = window.matchMedia("(max-width: 1119px)");
   /** Below 1120px the word panel is a bottom sheet: a word it would cover scrolls into the text left above it. Wider, the panel docks beside the text and covers nothing that matters. */
   const keepAboveSheet = (el: HTMLElement) => {
     if (!sheetMq.matches) return;
@@ -434,6 +626,7 @@ export async function renderWorkView(
     entry.el?.classList.add("is-active");
 
     const showTranslit = Boolean(activeDisplayScript(readerId, pack));
+    scholiaTitle.title = "";
     if (showTranslit) {
       scholiaTitle.removeAttribute("lang");
       scholiaTitle.innerHTML = `<span lang="${esc(pack.code)}">${esc(entry.word)}</span> <span class="title-translit">${esc(entry.word)}</span>`;
@@ -566,6 +759,7 @@ export async function renderWorkView(
         saveBtn.setAttribute("aria-pressed", "false");
         saveBtn.textContent = cardButtonLabel(kind, false, otherCards);
         appState.bootInfo.dueReviewCount = res.dueReviewCount;
+        window.dispatchEvent(new Event("glossa:review-updated"));
         toast("Removed from review");
       } else {
         const res = await db.call("saveCard", {
@@ -584,6 +778,7 @@ export async function renderWorkView(
         saveBtn.setAttribute("aria-pressed", "true");
         saveBtn.textContent = cardButtonLabel(kind, true, otherCards);
         appState.bootInfo.dueReviewCount = res.dueReviewCount;
+        window.dispatchEvent(new Event("glossa:review-updated"));
         // Saving a word puts it in Learning (as the worker did); a form card leaves the word alone.
         const lemmaId = Number(saveBtn.dataset.lemmaId);
         if (kind === "word" && !Number.isNaN(lemmaId) && (vocabStatuses[lemmaId] ?? VOCAB_NEW) === VOCAB_NEW) {
@@ -610,6 +805,7 @@ export async function renderWorkView(
         ).join("");
         applyDisplayScript(frag, readerId, pack);
         markGrammar(frag);
+        decorateRows(frag);
         textEl.append(...frag.childNodes);
         if (isManuscriptReader) decorateManuscriptText(readerId, meta.work.collection, textEl, slug);
         loadedEnd += chunk.rows.length;
@@ -626,6 +822,7 @@ export async function renderWorkView(
         ).join("");
         applyDisplayScript(frag, readerId, pack);
         markGrammar(frag);
+        decorateRows(frag);
         textEl.prepend(...frag.childNodes);
         if (isManuscriptReader) decorateManuscriptText(readerId, meta.work.collection, textEl, slug);
         loadedStart = prevStart;
@@ -693,6 +890,7 @@ export async function renderWorkView(
       ).join("");
       applyDisplayScript(textEl, readerId, pack);
       markGrammar(textEl);
+      decorateRows(textEl);
       if (isManuscriptReader) decorateManuscriptText(readerId, meta.work.collection, textEl, slug);
       loadPrevBar.hidden = loadedStart === 0;
       loadNextBar.hidden = loadedEnd >= meta.rowCount;
@@ -876,6 +1074,7 @@ export async function renderWorkView(
 
   // Delegate clicks inside the reading text (words, notes, veil peek, bookmarks, mark-known, copy cite).
   let focusedRowEl: HTMLElement | null = null;
+  let lastNoEntryToast = 0;
   textEl.addEventListener("click", async (e) => {
     const target = e.target as HTMLElement;
 
@@ -906,10 +1105,18 @@ export async function renderWorkView(
       const key = noteBtn.dataset.note!;
       const html = await db.call("getNote", { readerId, workSlug: slug, key });
       if (unmounted || seq !== lookupSeq) return;
-      scholiaTitle.textContent = "Translator’s note";
+      const credit = notes?.credit?.trim() ?? "";
+      const shortCredit = credit && credit.length <= 32 ? credit.replace(/\.$/, "") : "";
+      scholiaTitle.textContent = shortCredit || "Note";
+      scholiaTitle.title = credit;
       scholiaTitle.removeAttribute("lang");
       scholiaBack.hidden = true;
-      scholiaBody.innerHTML = html ? `<div class="wp-note">${html}</div>` : `<p class="wp-empty">Note unavailable.</p>`;
+      const creditLine = credit && !shortCredit
+        ? `<p class="ui-sans muted" style="margin-top:0.75rem;font-size:0.76rem">${esc(credit)}</p>`
+        : "";
+      scholiaBody.innerHTML = html
+        ? `<div class="wp-note">${html}</div>${creditLine}`
+        : `<p class="wp-empty">Note unavailable.</p>${creditLine}`;
       openScholia();
       return;
     }
@@ -954,8 +1161,60 @@ export async function renderWorkView(
       const rowEl = trCol.closest<HTMLElement>(".row");
       if (rowEl) {
         focusedRowEl = rowEl;
-        rowEl.classList.toggle("is-peeked");
+        delete trCol.dataset.focusPeek;
+        togglePeek(rowEl);
       }
+      return;
+    }
+
+    // Quiet feedback when clicking an unannotated word in a partially annotated or unannotated text.
+    const srcCol = target.closest<HTMLElement>(".col.source");
+    if (srcCol && !target.closest("button, a")) {
+      const sel = window.getSelection();
+      if ((!sel || sel.isCollapsed) && clickedUnannotatedWord(target, srcCol, e.clientX, e.clientY)) {
+        const now = Date.now();
+        if (now - lastNoEntryToast > 4000) {
+          lastNoEntryToast = now;
+          toast("No word entry for this passage");
+        }
+      }
+    }
+  });
+
+  // Keyboard accessibility for veiled translation columns (Tab focus peek, Enter/Space toggle).
+  textEl.addEventListener("focusin", (e) => {
+    if (readingMode !== "veil") return;
+    const trCol = (e.target as HTMLElement | null)?.closest<HTMLElement>(".col.translation");
+    if (!trCol || !trCol.matches(":focus-visible")) return;
+    const rowEl = trCol.closest<HTMLElement>(".row");
+    if (rowEl) {
+      focusedRowEl = rowEl;
+      if (!rowEl.classList.contains("is-peeked")) {
+        trCol.dataset.focusPeek = "1";
+        togglePeek(rowEl, true);
+      }
+    }
+  });
+  textEl.addEventListener("focusout", (e) => {
+    const trCol = (e.target as HTMLElement | null)?.closest<HTMLElement>(".col.translation");
+    if (!trCol || !trCol.dataset.focusPeek || trCol.contains(e.relatedTarget as Node | null)) return;
+    delete trCol.dataset.focusPeek;
+    const rowEl = trCol.closest<HTMLElement>(".row");
+    if (rowEl) togglePeek(rowEl, false);
+  });
+  textEl.addEventListener("keydown", (e) => {
+    if (readingMode !== "veil" || (e.key !== "Enter" && e.key !== " ")) return;
+    const target = e.target as HTMLElement | null;
+    if (target?.closest("button, a")) return;
+    const trCol = target?.closest<HTMLElement>(".col.translation");
+    if (!trCol) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const rowEl = trCol.closest<HTMLElement>(".row");
+    if (rowEl) {
+      focusedRowEl = rowEl;
+      delete trCol.dataset.focusPeek;
+      togglePeek(rowEl);
     }
   });
 
@@ -993,12 +1252,16 @@ export async function renderWorkView(
       progressTimer = null;
       if (unmounted) return;
       const rows = textEl.querySelectorAll<HTMLElement>(".row");
-      const readingLine = readingLineY();
       let current: HTMLElement | null = null;
-      for (const r of rows) {
-        const top = r.getBoundingClientRect().top;
-        if (top <= readingLine) current = r;
-        else break;
+      if (window.scrollY <= 8 && loadedStart === 0) {
+        current = rows[0] ?? null;
+      } else {
+        const readingLine = readingLineY();
+        for (const r of rows) {
+          const top = r.getBoundingClientRect().top;
+          if (top <= readingLine) current = r;
+          else break;
+        }
       }
       if (!current) current = rows[0] ?? null;
       if (!current) return;
@@ -1059,7 +1322,7 @@ export async function renderWorkView(
       setDeskMode(readingMode === "veil" ? "parallel" : "veil");
     } else if (e.key === " " && readingMode === "veil" && focusedRowEl && !target?.closest(".tb-pop")) {
       e.preventDefault();
-      focusedRowEl.classList.toggle("is-peeked");
+      togglePeek(focusedRowEl);
     }
   };
   document.addEventListener("keydown", onDeskKey);
@@ -1088,6 +1351,7 @@ export async function renderWorkView(
     },
     onScriptChange: () => {
       applyDisplayScript(root, readerId, pack);
+      renumberSourceNotes(textEl);
       if (currentWord) {
         void inspectWord(currentWord, false, false);
       }
@@ -1100,9 +1364,16 @@ export async function renderWorkView(
   if (targetCite) {
     requestAnimationFrame(() => void jumpToCite(targetCite, targetWord, true));
   } else {
-    // Opening a work counts as reading it, before any scroll.
+    // Highlight the first outline entry right away at y=0, and record the opening as reading.
+    const firstOrd = Number(textEl.querySelector<HTMLElement>(".row")?.dataset.ord ?? 0);
+    let initialActive: HTMLAnchorElement | null = null;
+    document.querySelectorAll<HTMLAnchorElement>("#outline-rail [data-jump-ord]").forEach((a) => {
+      if (Number(a.dataset.jumpOrd) <= firstOrd) initialActive = a;
+    });
+    (initialActive as HTMLAnchorElement | null)?.classList.add("is-here");
     onScroll();
   }
+  if (outlineOpen) requestAnimationFrame(scrollActiveOutlineIntoView);
 
   return () => {
     unmounted = true;
@@ -1111,6 +1382,7 @@ export async function renderWorkView(
     unwireManuscript?.();
     nextObs.disconnect();
     narrowObs.disconnect();
+    sheetMq.removeEventListener("change", onSheetChange);
     window.removeEventListener("scroll", onScroll);
     document.removeEventListener("keydown", onDeskKey);
     document.removeEventListener("selectionchange", scheduleSelUpdate);
