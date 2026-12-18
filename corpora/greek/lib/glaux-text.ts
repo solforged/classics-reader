@@ -1,12 +1,11 @@
-// Builds Greek works from GLAUx alone, beside the reader's own English. GLAUx's tokens are both the text and its
+// Builds Greek works from GLAUx beside a facing translation. GLAUx's tokens are both the text and its
 // annotation, so the two cannot disagree: the printed words are rebuilt from the tokens (οὐ + -δὲ is οὐδὲ; a crasis,
 // τα- + τἀληθῆ, is its whole word, analysed as both), punctuation stands between them as printed, and the words the
-// editor supplied keep his mark. GLAUx keeps no paragraphs or speakers, so a row is a run of the text's citation units
-// (Stephanus pages, sections, lines). The English is Markdown beside the collection (scripts/core/translation.ts): each
-// "## <row id>" heading opens a row, which runs to the next heading's unit.
+// editor supplied keep his mark. Each row runs from the citation unit named by the English to the next row's unit
+// (Stephanus section, line, etc.). The English is either a Markdown draft or read from the collection's edition.
 import { readGlaux, type GlauxWord } from "../../../packs/grc/build/glaux";
 import { AnalysisTable } from "../../../scripts/core/analyses";
-import { parseTranslation } from "../../../scripts/core/translation";
+import { parseTranslation, type Translation } from "../../../scripts/core/translation";
 import type { Piece, Row, SourceUnit, TextUnit, Work } from "../../../scripts/core/types";
 import { formatCite } from "../../../src/lib/cite";
 import type { WorkInfo } from "../../../src/sites/types";
@@ -18,8 +17,8 @@ export interface GlauxTextWork {
   info: WorkInfo;
   /** GLAUx's file of the work, under the collection's cache. */
   glaux: string;
-  /** The English: a Markdown file, by its path. */
-  english: string;
+  /** A Markdown file by path, or a translation read against the selected Greek tokens. */
+  english: string | ((tokens: readonly GlauxWord[]) => Promise<Translation>);
   /** GLAUx's tokens of this work, when its file holds more than the work. */
   select?: (token: GlauxWord) => boolean;
   /** Verse: each of GLAUx's lines is a printed line, numbered by it. */
@@ -36,6 +35,8 @@ export interface GlauxTextCollection {
   /** Prefix of the English's unit and note keys. */
   noteKey: string;
   works: readonly GlauxTextWork[];
+  /** Restore the edition's readings before book selection and both passes over its annotation. */
+  repairText?: (file: string, tokens: GlauxWord[]) => void;
   /** Lemmas no dictionary knows, by GLAUx's lemma: the lemma the dictionaries know. Every entry must be used. */
   LEMMA_FIXES: Readonly<Record<string, string>>;
   /** Lemmas that no dictionary lists, with the reason. */
@@ -72,7 +73,12 @@ export function itemsOf(tokens: readonly GlauxWord[]): Item[] {
   let quoted = false;
   for (let t = 0; t < tokens.length; t++) {
     const token = tokens[t]!;
-    const form = token.form.replace(/[’']/gu, "ʼ");
+    let form = token.form.replace(/[’']/gu, "ʼ");
+    // In reported dialogue (especially Parmenides) the question mark can cling to the first word of the reply.
+    if (form.startsWith(";") && form.length > 1) {
+      items.push({ kind: "mark", text: ";", line: token.line, speaker: items.at(-1)?.speaker });
+      form = form.slice(1);
+    }
     if (!/\p{L}/u.test(form)) {
       const text = form === "\"" ? ((quoted = !quoted) ? "“" : "”") : form;
       items.push({ kind: "mark", text, line: token.line, ...(token.speaker ? { speaker: token.speaker } : {}) });
@@ -106,11 +112,26 @@ function gap(before: Item, after: Item): string {
   return " ";
 }
 
+/** Consecutive books can share one large XML file (Plato's Laws). Parse it just once. */
+async function* texts(collection: GlauxTextCollection) {
+  const read = cached(collection.id);
+  let previous: GlauxTextWork | undefined;
+  let tokens: GlauxWord[] = [];
+  for (const work of collection.works) {
+    if (previous?.glaux !== work.glaux || previous.lacunae !== work.lacunae || previous.restored !== work.restored) {
+      tokens = readGlaux(await read(work.glaux), work);
+      collection.repairText?.(work.glaux, tokens);
+    }
+    previous = work;
+    yield { work, tokens };
+  }
+}
+
 /** GLAUx's lemmas, with the repairs of LEMMA_FIXES; the Wiktionary extract's lemmas. */
 export async function glauxTextLemmas(collection: GlauxTextCollection): Promise<Set<string>> {
   const out = new Set(Object.values(collection.LEMMA_FIXES));
-  for (const work of collection.works) {
-    for (const token of readGlaux(await cached(collection.id)(work.glaux), work)) {
+  for await (const { work, tokens } of texts(collection)) {
+    for (const token of tokens) {
       if (token.lemma && (!work.select || work.select(token))) out.add(collection.LEMMA_FIXES[token.lemma] ?? token.lemma);
     }
   }
@@ -126,9 +147,9 @@ export async function buildGlauxText(collection: GlauxTextCollection): Promise<C
   const lemmaTokens = new Map<string, number>();
   const counts = { tokens: 0, words: 0, divided: 0, unanalysed: 0, garbled: 0, notes: 0 };
   const works: Work[] = [];
-  for (const work of collection.works) {
+  for await (const { work, tokens: all } of texts(collection)) {
     const { info } = work;
-    const tokens = readGlaux(await cached(collection.id)(work.glaux), work).filter((token) => {
+    const tokens = all.filter((token) => {
       if (work.select && !work.select(token)) return false;
       if (SLIPS[token.at] === undefined) return true;
       if (SLIPS[token.at] !== token.form) throw new Error(`${info.abbr}: GLAUx ${token.at} is ${token.form}, not the slip ${SLIPS[token.at]}`);
@@ -141,7 +162,9 @@ export async function buildGlauxText(collection: GlauxTextCollection): Promise<C
       usedTags.add(token.at);
       return { ...token, postag: fix[1] };
     });
-    const english = parseTranslation(await Bun.file(work.english).text(), `${info.abbr} (English)`);
+    const english = typeof work.english === "string"
+      ? parseTranslation(await Bun.file(work.english).text(), `${info.abbr} (English)`)
+      : await work.english(tokens);
     const items = itemsOf(tokens);
 
     // Each row takes the items from the unit its heading names to the next heading's.

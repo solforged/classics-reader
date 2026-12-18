@@ -18,6 +18,20 @@ describe("readGlaux markers", () => {
       .toEqual(["θεωρίαν", "…", "…", "πλοκα", "ἱ", "…"]);
   });
 
+  test("supplied dialogue cues name their speakers without becoming words of the text", () => {
+    const body = `<sentence id="1">
+      <word id="1" form="SPEAKER=Σωκράτης"/>
+      <word id="2" form="τί" div_stephanus_section="133c" postag="p-s---na-"/>
+      <word id="3" form="SPEAKER=Ἀλκιβιάδης" speaker="&gt;"/>
+      <word id="4" form="ναί" speaker="&gt;" div_stephanus_section="133c" postag="d--------"/>
+      <word id="5" form="τὸ" speaker="Σωκράτης" div_stephanus_section="133c" postag="l-s---na-"/>
+      <word id="6" form="δέ" speaker="NA" div_stephanus_section="133c" postag="g--------"/>
+    </sentence>`;
+    expect(readGlaux(body).map(({ form, speaker }) => [form, speaker])).toEqual([
+      ["τί", "Σωκράτης"], ["ναί", "Ἀλκιβιάδης"], ["τὸ", "Σωκράτης"], ["δέ", undefined],
+    ]);
+  });
+
   test("square brackets mark a supplement only where the edition restores, angle brackets always", () => {
     const supplied = (options?: { restored?: boolean }) =>
       readGlaux(xml("[τοῦτο]", "<μέ>γας", "λόγου"), options).map((w) => w.supplied ?? false);

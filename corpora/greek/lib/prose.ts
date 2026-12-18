@@ -30,9 +30,9 @@ export interface Section<T> {
 /** Where a note of the English stood in its text; prose.ts moves notes with their text, then removes the marks. */
 export const NOTE_MARK = "\uE004";
 
-const children = (node: Node): Node[] => Array.from(node.childNodes as unknown as ArrayLike<Node>);
-const isElement = (node: Node): node is Element => node.nodeType === 1;
-const collapse = (text: string): string => text.replace(/\s+/gu, " ").trim();
+export const children = (node: Node): Node[] => Array.from(node.childNodes as unknown as ArrayLike<Node>);
+export const isElement = (node: Node): node is Element => node.nodeType === 1;
+export const collapse = (text: string): string => text.replace(/\s+/gu, " ").trim();
 const subtype = (el: Element): string => (el.getAttribute("subtype") ?? "").toLowerCase();
 const divs = (el: Element, kind: string): Element[] =>
   children(el).filter(isElement).filter((c) => c.localName === "div" && subtype(c) === kind);
@@ -41,7 +41,7 @@ const divs = (el: Element, kind: string): Element[] =>
  * The division of the file that holds a work: the book whose n is `book` ("1", "Agis"), or with no book the whole
  * edition or translation.
  */
-function workDiv(xml: string, book: string | undefined, what: string): Element {
+export function workDiv(xml: string, book: string | undefined, what: string): Element {
   const doc = new DOMParser().parseFromString(xml, "text/xml");
   const all = Array.from(doc.getElementsByTagName("div") as unknown as ArrayLike<Element>);
   const div = book === undefined
@@ -394,9 +394,9 @@ const attributes = (el: Element): string =>
   Array.from(el.attributes as unknown as ArrayLike<{ name: string; value: string }>).map((a) => `${a.name}=${a.value}`).sort().join(" ");
 
 /** A quotation that is all of another of the same markup: the same quotation, marked up twice (Brownson's 5.1.13). */
-function doubled(el: Element): boolean {
+function doubled(el: Element, quoted: (el: Element) => boolean): boolean {
   const parent = el.parentNode as Node | null;
-  if (!parent || !isElement(parent) || !isQuotation(parent) || parent.localName !== el.localName) return false;
+  if (!parent || !isElement(parent) || !quoted(parent) || parent.localName !== el.localName) return false;
   return attributes(parent) === attributes(el) && children(parent).every((c) => c === el || (c.nodeType === 3 && !/\S/u.test(c.nodeValue ?? "")));
 }
 
@@ -404,7 +404,7 @@ function doubled(el: Element): boolean {
 const MARKS = { open: "\uE000", close: "\uE001", openInner: "\uE002", closeInner: "\uE003" } as const;
 
 /** Text with its stand-ins made quotation marks, without the spaces inside them. */
-const marked = (text: string): string =>
+export const marked = (text: string): string =>
   text.replace(/\uE000\s*/gu, "“").replace(/\s*\uE001/gu, "”").replace(/\uE002\s*/gu, "‘").replace(/\s*\uE003/gu, "’");
 
 /** A quotation's marks: `close` is empty where the quotation runs on into the next section. */
@@ -420,10 +420,10 @@ interface Marks {
  * double, or single within another quotation. A quotation that runs on into the next section, where the same element
  * reopens it with rend="merge", takes no closing mark. Quotations in a note are matched with quotations in a note.
  */
-function quotationMarks(work: Element): (el: Element) => Marks {
+export function quotationMarks(work: Element, quoted = isQuotation): (el: Element) => Marks {
   const inNote = (el: Element) => ancestors(el).some((a) => a.localName === "note");
   const merges = (el: Element) => /merge/u.test(el.getAttribute("rend") ?? "");
-  const quotes = Array.from(work.getElementsByTagName("*") as unknown as ArrayLike<Element>).filter(isQuotation);
+  const quotes = Array.from(work.getElementsByTagName("*") as unknown as ArrayLike<Element>).filter(quoted);
   const runsOn = new Set<Element>();
   quotes.forEach((quote, i) => {
     for (let j = i + 1; j < quotes.length; j++) {
@@ -434,8 +434,8 @@ function quotationMarks(work: Element): (el: Element) => Marks {
     }
   });
   return (el) => {
-    if (doubled(el)) return { open: "", close: "", continued: false };
-    const inner = ancestors(el).filter((a) => isQuotation(a) && !doubled(a)).length % 2 === 1;
+    if (doubled(el, quoted)) return { open: "", close: "", continued: false };
+    const inner = ancestors(el).filter((a) => quoted(a) && !doubled(a, quoted)).length % 2 === 1;
     return {
       open: inner ? MARKS.openInner : MARKS.open,
       close: runsOn.has(el) ? "" : inner ? MARKS.closeInner : MARKS.close,
@@ -453,25 +453,8 @@ const finalizeEnglish = (blocks: Blocks<string>): Block<string>[] => {
   });
 };
 
-/**
- * Walks English TEI nodes into one section, or (when `splitBekker` is set) splits across Bekker page milestones
- * (`1094a`, `1214a`), flushing each Bekker page into `out`.
- */
-function walkEnglish(root: Element, marks: (el: Element) => Marks, where: string, out: Section<string>[],
-  initial: { chapter: string; section: string }, splitBekker = false): void {
-  let blocks = new Blocks<string>();
-  let section: Section<string> = { chapter: initial.chapter, section: initial.section, paragraph: false, blocks: [], notes: [] };
-  let opening = true; // nothing of the section's text read yet
-  let freshIndented = false; // an indented <p> just opened, before any non-whitespace text
-  let quoted = 0; // inside a quotation
-  let label: string | undefined; // a speaker in a quoted dialogue, printed before his next line
-  const flush = (nextSection: string): void => {
-    section.blocks = finalizeEnglish(blocks);
-    if (section.blocks.length) out.push(section);
-    blocks = new Blocks<string>();
-    section = { chapter: initial.chapter, section: nextSection, paragraph: freshIndented, blocks: [], notes: [] };
-    opening = true;
-  };
+/** A translator's footnote, keeping its quotations, Greek and typography but never raw TEI. */
+export function noteHtml(note: Element, marks: (el: Element) => Marks, where: string): string {
   const html = (node: Node): string => {
     if (node.nodeType === 3) return esc(node.nodeValue ?? "");
     if (!isElement(node)) return "";
@@ -511,7 +494,8 @@ function walkEnglish(root: Element, marks: (el: Element) => Marks, where: string
       case "date":
       case "bibl":
       case "quote":
-      case "l":
+      case "add":
+      case "supplied":
       case "lg":
       case "cit":
       case "choice":
@@ -519,9 +503,39 @@ function walkEnglish(root: Element, marks: (el: Element) => Marks, where: string
       case "gloss":
       case "hi":
         return inner();
+      case "l":
+        return `${inner()} `;
+      case "milestone":
+        return " ";
+      case "gap":
+        return "…";
+      case "del":
+        return `<del>${inner()}</del>`;
       default:
         throw new Error(`${where}: unexpected element ${node.localName} in a note`);
     }
+  };
+  return marked(collapse(children(note).map(html).join("")));
+}
+
+/**
+ * Walks English TEI nodes into one section, or (when `splitBekker` is set) splits across Bekker page milestones
+ * (`1094a`, `1214a`), flushing each Bekker page into `out`.
+ */
+function walkEnglish(root: Element, marks: (el: Element) => Marks, where: string, out: Section<string>[],
+  initial: { chapter: string; section: string }, splitBekker = false): void {
+  let blocks = new Blocks<string>();
+  let section: Section<string> = { chapter: initial.chapter, section: initial.section, paragraph: false, blocks: [], notes: [] };
+  let opening = true; // nothing of the section's text read yet
+  let freshIndented = false; // an indented <p> just opened, before any non-whitespace text
+  let quoted = 0; // inside a quotation
+  let label: string | undefined; // a speaker in a quoted dialogue, printed before his next line
+  const flush = (nextSection: string): void => {
+    section.blocks = finalizeEnglish(blocks);
+    if (section.blocks.length) out.push(section);
+    blocks = new Blocks<string>();
+    section = { chapter: initial.chapter, section: nextSection, paragraph: freshIndented, blocks: [], notes: [] };
+    opening = true;
   };
   const walk = (node: Node): void => {
     if (node.nodeType === 3) {
@@ -593,7 +607,7 @@ function walkEnglish(root: Element, marks: (el: Element) => Marks, where: string
         else section.speaker = collapse(node.textContent ?? "");
         return;
       case "note":
-        section.notes.push(marked(collapse(children(node).map(html).join(""))));
+        section.notes.push(noteHtml(node, marks, where));
         return blocks.add(` ${NOTE_MARK} `, true);
       case "l":
         return blocks.line(() => {

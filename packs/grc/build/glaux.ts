@@ -47,6 +47,7 @@ export function readGlaux(xml: string, { lacunae = false, restored = false }: { 
   const supplied = restored ? /[<[]/u : /</u;
   const words: GlauxWord[] = [];
   let sentence: string | undefined;
+  let suppliedSpeaker: string | undefined;
   let seen = 0;
   for (const [token, sentenceAttributes, wordAttributes] of xml.matchAll(TOKEN)) {
     if (sentenceAttributes !== undefined) {
@@ -60,6 +61,15 @@ export function readGlaux(xml: string, { lacunae = false, restored = false }: { 
       const a = attributes(wordAttributes);
       if (a.artificial) continue;
       if (a.form === "" && a.form_original?.startsWith("{")) continue; // deleted by the editor: "{καὶ}"
+      // In supplied dialogue (Pl. Alc. 115e, 128a, 133c) a cue became a token, with no speaker or just ">"
+      // on the following words. The next regular speaker attribute ends the supplement.
+      if (a.form?.startsWith("SPEAKER=")) {
+        suppliedSpeaker = a.form.slice("SPEAKER=".length);
+        continue;
+      }
+      if (a.speaker && a.speaker !== ">") suppliedSpeaker = undefined;
+      if (suppliedSpeaker) a.speaker = suppliedSpeaker;
+      if (a.speaker === "NA") delete a.speaker;
       const line = a.line ?? a.div_stephanus_section ?? a.div_section ?? a.div_bekker_page ?? a.div_fragment ?? a.div_chapter;
       const book = a.div_book ? { book: a.div_book } : {};
       if (a.form === "" && a.form_original === "<>" && line) {
