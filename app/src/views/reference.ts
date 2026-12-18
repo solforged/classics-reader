@@ -6,7 +6,7 @@ import { db } from "../db.client";
 import { activeDisplayScript, applyDisplayScript, loadLanguagePack } from "../packs";
 import { esc, formSearchExamples, grammarInventoryGroups, renderVocabStatusBar } from "../render";
 import { appState, isCollectionInstalled, libraryCrumbs, packIdForReader, toast } from "../state";
-import { buildFtsQuery, highlightSnippet, nextVocabStatus, VOCAB_KNOWN, VOCAB_LABELS, VOCAB_NEW, type VocabStatus } from "../study";
+import { buildFtsQuery, highlightSnippet, isRtlLang, nextVocabStatus, scriptLangForText, VOCAB_KNOWN, VOCAB_LABELS, VOCAB_NEW, type VocabStatus } from "../study";
 import { partialCoverageHtml, wirePartialCoverage } from "./library";
 import type { ViewHost } from "../view-host";
 
@@ -36,10 +36,11 @@ export async function renderLexicon(host: ViewHost, readerId: string, initialQue
     <header class="folio-head">
       <h1>Lexicon · ${esc(home.site.shortName)}</h1>
       <p class="folio-meta" id="lex-summary">${home.vocab.totalLemmas.toLocaleString("en")} lemmas</p>
+      ${home.site.countNote ? `<p class="folio-meta">${home.site.countNote}</p>` : ""}
     </header>
-    ${partialCoverageHtml(readerId)}
+    ${partialCoverageHtml(readerId, { requireLemmas: true })}
     <div class="search-line">
-      <input type="search" id="lex-q" value="${esc(query)}" placeholder="Filter by lemma or gloss…" autocomplete="off" spellcheck="false" />
+      <input type="search" id="lex-q" value="${esc(query)}" placeholder="Filter by lemma or gloss…" autocomplete="off" spellcheck="false" dir="auto" />
     </div>
     <div class="filter-strip">
       <label>Status
@@ -243,7 +244,10 @@ export async function renderLemmaDetail(host: ViewHost, readerId: string, lemmaI
     : "";
 
   const byWorkHtml = data.byWork.length > 1
-    ? `<p class="folio-meta">${data.byWork.map((w) => `${esc(w.title)} (${w.count})`).join(" · ")}</p>`
+    ? `<p class="folio-meta">${data.byWork.map((w) => {
+        const wLang = scriptLangForText(w.title, pack.code);
+        return `<bdi${wLang ? ` lang="${esc(wLang)}"` : ""}>${esc(w.title)}</bdi> (${w.count})`;
+      }).join(" · ")}</p>`
     : "";
 
   host.commit(`${renderTopbar({
@@ -260,7 +264,7 @@ export async function renderLemmaDetail(host: ViewHost, readerId: string, lemmaI
   <main class="folio">
     <header class="folio-head">
       <h1 lang="${esc(pack.code)}">${esc(data.lemma.lemma)}</h1>
-      <p class="folio-sub">${esc(morphLabel.pos)}${data.lemma.gloss ? ` — ${esc(data.lemma.gloss)}` : ""}</p>
+      <p class="folio-sub">${data.dict?.reading ? `<span class="reading">${esc(data.dict.reading)}</span> · ` : ""}${esc(morphLabel.pos)}${data.lemma.gloss ? ` — ${esc(data.lemma.gloss)}` : ""}</p>
       <p class="folio-meta">${data.lemma.count.toLocaleString("en")} occurrence${data.lemma.count === 1 ? "" : "s"}${data.vocab.lookups ? ` · looked up ${data.vocab.lookups}×` : ""}</p>
       ${byWorkHtml}
       <div class="wp-learn-bar" style="margin-top:0.9rem;margin-bottom:0">
@@ -362,7 +366,7 @@ export async function renderSearch(host: ViewHost, readerId: string, initialQuer
     </header>
     ${partialCoverageHtml(readerId)}
     <div class="search-line">
-      <input type="search" id="sr-q" value="${esc(rawQuery)}" placeholder="${esc(home.site.searchPlaceholder || "Search source or translation…")}" autocomplete="off" spellcheck="false" />
+      <input type="search" id="sr-q" value="${esc(rawQuery)}" placeholder="${esc(home.site.searchPlaceholder || "Search source or translation…")}" autocomplete="off" spellcheck="false" dir="auto" />
     </div>
     <div class="filter-strip">
       <label>Column
@@ -435,16 +439,25 @@ export async function renderSearch(host: ViewHost, readerId: string, initialQuer
       return;
     }
     const wholeWords = Boolean(activeDisplayScript(readerId, pack));
+    const trSides = home.site.sides.filter((s) => s.role === "translation");
+    const workBySlug = new Map(home.works.map((w) => [w.slug, w]));
     const itemsHtml = res.hits.map((h) => {
       const href = `#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(h.workSlug)}?cite=${encodeURIComponent(h.cite)}`;
       const srcHtml = highlightSnippet(h.srcText, parsed.terms, pack, 240, wholeWords);
       const trHtml = h.trText ? highlightSnippet(h.trText, parsed.trTerms) : "";
+      const citeLang = scriptLangForText(h.workTitle, pack.code);
+      const sources = workBySlug.get(h.workSlug)?.meta.sources;
+      const trSide = (sources ? trSides.find((s) => Boolean(sources[s.id])) : undefined) ?? trSides[0];
+      const detectedTr = h.trText ? scriptLangForText(h.trText, trSide?.lang) : "";
+      const trLang = !trSide?.lang || (detectedTr && trSide.lang.toLowerCase().split("-")[0] === "en") ? detectedTr : trSide.lang;
+      const trRtl = trSide?.dir === "rtl" || isRtlLang(trLang);
+      const trAttrs = `${trLang ? ` lang="${esc(trLang)}"` : ""}${trRtl ? ' dir="rtl" style="font-style:normal"' : ""}`;
       return `<li class="passage-item">
         <div class="passage-top">
-          <a class="passage-cite" href="${href}">${esc(h.workTitle)} · ${esc(h.cite)}</a>
+          <a class="passage-cite" href="${href}"><bdi${citeLang ? ` lang="${esc(citeLang)}"` : ""}>${esc(h.workTitle)}</bdi> · ${esc(h.cite)}</a>
         </div>
         <p class="passage-src" lang="${esc(pack.code)}"${pack.dir ? ` dir="${pack.dir}"` : ""}>${srcHtml}</p>
-        ${trHtml ? `<p class="passage-tr">${trHtml}</p>` : ""}
+        ${trHtml ? `<p class="passage-tr"${trAttrs}>${trHtml}</p>` : ""}
       </li>`;
     }).join("");
     if (!more) {

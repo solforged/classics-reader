@@ -1,6 +1,7 @@
 // Library, reader contents, and downloads.
 import { formatCite, type CiteWork } from "../../../src/lib/cite";
 import type { CatalogCollection, CatalogReader } from "../../../src/lib/pack-codec";
+import { PACK_CODES, resolvePackId } from "../../../src/sites/registry";
 import { periodFor } from "../authors";
 import { bookplate } from "../bookplates";
 import { openStorageModal, renderTopbar, wireTopbar } from "../chrome";
@@ -41,6 +42,7 @@ import {
   toast,
   workHash,
 } from "../state";
+import { isRtlLang, scriptLangForText } from "../study";
 import type { ViewHost } from "../view-host";
 import { collectionLabel, renderDirectory } from "./directory";
 
@@ -108,14 +110,21 @@ const dlSlot = (readerId: string) => `<div class="cat-dl-slot" data-dl-slot="${e
 /**
  * The note under a lexicon, search or study heading when a collection-split reader has collections not yet
  * downloaded: those views read only the downloaded ones. Empty when every collection is installed.
+ * When `requireLemmas` is true (Lexicon), suppresses the download CTA if every remaining collection has 0 lemmas.
  */
-export function partialCoverageHtml(readerId: string): string {
+export function partialCoverageHtml(readerId: string, options?: { requireLemmas?: boolean }): string {
   const reader = findCatalogReader(readerId);
   const cols = reader?.collections ?? [];
   const missing = cols.filter((c) => !isCollectionInstalled(readerId, c.id));
   if (!reader || !missing.length) return "";
   const names = missing.map((c) => c.title);
   const listed = names.length <= 3 ? names.join(", ") : `${names.slice(0, 2).join(", ")} and ${names.length - 2} more`;
+  const noRemainingLemmas = Boolean(options?.requireLemmas) && missing.every((c) => c.lemmas === 0);
+  if (noRemainingLemmas) {
+    return `<div class="partial-note" role="note">
+      <p>Includes ${cols.length - missing.length} of ${cols.length} collections downloaded. The remaining ${missing.length} ${missing.length === 1 ? "collection has" : "collections have"} text and translation only (no indexed lemmas).</p>
+    </div>`;
+  }
   return `<div class="partial-note" role="note">
     <p>Includes ${cols.length - missing.length} of ${cols.length} collections, the ones downloaded. Not yet downloaded: ${esc(listed)}.</p>
     <button class="text-action" type="button" id="partial-install">Download the rest · ${formatBytes(remainingCollectionsWireBytes(reader))}</button>
@@ -187,9 +196,13 @@ function readingDesk(offline: boolean): string {
   const [current, ...others] = recent.map((p) => {
     const reader = findCatalogReader(p.corpusId);
     const work = reader?.works.find((w) => w.slug === p.workSlug);
+    const rawTitle = work ? compactWorkTitle(work.title, work.english) : reader?.shortName ?? p.workSlug;
+    const pid = reader ? resolvePackId(reader.pack) : undefined;
+    const lang = scriptLangForText(rawTitle, pid ? PACK_CODES[pid] : undefined);
     return {
       href: workHash(p.corpusId, p.workSlug, p.lastCite),
-      title: esc(work ? compactWorkTitle(work.title, work.english) : reader?.shortName ?? p.workSlug),
+      title: esc(rawTitle),
+      langAttr: lang ? ` lang="${esc(lang)}"` : "",
       cite: esc(resumeLabel(p, work)),
       subtitle: esc([reader?.language, work?.english !== work?.title && !isRtlTitle(work?.title ?? "") && work?.english].filter(Boolean).join(" · ")),
     };
@@ -197,7 +210,7 @@ function readingDesk(offline: boolean): string {
   return `<section class="reading-strip" aria-label="Recent reading">
     <a class="reading-lead" href="${current!.href}">
       <h2 class="lib-kicker">Continue reading</h2>
-      <div class="reading-title"><bdi>${current!.title}</bdi></div>
+      <div class="reading-title"><bdi${current!.langAttr}>${current!.title}</bdi></div>
       <p class="reading-sub">${current!.subtitle}</p>
       <span class="reading-cta">${current!.cite} →</span>
     </a>
@@ -205,7 +218,7 @@ function readingDesk(offline: boolean): string {
     ${others.length ? `<div class="reading-side">
       <h2 class="lib-kicker">Recently opened</h2>
       <ul class="ribbon-list">${others.map((item) => `<li><a class="ribbon-link" href="${item.href}">
-        <bdi class="ribbon-title">${item.title}</bdi><span class="ribbon-cite">${item.cite} →</span>
+        <bdi class="ribbon-title"${item.langAttr}>${item.title}</bdi><span class="ribbon-cite">${item.cite} →</span>
       </a></li>`).join("")}</ul>
     </div>` : ""}
   </section>`;
@@ -345,14 +358,24 @@ export async function renderAutoInstall(
 export function renderNeedsDownload(host: ViewHost, readerId: string, targetHash: string, view: string): () => void {
   const reader = findCatalogReader(readerId)!;
   const contents = `#/${encodeURIComponent(readerId)}`;
-  host.commit(`${renderTopbar({ crumbs: [...libraryCrumbs(), { label: reader.shortName, href: contents }, { label: view }] })}
+  const colCount = reader.collections?.length ?? 0;
+  const allBytes = formatBytes(downloadBytes(reader));
+  const actionsHtml = colCount > 1
+    ? `<a class="rule-btn" href="${contents}">Choose a collection</a>
+       <button class="text-action" type="button" id="needs-dl">Download all (${colCount}) · ${allBytes}</button>`
+    : `<button class="rule-btn" type="button" id="needs-dl">Download all · ${allBytes}</button>
+       <a class="muted" href="${contents}">or choose a collection</a>`;
+  host.commit(`${renderTopbar({
+    crumbs: [...libraryCrumbs(), { label: reader.shortName, href: contents }, { label: view }],
+    readerId,
+    hideReaderNav: true,
+  })}
     <main class="folio">
       <div class="folio-head"><h1>${esc(view)} · ${esc(reader.shortName)}</h1></div>
       <p>${esc(view)} works on the texts on this device, and none of ${esc(reader.shortName)}’s collections is downloaded yet.</p>
-      <p><button class="rule-btn" type="button" id="needs-dl">Download all · ${formatBytes(downloadBytes(reader))}</button>
-        <a class="muted" href="${contents}">or choose a collection</a></p>
+      <p style="display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem 1.25rem;margin-top:1.1rem">${actionsHtml}</p>
     </main>`);
-  let cleanup = wireTopbar({});
+  let cleanup = wireTopbar({ readerId });
   document.getElementById("needs-dl")?.addEventListener("click", () => {
     cleanup();
     cleanup = () => {};
@@ -392,6 +415,13 @@ export async function renderReaderContents(host: ViewHost, readerId: string, col
   const readerLangName = home?.langName ?? catalogReader!.language;
   const readerEyebrow = home?.site.eyebrow ?? catalogReader!.eyebrow;
   const readerLede = home?.site.lede ?? "";
+  const readerCredits = home?.site.credits ?? "";
+  const readerCountNote = home?.site.countNote ?? "";
+  const inlineLangAttr = (text: string, includeDir = false) => {
+    const lang = scriptLangForText(text, pack.code);
+    if (!lang) return "";
+    return ` lang="${esc(lang)}"${includeDir && isRtlLang(lang) ? ' dir="auto"' : ""}`;
+  };
 
   interface DisplayWork {
     slug: string;
@@ -514,7 +544,7 @@ export async function renderReaderContents(host: ViewHost, readerId: string, col
         <h2 class="lib-kicker">${recentWorks.length ? "Continue reading" : "Begin reading"}</h2>
         <ul class="ribbon-list">
           ${readingItems.map((it) => `<li><a class="ribbon-link" href="${it.href}">
-            <span class="ribbon-title">${esc(it.title)}</span>
+            <bdi class="ribbon-title"${inlineLangAttr(it.title)}>${esc(it.title)}</bdi>
             <span class="ribbon-cite">${esc(it.right)}</span>
           </a></li>`).join("")}
         </ul>
@@ -530,7 +560,7 @@ export async function renderReaderContents(host: ViewHost, readerId: string, col
             const w = homeWorkBySlug.get(b.workSlug);
             const title = w ? compactWorkTitle(w.meta.title, w.meta.english) : b.workSlug;
             return `<li><a class="ribbon-link" href="${workHash(readerId, b.workSlug, b.cite)}">
-              <span class="ribbon-title">${esc(title)}</span>
+              <bdi class="ribbon-title"${inlineLangAttr(title)}>${esc(title)}</bdi>
               <span class="ribbon-cite">${esc(w ? formatCite({ slug: w.slug, abbr: w.meta.abbr, levels: w.meta.levels }, b.cite) : b.cite)} →</span>
             </a></li>`;
           }).join("")}
@@ -571,10 +601,12 @@ export async function renderReaderContents(host: ViewHost, readerId: string, col
       const subtitle = w.english && w.english !== w.title ? w.english : "";
       const rowCls = `toc-row${compact ? " is-compact" : ""}`;
       const colAttr = !sec.installed && sec.catalogCol ? ` data-col-open="${esc(sec.id)}"` : "";
-      const titleLangAttr = isRtlTitle(w.title) ? ` lang="${esc(pack.code)}" dir="auto"` : "";
-      const titleHtml = `<span class="toc-title"${titleLangAttr} title="${esc(w.title)}"><bdi>${esc(compact?.[i] ?? w.title)}</bdi></span>`;
+      const shownTitle = compact?.[i] ?? w.title;
+      const titleLang = scriptLangForText(shownTitle, pack.code);
+      const titleLangAttr = titleLang ? ` lang="${esc(titleLang)}" dir="auto"` : "";
+      const titleHtml = `<span class="toc-title"${titleLangAttr} title="${esc(w.title)}">${esc(shownTitle)}</span>`;
       const metaHtml = metaBits.length ? `<span class="toc-meta">${esc(metaBits.join(" · "))}</span>` : "";
-      const enHtml = subtitle ? `<span class="toc-en" title="${esc(subtitle)}">${esc(subtitle)}</span>` : "";
+      const enHtml = subtitle ? `<span class="toc-en"${inlineLangAttr(subtitle, true)} title="${esc(subtitle)}">${esc(subtitle)}</span>` : "";
       return compact
         ? `<li><a class="${rowCls}" href="${href}"${colAttr}>${titleHtml}${enHtml}${metaHtml}</a></li>`
         : `<li><a class="${rowCls}" href="${href}"${colAttr}>
@@ -590,7 +622,7 @@ export async function renderReaderContents(host: ViewHost, readerId: string, col
   const isManuscriptReader = hasManuscript(readerId, page?.id);
   const frontMatter = /(?:^|-)(?:dedication|introduction|preface|prologue)$/;
   /** A count of works in the unit the collection's edition names them by (a page's own, else the reader's). */
-  const countLabel = (works: DisplayWork[], collectionId = page?.id) => {
+  const countLabel = (works: DisplayWork[], collectionId = page?.id, scopeWorks?: readonly DisplayWork[]) => {
     const titles = new Set<string>();
     const divisions = new Set<string>();
     let unit = manuscriptUnitLabel(readerId, collectionId);
@@ -606,9 +638,23 @@ export async function renderReaderContents(host: ViewHost, readerId: string, col
         partUnit = series.unit;
       }
     }
+    // A single-entry subgroup from a multi-entry volume (e.g. Michelet "Table des matières") is 1 entry, not 1 volume.
+    let partialDivision = false;
+    if (scopeWorks && titles.size === 1 && divisions.size === 1 && parts > 0) {
+      const [onlyTitle] = titles;
+      const [onlyDiv] = divisions;
+      let inScope = 0;
+      for (const w of scopeWorks) {
+        const s = seriesFor(readerId, w.slug);
+        if (s && s.title === onlyTitle && s.part === onlyDiv && ++inScope > parts) {
+          partialDivision = true;
+          break;
+        }
+      }
+    }
     let n = unit === "work" ? titles.size : works.length;
-    if (!n || (titles.size === 1 && divisions.size < parts)) {
-      // A preface on its own, or several separate entries from the same volume.
+    if (!n || (titles.size === 1 && (divisions.size < parts || partialDivision))) {
+      // A preface on its own, or separate entries from the same volume.
       n = works.length;
       unit = "entry";
     } else if (titles.size === 1 && parts) {
@@ -626,7 +672,7 @@ export async function renderReaderContents(host: ViewHost, readerId: string, col
     return `<ul class="index-openings">${entries.map(([title, works]) => {
       const first = works[0]!;
       return `<li><a href="${workHash(readerId, first.slug)}"><span>${esc(title)}</span>
-        <small>${works.length > 1 ? countLabel(works, sec.id) : ""} →</small></a></li>`;
+        <small>${works.length > 1 ? countLabel(works, sec.id, sec.works) : ""} →</small></a></li>`;
     }).join("")}</ul>`;
   };
 
@@ -649,7 +695,7 @@ export async function renderReaderContents(host: ViewHost, readerId: string, col
     }
     return `<li><a class="directory-link" href="${collectionHash(readerId, sec.id)}">
       <span>${esc(label)}</span><small>${esc(state)}</small>
-      ${summary ? `<bdi class="index-sub">${esc(summary)}</bdi>` : ""}
+      ${summary ? `<bdi class="index-sub"${inlineLangAttr(summary)}>${esc(summary)}</bdi>` : ""}
     </a>${shortIndex ? openings(sec) : ""}</li>`;
   };
 
@@ -722,10 +768,13 @@ export async function renderReaderContents(host: ViewHost, readerId: string, col
     }
     if (multiCol) jumps.push(jump(`toc-col-${sec.id}`, sec.title, workCountLabel, false));
     const collectionPlate = isManuscriptReader && !groups.some((g) => g.spec) ? renderCollectionPlate(readerId, sec.id, sec.intro) : "";
+    const introHtml = !collectionPlate && sec.intro
+      ? `<p class="muted toc-intro" style="margin:0.5rem 0 1rem;max-width:44rem;line-height:1.5">${sec.intro}</p>`
+      : "";
     const bodyHtml = groups.length
-      ? collectionPlate + groups.map(({ id, title, spec, works }, i) => {
+      ? collectionPlate + introHtml + groups.map(({ id, title, spec, works }, i) => {
         const gAttr = spec?.section ? manuscriptSectionAttr(readerId, sec.id, spec.section) : "";
-        const gCount = countLabel(works, sec.id);
+        const gCount = countLabel(works, sec.id, sec.works);
         const gPlate = spec?.plate
           ? renderPlateBanner(readerId, sec.id, spec.plate, spec.section ?? sec.id, undefined, true)
           : "";
@@ -741,7 +790,7 @@ export async function renderReaderContents(host: ViewHost, readerId: string, col
           ${renderWorks(sec, works, true)}
         </details>`;
       }).join("")
-      : collectionPlate + renderWorks(sec, sec.works, false);
+      : collectionPlate + introHtml + renderWorks(sec, sec.works, false);
     return `<section class="toc-section" id="toc-col-${esc(sec.id)}"${sectionAttr}>
       <header class="lib-main-head${multiCol ? " toc-col-head" : ""}">
         <h2>${esc(multiCol ? sec.title : "Contents")}</h2>
@@ -771,7 +820,7 @@ export async function renderReaderContents(host: ViewHost, readerId: string, col
     !page && readerLangName !== readerName ? readerLangName : "",
     isSplit && !page ? `${sections.length} collections` : "",
     isSplit && !page && installedSections.length ? `${installedSections.length} ${savedLabel().toLowerCase()}` : "",
-    lemmaCount ? `${lemmaCount.toLocaleString("en")} lemmas` : "",
+    lemmaCount ? `${lemmaCount.toLocaleString("en")} lemmas` : (page?.catalogCol && page.catalogCol.lemmas === 0 ? "no indexed lemmas" : ""),
     !page && hasVocabProgress && home ? `${home.vocab.known.toLocaleString("en")} known` : "",
   ].filter(Boolean);
   const subtitle = page ? page.subtitle : readerEyebrow && readerEyebrow.length <= 100 ? readerEyebrow : "";
@@ -789,7 +838,7 @@ export async function renderReaderContents(host: ViewHost, readerId: string, col
     <header class="index-title">
       <div>
         <h1>${esc(page?.title ?? readerName)}</h1>
-        ${subtitle ? `<div class="index-sub">${esc(subtitle)}</div>` : ""}
+        ${subtitle ? `<div class="index-sub"${inlineLangAttr(subtitle, true)}>${esc(subtitle)}</div>` : ""}
         ${facts.length ? `<p>${esc(facts.join(" · "))}</p>` : ""}
       </div>
       ${bookplate(readerId, plateSlug)}
@@ -802,8 +851,10 @@ export async function renderReaderContents(host: ViewHost, readerId: string, col
         ${contentsMainHtml}
       </div>
     </div>`}
-    ${!page && readerLede ? `<details class="index-edition"><summary>About this edition</summary>
-      <p>${escInlineHtml(readerLede)}</p></details>` : ""}
+    ${((!page && readerLede) || readerCountNote || readerCredits) ? `<details class="index-edition"><summary>About this edition</summary>
+      ${!page && readerLede ? `<p>${escInlineHtml(readerLede)}</p>` : ""}
+      ${readerCountNote ? `<p>${readerCountNote}</p>` : ""}
+      ${readerCredits ? `<p>${readerCredits}</p>` : ""}</details>` : ""}
   </main>`);
 
   document.getElementById("toc-storage")?.addEventListener("click", () => openStorageModal());
@@ -824,13 +875,35 @@ export async function renderReaderContents(host: ViewHost, readerId: string, col
   }));
   appState.paletteContext = { readerId, works: paletteWorks };
 
-  root.querySelectorAll<HTMLButtonElement>("[data-jump]").forEach((btn) => {
+  const jumpBtns = [...root.querySelectorAll<HTMLButtonElement>("[data-jump]")];
+  let onTocScroll: (() => void) | null = null;
+  if (jumpBtns.length) {
+    const syncTocActive = () => {
+      const topbar = document.querySelector<HTMLElement>(".topbar")?.getBoundingClientRect().bottom ?? 0;
+      let active = jumpBtns[0]!;
+      if (window.scrollY > 8) {
+        for (const btn of jumpBtns) {
+          const target = document.getElementById(btn.dataset.jump!);
+          if (target && target.getBoundingClientRect().top <= topbar + 48) active = btn;
+        }
+      }
+      for (const btn of jumpBtns) {
+        if (btn === active) btn.setAttribute("aria-current", "page");
+        else btn.removeAttribute("aria-current");
+      }
+    };
+    onTocScroll = syncTocActive;
+    syncTocActive();
+    window.addEventListener("scroll", onTocScroll, { passive: true });
+  }
+  jumpBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       const target = document.getElementById(btn.dataset.jump!)!;
       if (target instanceof HTMLDetailsElement) target.open = true;
       if (matchMedia("(max-width: 900px)").matches) btn.closest("details")!.open = false;
       target.querySelector<HTMLElement>("summary, a, button")?.focus({ preventScroll: true });
       target.scrollIntoView({ block: "start" });
+      onTocScroll?.();
     });
   });
 
@@ -933,6 +1006,7 @@ export async function renderReaderContents(host: ViewHost, readerId: string, col
     onScriptChange: () => applyDisplayScript(root, readerId, pack),
   });
   return () => {
+    if (onTocScroll) window.removeEventListener("scroll", onTocScroll);
     unwireTopbar();
     unwireManuscript?.();
   };

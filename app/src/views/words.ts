@@ -74,7 +74,7 @@ export async function renderMyWords(host: ViewHost, readerId: string): Promise<(
       <div id="mw-grammar"></div>
     </section>
     <div class="search-line">
-      <input type="search" id="mw-q" placeholder="Filter by word, gloss or note…" autocomplete="off" spellcheck="false" />
+      <input type="search" id="mw-q" placeholder="Filter by word, gloss or note…" autocomplete="off" spellcheck="false" dir="auto" />
     </div>
     <div class="filter-strip">
       <label>Words
@@ -232,7 +232,7 @@ export async function renderMyWords(host: ViewHost, readerId: string): Promise<(
           ? `<p class="passage-src" lang="${esc(pack.code)}"${dirAttr}>${esc(c.excerpt.before)}<mark>${esc(c.excerpt.match)}</mark>${esc(c.excerpt.after)}</p>`
           : `<p class="muted">Passage not installed.</p>`}
         <div class="mw-card-foot">
-          <textarea class="mw-note" rows="1" data-note-card="${c.card.id}" placeholder="Note, shown when you review this card">${esc(c.card.userNote ?? "")}</textarea>
+          <textarea class="mw-note" rows="1" dir="auto" data-note-card="${c.card.id}" placeholder="Note, shown when you review this card">${esc(c.card.userNote ?? "")}</textarea>
           <button class="text-action muted-action" type="button" data-remove-card="${c.card.id}">Remove</button>
         </div>
       </li>`;
@@ -293,6 +293,7 @@ export async function renderMyWords(host: ViewHost, readerId: string): Promise<(
     const cardId = Number(btn.dataset.removeCard);
     const res = await db.call("deleteCard", { cardId });
     appState.bootInfo.dueReviewCount = res.dueReviewCount;
+    window.dispatchEvent(new Event("glossa:review-updated"));
     data.cards = data.cards.filter((c) => c.card.id !== cardId);
     renderSummary();
     renderCards();
@@ -336,17 +337,23 @@ export async function renderMyWords(host: ViewHost, readerId: string): Promise<(
   });
   document.getElementById("mw-export-cards")!.addEventListener("click", () => {
     const rows = filteredCards();
+    const isRtl = data.langDir === "rtl";
     // Front and back are HTML, as Anki's CSV import reads them: the passage with the word in bold, then the answer.
     downloadCsv(`${fileBase}-cards.csv`, [
       ["Front", "Back", "Kind", "Citation", "Note"],
       ...rows.map((c) => {
-        const passage = c.excerpt
+        const rawPassage = c.excerpt
           ? `${esc(c.excerpt.before)}<b>${esc(c.excerpt.match)}</b>${esc(c.excerpt.after)}`
           : esc(c.card.lemma);
+        const passage = isRtl ? `<div dir="rtl">${rawPassage}</div>` : rawPassage;
         const word = `${esc(c.card.lemma)}${c.gloss ? ` — ${esc(c.gloss)}` : ""}`;
+        const formWord = isRtl ? `<bdi dir="rtl">${esc(c.card.lemma)}</bdi>${c.gloss ? ` — ${esc(c.gloss)}` : ""}` : word;
+        const wordBack = isRtl
+          ? `<div dir="rtl">${esc(c.card.lemma)}</div>${c.gloss ? esc(c.gloss) : ""}`
+          : word;
         return c.card.kind === "form"
-          ? [`${passage}<br>Parse this form of ${word}`, esc(parseOf(c.card.morphUd)), "form", citeOf(c), c.card.userNote ?? ""]
-          : [passage, `${word}${c.card.morphUd ? `<br>${esc(parseOf(c.card.morphUd))}` : ""}`, "word", citeOf(c), c.card.userNote ?? ""];
+          ? [`${passage}${isRtl ? "" : "<br>"}Parse this form of ${formWord}`, esc(parseOf(c.card.morphUd)), "form", citeOf(c), c.card.userNote ?? ""]
+          : [passage, `${wordBack}${c.card.morphUd ? `<br>${esc(parseOf(c.card.morphUd))}` : ""}`, "word", citeOf(c), c.card.userNote ?? ""];
       }),
     ]);
     toast(`Exported ${rows.length} ${rows.length === 1 ? "card" : "cards"}`);

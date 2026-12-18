@@ -1,11 +1,13 @@
 import { formatCite } from "../../../src/lib/cite";
 import type { CatalogReader, PackCatalog } from "../../../src/lib/pack-codec";
+import { PACK_CODES, resolvePackId } from "../../../src/sites/registry";
 import { guides } from "../guides";
 import { esc, formatBytes } from "../render";
 import {
   authorLinks, collectionHash, downloadBytes, isCollectionInstalled, isReaderInstalled,
   isWorkInstalled, readerEntryHash, savedLabel, workHash,
 } from "../state";
+import { scriptLangForText } from "../study";
 
 const alphabetical = new Intl.Collator("en", { sensitivity: "base", numeric: true }).compare;
 
@@ -94,14 +96,23 @@ function authors(readers: CatalogReader[], offline: boolean, initial: string | n
   const letters = ["", ...byLetter.keys()].map((letter) =>
     `<a href="${href}${letter ? `&amp;letter=${letter}` : ""}"${letter === selected ? ' aria-current="page"' : ""}>${letter || "All"}</a>`);
   const rows = selected ? byLetter.get(selected)! : groups.values();
+  const langByName = new Map<string, string>();
+  for (const r of readers) {
+    const pid = resolvePackId(r.pack);
+    if (pid && !langByName.has(r.language)) langByName.set(r.language, PACK_CODES[pid]);
+  }
   return `<nav class="author-letters" aria-label="Author initials">${letters.join("")}</nav>
   <div class="directory-columns author-index">${Array.from(rows, (targets) => {
     const first = targets[0]!;
     const name = first.name;
-    const label = `<span>${esc(name)}${first.native ? ` <bdi class="author-native">${esc(first.native)}</bdi>` : ""}</span>`;
+    const nativeLang = first.native ? scriptLangForText(first.native, langByName.get(first.language)) : "";
+    const nativeLangAttr = nativeLang ? ` lang="${esc(nativeLang)}"` : "";
+    const label = `<span>${esc(name)}${first.native ? ` <bdi class="author-native"${nativeLangAttr} dir="auto">${esc(first.native)}</bdi>` : ""}</span>`;
     if (targets.length === 1) return `<a class="directory-link" href="${first.href}">${label}<small>${esc(first.language)}</small></a>`;
-    return `<details class="shelf"><summary>${label}</summary><div>${targets.map((a) =>
-      `<a class="directory-link" href="${a.href}"><bdi>${esc(a.title)}</bdi><small>${esc(a.language)}</small></a>`).join("")}</div></details>`;
+    return `<details class="shelf"><summary>${label}</summary><div>${targets.map((a) => {
+      const tLang = scriptLangForText(a.title, langByName.get(a.language));
+      return `<a class="directory-link" href="${a.href}"><bdi${tLang ? ` lang="${esc(tLang)}"` : ""} dir="auto">${esc(a.title)}</bdi><small>${esc(a.language)}</small></a>`;
+    }).join("")}</div></details>`;
   }).join("")}</div>`;
 }
 
