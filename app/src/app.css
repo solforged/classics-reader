@@ -2636,6 +2636,8 @@ abbr[title] { text-decoration: underline dotted var(--faint); text-underline-off
 
 /* My words */
 .mw-section { margin: 0 0 2rem; }
+.mw-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; }
+.mw-heading .text-action { flex: none; }
 .mw-kind {
   font-family: var(--sans);
   font-size: 0.66rem;

@@ -100,15 +100,19 @@ export async function renderMyWords(host: ViewHost, readerId: string): Promise<(
       <label title="Cards whose form carries this grammar">Cards with
         <select id="mw-grammar-filter"></select>
       </label>
-      <button class="text-action" type="button" id="mw-export-words">Export words (CSV)</button>
-      <button class="text-action" type="button" id="mw-export-cards">Export cards (CSV)</button>
     </div>
     <section class="mw-section">
-      <p class="lang-heading">Words <span class="faint" id="mw-words-count"></span></p>
+      <div class="mw-heading">
+        <h2 class="lang-heading">Words <span class="faint" id="mw-words-count"></span></h2>
+        <button class="text-action" type="button" id="mw-export-words">Export words (CSV)</button>
+      </div>
       <div id="mw-words"></div>
     </section>
     <section class="mw-section">
-      <p class="lang-heading">Review cards <span class="faint" id="mw-cards-count"></span></p>
+      <div class="mw-heading">
+        <h2 class="lang-heading">Review cards <span class="faint" id="mw-cards-count"></span></h2>
+        <button class="text-action" type="button" id="mw-export-cards">Export cards (CSV)</button>
+      </div>
       <div id="mw-cards"></div>
     </section>
   </main>`);
