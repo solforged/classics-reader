@@ -2,7 +2,7 @@
 import { formatCite, type CiteWork } from "../../../src/lib/cite";
 import type { CatalogCollection, CatalogReader } from "../../../src/lib/pack-codec";
 import { PACK_CODES, resolvePackId } from "../../../src/sites/registry";
-import { periodFor } from "../authors";
+import { authorsFor, periodFor } from "../authors";
 import { bookplate } from "../bookplates";
 import { claimStorageWithFeedback, openStorageModal, renderTopbar, wireTopbar } from "../chrome";
 import { db } from "../db.client";
@@ -77,6 +77,39 @@ function seriesTitles(titles: readonly string[]): readonly string[] {
 /** Collections under their index headings, in the order the headings first come; one untitled run if none has one. */
 function byIndexHeading<T extends { group?: string }>(cols: readonly T[]): [string, T[]][] {
   return cols.every((c) => c.group) ? [...Map.groupBy(cols, (c) => c.group!)] : [["", [...cols]]];
+}
+
+/** The German editions prefix a part or a preface with the book title in both languages. */
+function bookTitle(title: string): string {
+  const cut = title.indexOf(" — ");
+  return cut < 0 ? title : title.slice(0, cut);
+}
+
+function indexBook(title: string, english?: string): string {
+  return `<span class="index-book" lang="de">${esc(title)}${english && english !== title
+    ? `<i lang="en">${esc(english)}</i>` : ""}</span>`;
+}
+
+/** Keep the catalog order in one list on phones; stack alternate entries independently on desktop. */
+function wireShortIndex(root: HTMLElement): () => void {
+  const phone = matchMedia("(max-width: 760px)");
+  const lists = Array.from(root.querySelectorAll(".short-index .index-group > ul"), (list) => ({
+    list, items: Array.from(list.children), right: document.createElement("ul"),
+  }));
+  const layout = () => {
+    for (const { list, items, right } of lists) {
+      if (!phone.matches) {
+        for (let i = 1; i < items.length; i += 2) right.append(items[i]!);
+        list.after(right);
+      } else if (right.isConnected) {
+        for (let i = 1; i < items.length; i += 2) items[i - 1]!.after(items[i]!);
+        right.remove();
+      }
+    }
+  };
+  layout();
+  phone.addEventListener("change", layout);
+  return () => phone.removeEventListener("change", layout);
 }
 
 /** A numbered line may be inside the first row. Only a title row's "t" stands for the start. */
@@ -645,8 +678,19 @@ export async function renderReaderContents(
   const multiCol = !page && sections.length > 1;
   const isManuscriptReader = hasManuscript(readerId, page?.id);
   const frontMatter = /(?:^|-)(?:dedication|introduction|preface|prologue)$/;
+  // These collections group by author, not book. Include unnumbered parts such as the Vorwort.
+  const booksByWorks = readerId === "gcr"
+    ? new Map(sections.map(({ works }) => [works, Map.groupBy(works, (w) => bookTitle(w.title))]))
+    : undefined;
   /** A count of works in the unit the collection's edition names them by (a page's own, else the reader's). */
   const countLabel = (works: DisplayWork[], collectionId = page?.id, scopeWorks?: readonly DisplayWork[]) => {
+    const books = booksByWorks?.get(works);
+    if (books) {
+      for (const parts of books.values()) {
+        if (parts.length === 1) return `${books.size} work${books.size === 1 ? "" : "s"}`;
+      }
+      return `${works.length} parts`;
+    }
     const titles = new Set<string>();
     const divisions = new Set<string>();
     let unit = manuscriptUnitLabel(readerId, collectionId);
@@ -690,6 +734,19 @@ export async function renderReaderContents(
   // With only a handful of collections, also show the openings of their constituent works.
   const shortIndex = isIndex && sections.length <= 4;
   const openings = (sec: DisplayCollection) => {
+    const books = booksByWorks?.get(sec.works);
+    if (books) {
+      return `<ul class="index-openings">${Array.from(books, ([title, parts]) => {
+        const first = parts[0]!;
+        const link = `<a href="${workHash(readerId, first.slug)}">${indexBook(title, bookTitle(first.english))}<small>→</small></a>`;
+        if (parts.length === 1) return `<li>${link}</li>`;
+        return `<li><details class="index-parts">
+          <summary>${link}<small>${parts.length} parts</small></summary>
+          <ul>${parts.map((part) => `<li><a href="${workHash(readerId, part.slug)}">
+            ${esc(part.title.slice(title.length + 3))}<small>→</small></a></li>`).join("")}</ul>
+        </details></li>`;
+      }).join("")}</ul>`;
+    }
     const grouped = byIndexHeading(sec.works);
     const entries: [string, DisplayWork[]][] = grouped.length > 1 ? grouped
       : sec.works.map((w) => [compactWorkTitle(w.title, w.english), [w]]);
@@ -700,13 +757,28 @@ export async function renderReaderContents(
     }).join("")}</ul>`;
   };
 
+  const scholars = isIndex && readerId === "altertum" ? authorsFor(catalogReader!) : undefined;
   const collectionEntry = (sec: DisplayCollection): string => {
     const update = sec.installed && collectionUpdateBytes(catalogReader!, sec.catalogCol!);
     const state = update ? "Update available" : sec.works.some((w) => w.progress) ? "Reading"
       : sec.installed ? savedLabel() : countLabel(sec.works, sec.id);
     const label = collectionLabel(readerName, sec.title);
     let summary = sec.subtitle;
-    if (shortIndex) {
+    let dates = "";
+    let book = "";
+    if (scholars) {
+      if (summary?.startsWith(`${label} (`)) {
+        dates = summary.slice(label.length + 1);
+        const preface = sec.works[0]!;
+        book = indexBook(bookTitle(preface.title), bookTitle(preface.english));
+      } else if (summary) {
+        const years = scholars.find((a) => a.collection === sec.id)?.dates;
+        if (years) dates = `(${years})`;
+        const [title, english] = summary.split(" · ");
+        book = indexBook(title!, english);
+      }
+      summary = "";
+    } else if (shortIndex) {
       summary = sec.installed ? "" : `${formatBytes(downloadBytes(catalogReader!, sec.catalogCol!))} on first open`;
     } else if (label === sec.title) {
       const titles = new Set<string>();
@@ -718,8 +790,8 @@ export async function renderReaderContents(
       if (titles.size && titles.size <= 3 && !titles.has(sec.title)) summary = [...titles].join(" · ");
     }
     return `<li><a class="directory-link" href="${collectionHash(readerId, sec.id)}">
-      <span class="index-collection-title">${esc(label)}</span><small>${esc(state)}</small>
-      ${summary ? `<bdi class="index-sub"${inlineLangAttr(summary)}>${esc(summary)}</bdi>` : ""}
+      <span class="index-collection-title">${esc(label)}${dates ? ` <small>${esc(dates)}</small>` : ""}</span><small>${esc(state)}</small>
+      ${book || (summary ? `<bdi class="index-sub"${inlineLangAttr(summary)}>${esc(summary)}</bdi>` : "")}
     </a>${shortIndex ? openings(sec) : ""}</li>`;
   };
 
@@ -891,6 +963,7 @@ export async function renderReaderContents(
     ${isIndex ? edition : ""}
   </main>`);
 
+  const unwireShortIndex = shortIndex ? wireShortIndex(root) : null;
   document.getElementById("toc-storage")?.addEventListener("click", () => openStorageModal());
 
   document.title = page ? `${page.title} · ${readerShortName}` : `${readerName} · Glossa`;
@@ -1053,6 +1126,7 @@ export async function renderReaderContents(
   if (about) root.querySelector(".index-edition")?.scrollIntoView({ block: "start" });
   return () => {
     unwireToc?.();
+    unwireShortIndex?.();
     unwireTopbar();
     unwireManuscript?.();
   };

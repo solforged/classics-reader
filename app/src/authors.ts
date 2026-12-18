@@ -5,6 +5,7 @@ export interface Person {
   name: string;
   native?: string;
   sort?: string;
+  dates?: string;
 }
 
 interface Author extends Person {
@@ -159,7 +160,7 @@ const CREDITS: Partial<Record<ReaderId, Credits>> = {
       ["rohde", /^Gr\. Rom\./, { name: "Erwin Rohde", sort: "Rohde" }],
       ["usener", /^Götternamen/, { name: "Hermann Usener", sort: "Usener" }],
       ["droysen", /^Hell\.²/, { name: "Johann Gustav Droysen", sort: "Droysen" }],
-      ["meyer", /^Äg\. /, { name: "Eduard Meyer", sort: "Meyer" }],
+      ["meyer", /^Äg\. /, { name: "Eduard Meyer", sort: "Meyer", dates: "1855–1930" }],
     ],
     works: {
       "meyer-dumichen-title": [dumichen], "meyer-nile": [dumichen], "meyer-geography": [dumichen],
