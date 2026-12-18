@@ -2,7 +2,7 @@
 // and Édouard Berth in French and English: the second edition (Paris: Marcel Rivière, 1925), complete—Berth's
 // foreword, Sorel's notices to both editions, the Hypothèses sur la conquête chrétienne, the eleven chapters, the
 // Notes et observations A–P, the appendix Église, Évangile et Socialisme and the Conclusions (data/TEXT.md).
-import type { ReaderSite, WorkInfo } from "../../src/sites/types";
+import type { ReaderSite, WorkInfo } from "../../../src/sites/types";
 import { SCAN } from "./sources";
 
 const BY_SA = '<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>';

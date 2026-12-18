@@ -3,8 +3,8 @@
 // Wiktionary headwords; Sorel's text needs those repairs, a few of its own, and one more mapping: the 1925 printing
 // mostly sets the capital É without its accent (l’Eglise, l’Evangile, l’Ecriture), so a lemma read from such a word
 // may lack the accent its headword has.
-import type { Token } from "../../../scripts/core/conllu";
-import type { Repaired } from "../../../scripts/core/udpipe-reader";
+import type { Token } from "../../../../scripts/core/conllu";
+import type { Repaired } from "../../../../scripts/core/udpipe-reader";
 import { modernKey as fustelModernKey, normalizeLemma as fustelNormalize, repairWord as fustelRepair } from "../../fustel/lib/lemmas";
 
 /** UDPipe French-GSD lemma → corrected French lemma, for slips on Sorel's text. */

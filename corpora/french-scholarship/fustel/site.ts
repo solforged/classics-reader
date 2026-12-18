@@ -2,7 +2,7 @@
 // antique (1864), complete—Introduction and Books I–V (Croyances antiques, La Famille, La Cité, Les Révolutions, and
 // Le Régime municipal disparaît)—and the Histoire des institutions politiques de l'ancienne France (1888–1892), from
 // tome I, La Gaule romaine (data/TEXT-institutions.md).
-import type { ReaderSite, WorkInfo } from "../../src/sites/types";
+import type { ReaderSite, WorkInfo } from "../../../src/sites/types";
 
 const BY_SA = '<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>';
 const BY_NC_SA = '<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>';
@@ -146,6 +146,10 @@ export const site: ReaderSite = {
       "ancestors and the domestic hearth-fire, and derives from it the ancient family, private property, the city, " +
       "and the revolutions that dissolved them. Presented complete here across the Introduction and all five books " +
       "(48 chapters, 1864 Durand first edition).",
+    notes: {
+      credit: "Fustel de Coulanges’s footnote, in his 1864 French and in English.",
+      introLabel: "About this chapter",
+    },
   }, {
     id: "institutions",
     title: "Histoire des institutions politiques de l’ancienne France",

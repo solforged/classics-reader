@@ -1,6 +1,6 @@
 // Glossary of Fustel de Coulanges's central religious, legal, and institutional terms and 19th-century usage in
 // La Cité antique (1864) and the Histoire des institutions politiques de l’ancienne France (1888–1892).
-import type { GlossaryItem } from "../../../scripts/core/glossary";
+import type { GlossaryItem } from "../../../../scripts/core/glossary";
 
 export const GLOSSARY: readonly GlossaryItem[] = [
   {
@@ -336,7 +336,7 @@ export const GLOSSARY: readonly GlossaryItem[] = [
   {
     head: "concubinat",
     pos: "noun",
-    gloss: "concubinage: a lasting union without religious marriage rites, giving the woman no share in the domestic cult and her children no agnatic standing",
+    gloss: "concubinage: a lasting union without marriage (Roman law concubinatus), giving the woman no share in the domestic cult and her children no agnatic standing",
   },
   {
     head: "gentilis",

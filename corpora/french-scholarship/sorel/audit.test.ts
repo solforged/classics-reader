@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { FRENCH } from "../../packs/fra/build/reader";
-import { parseConlluUnit } from "../../scripts/core/conllu";
-import { parseSourceTsv, parseTsvMap } from "../../scripts/core/source-tsv";
+import { FRENCH } from "../../../packs/fra/build/reader";
+import { parseConlluUnit } from "../../../scripts/core/conllu";
+import { parseSourceTsv, parseTsvMap } from "../../../scripts/core/source-tsv";
 import { NOTE_MARK } from "./lib/works";
 import { WORK_SLUGS } from "./sources";
 

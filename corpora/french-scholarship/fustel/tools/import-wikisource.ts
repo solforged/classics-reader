@@ -5,7 +5,7 @@ import { existsSync } from "node:fs";
 import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { load } from "cheerio";
-import { sha256 } from "../../../scripts/core/pins";
+import { sha256 } from "../../../../scripts/core/pins";
 
 interface ChapterSpec {
   slug: string;
@@ -362,7 +362,7 @@ const CHAPTERS: readonly ChapterSpec[] = [
 ];
 
 const DATA = join(import.meta.dir, "..", "data");
-const CACHE = join(import.meta.dir, "..", "..", "..", ".cache", "sources", "fustel");
+const CACHE = join(import.meta.dir, "..", "..", "..", "..", ".cache", "sources", "fustel");
 const cleanSpaces = (text: string): string =>
   text.replace(/[\u00a0\u2007\u2009\u202f]/gu, " ").replace(/\s+/gu, " ").trim();
 

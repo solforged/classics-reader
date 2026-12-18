@@ -1,8 +1,8 @@
 // Tags data/fr/<slug>.tsv with UDPipe 2 (french-gsd-ud-2.17-251125) into data/conllu/<slug>.conllu
 // and prints the SHA-256 pins for sources.ts. Usage: bun corpora/sorel/tools/tag.ts [slug ...]
 import { join } from "node:path";
-import { FRENCH } from "../../../packs/fra/build/reader";
-import { tagSourceTsvs } from "../../../scripts/core/udpipe";
+import { FRENCH } from "../../../../packs/fra/build/reader";
+import { tagSourceTsvs } from "../../../../scripts/core/udpipe";
 import { WORK_SLUGS } from "../sources";
 
 const DATA = join(import.meta.dir, "..", "data");

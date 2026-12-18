@@ -5,14 +5,14 @@
 // printed note number in superscript.
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { FRENCH } from "../../../packs/fra/build/reader";
-import { AnalysisTable } from "../../../scripts/core/analyses";
-import { parseConlluUnit } from "../../../scripts/core/conllu";
-import { esc } from "../../../scripts/core/html";
-import { readPinned } from "../../../scripts/core/pins";
-import { parseSourceTsv, parseTsvMap } from "../../../scripts/core/source-tsv";
-import type { Row, SourceUnit, TextUnit, Work } from "../../../scripts/core/types";
-import type { Words } from "../../../scripts/core/udpipe-reader";
+import { FRENCH } from "../../../../packs/fra/build/reader";
+import { AnalysisTable } from "../../../../scripts/core/analyses";
+import { parseConlluUnit } from "../../../../scripts/core/conllu";
+import { esc } from "../../../../scripts/core/html";
+import { readPinned } from "../../../../scripts/core/pins";
+import { parseSourceTsv, parseTsvMap } from "../../../../scripts/core/source-tsv";
+import type { Row, SourceUnit, TextUnit, Work } from "../../../../scripts/core/types";
+import type { Words } from "../../../../scripts/core/udpipe-reader";
 import { DATA } from "../fetch";
 import { CONLLU_SHA, SOURCE_SHA, WORK_SLUGS } from "../sources";
 

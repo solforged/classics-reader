@@ -1,7 +1,7 @@
 // Repairs UDPipe 2 (french-gsd-ud-2.17-251125) lemma and morphology slips on 19th-century literary French and maps
 // 1864 spellings to modern Wiktionary headwords without altering Fustel de Coulanges's displayed text.
-import type { Token } from "../../../scripts/core/conllu";
-import type { Repaired } from "../../../scripts/core/udpipe-reader";
+import type { Token } from "../../../../scripts/core/conllu";
+import type { Repaired } from "../../../../scripts/core/udpipe-reader";
 
 /** UDPipe French-GSD lemma → corrected French lemma. */
 const LEMMA_REPAIRS: Readonly<Record<string, string>> = {
