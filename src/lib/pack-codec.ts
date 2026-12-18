@@ -361,6 +361,19 @@ export interface CatalogReader extends CompressedPackInfo {
   works: CatalogWork[];
   /** Present when this reader is split into per-collection wire packs instead of one monolithic pack. */
   collections?: CatalogCollection[];
+  /** Content-addressed `site-<id>.<hash>.json` holding full reader-level `PackedSiteMeta` for split readers. */
+  siteFile?: string;
+  siteSha256?: string;
+}
+
+/** Populates `reader.works` from `reader.collections` when omitted on disk to avoid duplicating work lists in `catalog.json`. */
+export function hydrateCatalogWorks(catalog: PackCatalog): PackCatalog {
+  for (const reader of catalog.readers) {
+    if (reader.collections?.length && (!reader.works || !reader.works.length)) {
+      reader.works = reader.collections.flatMap((c) => c.works);
+    }
+  }
+  return catalog;
 }
 
 export interface PackCatalog {

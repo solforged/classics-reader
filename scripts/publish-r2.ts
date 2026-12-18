@@ -40,6 +40,7 @@ export function collectCatalogPackFiles(catalog: PackCatalog): string[] {
     } else if (reader.zstFile) {
       files.add(reader.zstFile);
     }
+    if (reader.siteFile) files.add(reader.siteFile);
   }
   return [...files].sort();
 }
@@ -148,7 +149,7 @@ export interface PublishR2Result {
 }
 
 function isPackArtifactKey(name: string): boolean {
-  return name.endsWith(".pack.zst") || name.endsWith(".db.zst") || name.endsWith(".db");
+  return name.endsWith(".pack.zst") || name.endsWith(".db.zst") || name.endsWith(".db") || (name.startsWith("site-") && name.endsWith(".json"));
 }
 
 function* workSlugs(reader: CatalogReader): Iterable<string> {
@@ -265,7 +266,8 @@ export async function publishPacksToR2(opts: PublishR2Options): Promise<PublishR
       const item = toUpload[cursor++]!;
       if (!opts.dryRun) {
         const bytes = new Uint8Array(await Bun.file(join(opts.packsDir, item.name)).arrayBuffer());
-        await putObject(item.name, bytes, "application/zstd", PACK_CACHE_CONTROL);
+        const contentType = item.name.endsWith(".json") ? "application/json; charset=utf-8" : "application/zstd";
+        await putObject(item.name, bytes, contentType, PACK_CACHE_CONTROL);
       }
       uploaded.push(item.name);
       uploadedBytes += item.bytes;

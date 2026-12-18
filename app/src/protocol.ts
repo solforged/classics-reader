@@ -450,6 +450,8 @@ export interface WorkerMethods {
     collection: CatalogCollection;
     language: CatalogLanguage;
     packsBaseUrl: string;
+    siteFile?: string;
+    siteSha256?: string;
   }) => InstalledPackRecord[];
   removeReader: (args: { readerId: string; packId: string }) => InstalledPackRecord[];
   removeCollection: (args: { readerId: string; collectionId: string; packId: string }) => InstalledPackRecord[];

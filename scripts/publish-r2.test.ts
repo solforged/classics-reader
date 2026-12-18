@@ -106,12 +106,17 @@ const SAMPLE_CATALOG: PackCatalog = {
 };
 
 describe("publish-r2 helpers and sync", () => {
-  test("collectCatalogPackFiles gathers languages, monolithic readers, and per-collection packs", () => {
-    expect(collectCatalogPackFiles(SAMPLE_CATALOG)).toEqual([
+  test("collectCatalogPackFiles gathers languages, monolithic readers, per-collection packs, and site metadata", () => {
+    const withSite: PackCatalog = {
+      ...SAMPLE_CATALOG,
+      readers: SAMPLE_CATALOG.readers.map((r) => (r.id === "edda" ? { ...r, siteFile: "site-edda.333333333333.json", siteSha256: "3".repeat(64) } : r)),
+    };
+    expect(collectCatalogPackFiles(withSite)).toEqual([
       "corpus-beowulf.bbbbbbbbbbbb.pack.zst",
       "corpus-edda-poetic.111111111111.pack.zst",
       "corpus-edda-prose.222222222222.pack.zst",
       "lang-non.aaaaaaaaaaaa.pack.zst",
+      "site-edda.333333333333.json",
     ]);
   });
 

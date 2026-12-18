@@ -28,6 +28,7 @@ import {
   ensureUserDbSchema,
   extractTokenExcerpt,
   findBlockKey,
+  hydrateCatalogWorks,
   migrateMovedCorpora,
   pushVarint,
   readVarint,
@@ -70,6 +71,7 @@ import {
   splitDictRecords,
   splitParadigmRecords,
   USER_DB_SCHEMA,
+  writePackCatalog,
   writeWirePackFile,
 } from "./pack";
 import type { LemmaStat, Row, SourceUnit, TextUnit, Work } from "./types";
@@ -1302,5 +1304,66 @@ describe("buildCorpusPack, buildLangPack, and ATTACH queries", () => {
     expect(mergeParadigmLists(langRecords.get("amore") ?? [], readMergedCorpusPara("amore") ?? [])![0]!.attested["|s"]!.amore).toBe(1);
     expect(() => db.exec("INSERT INTO rows_fts(rows_fts) VALUES('integrity-check')")).not.toThrow();
     db.close();
+  });
+
+  test("collection wire pack bytes stay unchanged when sibling collections or reader prose change, and catalog omits duplicate works", async () => {
+    const baseSite: ReaderSite = {
+      id: "split-ita", name: "Split Italian", shortName: "Split IT",
+      eyebrow: "Old", lede: "Old lede", credits: "Old credits", corpus: "the texts",
+      searchHint: "Old hint", searchPlaceholder: "old", countNote: "old count",
+      sides: [{ id: "it", role: "source", label: "Italian" }, { id: "en", role: "translation", label: "English", lang: "en" }],
+      collections: [{ id: "c1", title: "Part One" }, { id: "c2", title: "Part Two" }],
+      groups: ["G1", "G2"],
+      works: [
+        { slug: "w1", abbr: "W1", title: "Work 1", english: "Work 1", summary: "", collection: "c1", group: "G1", levels: [{ name: "Sec" }], sources: { it: "", en: "" } },
+        { slug: "w2", abbr: "W2", title: "Work 2", english: "Work 2", summary: "", collection: "c2", group: "G2", levels: [{ name: "Sec" }], sources: { it: "", en: "" } },
+      ],
+      sourceNotes: {},
+    };
+    const updatedSite: ReaderSite = {
+      ...baseSite,
+      eyebrow: "New eyebrow",
+      lede: "New lede",
+      credits: "New credits",
+      searchHint: "New hint",
+      collections: [...baseSite.collections, { id: "c3", title: "Part Three" }],
+      groups: [...baseSite.groups, "G3"],
+    };
+    const w1: Work = {
+      slug: "w1",
+      rows: [{ id: "1", sides: { it: [{ key: "u1", kind: "prose", lines: [[["amore", [0]]]] }], en: [{ key: "e1", kind: "prose", lines: ["love"] }] } }],
+      analyses: [["amore", "NOUN Gender=Masc|Number=Sing", "e"]],
+      notes: {},
+    };
+    const lex: LemmaStat[] = [{ lemma: "amore", morph: "NOUN Gender=Masc|Number=Sing", count: 1, works: { w1: 1 }, gloss: "love" }];
+    const a = buildCorpusWirePack({ site: baseSite, pack: ita, packId: "ita", collectionId: "c1", works: [w1], lexicon: lex }).wireBytes;
+    const b = buildCorpusWirePack({ site: updatedSite, pack: ita, packId: "ita", collectionId: "c1", works: [w1], lexicon: lex }).wireBytes;
+    expect(Buffer.from(a).equals(Buffer.from(b))).toBe(true);
+
+    const dir = await mkdtemp(join(tmpdir(), "classics-cat-test-"));
+    try {
+      const catPath = await writePackCatalog(dir, {
+        schemaVersion: 2,
+        languages: {},
+        readers: [{
+          id: "split-ita", pack: "ita", name: "Split IT", shortName: "Split IT", language: "Italian", eyebrow: "",
+          ftsIncluded: true, rows: 1, tokens: 1, lemmas: 1,
+          works: [{ slug: "w1", abbr: "W1", title: "Work 1", english: "Work 1", levels: [{ name: "Sec" }] }],
+          file: "corpus-split-ita.db", zstFile: "", bytes: 1, zstBytes: 1, sha256: "a", zstSha256: "",
+          collections: [{
+            id: "c1", title: "Part One", rows: 1, tokens: 1, lemmas: 1,
+            works: [{ slug: "w1", abbr: "W1", title: "Work 1", english: "Work 1", levels: [{ name: "Sec" }] }],
+            file: "corpus-split-ita.db", zstFile: "corpus-split-ita-c1.a.pack.zst", bytes: 1, zstBytes: 1, sha256: "a", zstSha256: "a",
+          }],
+        }],
+      });
+      const raw = JSON.parse(await Bun.file(catPath).text()) as { readers: Record<string, unknown>[] };
+      expect(Object.hasOwn(raw.readers[0]!, "works")).toBe(false);
+      const hydrated = hydrateCatalogWorks(JSON.parse(await Bun.file(catPath).text()));
+      expect(hydrated.readers[0]!.works).toHaveLength(1);
+      expect(hydrated.readers[0]!.works[0]!.slug).toBe("w1");
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
   });
 });

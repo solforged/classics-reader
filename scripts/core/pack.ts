@@ -34,6 +34,7 @@ import {
   type CatalogWork,
   type CompressedPackInfo,
   type PackCatalog,
+  type PackedSiteMeta,
   type PackedWorkMeta,
 } from "../../src/lib/pack-codec";
 import {
@@ -839,23 +840,28 @@ export function buildCorpusWirePack(input: CorpusWireBuildInput): {
     }
   }
 
-  const siteMeta = {
-    id: site.id,
-    name: site.name,
-    shortName: site.shortName,
-    eyebrow: site.eyebrow,
-    lede: site.lede,
-    credits: site.credits,
-    corpus: site.corpus,
-    searchHint: site.searchHint,
-    searchPlaceholder: site.searchPlaceholder,
-    countNote: site.countNote,
-    sides: site.sides,
-    collections: site.collections,
-    groups: site.groups,
-    sourceNotes: site.sourceNotes,
-    ...(site.notes ? { notes: site.notes } : {}),
-  };
+  const siteMeta: PackedSiteMeta = collectionId
+    ? (() => {
+        const ownGroups = new Set(packedWorks.map((w) => w.group));
+        return {
+          id: site.id,
+          name: site.name,
+          shortName: site.shortName,
+          eyebrow: "",
+          lede: "",
+          credits: "",
+          corpus: site.corpus,
+          searchHint: "",
+          searchPlaceholder: "",
+          countNote: "",
+          sides: site.sides,
+          collections: site.collections.filter((c) => c.id === collectionId),
+          groups: site.groups.filter((g) => ownGroups.has(g)),
+          sourceNotes: site.sourceNotes,
+          ...(site.notes ? { notes: site.notes } : {}),
+        };
+      })()
+    : buildSiteMeta(site);
 
   const lemmaTuples: CorpusWireLemmaTuple[] = lemmas.map((l) => [
     l.lemma,
@@ -1044,7 +1050,10 @@ export async function writeWirePackFile(
   const compressed = new Uint8Array(await Bun.zstdCompress(wireBytes, { level }));
   const zstSha256 = sha256Hex(compressed);
   const zstFile = contentAddressed ? `${stem}.${zstSha256.slice(0, 12)}.pack.zst` : `${stem}.pack.zst`;
-  await Bun.write(join(outDir, zstFile), compressed);
+  const targetPath = join(outDir, zstFile);
+  if (!contentAddressed || !existsSync(targetPath) || Bun.file(targetPath).size !== compressed.byteLength) {
+    await Bun.write(targetPath, compressed);
+  }
   return {
     file: dbFileName,
     zstFile,
@@ -1071,9 +1080,54 @@ export async function compressPackFile(dbPath: string, level = 19): Promise<Comp
   };
 }
 
-/** Writes `catalog.json` into `packsDir`. */
+/** Extracts reader-level metadata stored in `corpus-<id>.db` (`meta['site_json']`) or `site-<id>.<hash>.json`. */
+export function buildSiteMeta(site: ReaderSite): PackedSiteMeta {
+  return {
+    id: site.id,
+    name: site.name,
+    shortName: site.shortName,
+    eyebrow: site.eyebrow,
+    lede: site.lede,
+    credits: site.credits,
+    corpus: site.corpus,
+    searchHint: site.searchHint,
+    searchPlaceholder: site.searchPlaceholder,
+    countNote: site.countNote,
+    sides: site.sides,
+    collections: site.collections,
+    groups: site.groups,
+    sourceNotes: site.sourceNotes,
+    ...(site.notes ? { notes: site.notes } : {}),
+  };
+}
+
+/** Writes content-addressed `site-<id>.<hash12>.json` so editing reader prose or siblings does not bust collection packs. */
+export async function writeSiteMetaFile(
+  site: ReaderSite,
+  outDir: string,
+): Promise<{ siteFile: string; siteSha256: string }> {
+  await mkdir(outDir, { recursive: true });
+  const bytes = new TextEncoder().encode(JSON.stringify(buildSiteMeta(site)));
+  const siteSha256 = sha256Hex(bytes);
+  const siteFile = `site-${site.id}.${siteSha256.slice(0, 12)}.json`;
+  const targetPath = join(outDir, siteFile);
+  if (!existsSync(targetPath) || Bun.file(targetPath).size !== bytes.byteLength) {
+    await Bun.write(targetPath, bytes);
+  }
+  return { siteFile, siteSha256 };
+}
+
+/** Writes `catalog.json` into `packsDir`, omitting duplicate top-level `works` on collection-split readers. */
 export async function writePackCatalog(packsDir: string, catalog: PackCatalog): Promise<string> {
   const path = join(packsDir, "catalog.json");
-  await Bun.write(path, JSON.stringify(catalog) + "\n");
+  const compact = {
+    ...catalog,
+    readers: catalog.readers.map((r) => {
+      if (!r.collections?.length) return r;
+      const { works: _omit, ...rest } = r;
+      return rest;
+    }),
+  };
+  await Bun.write(path, JSON.stringify(compact) + "\n");
   return path;
 }

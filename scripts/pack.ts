@@ -15,6 +15,7 @@ import { availableParallelism } from "node:os";
 import { join } from "node:path";
 import type { LanguagePack } from "../src/lang/types";
 import type { DictHit } from "../src/lib/dict";
+import { hydrateCatalogWorks, type PackCatalog } from "../src/lib/pack-codec";
 import type { Paradigm } from "../src/lib/paradigm";
 import { READERS, SECTIONS, type ReaderId, type ShelfId } from "../src/sites/registry";
 import type { ReaderSite } from "../src/sites/types";
@@ -33,6 +34,7 @@ import {
   splitDictRecords,
   splitParadigmRecords,
   writePackCatalog,
+  writeSiteMetaFile,
   writeWirePackFile,
   type CatalogCollection,
   type CatalogLanguage,
@@ -104,11 +106,34 @@ const langBundles = new Map<string, {
 }>();
 const corpusJobs: Promise<CatalogReader>[] = [];
 
-for (const id of targets) {
+const mergeLangShards = async (id: ReaderId): Promise<{
+  packId: string;
+  pack: LanguagePack;
+  corpusRecords: Map<string, DictHit>;
+  allPara: Map<string, Paradigm[]>;
+  corpusPara: Map<string, Paradigm[]>;
+}> => {
   const packId = READERS[id].pack;
   const genDir = join(ROOT, "generated", id);
-  const { site } = (await import(join(ROOT, "corpora", id, "site.ts"))) as { site: ReaderSite };
   const { pack } = (await import(join(ROOT, "packs", packId, "index.ts"))) as { pack: LanguagePack };
+  const allDict = await readShardDir<DictHit>(join(genDir, "public", "lex"));
+  const allPara = await readShardDir<Paradigm[]>(join(genDir, "public", "para"));
+  const { langRecords, corpusRecords } = splitDictRecords(allDict, corpusDictionaryIds(pack));
+  const { langRecords: langPara, corpusRecords: corpusPara } = splitParadigmRecords(allPara);
+  let bundle = langBundles.get(packId);
+  if (!bundle) {
+    bundle = { pack, dict: new Map(), paradigms: new Map() };
+    langBundles.set(packId, bundle);
+  }
+  mergeDictRecords(bundle.dict, langRecords);
+  mergeParadigmRecords(bundle.paradigms, langPara);
+  return { packId, pack, corpusRecords, allPara, corpusPara };
+};
+
+for (const id of targets) {
+  const genDir = join(ROOT, "generated", id);
+  const { site } = (await import(join(ROOT, "corpora", id, "site.ts"))) as { site: ReaderSite };
+  const { packId, pack, corpusRecords, allPara, corpusPara } = await mergeLangShards(id);
 
   const lexicon = (await Bun.file(join(genDir, "data", "lexicon.json")).json()) as LemmaStat[];
   const works: Work[] = [];
@@ -123,18 +148,6 @@ for (const id of targets) {
     loadedWorkInfos.push(w);
   }
   const activeSite: ReaderSite = loadedWorkInfos.length === site.works.length ? site : { ...site, works: loadedWorkInfos };
-  const allDict = await readShardDir<DictHit>(join(genDir, "public", "lex"));
-  const allPara = await readShardDir<Paradigm[]>(join(genDir, "public", "para"));
-  const { langRecords, corpusRecords } = splitDictRecords(allDict, corpusDictionaryIds(pack));
-  const { langRecords: langPara, corpusRecords: corpusPara } = splitParadigmRecords(allPara);
-
-  let bundle = langBundles.get(packId);
-  if (!bundle) {
-    bundle = { pack, dict: new Map(), paradigms: new Map() };
-    langBundles.set(packId, bundle);
-  }
-  mergeDictRecords(bundle.dict, langRecords);
-  mergeParadigmRecords(bundle.paradigms, langPara);
 
   const workColBySlug = new Map(activeSite.works.map((w) => [w.slug, w.collection]));
   const populatedCols = activeSite.collections
@@ -209,6 +222,7 @@ for (const id of targets) {
         for (const c of collections) hasher.update(`${c.id}:${c.sha256}\n`);
         const combinedSha = hasher.digest("hex");
         const activeLemmas = lexicon.filter((l) => l.count > 0).length;
+        const { siteFile, siteSha256 } = await writeSiteMetaFile(activeSite, outDir);
         return {
           id,
           pack: packId,
@@ -221,7 +235,7 @@ for (const id of targets) {
           rows: totalRows,
           tokens: totalTokens,
           lemmas: activeLemmas,
-          works: activeSite.works.map(({ slug, abbr, title, english, levels }) => ({ slug, abbr, title, english, levels })),
+          works: [],
           file: `corpus-${id}.db`,
           zstFile: "",
           bytes: dbBytes ?? totalBytes,
@@ -229,6 +243,8 @@ for (const id of targets) {
           sha256: combinedSha,
           zstSha256: "",
           collections,
+          siteFile,
+          siteSha256,
         };
       }),
     );
@@ -291,6 +307,20 @@ for (const id of targets) {
   }
 }
 
+// When packing a subset of readers, still merge lex/para shards from every other built reader sharing the same
+// language pack so lang-<pack> never silently drops sibling readers' dictionary entries.
+if (requested.length) {
+  const targetSet = new Set(targets);
+  for (const id of allIds) {
+    if (targetSet.has(id) || !langBundles.has(READERS[id].pack)) continue;
+    if (!existsSync(join(ROOT, "generated", id, "data", "lexicon.json"))) {
+      console.warn(`warning: ${id} shares lang-${READERS[id].pack} but is not built under generated/${id}/; lang-${READERS[id].pack} will omit it`);
+      continue;
+    }
+    await mergeLangShards(id);
+  }
+}
+
 const langJobs: Promise<[string, CatalogLanguage]>[] = [];
 for (const [packId, bundle] of langBundles) {
   const built = buildLangWirePack({
@@ -340,8 +370,23 @@ for (const [packId, bundle] of langBundles) {
   );
 }
 
-const catalogReaders = await Promise.all(corpusJobs);
-const catalogLanguages: Record<string, CatalogLanguage> = Object.fromEntries(await Promise.all(langJobs));
+const builtReaders = await Promise.all(corpusJobs);
+const builtLanguages: Record<string, CatalogLanguage> = Object.fromEntries(await Promise.all(langJobs));
+
+let catalogReaders = builtReaders;
+let catalogLanguages = builtLanguages;
+const existingCatalogPath = join(outDir, "catalog.json");
+if (requested.length && existsSync(existingCatalogPath)) {
+  const existing = hydrateCatalogWorks((await Bun.file(existingCatalogPath).json()) as PackCatalog);
+  const byId = new Map<string, CatalogReader>();
+  for (const r of existing.readers) {
+    if (Object.hasOwn(READERS, r.id)) byId.set(r.id, r);
+  }
+  for (const r of builtReaders) byId.set(r.id, r);
+  catalogReaders = allIds.map((id) => byId.get(id)).filter((r): r is CatalogReader => r !== undefined);
+  catalogLanguages = { ...existing.languages, ...builtLanguages };
+}
+
 const activeShelfIds = new Set(catalogReaders.map((r) => r.shelf));
 const catalogSections = SECTIONS
   .map(({ id, title, subtitle, shelves }) => ({
@@ -358,21 +403,31 @@ const catalogPath = await writePackCatalog(outDir, {
   languages: catalogLanguages,
   readers: catalogReaders,
 });
-// When packing the full set, remove stale corpus/lang packs from older formats or removed readers.
-if (!requested.length) {
-  const expected = new Set<string>([
-    "catalog.json",
-    ...catalogReaders.flatMap((r) => [
-      ...(r.collections?.length ? r.collections.map((c) => c.zstFile) : [r.zstFile]),
-      ...(writeDb ? [r.file] : []),
-    ]),
-    ...Object.values(catalogLanguages).flatMap((l) => [l.zstFile, ...(writeDb ? [l.file] : [])]),
-  ]);
-  for (const name of await readdir(outDir)) {
-    if ((name.endsWith(".db") || name.endsWith(".db.zst") || name.endsWith(".pack.zst")) && !expected.has(name)) {
-      await rm(join(outDir, name), { force: true });
-      console.log(`pruned stale ${name}`);
-    }
+// Prune stale pack/site artifacts. Full runs prune all unreferenced files; partial runs prune only rebuilt readers/langs.
+const expected = new Set<string>([
+  "catalog.json",
+  ...catalogReaders.flatMap((r) => [
+    ...(r.collections?.length ? r.collections.map((c) => c.zstFile) : [r.zstFile]),
+    ...(r.siteFile ? [r.siteFile] : []),
+    ...(writeDb ? [r.file] : []),
+  ]),
+  ...Object.values(catalogLanguages).flatMap((l) => [l.zstFile, ...(writeDb ? [l.file] : [])]),
+]);
+const isArtifact = (name: string) =>
+  name.endsWith(".db") || name.endsWith(".db.zst") || name.endsWith(".pack.zst") || (name.startsWith("site-") && name.endsWith(".json"));
+const matchesReader = (name: string, id: string): boolean => {
+  if (name === `corpus-${id}.db` || name === `corpus-${id}.db.zst`) return true;
+  if (name.startsWith(`corpus-${id}.`) || name.startsWith(`site-${id}.`)) return true;
+  if (!name.startsWith(`corpus-${id}-`)) return false;
+  return !allIds.some((other) => other !== id && other.startsWith(`${id}-`) && (name.startsWith(`corpus-${other}-`) || name.startsWith(`corpus-${other}.`)));
+};
+const inPartialScope = (name: string) =>
+  targets.some((id) => matchesReader(name, id))
+  || Object.keys(builtLanguages).some((p) => name.startsWith(`lang-${p}.`));
+for (const name of await readdir(outDir)) {
+  if (isArtifact(name) && !expected.has(name) && (!requested.length || inPartialScope(name))) {
+    await rm(join(outDir, name), { force: true });
+    console.log(`pruned stale ${name}`);
   }
 }
 const totalRaw = catalogReaders.reduce((n, r) => n + r.bytes, 0)

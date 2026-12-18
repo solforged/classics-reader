@@ -81,10 +81,10 @@ function serveLocalPacks(): Plugin {
     res.setHeader("Content-Length", stat.size);
     res.setHeader(
       "Cache-Control",
-      ext === ".json"
-        ? "no-cache"
-        : rel.endsWith(".pack.zst")
-          ? "public, max-age=31536000, immutable"
+      rel.endsWith(".pack.zst") || (rel.startsWith("site-") && rel.endsWith(".json"))
+        ? "public, max-age=31536000, immutable"
+        : ext === ".json"
+          ? "no-cache"
           : "public, max-age=3600",
     );
     res.setHeader("Access-Control-Allow-Origin", "*");

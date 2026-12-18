@@ -1555,7 +1555,26 @@ export async function ingestCorpusCollection(
         deleteMeta.run("para_cell_keys");
       }
     }
-    upsertMeta.run("site_json", JSON.stringify(meta.site));
+    const prevSiteRow = db.queryAll<{ v: string }>("SELECT v FROM meta WHERE k = 'site_json'")[0];
+    const prevSite = prevSiteRow ? (JSON.parse(prevSiteRow.v) as PackedSiteMeta) : null;
+    const mergedSite: PackedSiteMeta = prevSite && meta.collectionId
+      ? {
+          ...prevSite,
+          ...meta.site,
+          eyebrow: meta.site.eyebrow || prevSite.eyebrow,
+          lede: meta.site.lede || prevSite.lede,
+          credits: meta.site.credits || prevSite.credits,
+          searchHint: meta.site.searchHint || prevSite.searchHint,
+          searchPlaceholder: meta.site.searchPlaceholder || prevSite.searchPlaceholder,
+          countNote: meta.site.countNote || prevSite.countNote,
+          collections: [
+            ...prevSite.collections.filter((c) => c.id !== meta.collectionId),
+            ...meta.site.collections,
+          ],
+          groups: [...new Set([...prevSite.groups, ...meta.site.groups])],
+        }
+      : meta.site;
+    upsertMeta.run("site_json", JSON.stringify(mergedSite));
     upsertMeta.run("installed_collections", JSON.stringify(nextCollections));
 
     db.exec("COMMIT");

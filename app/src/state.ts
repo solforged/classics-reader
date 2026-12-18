@@ -1,5 +1,5 @@
 // Shared application state, preferences, catalog/pack management, and navigation helpers.
-import type { CatalogCollection, CatalogReader, PackCatalog } from "../../src/lib/pack-codec";
+import { hydrateCatalogWorks, type CatalogCollection, type CatalogReader, type PackCatalog } from "../../src/lib/pack-codec";
 import { READERS, type ReaderId } from "../../src/sites/registry";
 import { db } from "./db.client";
 import { hasCollectionEditions } from "./manuscript";
@@ -181,7 +181,7 @@ export function loadCatalog(): { cached: PackCatalog | null; fresh: Promise<Pack
   try {
     const text = localStorage.getItem(CATALOG_CACHE_KEY);
     if (text) {
-      cached = JSON.parse(text) as PackCatalog;
+      cached = hydrateCatalogWorks(JSON.parse(text) as PackCatalog);
       cachedText = text;
     }
   } catch {
@@ -193,7 +193,7 @@ export function loadCatalog(): { cached: PackCatalog | null; fresh: Promise<Pack
       if (!res.ok) return null;
       const text = await res.text();
       if (text === cachedText) return null;
-      const data = JSON.parse(text) as PackCatalog;
+      const data = hydrateCatalogWorks(JSON.parse(text) as PackCatalog);
       try {
         localStorage.setItem(CATALOG_CACHE_KEY, text);
       } catch {
@@ -263,6 +263,9 @@ export async function installCollectionPack(
       collection: currentCollection,
       language: current.language,
       packsBaseUrl: PACKS_BASE,
+      ...(current.reader.siteFile && current.reader.siteSha256
+        ? { siteFile: current.reader.siteFile, siteSha256: current.reader.siteSha256 }
+        : {}),
     });
     syncInstalled(installed);
     requestPersistentStorage();

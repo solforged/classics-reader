@@ -1099,6 +1099,31 @@ function collectionStep(
   };
 }
 
+async function syncReaderSiteMeta(
+  readerId: string,
+  siteFile: string | undefined,
+  siteSha256: string | undefined,
+  packsBaseUrl: string,
+): Promise<void> {
+  if (!siteFile || !siteSha256) return;
+  const corpusFile = `corpus-${readerId}.db`;
+  if (!hasPackFile(corpusFile)) return;
+  if (getPackMeta(corpusFile).site_sha256 === siteSha256) return;
+  const url = `${packsBaseUrl.replace(/\/?$/, "/")}${encodeURIComponent(siteFile)}`;
+  const res = await fetch(url);
+  if (!res.ok) throw new HttpStatusError(res.status, url);
+  const bytes = new Uint8Array(await res.arrayBuffer());
+  const digest = await sha256Hex(bytes);
+  if (digest && digest !== siteSha256) throw new Error(`Checksum mismatch for ${siteFile}`);
+  const text = new TextDecoder().decode(bytes);
+  await runExclusive(async () => {
+    const db = await ensureWritableCorpusDb(corpusFile);
+    execSql(db, "INSERT INTO meta (k, v) VALUES ('site_json', ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v", [text]);
+    execSql(db, "INSERT INTO meta (k, v) VALUES ('site_sha256', ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v", [siteSha256]);
+    invalidatePackCache(corpusFile);
+  });
+}
+
 function cleanupMovedStandalonePacks(readerId: string): void {
   for (const [oldId, target] of Object.entries(MOVED)) {
     if (target.reader !== readerId) continue;
@@ -1279,17 +1304,19 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
       steps.push(packStep("corpus", reader.id, reader, packsBaseUrl, language.code));
     }
     await installPacks(steps);
+    await syncReaderSiteMeta(reader.id, reader.siteFile, reader.siteSha256, packsBaseUrl);
     return runExclusive(() => {
       cleanupMovedStandalonePacks(reader.id);
       return listInstalledPacks();
     });
   },
 
-  async installCollection({ readerId, collection, language, packsBaseUrl }): Promise<InstalledPackRecord[]> {
+  async installCollection({ readerId, collection, language, packsBaseUrl, siteFile, siteSha256 }): Promise<InstalledPackRecord[]> {
     await installPacks([
       packStep("lang", language.id, language, packsBaseUrl, language.code),
       collectionStep(readerId, collection, packsBaseUrl, language.code),
     ]);
+    await syncReaderSiteMeta(readerId, siteFile, siteSha256, packsBaseUrl);
     return runExclusive(() => {
       cleanupMovedStandalonePacks(readerId);
       return listInstalledPacks();
