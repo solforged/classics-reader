@@ -4,16 +4,20 @@
 // places where UDPipe's lemmas or its own spelling need repair. This builder shows each word through the language's
 // pack, collects the lemmas, looks them up in the language's Wiktionary extract and the reader's glossary, checks that
 // enough of the common words have an entry, and writes generated/<id>/ (works, dictionary shards, lexicon).
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import type { LanguagePack } from "../../src/lang/types";
 import type { Article, DictHit } from "../../src/lib/dict";
 import { parseMorph } from "../../src/lib/morph";
 import type { ReaderSite } from "../../src/sites/types";
-import type { AnalysisTable } from "./analyses";
+import { AnalysisTable } from "./analyses";
 import { parseConlluUnit, type Paragraph, type Sentence, type Surface, type Token, type UdpipeModel } from "./conllu";
 import { buildGlossary, type GlossaryItem } from "./glossary";
+import { esc } from "./html";
 import { Concordance, Outputs, statsLine } from "./outputs";
 import { readPinned } from "./pins";
-import type { Piece, Work } from "./types";
+import { parseSourceTsv, parseTsvMap } from "./source-tsv";
+import type { Piece, Row, SourceUnit, TextUnit, Work } from "./types";
 import { Wiktionary } from "./wiktionary";
 
 export type { GlossaryItem } from "./glossary";
@@ -209,4 +213,98 @@ export async function buildUdpipeReader(reader: UdpipeReader): Promise<void> {
     + `missing ${coverage.none} (${pct(coverage.none)})${topMissing.length ? `: ${topMissing.slice(0, 20).join(", ")}` : ""}`,
   );
   console.log(`lemmas ${lemmas.size}, dictionary records ${records.size}, labelled morphologies ${labelled.size}`);
+}
+
+const SUPERSCRIPT = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+const superscript = (label: string): string => [...label].map((d) => SUPERSCRIPT[Number(d)] ?? d).join("");
+
+export interface TsvConlluWorksOptions {
+  language: UdpipeLanguage;
+  dataDir: string;
+  slugs: readonly string[];
+  /** Matches a footnote id; capture group 1 is its printed label (e.g. number or asterisks). */
+  noteId: RegExp;
+  /** Matches `{<id>}` markers in the English TSV; capture group 1 is the id. */
+  noteMark: RegExp;
+  /** Formats the printed note label before the source-language footnote text (default `1)`). */
+  formatNoteLabel?: (label: string, slug: string) => string;
+  /** Optional SHA-256 pins for `data/<code>/<slug>.tsv` and `data/conllu/<slug>.conllu`. */
+  sourceSha?: Readonly<Record<string, string>>;
+  conlluSha?: Readonly<Record<string, string>>;
+}
+
+/** Loads parallel source TSV (`data/<code>/<slug>.tsv`), UDPipe CoNLL-U, English TSV, and bilingual footnotes. */
+export async function tsvConlluWorks(opts: TsvConlluWorksOptions, words: Words): Promise<Work[]> {
+  const side = opts.language.pack.code;
+  const formatLabel = opts.formatNoteLabel ?? ((label: string) => `${label})`);
+  const works: Work[] = [];
+  for (const slug of opts.slugs) {
+    const label = `data/${side}/${slug}.tsv`;
+    const srcPath = join(opts.dataDir, side, `${slug}.tsv`);
+    const srcSha = opts.sourceSha?.[slug];
+    const srcText = srcSha ? await readPinned(srcPath, srcSha, label) : await Bun.file(srcPath).text();
+    const source = parseSourceTsv(srcText, label);
+    const conllu = new Map((await readConllu(opts.language, slug, join(opts.dataDir, "conllu", `${slug}.conllu`), opts.conlluSha?.[slug])).map((p) => [p.par, p]));
+    if (conllu.size !== source.paragraphs.length) {
+      throw new Error(`${slug}: CoNLL-U has ${conllu.size} paragraphs, source has ${source.paragraphs.length}`);
+    }
+    const english = parseTsvMap(await Bun.file(join(opts.dataDir, "en", `${slug}.tsv`)).text(), `data/en/${slug}.tsv`);
+    if (english.size !== source.paragraphs.length) {
+      throw new Error(`${slug}: English has ${english.size} paragraphs, source has ${source.paragraphs.length}`);
+    }
+    const notesPath = join(opts.dataDir, "notes", `${slug}.tsv`);
+    const notes = new Map<string, [string, string]>();
+    if (existsSync(notesPath)) {
+      for (const [key, value] of parseTsvMap(readFileSync(notesPath, "utf8"), `data/notes/${slug}.tsv`)) {
+        const [orig, en, ...rest] = value.split("\t");
+        if (!opts.noteId.test(key) || !orig || !en || rest.length) throw new Error(`data/notes/${slug}.tsv: malformed note ${key}`);
+        notes.set(key, [orig, en]);
+      }
+    }
+    const usedNotes = new Set<string>();
+    const table = new AnalysisTable();
+    const rows: Row[] = [];
+    const rowIds = new Set<string>();
+    const workNotes: Record<string, string> = {};
+    for (const rec of source.records) {
+      const id = rec.kind === "head" ? rec.id : rec.rowId;
+      if (rowIds.has(id)) throw new Error(`${slug}: duplicate row ${id}`);
+      rowIds.add(id);
+      if (rec.kind === "head") {
+        rows.push({ id, sides: { [side]: [{ key: `${side}-${id}`, kind: "head", lines: [[rec.de]] }], en: [{ key: `en-${id}`, kind: "head", lines: [rec.en] }] } });
+        continue;
+      }
+      const par = conllu.get(rec.par);
+      if (!par) throw new Error(`${slug}: missing CoNLL-U paragraph ${rec.par}`);
+      if (par.text !== rec.text) throw new Error(`${slug} ${id}: CoNLL-U text differs from ${label}`);
+      const en = english.get(String(rec.par));
+      if (!en) throw new Error(`${slug}: missing English for paragraph ${rec.par} (${id})`);
+
+      const marked = [...en.matchAll(opts.noteMark)].map((m) => m[1]!);
+      if (marked.join() !== rec.noteIds.join()) {
+        throw new Error(`${slug} ${id}: English marks notes [${marked}], source lists [${rec.noteIds}]`);
+      }
+      for (const nid of rec.noteIds) {
+        const note = notes.get(nid);
+        if (!note) throw new Error(`${slug} ${id}: missing note ${nid} in data/notes/${slug}.tsv`);
+        if (usedNotes.has(nid)) throw new Error(`${slug}: note ${nid} attached twice`);
+        usedNotes.add(nid);
+        const n = opts.noteId.exec(nid)![1]!;
+        workNotes[nid] = `<p lang="${side}">${formatLabel(n, slug)} ${esc(note[0])}</p><p>${superscript(n)} ${esc(note[1])}</p>`;
+      }
+
+      const srcUnit: SourceUnit = { key: `${side}-${id}`, kind: "prose", lines: [words.pieces(par.sentences, table)] };
+      const textUnit: TextUnit = {
+        key: `en-${id}`,
+        kind: "prose",
+        lines: [en.replace(opts.noteMark, (_, nid: string) => superscript(opts.noteId.exec(nid)![1]!))],
+        ...(rec.noteIds.length ? { notes: rec.noteIds } : {}),
+      };
+      rows.push({ id, sides: { [side]: [srcUnit], en: [textUnit] }, ...(rec.continues ? { continues: true as const } : {}) });
+    }
+    const unused = [...notes.keys()].filter((k) => !usedNotes.has(k));
+    if (unused.length) throw new Error(`${slug}: notes attached to no row: ${unused.join(", ")}`);
+    works.push({ slug, rows, analyses: table.list, notes: workNotes });
+  }
+  return works;
 }
