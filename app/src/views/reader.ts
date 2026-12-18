@@ -1253,49 +1253,56 @@ export async function renderWorkView(
 
   let progressTimer: number | null = null;
   let lastSavedCite = "";
+  const recordProgress = () => {
+    progressTimer = null;
+    if (unmounted) return;
+    const rows = textEl.querySelectorAll<HTMLElement>(".row");
+    let current: HTMLElement | null = null;
+    if (window.scrollY <= 8 && loadedStart === 0) {
+      current = rows[0] ?? null;
+    } else {
+      const readingLine = readingLineY();
+      for (const r of rows) {
+        const top = r.getBoundingClientRect().top;
+        if (top <= readingLine) current = r;
+        else break;
+      }
+    }
+    if (!current) current = rows[0] ?? null;
+    if (!current) return;
+    focusedRowEl = current;
+    const cite = current.dataset.cite!;
+    const ord = Number(current.dataset.ord ?? 0);
+    if (cite !== lastSavedCite) {
+      lastSavedCite = cite;
+      void db.call("saveProgress", { corpusId: readerId, workSlug: slug, cite, ord }).catch(() => {});
+      const rec = { corpusId: readerId, workSlug: slug, lastCite: cite, furthestOrd: ord, updatedAt: Date.now() };
+      appState.bootInfo.latestProgress = rec;
+      appState.bootInfo.recentProgress = [
+        rec,
+        ...(appState.bootInfo.recentProgress ?? []).filter((p) => !(p.corpusId === readerId && p.workSlug === slug)),
+      ].slice(0, 5);
+    }
+    // Highlight matching outline entry
+    const outlineLinks = document.querySelectorAll<HTMLAnchorElement>("#outline-rail [data-jump-ord]");
+    let activeLink: HTMLAnchorElement | null = null;
+    outlineLinks.forEach((a) => {
+      a.classList.remove("is-here");
+      if (Number(a.dataset.jumpOrd) <= ord) activeLink = a;
+    });
+    (activeLink as HTMLAnchorElement | null)?.classList.add("is-here");
+  };
+  const flushProgress = () => {
+    if (progressTimer === null) return;
+    clearTimeout(progressTimer);
+    recordProgress();
+  };
   const onScroll = () => {
     if (!selBarEl.hidden) scheduleSelUpdate();
     if (progressTimer !== null) return;
-    progressTimer = window.setTimeout(() => {
-      progressTimer = null;
-      if (unmounted) return;
-      const rows = textEl.querySelectorAll<HTMLElement>(".row");
-      let current: HTMLElement | null = null;
-      if (window.scrollY <= 8 && loadedStart === 0) {
-        current = rows[0] ?? null;
-      } else {
-        const readingLine = readingLineY();
-        for (const r of rows) {
-          const top = r.getBoundingClientRect().top;
-          if (top <= readingLine) current = r;
-          else break;
-        }
-      }
-      if (!current) current = rows[0] ?? null;
-      if (!current) return;
-      focusedRowEl = current;
-      const cite = current.dataset.cite!;
-      const ord = Number(current.dataset.ord ?? 0);
-      if (cite !== lastSavedCite) {
-        lastSavedCite = cite;
-        void db.call("saveProgress", { corpusId: readerId, workSlug: slug, cite, ord });
-        const rec = { corpusId: readerId, workSlug: slug, lastCite: cite, furthestOrd: ord, updatedAt: Date.now() };
-        appState.bootInfo.latestProgress = rec;
-        appState.bootInfo.recentProgress = [
-          rec,
-          ...(appState.bootInfo.recentProgress ?? []).filter((p) => !(p.corpusId === readerId && p.workSlug === slug)),
-        ].slice(0, 5);
-      }
-      // Highlight matching outline entry
-      const outlineLinks = document.querySelectorAll<HTMLAnchorElement>("#outline-rail [data-jump-ord]");
-      let activeLink: HTMLAnchorElement | null = null;
-      outlineLinks.forEach((a) => {
-        a.classList.remove("is-here");
-        if (Number(a.dataset.jumpOrd) <= ord) activeLink = a;
-      });
-      (activeLink as HTMLAnchorElement | null)?.classList.add("is-here");
-    }, 350);
+    progressTimer = window.setTimeout(recordProgress, 350);
   };
+  const unsubPause = db.onBeforePause(flushProgress);
   window.addEventListener("scroll", onScroll, { passive: true });
 
   // Keyboard ergonomics on the reading desk
@@ -1385,8 +1392,10 @@ export async function renderWorkView(
   if (outlineOpen) requestAnimationFrame(scrollActiveOutlineIntoView);
 
   return () => {
+    flushProgress();
     unmounted = true;
     lookupSeq++;
+    unsubPause();
     unwireTopbar();
     unwireManuscript();
     nextObs.disconnect();
@@ -1396,6 +1405,5 @@ export async function renderWorkView(
     document.removeEventListener("keydown", onDeskKey);
     document.removeEventListener("selectionchange", scheduleSelUpdate);
     if (selRaf) cancelAnimationFrame(selRaf);
-    if (progressTimer !== null) clearTimeout(progressTimer);
   };
 }

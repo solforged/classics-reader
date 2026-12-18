@@ -21,6 +21,7 @@ import {
   isReaderInstalled,
   readerEntryHash,
   removeCollectionPack,
+  requireStorage,
   savedLabel,
   setFontSize,
   setLineHeight,
@@ -171,6 +172,55 @@ export function syncReadingBar(s: { mode?: ReadingMode; marksOn?: boolean; hasLe
   syncHighlightDots();
 }
 
+export async function claimStorageWithFeedback(btn?: HTMLButtonElement | null): Promise<boolean> {
+  const prevLabel = btn?.textContent ?? null;
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = "Switching…";
+  }
+  const ok = await requireStorage("Still in use by another tab — close the other Glossa tab and try again.");
+  if (!ok && btn?.isConnected) {
+    btn.disabled = false;
+    if (prevLabel !== null) btn.textContent = prevLabel;
+  }
+  return ok;
+}
+
+function storageBannerHtml(): string {
+  const info = appState.bootInfo;
+  if (!info || (info.storageMode !== "memory" && info.storageReason !== "locked")) return "";
+  const locked = info.storageReason === "locked";
+  const text = locked
+    ? info.storageMode === "memory"
+      ? "Another tab or window is using offline storage. Your saved texts are unavailable here until you switch storage over."
+      : "Another tab or window took over offline storage. Lookups and changes wait until you switch it back here."
+    : "Offline storage (OPFS) is unavailable in this window — changes will not be saved after closing.";
+  const action = locked
+    ? `<button class="rule-btn primary" type="button" id="tb-retry-storage">Use storage here</button>`
+    : "";
+  return `<div class="storage-banner no-print" role="status"><span>${text}</span>${action}</div>`;
+}
+
+/** Updates or removes the storage-status banner in place without re-rendering the active reading view. */
+export function syncStorageBanner(): void {
+  const existing = document.querySelector<HTMLElement>(".storage-banner");
+  const html = storageBannerHtml();
+  if (!html) {
+    existing?.remove();
+    return;
+  }
+  const header = document.querySelector<HTMLElement>("header.topbar");
+  if (!header) return;
+  existing?.remove();
+  header.insertAdjacentHTML("afterend", html);
+  wireStorageBannerButton();
+}
+
+function wireStorageBannerButton(): void {
+  const btn = document.getElementById("tb-retry-storage") as HTMLButtonElement | null;
+  btn?.addEventListener("click", () => void claimStorageWithFeedback(btn));
+}
+
 export function renderTopbar(options: TopbarOptions): string {
   // Ancestors carry "anc": CSS collapses them into the single ‹ parent link below 1100px.
   const pageLang = options.pack?.code ?? readerLangCode(options.readerId);
@@ -318,16 +368,7 @@ export function renderTopbar(options: TopbarOptions): string {
       </div>`
     : "";
 
-  const storageBanner = appState.bootInfo?.storageMode === "memory"
-    ? `<div class="storage-banner no-print" role="status">
-        <span>${appState.bootInfo.storageReason === "locked"
-          ? "Another tab is holding offline storage — this tab is in temporary memory mode and changes will not be saved."
-          : "Offline storage (OPFS) is unavailable in this window — changes will not be saved after closing."}</span>
-        ${appState.bootInfo.storageReason === "locked"
-          ? `<button class="text-action" type="button" id="tb-retry-storage">Retry storage</button>`
-          : ""}
-      </div>`
-    : "";
+  const storageBanner = storageBannerHtml();
 
   const active = Boolean(reading?.marksOn);
   const search = `<button class="bar-btn bar-search" type="button" id="tb-palette" aria-label="Search or jump" aria-keyshortcuts="Control+K Meta+K" title="Search the text, jump to a passage or run a command (${paletteKey} or /)">
@@ -445,7 +486,7 @@ export function wireTopbar(options: {
   phone.addEventListener("change", placeHighlight);
   window.addEventListener("resize", placePop);
 
-  document.getElementById("tb-retry-storage")?.addEventListener("click", () => location.reload());
+  wireStorageBannerButton();
   document.getElementById("tb-palette")?.addEventListener("click", () => {
     closePop();
     openCommandPalette();
@@ -1055,7 +1096,9 @@ export function openStorageModal(): void {
       </div>
       <div class="modal-body">
         <p class="ui-sans muted" style="margin:0 0 1rem">
-          SQLite ${esc(info.sqliteVersion)} · ${info.storageMode === "opfs" ? "OPFS persistent" : "Session memory"}
+          SQLite ${esc(info.sqliteVersion)} · ${info.storageReason === "locked"
+            ? info.storageMode === "opfs" ? "Paused (used by another tab)" : "Temporary memory (locked by another tab)"
+            : info.storageMode === "opfs" ? "OPFS persistent" : "Session memory"}
           · ${corpusPacks.length} text${corpusPacks.length === 1 ? "" : "s"}, ${langPacks.length} language pack${langPacks.length === 1 ? "" : "s"} (${formatBytes(totalBytes)})
         </p>
         ${rowsHtml}
@@ -1113,6 +1156,10 @@ export function openStorageModal(): void {
     fileInput?.addEventListener("change", async () => {
       const file = fileInput.files?.[0];
       if (!file) return;
+      if (!(await requireStorage("Offline storage is in use by another tab — close it or tap “Use storage here” before importing."))) {
+        fileInput.value = "";
+        return;
+      }
       try {
         const bytes = new Uint8Array(await file.arrayBuffer());
         appState.bootInfo = await db.call("importUserDb", { bytes });

@@ -4,7 +4,7 @@ import type { CatalogCollection, CatalogReader } from "../../../src/lib/pack-cod
 import { PACK_CODES, resolvePackId } from "../../../src/sites/registry";
 import { periodFor } from "../authors";
 import { bookplate } from "../bookplates";
-import { openStorageModal, renderTopbar, wireTopbar } from "../chrome";
+import { claimStorageWithFeedback, openStorageModal, renderTopbar, wireTopbar } from "../chrome";
 import { db } from "../db.client";
 import {
   hasManuscript,
@@ -33,6 +33,7 @@ import {
   installReaderPack,
   isCollectionInstalled,
   isReaderInstalled,
+  isStorageLocked,
   isWorkInstalled,
   libraryCrumbs,
   packIdForReader,
@@ -318,6 +319,27 @@ export async function renderAutoInstall(
 
   const targetCol = workSlug ? findCollectionForWork(reader, workSlug) : undefined;
   const heading = targetCol ? `${reader.shortName} · ${targetCol.title}` : reader.name;
+
+  if (isStorageLocked()) {
+    if (await db.claimStorage()) return () => {};
+    host.commit(`${renderTopbar({ crumbs: [...libraryCrumbs(), { label: reader.shortName }] })}
+      <main class="folio">
+        <div class="folio-head">
+          <h1>${esc(heading)}</h1>
+          <p class="folio-sub">Offline storage is open in another tab or window.</p>
+        </div>
+        <p class="muted">Switch storage here before opening or downloading so this window can use your saved texts and keep your place.</p>
+        <p style="display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem 1.25rem;margin-top:1.1rem">
+          <button class="rule-btn primary" type="button" id="auto-claim-storage">Use storage here</button>
+          <a href="#/">Return to catalogue</a>
+        </p>
+      </main>`);
+    const unwire = wireTopbar({});
+    const claimBtn = document.getElementById("auto-claim-storage") as HTMLButtonElement | null;
+    claimBtn?.addEventListener("click", () => void claimStorageWithFeedback(claimBtn));
+    return unwire;
+  }
+
   const bytes = downloadBytes(reader, targetCol);
 
   host.commit(`${renderTopbar({ crumbs: [...libraryCrumbs(), { label: reader.shortName }] })}

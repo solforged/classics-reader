@@ -51,6 +51,10 @@ export function isReaderInstalled(readerId: string): boolean {
   return appState.installedSet.has(`corpus-${readerId}.db`);
 }
 
+export function isStorageLocked(): boolean {
+  return appState.bootInfo?.storageReason === "locked";
+}
+
 /**
  * What a downloaded text is to the reader: "Offline" when OPFS keeps it across visits, only "Downloaded" when
  * this window holds it in memory until it closes.
@@ -233,12 +237,23 @@ async function settledCatalogReader(
   return reader && language ? { reader, language } : null;
 }
 
+/** Ensures OPFS is not held by another tab before a persistent write (download or import), toasting if still locked. */
+export async function requireStorage(
+  message = "Offline storage is in use by another tab — close it or tap “Use storage here” first.",
+  durationMs = 4200,
+): Promise<boolean> {
+  if (!isStorageLocked() || await db.claimStorage()) return true;
+  toast(message, { durationMs });
+  return false;
+}
+
 export async function installReaderPack(
   reader: CatalogReader,
   onProgress?: (p: InstallProgress) => void,
   options?: { onlyInstalled?: boolean },
 ): Promise<boolean> {
   if (!appState.catalog || appState.activeInstallReader) return false;
+  if (!(await requireStorage())) return false;
   appState.activeInstallReader = reader.id;
   const unsub = onProgress ? db.onProgress(onProgress) : null;
   try {
@@ -268,6 +283,7 @@ export async function installCollectionPack(
   onProgress?: (p: InstallProgress) => void,
 ): Promise<boolean> {
   if (!appState.catalog || appState.activeInstallReader) return false;
+  if (!(await requireStorage())) return false;
   appState.activeInstallReader = `${reader.id}:${collection.id}`;
   const unsub = onProgress ? db.onProgress(onProgress) : null;
   try {

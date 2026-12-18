@@ -432,12 +432,17 @@ export interface ParadigmDrillItem {
   targets: ParadigmClozeCell[];
 }
 
+export type StorageResumeResult =
+  | { status: "ready"; boot: BootInfo }
+  | { status: "locked" }
+  | { status: "paused" };
+
 export interface WorkerMethods {
-  boot: () => BootInfo;
-  /** `pagehide`: close every DB and release the OPFS handles so the next page or tab can take them. */
-  pauseStorage: () => void;
-  /** `pageshow` from the back/forward cache: take the OPFS handles back. Rejects if another page kept them. */
-  resumeStorage: () => void;
+  boot: (args: { waitForLock: boolean }) => BootInfo;
+  /** Close every DB and release OPFS handles so another tab or page can take them; returns whether OPFS was released. */
+  pauseStorage: () => boolean;
+  /** Reacquire paused OPFS handles or upgrade from a locked in-memory boot without reloading the worker. */
+  resumeStorage: (args: { waitForLock: boolean }) => StorageResumeResult;
   installReader: (args: {
     reader: CatalogReader;
     language: CatalogLanguage;

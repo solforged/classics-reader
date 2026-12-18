@@ -1,8 +1,10 @@
 // Offline-first Glossa v2 entry point & hash router.
 import "./app.css";
 import { MOVED, READER_VIEWS } from "../../src/sites/registry";
-import { db } from "./db.client";
+import { syncStorageBanner } from "./chrome";
+import { db, type StorageChangeEvent } from "./db.client";
 import { applyManuscriptAttrs, clearManuscriptAttrs, ensureManuscriptCss } from "./manuscript";
+import type { BootInfo, InstalledPackRecord } from "./protocol";
 import { esc } from "./render";
 import {
   appState,
@@ -29,6 +31,7 @@ let activeCleanup: (() => void) | null = null;
 let routeSeq = 0;
 /** The path last rendered: a new path starts at the top, while re-rendering the same one keeps the reader's place. */
 let renderedPath = "";
+let routeFailed = false;
 history.scrollRestoration = "manual";
 
 function parseHash(): { path: string; params: URLSearchParams } {
@@ -40,8 +43,9 @@ function parseHash(): { path: string; params: URLSearchParams } {
 }
 
 /** Puts `html` on screen in one synchronous step: new markup, body classes, manuscript attributes and scroll. */
-function swapIn(path: string, html: string, options: CommitOptions): void {
+function swapIn(path: string, html: string, options: CommitOptions, failed = false): void {
   const ms = options.manuscript;
+  routeFailed = failed;
   document.body.className = options.bodyClass ?? "";
   if (ms) applyManuscriptAttrs(ms.readerId, ms.collectionId, ms.workSlug);
   else clearManuscriptAttrs();
@@ -202,14 +206,78 @@ async function renderRoute(): Promise<void> {
       <div class="folio-head"><h1>Unable to open view</h1></div>
       <p class="muted">${esc(err instanceof Error ? err.message : String(err))}</p>
       <p><a href="#/">Return to catalogue</a></p>
-    </main>`, {});
+    </main>`, {}, true);
   }
+}
+
+function sameInstalled(a: readonly InstalledPackRecord[], b: readonly InstalledPackRecord[]): boolean {
+  if (a.length !== b.length) return false;
+  const byFile = new Map(a.map((p) => [p.file, p.sha256]));
+  return b.every((p) => byFile.get(p.file) === p.sha256);
+}
+
+function handleStorageChange(event: StorageChangeEvent): void {
+  const prev: BootInfo | null = appState.bootInfo;
+  if (!prev) return;
+  if (event.status === "locked") {
+    if (prev.storageReason === "locked") return;
+    appState.bootInfo = { ...prev, storageReason: "locked" };
+    if (routeSeq) syncStorageBanner();
+    return;
+  }
+  const next = event.boot;
+  const modeChanged = prev.storageMode !== next.storageMode;
+  const installedChanged = !sameInstalled(prev.installed, next.installed);
+  const dueChanged = prev.dueReviewCount !== next.dueReviewCount;
+  const progressChanged = prev.latestProgress?.corpusId !== next.latestProgress?.corpusId
+    || prev.latestProgress?.workSlug !== next.latestProgress?.workSlug
+    || prev.latestProgress?.lastCite !== next.latestProgress?.lastCite;
+  appState.bootInfo = next;
+  syncInstalled(next.installed);
+  if (next.installed.length) requestPersistentStorage();
+  if (!routeSeq) return;
+
+  const segs = parseHash().path.split("/").filter(Boolean).map(decodeURIComponent);
+  const readingStillInstalled = Boolean(document.querySelector(".desk"))
+    && segs[1] === "read"
+    && Boolean(segs[0] && segs[2] && isWorkInstalled(segs[0], segs[2]))
+    && prev.installed.find((p) => p.kind === "corpus" && p.packId === segs[0])?.sha256
+      === next.installed.find((p) => p.kind === "corpus" && p.packId === segs[0])?.sha256;
+  if (readingStillInstalled && !modeChanged && !routeFailed) {
+    syncStorageBanner();
+    if (dueChanged) window.dispatchEvent(new Event("glossa:review-updated"));
+    return;
+  }
+  if (event.wasLocked || modeChanged || routeFailed || installedChanged || dueChanged || progressChanged) {
+    void renderRoute();
+  } else {
+    syncStorageBanner();
+  }
+}
+
+function wireLaunchQueue(): void {
+  const queue = (window as Window & {
+    launchQueue?: { setConsumer(cb: (params: { targetURL?: string }) => void): void };
+  }).launchQueue;
+  queue?.setConsumer(({ targetURL }) => {
+    if (!targetURL) return;
+    try {
+      const url = new URL(targetURL);
+      // Bare start_url launches simply focus the existing PWA without jumping away from an open book.
+      if (url.origin === location.origin && url.hash && url.hash !== "#/" && url.hash !== location.hash) {
+        location.hash = url.hash;
+      }
+    } catch {
+      // Ignore malformed launch URLs.
+    }
+  });
 }
 
 appState.renderRoute = renderRoute;
 
 async function main(): Promise<void> {
   syncThemeColor();
+  wireLaunchQueue();
   window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
     if (localStorage.getItem("theme")) return;
     if (e.matches) document.documentElement.dataset.theme = "dark";
@@ -219,6 +287,7 @@ async function main(): Promise<void> {
   if ("serviceWorker" in navigator && import.meta.env.PROD) {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
   }
+  db.onStorageChange(handleStorageChange);
   // Paint from the saved catalog at once; the network copy replaces it when it differs.
   const { cached, fresh } = loadCatalog();
   appState.catalog = cached;
@@ -226,11 +295,14 @@ async function main(): Promise<void> {
     if (next) appState.catalog = next;
     return next !== null;
   });
-  const [boot] = await Promise.all([db.call("boot"), cached ? null : appState.catalogSettled]);
-  appState.bootInfo = boot;
-  syncInstalled(boot.installed);
+  const bootPromise = db.boot().then((boot) => {
+    appState.bootInfo = boot;
+    syncInstalled(boot.installed);
+    return boot;
+  });
+  await Promise.all([bootPromise, cached ? null : appState.catalogSettled]);
   // Returning readers already keep texts and learner data here; new ones are asked when they first download.
-  if (boot.installed.length) requestPersistentStorage();
+  if (appState.bootInfo.installed.length) requestPersistentStorage();
 
   window.addEventListener("hashchange", () => void renderRoute());
   await renderRoute();

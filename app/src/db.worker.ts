@@ -54,6 +54,7 @@ import {
 import { isParadigmSpellingCompatible, type Paradigm } from "../../src/lib/paradigm";
 import { MOVED, resolvePackId, type PackId } from "../../src/sites/registry";
 import { searchSql } from "./search-sql";
+import { createStorageGate } from "./storage-gate";
 import type {
   AnalysisSummary,
   BookmarkRecord,
@@ -83,6 +84,7 @@ import type {
   SearchResponse,
   SectionVocab,
   SectionWord,
+  StorageResumeResult,
   StudyPassageHit,
   VocabStateRecord,
   VocabSummary,
@@ -1098,8 +1100,8 @@ async function syncReaderSiteMeta(
 ): Promise<void> {
   if (!siteFile || !siteSha256) return;
   const corpusFile = `corpus-${readerId}.db`;
-  if (!hasPackFile(corpusFile)) return;
-  if (getPackMeta(corpusFile).site_sha256 === siteSha256) return;
+  const needsSync = await runExclusive(() => hasPackFile(corpusFile) && getPackMeta(corpusFile).site_sha256 !== siteSha256);
+  if (!needsSync) return;
   const url = `${packsBaseUrl.replace(/\/?$/, "/")}${encodeURIComponent(siteFile)}`;
   const res = await fetch(url);
   if (!res.ok) throw new PackHttpError(res.status, url);
@@ -1186,8 +1188,8 @@ const OPFS_POOL_OPTIONS = {
   forceReinitIfPreviouslyFailed: true,
 };
 
-/** Waits between acquisition attempts (~2.5 s in total) for another page to let go of the sync access handles. */
-const OPFS_LOCK_BACKOFF_MS = [100, 200, 400, 800, 1000];
+/** Waits between acquisition attempts (~2.85 s total) for another tab/page to release OPFS sync access handles. */
+const OPFS_LOCK_BACKOFF_MS = [25, 75, 150, 300, 500, 800, 1000];
 
 /** Chromium and Firefox report a held handle as NoModificationAllowedError, WebKit as InvalidStateError. */
 function isOpfsLockError(err: unknown): boolean {
@@ -1195,31 +1197,75 @@ function isOpfsLockError(err: unknown): boolean {
   return /InvalidStateError|NoModificationAllowedError|AccessHandle|lock|already open|in use/i.test(msg);
 }
 
-async function withLockRetry<T>(acquire: () => Promise<T>): Promise<T> {
+async function withLockRetry<T>(
+  acquire: () => Promise<T>,
+  backoffMs: readonly number[],
+  shouldStop?: () => boolean,
+): Promise<T> {
   for (let attempt = 0; ; attempt++) {
     try {
       return await acquire();
     } catch (err) {
-      const delay = OPFS_LOCK_BACKOFF_MS[attempt];
-      if (delay === undefined || !isOpfsLockError(err)) throw err;
+      const delay = backoffMs[attempt];
+      if (delay === undefined || !isOpfsLockError(err) || shouldStop?.()) throw err;
       await new Promise((resolve) => setTimeout(resolve, delay));
+      if (shouldStop?.()) throw err;
     }
   }
+}
+
+const isPoolPaused = (): boolean => Boolean(poolUtil?.isPaused());
+
+function closeUserDb(): void {
+  if (userDb?.pointer) userDb.close();
+}
+
+function buildBootInfo(): BootInfo {
+  const recentProgress = getRecentProgress();
+  return {
+    storageMode,
+    ...(storageReason ? { storageReason } : {}),
+    sqliteVersion: sqlite3.version.libVersion,
+    installed: listInstalledPacks(),
+    dueReviewCount: getDueReviewCount(),
+    latestProgress: recentProgress[0] ?? null,
+    recentProgress,
+  };
+}
+
+/** Acquires or unpauses OPFS SAHPool and opens `/user.db`. Returns false when a newer pause superseded opening. */
+async function openOpfsStorage(waitForLock: boolean, abortOnPause = false): Promise<boolean> {
+  const backoff = waitForLock ? OPFS_LOCK_BACKOFF_MS : [];
+  const shouldStop = () => gate.pauseRequested;
+  const freshPool = !poolUtil;
+  if (poolUtil) {
+    if (!poolUtil.isPaused()) return true;
+    await withLockRetry(() => poolUtil!.unpauseVfs(), backoff, shouldStop);
+  } else {
+    poolUtil = await withLockRetry(() => sqlite3.installOpfsSAHPoolVfs(OPFS_POOL_OPTIONS), backoff, shouldStop);
+    for (const file of [...openPacks.keys()]) closePackDb(file);
+    memoryPackBytes.clear();
+    closeUserDb();
+  }
+  cachedOpfsFiles = null;
+  if (abortOnPause && gate.pauseRequested) return false;
+  userDb = new poolUtil.OpfsSAHPoolDb("/user.db");
+  initUserDbSchema(userDb);
+  if (freshPool) pruneLookupLog(userDb);
+  storageMode = "opfs";
+  storageReason = undefined;
+  return true;
 }
 
 // ---------------------------------------------------------------------------------------------------------------
 // RPC handlers
 
 const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0]) => Promise<ReturnType<WorkerMethods[K]>> | ReturnType<WorkerMethods[K]> } = {
-  async boot(): Promise<BootInfo> {
+  async boot({ waitForLock }): Promise<BootInfo> {
     if (!sqlite3) {
       sqlite3 = await sqlite3InitModule();
       try {
-        poolUtil = await withLockRetry(() => sqlite3.installOpfsSAHPoolVfs(OPFS_POOL_OPTIONS));
-        cachedOpfsFiles = null;
-        userDb = new poolUtil.OpfsSAHPoolDb("/user.db");
-        storageMode = "opfs";
-        storageReason = undefined;
+        await openOpfsStorage(waitForLock && !gate.pauseRequested);
       } catch (err) {
         storageReason = isOpfsLockError(err) ? "locked" : "unsupported";
         console.warn("[classics-reader] OPFS unavailable, using in-memory storage:", err);
@@ -1227,73 +1273,82 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
         cachedOpfsFiles = null;
         userDb = new sqlite3.oo1.DB(":memory:", "ct");
         storageMode = "memory";
+        initUserDbSchema(userDb);
+        pruneLookupLog(userDb);
       }
-      initUserDbSchema(userDb);
-      pruneLookupLog(userDb);
     }
-    const recentProgress = getRecentProgress();
-    return {
-      storageMode,
-      ...(storageReason ? { storageReason } : {}),
-      sqliteVersion: sqlite3.version.libVersion,
-      installed: listInstalledPacks(),
-      dueReviewCount: getDueReviewCount(),
-      latestProgress: recentProgress[0] ?? null,
-      recentProgress,
-    };
+    if (!gate.pauseRequested) gate.open();
+    return buildBootInfo();
   },
 
-  /** `pagehide`: hand the OPFS handles to the next page. See "Page lifecycle" below. */
-  pauseStorage(): void {
+  /** Close every DB and release OPFS handles so another tab or page can take them; returns whether OPFS was released. */
+  pauseStorage(): boolean {
     if (!poolUtil) {
-      openStorageGate();
-      return;
+      gate.cancelPause();
+      return false;
     }
+    const wasHeld = !poolUtil.isPaused();
     for (const file of [...openPacks.keys()]) closePackDb(file);
-    userDb.close();
-    try {
-      poolUtil.pauseVfs();
-    } catch (err) {
-      console.warn("[classics-reader] could not release OPFS handles:", err);
+    closeUserDb();
+    cachedOpfsFiles = null;
+    if (wasHeld) {
+      try {
+        poolUtil.pauseVfs();
+      } catch (err) {
+        console.warn("[classics-reader] could not release OPFS handles:", err);
+        return false;
+      }
     }
+    return wasHeld;
   },
 
-  /** `pageshow` from the back/forward cache: take the handles back, or fail the parked RPCs if another page kept them. */
-  async resumeStorage(): Promise<void> {
-    const pool = poolUtil;
-    if (!pool || !storageGate) return;
+  /** Reacquire paused OPFS handles or upgrade from a locked in-memory boot without reloading the worker. */
+  async resumeStorage({ waitForLock }): Promise<StorageResumeResult> {
+    if (!sqlite3 || gate.pauseRequested) return { status: "paused" };
+    if (!poolUtil && storageReason !== "locked") {
+      gate.open();
+      return { status: "ready", boot: buildBootInfo() };
+    }
     try {
-      await withLockRetry(() => pool.unpauseVfs());
-      cachedOpfsFiles = null;
-      userDb = new pool.OpfsSAHPoolDb("/user.db");
+      const opened = await openOpfsStorage(waitForLock, true);
+      if (!opened || gate.pauseRequested) return { status: "paused" };
+      gate.open();
+      return { status: "ready", boot: buildBootInfo() };
     } catch (err) {
-      const reason = err instanceof Error ? `${err.name}: ${err.message}` : String(err);
-      openStorageGate(new Error(`Offline storage could not be reacquired (${reason})`));
+      if (gate.pauseRequested) return { status: "paused" };
+      if (isOpfsLockError(err)) {
+        if (poolUtil) gate.failParked(new Error("Offline storage is in use by another tab."));
+        else gate.open();
+        return { status: "locked" };
+      }
+      if (poolUtil) gate.failParked(err instanceof Error ? err : new Error(String(err)));
       throw err;
     }
-    openStorageGate();
   },
 
   async installReader({ reader, language, packsBaseUrl, onlyInstalled }): Promise<InstalledPackRecord[]> {
-    const steps = [packStep("lang", language.id, language, packsBaseUrl, language.code)];
-    if (reader.collections?.length) {
-      let installedCols: Record<string, string> | null = null;
-      const corpusFile = `corpus-${reader.id}.db`;
-      if (onlyInstalled && hasPackFile(corpusFile)) {
-        try {
-          const rawCols = getPackMeta(corpusFile).installed_collections;
-          installedCols = rawCols ? (JSON.parse(rawCols) as Record<string, string>) : null;
-        } catch {
-          installedCols = null;
+    const steps = await runExclusive(() => {
+      const planned = [packStep("lang", language.id, language, packsBaseUrl, language.code)];
+      if (reader.collections?.length) {
+        let installedCols: Record<string, string> | null = null;
+        const corpusFile = `corpus-${reader.id}.db`;
+        if (onlyInstalled && hasPackFile(corpusFile)) {
+          try {
+            const rawCols = getPackMeta(corpusFile).installed_collections;
+            installedCols = rawCols ? (JSON.parse(rawCols) as Record<string, string>) : null;
+          } catch {
+            installedCols = null;
+          }
         }
+        for (const col of reader.collections) {
+          if (onlyInstalled && installedCols && !Object.hasOwn(installedCols, col.id)) continue;
+          planned.push(collectionStep(reader.id, col, packsBaseUrl, language.code));
+        }
+      } else {
+        planned.push(packStep("corpus", reader.id, reader, packsBaseUrl, language.code));
       }
-      for (const col of reader.collections) {
-        if (onlyInstalled && installedCols && !Object.hasOwn(installedCols, col.id)) continue;
-        steps.push(collectionStep(reader.id, col, packsBaseUrl, language.code));
-      }
-    } else {
-      steps.push(packStep("corpus", reader.id, reader, packsBaseUrl, language.code));
-    }
+      return planned;
+    });
     await installPacks(steps);
     await syncReaderSiteMeta(reader.id, reader.siteFile, reader.siteSha256, packsBaseUrl);
     return runExclusive(() => {
@@ -1303,10 +1358,11 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
   },
 
   async installCollection({ readerId, collection, language, packsBaseUrl, siteFile, siteSha256 }): Promise<InstalledPackRecord[]> {
-    await installPacks([
+    const steps = await runExclusive(() => [
       packStep("lang", language.id, language, packsBaseUrl, language.code),
       collectionStep(readerId, collection, packsBaseUrl, language.code),
     ]);
+    await installPacks(steps);
     await syncReaderSiteMeta(readerId, siteFile, siteSha256, packsBaseUrl);
     return runExclusive(() => {
       cleanupMovedStandalonePacks(readerId);
@@ -3283,99 +3339,30 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
     }
 
     // 2. Replace live user.db only after validation and reconciliation succeed.
+    closeUserDb();
     if (poolUtil) {
-      userDb.close();
       await poolUtil.importDb("/user.db", validatedBytes);
       cachedOpfsFiles = null;
       userDb = new poolUtil.OpfsSAHPoolDb("/user.db");
     } else {
-      userDb.close();
       userDb = openMemoryDbFromBytes(validatedBytes, true);
     }
-    const recentProgress = getRecentProgress();
-    return {
-      storageMode,
-      ...(storageReason ? { storageReason } : {}),
-      sqliteVersion: sqlite3.version.libVersion,
-      installed: listInstalledPacks(),
-      dueReviewCount: getDueReviewCount(),
-      latestProgress: recentProgress[0] ?? null,
-      recentProgress,
-    };
+    return buildBootInfo();
   },
 };
 
-// Serialize storage-mutating critical sections (boot, removeReader, removeCollection, importUserDb, pack swap)
-// against active queries without blocking reads during long network downloads inside installReader/installCollection.
-const EXCLUSIVE_METHODS = new Set<WorkerMethodName>(["boot", "removeReader", "removeCollection", "importUserDb"]);
-let exclusiveTail: Promise<void> = Promise.resolve();
-let activeShared = 0;
-let sharedDrainedResolve: (() => void) | null = null;
+// Serialize storage-mutating critical sections (removeReader, removeCollection, importUserDb, pack swaps) against
+// active queries and OPFS pause/resume without blocking reads during network downloads inside install*.
+const EXCLUSIVE_METHODS = new Set<WorkerMethodName>(["removeReader", "removeCollection", "importUserDb"]);
+const gate = createStorageGate();
+const runExclusive = <T>(work: () => Promise<T> | T): Promise<T> => gate.runExclusive(work, isPoolPaused);
 
-// Page lifecycle. OPFS sync access handles are exclusive, and WebKit keeps a page that was navigated away from
-// (workers included) in its back/forward cache, so the departed page's handles would lock the next page or tab
-// out of storage. The client therefore sends pauseStorage on `pagehide`: every DB is closed and the SAH pool is
-// paused, which releases its handles. A page restored from the cache sends resumeStorage on `pageshow`, which
-// reacquires them and reopens user.db (pack DBs reopen lazily). RPCs arriving in between wait on `storageGate`,
-// which closes when pauseStorage arrives (not when it runs) so they park outside the exclusive chain that
-// resumeStorage needs. A failed resume leaves the gate rejected: every RPC then reports it.
-let storageGate: Promise<void> | null = null;
-let settleStorageGate: ((failure?: Error) => void) | null = null;
-
-function closeStorageGate(): void {
-  if (storageGate) return;
-  storageGate = new Promise<void>((resolve, reject) => {
-    settleStorageGate = (failure) => (failure ? reject(failure) : resolve());
-  });
-  storageGate.catch(() => {});
-}
-
-function openStorageGate(failure?: Error): void {
-  settleStorageGate?.(failure);
-  if (!failure) storageGate = null;
-}
-
-async function chainExclusive<T>(work: () => Promise<T> | T): Promise<T> {
-  const prev = exclusiveTail;
-  let release!: () => void;
-  exclusiveTail = new Promise<void>((r) => { release = r; });
-  await prev;
-  if (activeShared > 0) {
-    await new Promise<void>((r) => { sharedDrainedResolve = r; });
-  }
-  try {
-    return await work();
-  } finally {
-    release();
-  }
-}
-
-async function runExclusive<T>(work: () => Promise<T> | T): Promise<T> {
-  if (storageGate) await storageGate;
-  return chainExclusive(work);
-}
-
-async function runWithGate<T>(method: WorkerMethodName, work: () => Promise<T> | T): Promise<T> {
-  if (method === "pauseStorage") {
-    closeStorageGate();
-    return chainExclusive(work);
-  }
-  if (method === "resumeStorage") return chainExclusive(work);
-  if (storageGate) await storageGate;
-  if (EXCLUSIVE_METHODS.has(method)) return chainExclusive(work);
-  if (method === "installReader" || method === "installCollection") return work();
-  await exclusiveTail;
-  activeShared++;
-  try {
-    return await work();
-  } finally {
-    activeShared--;
-    if (activeShared === 0 && sharedDrainedResolve) {
-      const resolve = sharedDrainedResolve;
-      sharedDrainedResolve = null;
-      resolve();
-    }
-  }
+function runWithGate<T>(method: WorkerMethodName, work: () => Promise<T> | T): Promise<T> {
+  if (method === "pauseStorage") return gate.pause(work);
+  if (method === "resumeStorage" || method === "boot") return gate.resume(work);
+  if (EXCLUSIVE_METHODS.has(method)) return runExclusive(work);
+  if (method === "installReader" || method === "installCollection") return Promise.resolve().then(work);
+  return gate.runShared(work, isPoolPaused);
 }
 
 self.onmessage = async (event: MessageEvent<RpcRequest>) => {
