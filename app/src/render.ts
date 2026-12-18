@@ -70,6 +70,7 @@ function renderSourceUnit(
   listed: boolean,
   rowCite: string,
   labeledStanzaCount: number,
+  repeatCitedOnPhone: boolean,
   tokCursor: { idx: number },
   analyses: Readonly<Record<number, AnalysisSummary>>,
   vocabStatuses: Readonly<Record<number, VocabStatus>>,
@@ -109,8 +110,15 @@ function renderSourceUnit(
     const first = u.firstLine;
     return `<div class="stanza stichic">${label}${speaker}${u.lines.map((l, i) => {
       const n = first + i;
-      const dupGutter = i === 0 && (rowCite === String(n) || rowCite.endsWith(`.${n}`));
-      return `<div class="l" data-n="${n}">${n % 5 || dupGutter ? "" : `<span class="lnum" aria-hidden="true">${n}</span>`}${line(l)}</div>`;
+      let number = "";
+      if (n % 5 === 0) {
+        // On phones the passage citation is above the line, not beside it in the gutter.
+        const cited = i === 0 && (rowCite === String(n) || rowCite.endsWith(`.${n}`));
+        if (!cited || repeatCitedOnPhone) {
+          number = `<span class="lnum${cited ? " mobile-only" : ""}" aria-hidden="true">${n}</span>`;
+        }
+      }
+      return `<div class="l" data-n="${n}">${number}${line(l)}</div>`;
     }).join("")}</div>`;
   }
   if (u.hemistichs) return `<div class="stanza stichic">${label}${speaker}${u.lines.map((l) => `<div class="l">${line(l)}</div>`).join("")}</div>`;
@@ -210,7 +218,9 @@ export function renderRowHtml(
     if (!activeSideIds.includes(side.id)) continue;
     if (side.role === "source") {
       const srcLabeled = row.sourceUnits.filter((u) => u.kind === "stanza" && u.label).length;
-      const inner = row.sourceUnits.map((u) => renderSourceUnit(u, listed, row.cite, srcLabeled, tokCursor, analyses, vocabStatuses)).join("");
+      const inner = row.sourceUnits.map((u) =>
+        renderSourceUnit(u, listed, row.cite, srcLabeled, site.id === "latin", tokCursor, analyses, vocabStatuses),
+      ).join("");
       const srcDirAttr = pack.dir || isRtlLang(pack.code) ? ' dir="rtl"' : "";
       cols.push(`<div class="col source" data-side="${esc(side.id)}" lang="${esc(pack.code)}"${srcDirAttr}>${inner}</div>`);
     } else {
@@ -244,10 +254,15 @@ export function renderRowHtml(
 
   const isTitle = row.cite === "t";
   const cite = esc(row.cite);
+  // Bellows can combine, split or reorder stanzas. Only extend the note citation for an explicit consecutive run.
+  const noteRange = site.id === "edda" && trUnits.length > 1
+    && trUnits.every((u, i) => u.kind === "stanza" && u.label === String(Number(row.cite) + i))
+    ? ` data-note-range="${cite}–${esc(trUnits.at(-1)!.label!)}"`
+    : "";
   const bmCls = bookmarked ? "bm-btn is-saved" : "bm-btn";
   const bmLabel = isTitle ? "Bookmark title" : bookmarked ? "Remove bookmark" : "Bookmark passage";
   const copyLabel = isTitle ? "Copy link to title" : `Copy link to passage ${cite}`;
-  return `<section class="${rowCls}${pairs ? " aligned" : ""}" data-cite="${cite}" data-ord="${row.ord}"${pairs ? ` style="--pairs: ${pairs}"` : ""}>
+  return `<section class="${rowCls}${pairs ? " aligned" : ""}" data-cite="${cite}" data-ord="${row.ord}"${noteRange}${pairs ? ` style="--pairs: ${pairs}"` : ""}>
     <div class="row-gutter no-print">
       <a class="cite" href="#" data-cite-copy="${cite}" title="${copyLabel}"${isTitle ? ` aria-label="${copyLabel}"` : ""}>${isTitle ? "Title" : cite}</a>
       <div class="row-actions">

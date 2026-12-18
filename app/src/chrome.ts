@@ -223,8 +223,9 @@ function wireStorageBannerButton(): void {
 const PHONE_BACK_LABELS: Record<string, string> = {
   [collectionHash("greek-bible", "septuagint")]: "LXX",
   [collectionHash("greek-bible", "new-testament")]: "NT",
-  [collectionHash("vulgate", "old-testament")]: "VT",
-  [collectionHash("vulgate", "new-testament")]: "NT",
+  [collectionHash("vulgate", "old-testament")]: "Vulgate",
+  [collectionHash("vulgate", "new-testament")]: "Vulgate",
+  [collectionHash("latin", "vergil")]: "Latin",
 };
 
 export function renderTopbar(options: TopbarOptions): string {

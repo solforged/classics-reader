@@ -1,22 +1,21 @@
 @import "@fontsource/im-fell-english/400.css";
 @import "@fontsource/uncial-antiqua/400.css";
 
-/* Both Testaments use vermilion chapter numbers and lapis pilcrows. */
+/* Vermilion Old Testament, lapis New Testament, with lapis pilcrows in both. */
 :root[data-manuscript="vulgate"] {
   --ed-display: "IM Fell English", var(--serif);
   --ed-initial-font: "Uncial Antiqua", var(--ed-display);
   --ed-chapter-mark: "¶ ";
-  --ed-chapter-ink: #91271f;
+  --accent: #91271f;
   --ed-ink-2: #204274;
-  --accent: var(--ed-chapter-ink);
   --ed-rubric-ink: var(--accent);
 }
 :root[data-theme="sepia"][data-manuscript="vulgate"] {
-  --ed-chapter-ink: #82211a;
+  --accent: #82211a;
   --ed-ink-2: #1c396b;
 }
 :root[data-theme="dark"][data-manuscript="vulgate"] {
-  --ed-chapter-ink: #e2867a;
+  --accent: #e2867a;
   --ed-ink-2: #88aee4;
 }
 :root[data-manuscript="vulgate"]:is([data-realm="gospels"], [data-realm="apocalypse"]),

@@ -5,7 +5,7 @@
   --ed-display: "Junicode", var(--serif);
   --ed-initial-font: "Uncial Antiqua", var(--ed-display);
   --ed-rubric-ink: var(--accent);
-  --ed-rubric-style: normal;
+  --ed-rubric-style: italic;
 }
 :root:not([data-theme])[data-manuscript="edda"] { --bg: #f0ece2; --accent: #8a2e23; }
 :root[data-theme="sepia"][data-manuscript="edda"] { --accent: #79271d; }
@@ -20,6 +20,9 @@
 }
 :root[data-theme="dark"][data-manuscript="edda"][data-realm="snorri"] {
   --accent: #d6725f; --ed-ink-2: #74b099;
+}
+:root[data-manuscript="edda"][data-realm="snorri"] {
+  --ed-chapter-ink: var(--ed-ink-2);
 }
 :root[data-manuscript="edda"][data-realm="snorri"] .work-colophon-kicker {
   color: var(--ed-ink-2);

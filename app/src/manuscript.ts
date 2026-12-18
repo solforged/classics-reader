@@ -1,6 +1,7 @@
 // Edition manuscripts: lazy-loaded historical bookcraft registry, monochrome woodblock plates,
 // expandable historical figures, and zoom lightbox.
 import { READERS, type ReaderId } from "../../src/sites/registry";
+import type { WorkInfo } from "../../src/sites/types";
 import { renderHistoricalFigureHtml } from "./manuscript/helpers";
 import type { ContentsGroupSpec, EditionVisuals, PlateSpec } from "./manuscript/types";
 import { esc, escInlineHtml } from "./render";
@@ -143,6 +144,14 @@ export function manuscriptUnitLabel(readerId: string | undefined, collectionId?:
   return editionMeta(readerId, collectionId)?.unitLabel ?? "work";
 }
 
+export function manuscriptColophon(readerId: string, work: WorkInfo) {
+  const ed = loadedEdition(readerId, work.collection);
+  return {
+    heading: ed?.headingForWork?.(work.slug, work.title, work.abbr),
+    shortCredit: ed?.shortCredit,
+  };
+}
+
 export function manuscriptSectionAttr(readerId: string | undefined, collectionId: string, sectionOverride?: string): string {
   const ed = loadedEdition(readerId, collectionId);
   if (!ed) return "";
@@ -183,7 +192,7 @@ export function clearManuscriptAttrs(): void {
 }
 
 function plateFrameClasses(plate: PlateSpec, extra = ""): string {
-  const mod = plate.frame === "medallion" ? " is-medallion" : plate.frame === "unframed" ? " is-unframed" : "";
+  const mod = plate.frame === "unframed" ? " is-unframed" : "";
   return `ms-only ms-woodcut-frame${mod}${extra ? ` ${extra}` : ""}`;
 }
 
@@ -251,7 +260,7 @@ export function renderManuscriptDivider(readerId: string | undefined, collection
 /** The closing mark and label for the work's section. */
 export function renderExplicitTailpiece(readerId: string | undefined, collectionId: string | undefined, workTitle: string, workSlug: string): string {
   const ed = loadedEdition(readerId, collectionId);
-  return ed ? ed.renderTailpiece(workTitle, ed.resolveSection(collectionId, workSlug)) : "";
+  return ed ? ed.renderTailpiece(workTitle, ed.resolveSection(collectionId, workSlug), collectionId) : "";
 }
 
 /** Applies opening text ornaments and injects inline expandable historical figures anchored to rendered citations. */

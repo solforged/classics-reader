@@ -7,6 +7,7 @@ import {
   decorateManuscriptText,
   ensureManuscriptCss,
   hasManuscript,
+  manuscriptColophon,
   renderColophonFigures,
   renderColophonPlate,
   renderExplicitTailpiece,
@@ -180,13 +181,16 @@ export async function renderWorkView(
     const lang = scriptLangForText(text, pack.code);
     return lang ? ` lang="${esc(lang)}"${isRtlLang(lang) ? ' dir="auto"' : ""}` : "";
   };
-  const titleLangAttr = titleAttrsFor(meta.work.title);
+  const { heading, shortCredit } = manuscriptColophon(readerId, meta.work);
+  const runningTitle = heading?.running ?? meta.work.title;
+  const displayTitle = heading?.title ?? meta.work.title;
+  const kicker = heading?.kicker ?? (collection ? `${collection.title} · ${meta.work.abbr}` : meta.work.abbr);
 
   // Outline HTML
   const outlineHtml = hasOutline
     ? `<aside class="outline-rail no-print" id="outline-rail" aria-label="Outline">
         ${meta.outline.length
-          ? `<p class="outline-label"${titleLangAttr}>${esc(meta.work.title)}</p>
+          ? `<p class="outline-label"${titleAttrsFor(runningTitle)}>${esc(runningTitle)}</p>
              <ol class="outline-entries">
                ${meta.outline.map((entry, i) => {
                  const entryLang = pack.dir === "rtl" && !scriptLangForText(entry.text, pack.code) ? "" : ` lang="${esc(pack.code)}"`;
@@ -212,11 +216,6 @@ export async function renderWorkView(
       </aside>`
     : "";
 
-  const sourcesHtml = meta.site.sides.map((s) => {
-    const src = meta.work.sources[s.id];
-    return src ? `<dt>${esc(s.label)}</dt><dd>${esc(src)}</dd>` : "";
-  }).join("");
-
   const notes = collection?.notes ?? meta.site.notes;
   const introHtml = meta.work.intro?.length
     ? `<details class="work-intro"><summary>${esc(notes?.introLabel ?? "Introduction")}</summary>${meta.work.intro.map((p) => `<p>${p}</p>`).join("")}</details>`
@@ -231,9 +230,9 @@ export async function renderWorkView(
       ...libraryCrumbs(),
       { label: meta.site.shortName, href: `#/${encodeURIComponent(readerId)}` },
       ...collectionCrumb,
-      { label: meta.work.title },
+      { label: runningTitle },
     ]
-    : [...libraryCrumbs(), { label: meta.work.title }];
+    : [...libraryCrumbs(), { label: runningTitle }];
 
   const activeSides = meta.site.sides.filter((s) => activeSideIds.includes(s.id));
   const activeTrSides = activeSides.filter((s) => s.role === "translation");
@@ -242,8 +241,24 @@ export async function renderWorkView(
     const base = s.lang?.toLowerCase().split("-")[0];
     return Boolean(base && base !== "en");
   });
+  const useSourceRoles = activeTrSides.length === 1 && !isNonEnglishParallel && meta.langDir !== "rtl";
+  let sourcesHtml = "";
+  let briefSourcesHtml = "";
+  for (const side of activeSides) {
+    const src = meta.work.sources[side.id];
+    if (!src) continue;
+    const label = useSourceRoles ? (side.role === "source" ? "Edition" : "Translation") : side.label;
+    const start = `<dt>${esc(label)}</dt><dd dir="auto">`;
+    const row = `${start}${esc(src)}</dd>`;
+    sourcesHtml += row;
+    if (shortCredit) {
+      const brief = shortCredit(side.role, src);
+      briefSourcesHtml += brief && brief !== src ? `${start}${esc(brief)}</dd>` : row;
+    }
+  }
+  const hasBriefSources = briefSourcesHtml !== "" && briefSourcesHtml !== sourcesHtml;
   const colHeadersHtml = isNonEnglishParallel
-    ? `<div class="col-headers" id="col-headers" style="--cols:${activeSideIds.length}"${meta.langDir ? ` dir="${meta.langDir}"` : ""}${readingMode === "source" ? " hidden" : ""}>${activeSides.map((s) => `<span class="col-head">${esc(s.label)}</span>`).join("")}</div>`
+    ? `<div class="col-headers" id="col-headers" style="--cols:${activeSideIds.length}"${meta.langDir ? ` dir="${meta.langDir}"` : ""}${readingMode === "source" ? " hidden" : ""}>${activeSides.map((s) => `<span class="col-head" lang="en">${esc(s.label)}</span>`).join("")}</div>`
     : "";
   const footLinkTitle = (title: string) => {
     const lang = scriptLangForText(title, pack.code);
@@ -265,17 +280,17 @@ export async function renderWorkView(
         <header class="work-colophon">
           <div class="work-colophon-text">
             <div class="work-colophon-head">
-              <p class="work-colophon-kicker">${esc(collection ? `${collection.title} · ` : "")}${esc(meta.work.abbr)}</p>
-              <h1${titleLangAttr}>${esc(meta.work.title)}</h1>
+              <p class="work-colophon-kicker">${esc(kicker)}</p>
+              <h1${titleAttrsFor(displayTitle)}>${esc(displayTitle)}</h1>
               ${meta.work.english && meta.work.english !== meta.work.title ? `<p class="english">${esc(meta.work.english)}</p>` : ""}
             </div>
             ${meta.work.summary ? `<p class="summary">${escInlineHtml(meta.work.summary)}</p>` : ""}
             ${!workHasLemmas ? `<p class="ui-sans muted" style="margin-top:0.5rem">Word lookup is not annotated for this text.</p>` : ""}
-            <details class="work-sources">
-              <summary>Text sources</summary>
-              ${sourcesHtml ? `<dl>${sourcesHtml}</dl>` : ""}
-              <a href="#/${encodeURIComponent(readerId)}?about=1">Reader sources and counting →</a>
-            </details>
+            <div class="work-sources">
+              ${sourcesHtml ? `<details${hasBriefSources ? "" : " open"}><summary>Text sources</summary><dl>${sourcesHtml}</dl></details>` : ""}
+              <a href="#/${encodeURIComponent(readerId)}?about=1" title="Reader sources and counting">Reader sources${hasBriefSources ? "" : " and counting"} →</a>
+              ${hasBriefSources ? `<dl>${briefSourcesHtml}</dl>` : ""}
+            </div>
             ${introHtml}
           </div>
           ${isManuscriptReader ? renderColophonPlate(readerId, meta.work.collection, slug) : ""}
@@ -349,7 +364,11 @@ export async function renderWorkView(
   const sheetMq = window.matchMedia("(max-width: 1119px)");
   const colHeadersEl = document.getElementById("col-headers");
   const sideById = new Map(meta.site.sides.map((s) => [s.id, s]));
-  const noteBtnTitle = notes?.credit?.trim() || "Note";
+  const credit = notes?.credit?.trim() ?? "";
+  const noteBtnTitle = credit || "Note";
+  const originalPositions = meta.work.collection === "rostam-and-sohrab" && hasTranslation
+    ? new WeakMap<HTMLElement, { anchor: HTMLElement; top: number }>()
+    : null;
 
   const syncRowVeilAndNotes = (scope: ParentNode) => {
     const veil = hasTranslation && readingMode === "veil";
@@ -384,9 +403,22 @@ export async function renderWorkView(
     });
   };
 
-  /** Numbers note buttons per row, mirrors them into `.col.source` for Source mode, and syncs Veil/RTL attrs. */
+  /** Decorate newly loaded rows, including passages inserted before the current one. */
   const decorateRows = (scope: ParentNode) => {
     scope.querySelectorAll<HTMLElement>(".row").forEach((row) => {
+      if (colHeadersEl) {
+        row.querySelectorAll<HTMLElement>(".col").forEach((col, i) => {
+          if (col.hasChildNodes()) col.prepend(colHeadersEl.children[i]!.cloneNode(true));
+        });
+      }
+      if (originalPositions && row.querySelector(".source .hemi") && row.querySelector(".translation:not(:empty)")) {
+        row.querySelector(".row-actions")!.insertAdjacentHTML("beforebegin",
+          `<div class="passage-jump" dir="ltr" role="group" aria-label="Jump within passage ${esc(row.dataset.cite!)}">
+            <button type="button" data-jump-side="source">Original</button>
+            <span aria-hidden="true">↔</span>
+            <button type="button" data-jump-side="translation">Translation</button>
+          </div>`);
+      }
       const trNotes = [...row.querySelectorAll<HTMLButtonElement>(".col.translation .note-btn")];
       trNotes.forEach((btn, i) => {
         const num = String(i + 1);
@@ -1127,20 +1159,56 @@ export async function renderWorkView(
       const key = noteBtn.dataset.note!;
       const html = await db.call("getNote", { readerId, workSlug: slug, key });
       if (unmounted || seq !== lookupSeq) return;
-      const credit = notes?.credit?.trim() ?? "";
-      const shortCredit = credit && credit.length <= 32 ? credit.replace(/\.$/, "") : "";
-      scholiaTitle.textContent = shortCredit || "Note";
+      const row = noteBtn.closest<HTMLElement>(".row")!;
+      const cite = row.dataset.noteRange ?? row.dataset.cite!;
+      const passage = cite === "t" ? meta.work.title
+        : readerId === "edda" ? `${meta.work.title} ${cite}` : formatCite(meta.work, cite);
+      // An author, book and date fit on one line as “Bellows (1923)”. Retain the full citation below.
+      const attribution = credit.replace(/\.$/, "");
+      const byline = attribution.replace(/^(?:[^ ,;]+ )*([^ ,;]+), [^,;]+ (\(\d{4}\))$/, "$1 $2");
+      scholiaTitle.innerHTML = `<span class="note-heading">${esc(passage)} · Note ${esc(noteBtn.textContent!)}</span>`
+        + (byline ? `<span class="note-byline">${esc(byline)}</span>` : "");
       scholiaTitle.title = credit;
       scholiaTitle.setAttribute("lang", "en");
       scholiaTitle.removeAttribute("dir");
       scholiaBack.hidden = true;
-      const creditLine = credit && !shortCredit
+      const creditLine = credit.length > 32 || byline !== attribution
         ? `<p class="ui-sans muted" style="margin-top:0.75rem;font-size:0.76rem">${esc(credit)}</p>`
         : "";
       scholiaBody.innerHTML = html
         ? `<div class="wp-note">${html}</div>${creditLine}`
         : `<p class="wp-empty">Note unavailable.</p>${creditLine}`;
+      scholiaBody.scrollTop = 0;
       setScholiaOpen(true);
+      return;
+    }
+
+    const jump = originalPositions && target.closest<HTMLButtonElement>("[data-jump-side]");
+    if (jump) {
+      // Warner is aligned to a run of bayts, not to individual lines. Remember the Persian
+      // reading line and its screen position, but always enter the English at the start of the run.
+      const row = jump.closest<HTMLElement>(".row")!;
+      const source = row.querySelector<HTMLElement>(".source")!;
+      const translation = row.querySelector<HTMLElement>(".translation")!;
+      const toEnglish = jump.dataset.jumpSide === "translation";
+      const saved = originalPositions.get(row);
+      const gutter = row.querySelector<HTMLElement>(".row-gutter")!;
+      const start = document.querySelector(".topbar")!.getBoundingClientRect().bottom + gutter.offsetHeight + 8;
+      if (toEnglish && source.getBoundingClientRect().bottom > start) {
+        const line = document.elementFromPoint(window.innerWidth / 2, readingLineY())?.closest<HTMLElement>(".l");
+        const anchor = line && source.contains(line) ? line : source;
+        originalPositions.set(row, { anchor, top: anchor.getBoundingClientRect().top });
+      } else if (!toEnglish) {
+        originalPositions.delete(row);
+      }
+      const dest = toEnglish ? translation : saved?.anchor ?? source;
+      const top = toEnglish ? start : saved?.top ?? start;
+      reaimToken++;
+      pageScroll.reset();
+      flushProgress();
+      if (focusedRowEl !== row) recordProgress(row);
+      if (readingMode === "veil") togglePeek(row, toEnglish);
+      window.scrollBy({ top: dest.getBoundingClientRect().top - top, behavior: "instant" });
       return;
     }
 
@@ -1356,7 +1424,7 @@ export async function renderWorkView(
       toggleMarks();
     } else if (e.key === "v" && !e.metaKey && !e.ctrlKey && !e.altKey && hasTranslation) {
       setDeskMode(readingMode === "veil" ? "parallel" : "veil");
-    } else if (e.key === " " && readingMode === "veil" && focusedRowEl && !target?.closest(".tb-pop")) {
+    } else if (e.key === " " && readingMode === "veil" && focusedRowEl && !target?.closest(".tb-pop, .passage-jump")) {
       e.preventDefault();
       togglePeek(focusedRowEl);
     }

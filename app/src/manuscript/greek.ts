@@ -193,9 +193,9 @@ export const greekEdition: EditionVisuals = {
     return [];
   },
   renderDivider: noDivider,
-  renderTailpiece: (workTitle, section) => renderExplicitHtml(`Τέλος · ${esc(workTitle)}`, {
-    mark: section === "stoa" ? "dot" : "key",
-  }),
+  renderTailpiece: (workTitle, section, collection) => collection === "homer"
+    ? renderExplicitHtml("Τέλος", { mark: "diamond", attrs: 'lang="grc"' })
+    : renderExplicitHtml(`Τέλος · ${esc(workTitle)}`, { mark: section === "stoa" ? "dot" : "key" }),
   decorateText: (textEl) => decorateOpeningInitial(textEl, {
     selector: ".stanza:first-of-type .l:first-child",
   }),

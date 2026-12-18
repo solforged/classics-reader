@@ -248,7 +248,6 @@ describe("edition section, plate, and historical figure resolvers", () => {
         .map((slug) => muqaddimahEdition.plateForWork("muqaddimah", slug)?.rubric),
     );
     expect(plates.size).toBe(5);
-    expect(muqaddimahEdition.plateForCollection("muqaddimah")?.frame).toBe("medallion");
 
     const muqGroups = muqaddimahEdition.groupsForCollection?.("muqaddimah") ?? [];
     expect(muqGroups.map((g) => g.id)).toEqual(["preface-intro", "book-one"]);

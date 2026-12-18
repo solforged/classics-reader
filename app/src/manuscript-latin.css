@@ -7,6 +7,7 @@
   --latin-ravenna: #23496e;
   --latin-scholastic: #7b2620;
   --ed-display: "Cinzel", var(--serif);
+  --ed-thumbnail: 6rem;
   --ed-rubric-ink: var(--accent);
 }
 :root[data-theme="sepia"][data-manuscript="latin"] {
@@ -35,6 +36,9 @@
 
 /* Reserve the lapidary capitals for titles, kickers and the opening initial. */
 :root[data-manuscript="latin"] .ms-explicit-label { font-family: var(--serif); }
+@media (min-width: 761px) {
+  :root[data-manuscript="latin"]:not([data-leading]) .stanza.stichic { line-height: calc(30 / 19); }
+}
 @media (max-width: 760px) {
-  :root[data-manuscript="latin"] { --ed-title-size: 1.875rem; }
+  :root[data-manuscript="latin"] .lnum { display: inline; margin-inline-end: 0.3em; }
 }

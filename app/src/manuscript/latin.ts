@@ -1,6 +1,7 @@
 // Latin Classical, Late-Antique & Scholastic Edition Mode — 6 authors from Vergil to Thomas Aquinas,
 // 8 monochrome engraving plates, four historical realms (Augustan Pompeian red, Republic porphyry,
 // Ravenna mosaic lapis, Paris scholastic rubric), and four public-domain historical manuscript figures.
+import { roman } from "../../../src/lib/cite";
 import histAquinasSumma from "../assets/manuscript/hist/hist-lat-aquinas-summa.webp?url";
 import histBoethiusFortune from "../assets/manuscript/hist/hist-lat-boethius-fortune.webp?url";
 import histVergiliusCarthage from "../assets/manuscript/hist/hist-lat-vergilius-carthage.webp?url";
@@ -161,6 +162,13 @@ export const latinEdition: EditionVisuals = {
   sectionAttr: "realm",
   loadCss: () => (cssPromise ??= import("../manuscript-latin.css")),
   resolveSection: resolveLatinSection,
+  headingForWork: (slug) => {
+    const book = aeneidBookNum(slug);
+    if (!book) return;
+    const numeral = roman(book);
+    return { kicker: "P. Vergili Maronis", title: `Aeneis · Liber ${numeral}`, running: `Aeneid ${numeral}` };
+  },
+  shortCredit: (role, credit) => role === "source" ? credit.replace("; annotation ", " · ") : undefined,
   plateForWork: latinPlateForWork,
   plateForCollection: (col) => latinPlateForWork(col, col),
   groupsForCollection: (col) => {

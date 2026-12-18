@@ -154,6 +154,11 @@ export const danteEdition: EditionVisuals = {
   sectionAttr: "cantica",
   loadCss: () => (cssPromise ??= import("../manuscript-dante.css")),
   resolveSection: resolveDanteSection,
+  headingForWork: (_slug, title, abbr) => ({
+    kicker: `Dante Alighieri · ${abbr}`,
+    title: title.replace(" ", " · Canto "),
+    running: title,
+  }),
   plateForWork: dantePlateForWork,
   // The cantiche's plates head the collection's groups.
   plateForCollection: () => undefined,

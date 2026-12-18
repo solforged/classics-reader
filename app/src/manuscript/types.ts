@@ -21,7 +21,7 @@ export interface PlateSpec {
   /** Text under the rubric where the plate heads a collection or group (inline HTML: `<i>` and `<em>` only). */
   blurb?: string;
   /** Frame treatment around the monochrome engraving (defaults to "ruled"). */
-  frame?: "ruled" | "medallion" | "unframed";
+  frame?: "ruled" | "unframed";
 }
 
 export interface HistoricalFigureSpec {
@@ -63,12 +63,16 @@ export interface EditionVisuals {
   /** No-op when all styling lives in manuscript-base.css. */
   loadCss: () => Promise<unknown>;
   resolveSection: (collectionId?: string, workSlug?: string) => string;
+  /** A title page and running head that differ from the catalog title. */
+  headingForWork?: (slug: string, title: string, abbr: string) => { kicker: string; title: string; running: string } | undefined;
+  /** A short attribution for the opening. Text sources always provides the full credit. */
+  shortCredit?: (role: "source" | "translation", credit: string) => string | undefined;
   plateForWork: (collectionId?: string, workSlug?: string) => PlateSpec | undefined;
   plateForCollection: (collectionId: string) => PlateSpec | undefined;
   /** Optional thematic work groups within a collection on #/<reader> contents pages. */
   groupsForCollection?: (collectionId: string) => readonly ContentsGroupSpec[] | undefined;
   figuresForWork?: (workSlug: string) => readonly HistoricalFigureSpec[];
   renderDivider: (section: string) => string;
-  renderTailpiece: (workTitle: string, section: string) => string;
+  renderTailpiece: (workTitle: string, section: string, collectionId?: string) => string;
   decorateText?: (textEl: HTMLElement, workSlug: string | undefined) => void;
 }

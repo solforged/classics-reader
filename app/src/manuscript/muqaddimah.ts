@@ -16,7 +16,7 @@ const PLATES = {
     alt: "Monochrome Islamic geometric illumination of a 12-pointed Marinid-Andalusian royal shamsa solar rosette radiating into interlaced girih star polygons and botanical arabesques",
     rubric: "al-Muqaddima · Marinid Royal Library at al-Qarawiyyīn",
     blurb: "Ibn Khaldūn’s 1377 Author’s Preface and Introduction on the merit of history, the craft of historical criticism, and the errors of transmitters.",
-    frame: "medallion",
+    frame: "unframed",
   },
   umran: {
     src: muqUmran,
@@ -82,6 +82,15 @@ export const muqaddimahEdition: EditionVisuals = {
   sectionAttr: "realm",
   loadCss: () => (cssPromise ??= import("../manuscript-muqaddimah.css")),
   resolveSection: resolveMuqaddimahSection,
+  shortCredit: (role, credit) => {
+    if (role === "source") {
+      const edition = credit.match(/^(.+?)’s edition, revised by (.+?) \(Beirut, (\d{4})\)/);
+      if (edition) return `${edition[1]} · rev. ${edition[2]} (${edition[3]})`;
+    } else if (credit.includes("with AI assistance, reviewed by a second reader against the Arabic")) {
+      return "AI-assisted translation · reviewed against the Arabic";
+    }
+    return undefined;
+  },
   plateForWork: muqaddimahPlateForWork,
   plateForCollection: (col) => (col === "muqaddimah" ? PLATES.shamsa : undefined),
   groupsForCollection: (col) => (col === "muqaddimah"

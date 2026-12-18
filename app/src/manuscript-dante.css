@@ -76,6 +76,18 @@
 :root[data-theme="dark"][data-manuscript="dante"][data-cantica="empyrean"],
 :root[data-theme="dark"][data-manuscript="dante"] [data-cantica="empyrean"] { --accent: #e2be68; }
 
+/* Two 410px measures at the default size, plus the citation gutter and column gaps. */
+@media (min-width: 761px) {
+  :root[data-manuscript="dante"] .desk { --parallel-w: 58.65rem; }
+  :root[data-manuscript="dante"]:not([data-leading]) .col { line-height: 1.58; }
+  :root[data-manuscript="dante"] .lnum {
+    left: auto;
+    right: calc(100% + 0.5rem);
+    width: auto;
+    text-indent: 0;
+  }
+}
+
 /* The alternate tercet ink follows the realm here; elsewhere it stays blue. */
 :root[data-manuscript="dante"]:is([data-cantica="cocytus"], [data-cantica="purgatorio"], [data-cantica="eden"]) {
   --ed-ink-2: var(--accent);

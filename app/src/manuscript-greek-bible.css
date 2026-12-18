@@ -24,12 +24,15 @@
 }
 
 /* Preserve polytonic accents and breathings in headings. */
-:root[data-manuscript="greek-bible"] :is(.ms-cantica-rubric, .work-colophon-kicker, .outline-label, .rubric) {
+:root[data-manuscript="greek-bible"] :is(.ms-cantica-rubric, .outline-label, .rubric) {
   font-variant-caps: normal;
   letter-spacing: 0.04em;
 }
 
-/* The opening initial replaces the source pilcrow, not its counterpart in translation. */
-:root[data-manuscript="greek-bible"] .row.para[data-ord="0"] .col.source > .prose:first-child::before {
-  content: none;
+/* The initial leaves one pilcrow in translation. Later chapter breaks carry it in the gutter
+   and ordinary paragraphs carry it only in the original. */
+:root[data-manuscript="greek-bible"] .row.para {
+  &[data-cite$=".1"] { --ed-chapter-mark: "¶ "; }
+  &[data-cite$=".1"] .col.source > .prose:first-child::before,
+  &:not([data-ord="0"]) .col.translation > .prose:first-child::before { content: none; }
 }
