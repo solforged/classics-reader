@@ -374,11 +374,16 @@ export function getTheme(): Theme {
   return t === "dark" || t === "sepia" ? t : "light";
 }
 
+export function syncThemeColor(): void {
+  const bg = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", bg || THEME_COLORS[getTheme()]);
+}
+
 export function setTheme(theme: Theme): void {
   if (theme === "light") delete document.documentElement.dataset.theme;
   else document.documentElement.dataset.theme = theme;
   localStorage.setItem("theme", theme);
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", THEME_COLORS[theme]);
+  syncThemeColor();
 }
 
 export function toggleTheme(): void {

@@ -14,6 +14,7 @@ import {
   isWorkInstalled,
   requestPersistentStorage,
   syncInstalled,
+  syncThemeColor,
 } from "./state";
 import { type CommitOptions, type ManuscriptSpec, StaleRoute, type ViewHost } from "./view-host";
 import { renderAutoInstall, renderLibrary, renderNeedsDownload, renderReaderContents } from "./views/library";
@@ -44,6 +45,7 @@ function swapIn(path: string, html: string, options: CommitOptions): void {
   document.body.className = options.bodyClass ?? "";
   if (ms) applyManuscriptAttrs(ms.readerId, ms.collectionId, ms.workSlug);
   else clearManuscriptAttrs();
+  syncThemeColor();
   root.innerHTML = html;
   if (path !== renderedPath) {
     renderedPath = path;
@@ -207,6 +209,13 @@ async function renderRoute(): Promise<void> {
 appState.renderRoute = renderRoute;
 
 async function main(): Promise<void> {
+  syncThemeColor();
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
+    if (localStorage.getItem("theme")) return;
+    if (e.matches) document.documentElement.dataset.theme = "dark";
+    else delete document.documentElement.dataset.theme;
+    syncThemeColor();
+  });
   if ("serviceWorker" in navigator && import.meta.env.PROD) {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
   }

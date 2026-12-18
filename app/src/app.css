@@ -45,7 +45,7 @@
   --serif: var(--font-serif);
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   --mono: ui-monospace, Menlo, Consolas, monospace;
-  --topbar-h: 2.75rem;
+  --topbar-h: calc(2.75rem + env(safe-area-inset-top, 0px));
   color-scheme: light;
 }
 
@@ -113,7 +113,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { -webkit-text-size-adjust: 100%; font-synthesis-style: none; }
+html { -webkit-text-size-adjust: 100%; font-synthesis-style: none; background: var(--bg); }
 
 body {
   margin: 0;
@@ -280,7 +280,7 @@ mark { background: var(--hit); color: inherit; padding: 0; border-radius: var(--
   justify-content: space-between;
   gap: 0.75rem;
   flex-wrap: wrap;
-  padding: 0.45rem 1.25rem;
+  padding: 0.5rem max(1.25rem, env(safe-area-inset-right, 0px)) 0.5rem max(1.25rem, env(safe-area-inset-left, 0px));
   background: color-mix(in srgb, var(--accent) 12%, var(--surface));
   border-bottom: 1px solid var(--border);
   font-family: var(--sans);
@@ -295,6 +295,7 @@ mark { background: var(--hit); color: inherit; padding: 0; border-radius: var(--
   /* Above the narrow-width outline rail and scholia overlays (35–40), so the bar's popovers are never covered. */
   z-index: 45;
   height: var(--topbar-h);
+  padding-top: env(safe-area-inset-top, 0px);
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -707,7 +708,7 @@ mark { background: var(--hit); color: inherit; padding: 0; border-radius: var(--
 .folio {
   max-width: 48rem;
   margin: 0 auto;
-  padding: 2.6rem 1.4rem 5.5rem;
+  padding: 2.6rem 1.4rem calc(5.5rem + env(safe-area-inset-bottom, 0px));
 }
 .folio.wide { max-width: 60rem; }
 
@@ -753,11 +754,14 @@ mark { background: var(--hit); color: inherit; padding: 0; border-radius: var(--
 }
 .library-bar {
   height: auto;
-  min-height: 3.75rem;
+  min-height: calc(3.75rem + env(safe-area-inset-top, 0px));
   display: grid;
   grid-template-columns: 1fr minmax(17rem, 42%) 1fr;
   gap: 1rem;
-  padding: 0.55rem max(var(--gutter), calc((100% - var(--measure)) / 2 + var(--gutter)));
+  padding: calc(0.55rem + env(safe-area-inset-top, 0px))
+    max(var(--gutter), calc((100% - var(--measure)) / 2 + var(--gutter)), env(safe-area-inset-right, 0px))
+    0.55rem
+    max(var(--gutter), calc((100% - var(--measure)) / 2 + var(--gutter)), env(safe-area-inset-left, 0px));
 }
 .wordmark {
   display: inline-flex;
@@ -798,7 +802,7 @@ mark { background: var(--hit); color: inherit; padding: 0; border-radius: var(--
 .library-home {
   max-width: var(--measure);
   margin: 0 auto;
-  padding: 0 var(--gutter) 4rem;
+  padding: 0 var(--gutter) calc(4rem + env(safe-area-inset-bottom, 0px));
   overflow-wrap: anywhere;
 }
 .reading-strip, .index-title {
@@ -1049,7 +1053,14 @@ mark { background: var(--hit); color: inherit; padding: 0; border-radius: var(--
   .library-bar { grid-template-columns: auto 1fr auto; }
 }
 @media (max-width: 760px) {
-  .topbar.library-bar { grid-template-columns: 1fr auto; padding: 0.4rem var(--gutter) 0.8rem; gap: 0.45rem; }
+  .topbar.library-bar {
+    grid-template-columns: 1fr auto;
+    padding: calc(0.4rem + env(safe-area-inset-top, 0px))
+      max(var(--gutter), env(safe-area-inset-right, 0px))
+      0.8rem
+      max(var(--gutter), env(safe-area-inset-left, 0px));
+    gap: 0.45rem;
+  }
   .wordmark { font-size: 1.65rem; gap: 0.4rem; }
   .wordmark::before { width: 1em; }
   .library-bar .topbar-right { gap: 0.15rem; font-size: 0.78rem; }
@@ -1441,7 +1452,7 @@ mark { background: var(--hit); color: inherit; padding: 0; border-radius: var(--
   --col-w: 58rem;
   grid-area: main;
   min-width: 0;
-  padding: var(--space-6) clamp(1.2rem, 3.6vw, 3.2rem) var(--space-8);
+  padding: var(--space-6) clamp(1.2rem, 3.6vw, 3.2rem) calc(var(--space-8) + env(safe-area-inset-bottom, 0px));
   transition: transform 180ms ease;
 }
 .desk-inner {
@@ -3056,9 +3067,9 @@ abbr[title] { text-decoration: underline dotted var(--faint); text-underline-off
 
 @media (max-width: 600px) {
   :root:not([data-size]) { --reader-size: 17.5px; }
-  .desk-main { padding: 1.4rem 1rem 4.5rem; }
-  .folio { padding: 1.8rem 1rem 4.5rem; }
-  .lib-shell { padding: 1.5rem 1rem 4.5rem; }
+  .desk-main { padding: 1.4rem 1rem calc(4.5rem + env(safe-area-inset-bottom, 0px)); }
+  .folio { padding: 1.8rem 1rem calc(4.5rem + env(safe-area-inset-bottom, 0px)); }
+  .lib-shell { padding: 1.5rem 1rem calc(4.5rem + env(safe-area-inset-bottom, 0px)); }
 }
 
 /* ------------------------------------------------------------------ Expandable Historical Figures & Lightbox */
@@ -3286,5 +3297,6 @@ dialog.fig-lightbox::backdrop {
   .desk { display: block; }
   .desk-main { transform: none !important; margin: 0 !important; padding: 0 !important; }
   body.mode-veil .col.translation { opacity: 1 !important; filter: none !important; }
+  html { background: #fff; }
   body { background: #fff; color: #000; font-size: 11pt; }
 }
