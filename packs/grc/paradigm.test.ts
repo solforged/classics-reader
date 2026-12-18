@@ -118,6 +118,15 @@ describe("paradigmHtml", () => {
     expect(html("Ὀδυσσέως")).toMatch(/id="t-dialect-attic" name="t-dialect" value="" checked/u);
   });
 
+  test("defaults to Attic when form is omitted, honors optional dialect, and highlights epic:-prefixed drill keys", () => {
+    expect(paradigmHtml(paradigm!, { id: "t" })).toMatch(/id="t-dialect-attic" name="t-dialect" value="" checked/u);
+    expect(paradigmHtml(paradigm!, { id: "t", dialect: "epic" })).toMatch(/id="t-dialect-epic" name="t-dialect" value="epic:" checked/u);
+    const drill = paradigmHtml(paradigm!, { id: "t", highlight: ["epic:|gs"] });
+    expect(drill).toMatch(/id="t-dialect-epic" name="t-dialect" value="epic:" checked/u);
+    expect(drill).toContain('class="para-cell is-current" data-cell="epic:|gs"');
+    expect(drill).not.toContain('class="para-cell is-current" data-cell="|gs"');
+  });
+
   test("shows the text's form beside a table that lacks it", () => {
     expect(html("Ὀδυσσῆος")).toContain('Ὀδῠσσέως / <i class="para-alt">Ὀδυσσῆος</i>');
     expect(html("Ὀδυσσῆος")).toContain('<span lang="grc">Ὀδῠσσῆος</span>');

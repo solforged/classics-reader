@@ -6,7 +6,7 @@ import type { TableOptions } from "../../src/lang/types";
 import { attestationLegend, attestationMarker, type Paradigm } from "../../src/lib/paradigm";
 import { CASES, EPIC, GENDERS, sameForm, TENSES } from "./paradigm";
 
-const DIALECTS = [[EPIC, "Epic"], ["", "Attic"]] as const;
+const DIALECTS = [["", "Attic"], [EPIC, "Epic"]] as const;
 const DEGREES = [["pos", "positive"], ["cmp", "comparative"], ["sup", "superlative"]] as const;
 const VOICES = [["act", "active"], ["mp", "middle–passive"], ["mid", "middle"], ["pass", "passive"]] as const;
 const NUMBERS = [["s", "singular"], ["d", "dual"], ["p", "plural"]] as const;
@@ -19,7 +19,12 @@ const esc = (value: string): string => value.replace(/&/g, "&amp;").replace(/</g
   .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 const capital = (label: string): string => label[0]!.toUpperCase() + label.slice(1);
 
-export function paradigmHtml(paradigm: Paradigm, options: TableOptions): string {
+export interface GreekTableOptions extends TableOptions {
+  /** Preferred dialect tab when both Attic and Epic exist (defaults to Attic, unless a form or epic: highlight selects Epic). */
+  dialect?: "attic" | "epic";
+}
+
+export function paradigmHtml(paradigm: Paradigm, options: GreekTableOptions): string {
   const highlighted = new Set(options.highlight ?? []);
   const written = options.form?.trim();
   let noted = !written;
@@ -37,8 +42,10 @@ export function paradigmHtml(paradigm: Paradigm, options: TableOptions): string 
     const cells = Object.keys(paradigm.cells);
     return prefix === EPIC ? cells.some((key) => key.startsWith(EPIC)) : !cells.length || cells.some((key) => !key.startsWith(EPIC));
   };
-  const holds = (prefix: string | RegExp): boolean =>
-    [...highlighted].some((key) => (typeof prefix === "string" ? key.startsWith(prefix) : prefix.test(key)));
+  const holds = (prefix: string | RegExp): boolean => [...highlighted].some((key) => {
+    const clean = bare(key);
+    return typeof prefix === "string" ? clean.startsWith(prefix) : prefix.test(clean);
+  });
 
   function cell(cellKeys: string | readonly string[], tag = "td"): string {
     const names = typeof cellKeys === "string" ? [cellKeys] : cellKeys;
@@ -55,7 +62,7 @@ export function paradigmHtml(paradigm: Paradigm, options: TableOptions): string 
     const note = count ? `attested ${count}× in ${TEXT}: ${used.join(", ")}` : "";
     const title = [forms.join(" / "), forms.length && variants.length ? `not in the table: ${variants.join(", ")}` : "", note]
       .filter(Boolean).join("\n");
-    const current = names.some((key) => highlighted.has(bare(key)));
+    const current = names.some((key) => highlighted.has(key) || highlighted.has(bare(key)));
     const empty = !shown.length && !variants.length;
     const classes = ["para-cell", current ? "is-current" : "", empty ? "is-empty" : ""].filter(Boolean).join(" ");
     const marker = attestationMarker(count, note, options.counts);
@@ -167,10 +174,23 @@ export function paradigmHtml(paradigm: Paradigm, options: TableOptions): string 
   const body = (prefix: string): string =>
     paradigm.kind === "noun" ? noun(prefix) : paradigm.kind === "adj" ? adjective(prefix) : verb(prefix);
   const dialects = DIALECTS.filter(([prefix]) => hasDialect(prefix));
-  /** The dialect whose table has the clicked form, else the Epic. */
-  const inDialect = (prefix: string): boolean => [...highlighted]
-    .some((key) => tableForms(prefix + key).some((form) => written !== undefined && sameForm(form, written)));
-  const selected = dialects.find(([prefix]) => inDialect(prefix))?.[0] ?? dialects[0]?.[0] ?? "";
+  const preferredPrefix = options.dialect === "epic" ? EPIC : options.dialect === "attic" ? "" : undefined;
+  const ordered = preferredPrefix === undefined
+    ? dialects
+    : [...dialects.filter(([prefix]) => prefix === preferredPrefix), ...dialects.filter(([prefix]) => prefix !== preferredPrefix)];
+  /** The dialect whose table has the clicked form; when `form` is omitted, honor an explicit `epic:` highlight, else the preferred dialect (Attic by default). */
+  const inDialect = (prefix: string): boolean => written !== undefined && [...highlighted].some((key) =>
+    (!key.startsWith(EPIC) || prefix === EPIC)
+    && tableForms(prefix + bare(key)).some((form) => sameForm(form, written)));
+  const explicitEpic = [...highlighted].some((key) => key.startsWith(EPIC));
+  const hasHighlightedCell = (prefix: string): boolean => [...highlighted].some((key) =>
+    (!key.startsWith(EPIC) || prefix === EPIC)
+    && (tableForms(prefix + bare(key)).length > 0 || (prefix === "" && !key.startsWith(EPIC) && has(key))));
+  const selected = ordered.find(([prefix]) => inDialect(prefix))?.[0]
+    ?? (explicitEpic ? dialects.find(([prefix]) => prefix === EPIC)?.[0] : undefined)
+    ?? ordered.find(([prefix]) => hasHighlightedCell(prefix))?.[0]
+    ?? ordered[0]?.[0]
+    ?? "";
   let html = tabs("Dialect", "dialect", dialects, selected, body, inDialect);
   if (!noted && firstCurrent) {
     const here = `<small class="para-here">here: <span lang="grc">${esc(written!)}</span></small>`;

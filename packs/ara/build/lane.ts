@@ -204,7 +204,7 @@ export type Unconverted = Map<string, number>;
 function arabic(text: string, unconverted: Unconverted): string {
   if (!text.trim()) return esc(text);
   const converted = tryToArabic(text);
-  if (converted !== undefined) return `<span lang="ar">${esc(converted)}</span>`;
+  if (converted !== undefined) return `<span lang="ar" dir="rtl">${esc(converted)}</span>`;
   unconverted.set(text, (unconverted.get(text) ?? 0) + 1);
   const raw = esc(text).replace(/[A-Za-z]/gu, (letter) => `&#${letter.charCodeAt(0)};`);
   return `<span class="lane-raw" title="Perseus transliteration, which has a typing error and cannot be converted to Arabic script">${raw}</span>`;
@@ -229,7 +229,7 @@ function render(node: Node, unconverted: Unconverted, skip: Element | undefined)
   if (name === "foreign" || name === "orth") {
     const content = el.textContent ?? "";
     if (lang === "gr") return `<span lang="grc">${esc(content)}</span>`;
-    if (lang === "he") return `<span lang="he">${esc(content)}</span>`;
+    if (lang === "he") return `<span lang="he" dir="rtl">${esc(content)}</span>`;
     return arabic(content, unconverted);
   }
   if (name === "hi") return `<i>${text()}</i>`;

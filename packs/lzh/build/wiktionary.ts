@@ -56,7 +56,7 @@ const MODERN = [
   "Hainanese", "Hokkien-Taiwanese", "Shanghainese", "Singapore-Hokkien", "Philippine-Hokkien", "Penang-Hokkien", "Jinjiang",
   "Tong'an", "Sixian", "Hailu", "Meixian", "Hui", "Chengdu", "Sichuanese", "Xi'an", "Nanjing", "Guangzhou",
 ];
-const PERIOD = ["literary", "Classical", "archaic", "obsolete", "historical"];
+const PERIOD = ["literary", "Classical", "archaic", "obsolete"];
 
 /** The reading information of one entry: its pinyin (standard pronunciation), Middle and Old Chinese. */
 export function readingOf(entry: WiktEntry): Reading {
@@ -75,10 +75,15 @@ const CLASSES: Record<string, string[]> = {
   adv: ["ADV"], prep: ["ADP"], conj: ["CCONJ", "SCONJ"], particle: ["PART"], suffix: ["PART"], intj: ["INTJ"],
 };
 
-/** An entry's usable senses: no other Chinese language, a gloss; period tags first, then Wiktionary's order. */
+/** An entry's usable senses: no other Chinese language, a gloss; period tags first, core senses next, historical and redirect senses last. */
 function senses(entry: WiktEntry): Sense[] {
   const usable = entry.senses.filter((sense) => sense.glosses?.length && !(sense.tags ?? []).some((tag) => MODERN.includes(tag)));
-  const rank = (sense: WiktSense) => (sense.alt_of?.length || sense.form_of?.length ? 2 : (sense.tags ?? []).some((tag) => PERIOD.includes(tag)) ? 0 : 1);
+  const rank = (sense: WiktSense) => {
+    if (sense.alt_of?.length || sense.form_of?.length) return 3;
+    const tags = sense.tags ?? [];
+    if (tags.some((tag) => PERIOD.includes(tag))) return 0;
+    return tags.includes("historical") ? 2 : 1;
+  };
   const ordered = usable.map((sense, i) => ({ sense, i })).sort((a, b) => rank(a.sense) - rank(b.sense) || a.i - b.i);
   return ordered.map(({ sense }, n) => {
     const tags = (sense.tags ?? []).filter((tag) => !["alt-of", "alternative", "form-of"].includes(tag));

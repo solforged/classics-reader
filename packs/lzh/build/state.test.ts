@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { AnalysisTable } from "../../../scripts/core/analyses";
 import { parseUnihanReadings } from "./unihan";
 import { LemmaState } from "./state";
+import { wiktionaryArticle } from "./wiktionary";
 
 const noun = { upos: "NOUN", xpos: "n,名詞,人,人", feats: {} };
 
@@ -28,5 +29,26 @@ describe("LemmaState", () => {
     const morphOf = (upos: string) => [...state.uses.get("道")!.morphs.get(upos)!.keys()][0]!;
     expect(state.glossFor("道", morphOf("NOUN"), records, lookups)).toBe("dào · way");
     expect(state.glossFor("道", morphOf("VERB"), records, lookups)).toBe("dào · way, road; speak");
+  });
+
+  test("wiktionaryArticle ranks historical senses below untagged core senses", () => {
+    const article = wiktionaryArticle("道", [{
+      word: "道", pos: "character",
+      sounds: [{ zh_pron: "dào", tags: ["Pinyin", "Standard-Chinese"] }],
+      senses: [
+        { glosses: ["a path or course"] },
+        { glosses: ["an administrative division"], tags: ["historical"] },
+        { glosses: ["the Way; the Dao"] },
+        { glosses: ["to lead, guide"], tags: ["literary"] },
+        { glosses: ["variant of 導"], alt_of: ["導"] },
+      ],
+    }])!;
+    expect(article.sections[0]!.senses!.map((s) => s.gloss)).toEqual([
+      "<em>(literary)</em> to lead, guide",
+      "a path or course",
+      "the Way; the Dao",
+      "<em>(historical)</em> an administrative division",
+      "variant of 導",
+    ]);
   });
 });
