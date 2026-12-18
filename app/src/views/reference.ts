@@ -5,10 +5,12 @@ import { renderTopbar, wireTopbar } from "../chrome";
 import { db } from "../db.client";
 import { activeDisplayScript, applyDisplayScript, loadLanguagePack } from "../packs";
 import { esc, formSearchExamples, grammarInventoryGroups, renderVocabStatusBar } from "../render";
-import { appState, isCollectionInstalled, libraryCrumbs, packIdForReader, toast } from "../state";
+import { appState, findCatalogReader, isCollectionInstalled, libraryCrumbs, packIdForReader, toast } from "../state";
 import { buildFtsQuery, highlightSnippet, isRtlLang, nextVocabStatus, scriptLangForText, VOCAB_KNOWN, VOCAB_LABELS, VOCAB_NEW, type VocabStatus } from "../study";
 import { partialCoverageHtml, wirePartialCoverage } from "./library";
 import type { ViewHost } from "../view-host";
+import { SIDE_SEP, UNIT_SEP } from "../../../src/lib/pack-codec";
+import { seriesFor } from "../series";
 
 export async function renderLexicon(host: ViewHost, readerId: string, initialQuery = ""): Promise<() => void> {
   const { root } = host;
@@ -32,7 +34,7 @@ export async function renderLexicon(host: ViewHost, readerId: string, initialQue
     activeNav: "lexicon",
     pack,
   })}
-  <main class="folio wide">
+  <main class="folio lexicon-page">
     <header class="folio-head">
       <div class="folio-row">
         <div class="folio-title">
@@ -248,10 +250,21 @@ export async function renderLemmaDetail(host: ViewHost, readerId: string, lemmaI
       </section>`
     : "";
 
+  // On a phone, name each run of books once: "Il. 1 (2) · 5 (3) · … · Od. 2 (1)".
+  let previousBook: string | undefined;
   const byWorkHtml = data.byWork.length > 1
     ? `<p class="folio-meta">${data.byWork.map((w) => {
         const wLang = scriptLangForText(w.title, pack.code);
-        return `<bdi${wLang ? ` lang="${esc(wLang)}"` : ""}>${esc(w.title)}</bdi> (${w.count})`;
+        const title = `<bdi${wLang ? ` lang="${esc(wLang)}"` : ""}>${esc(w.title)}</bdi>`;
+        const series = seriesFor(readerId, w.slug);
+        if (series?.unit !== "book") {
+          previousBook = undefined;
+          return `${title} (${w.count})`;
+        }
+        const label = previousBook === series.title ? series.part
+          : findCatalogReader(readerId)?.works.find((work) => work.slug === w.slug)?.abbr ?? `${series.title} ${series.part}`;
+        previousBook = series.title;
+        return `<span class="lemma-book">${title}<bdi title="${esc(w.title)}">${esc(label)}</bdi> (${w.count})</span>`;
       }).join(" · ")}</p>`
     : "";
 
@@ -266,19 +279,19 @@ export async function renderLemmaDetail(host: ViewHost, readerId: string, lemmaI
     activeNav: "lexicon",
     pack,
   })}
-  <main class="folio">
+  <main class="folio lemma-page">
     <header class="folio-head">
       <div class="folio-row">
         <div class="folio-title">
           <h1 lang="${esc(pack.code)}">${esc(data.lemma.lemma)}</h1>
-          <p class="folio-meta">${data.lemma.count.toLocaleString("en")} occurrence${data.lemma.count === 1 ? "" : "s"}${data.vocab.lookups ? ` · looked up ${data.vocab.lookups}×` : ""}</p>
+        </div>
+        <p class="folio-sub">${data.dict?.reading ? `<span class="reading">${esc(data.dict.reading)}</span> · ` : ""}${esc(morphLabel.pos)}${data.lemma.gloss ? ` — ${esc(data.lemma.gloss)}` : ""}</p>
+        <p class="folio-meta">${data.lemma.count.toLocaleString("en")} occurrence${data.lemma.count === 1 ? "" : "s"}${data.vocab.lookups ? ` · looked up ${data.vocab.lookups}×` : ""}</p>
+        ${byWorkHtml}
+        <div class="wp-learn-bar">
+          ${renderVocabStatusBar(data.langCode, data.lemma.lemma, data.lemma.homograph, data.lemma.id, data.vocab.status)}
         </div>
         ${partialCoverageHtml(readerId, { requireLemmas: true })}
-      </div>
-      <p class="folio-sub">${data.dict?.reading ? `<span class="reading">${esc(data.dict.reading)}</span> · ` : ""}${esc(morphLabel.pos)}${data.lemma.gloss ? ` — ${esc(data.lemma.gloss)}` : ""}</p>
-      ${byWorkHtml}
-      <div class="wp-learn-bar" style="margin-top:0.9rem;margin-bottom:0">
-        ${renderVocabStatusBar(data.langCode, data.lemma.lemma, data.lemma.homograph, data.lemma.id, data.vocab.status)}
       </div>
     </header>
 
@@ -367,40 +380,40 @@ export async function renderSearch(host: ViewHost, readerId: string, initialQuer
     readerId,
     pack,
   })}
-  <main class="folio">
-    <header class="folio-head">
+  <main class="folio wide">
+    <header class="folio-head search-head">
       <div class="folio-row">
         <div class="folio-title">
           <h1>Search · ${esc(home.site.shortName)}</h1>
           <p class="folio-meta" id="sr-count"></p>
         </div>
-        ${home.site.searchHint ? `<details class="folio-note"><summary>Search tips</summary><p>${home.site.searchHint}</p></details>` : ""}
         ${partialCoverageHtml(readerId)}
       </div>
+      <div class="search-line">
+        <input type="search" id="sr-q" value="${esc(rawQuery)}" placeholder="${esc(home.site.searchPlaceholder || "Search source or translation…")}" autocomplete="off" spellcheck="false" dir="auto" />
+      </div>
+      <div class="folio-row filter-strip">
+        <label>Column
+          <select id="sr-side">
+            <option value="all">Both columns</option>
+            <option value="src">${esc(home.langName)} only</option>
+            <option value="tr">Facing text only</option>
+          </select>
+        </label>
+        ${home.site.collections.length > 1
+          ? `<label>Collection
+              <select id="sr-col">
+                <option value="all">All</option>
+                ${home.site.collections.map((c) => isCollectionInstalled(readerId, c.id)
+                  ? `<option value="${esc(c.id)}">${esc(c.title)}</option>`
+                  : `<option value="${esc(c.id)}" disabled>${esc(c.title)} (not downloaded)</option>`).join("")}
+              </select>
+            </label>`
+          : ""}
+        ${home.site.searchHint ? `<details class="folio-note"><summary>Search tips</summary><p>${home.site.searchHint}</p></details>` : ""}
+        ${formExamples.length ? `<a href="#/${encodeURIComponent(readerId)}/forms" title="${formExamples.map((f) => `every ${esc(f)}`).join(", ")}">Search by grammatical form</a>` : ""}
+      </div>
     </header>
-    <div class="search-line">
-      <input type="search" id="sr-q" value="${esc(rawQuery)}" placeholder="${esc(home.site.searchPlaceholder || "Search source or translation…")}" autocomplete="off" spellcheck="false" dir="auto" />
-    </div>
-    <div class="filter-strip">
-      <label>Column
-        <select id="sr-side">
-          <option value="all">Both columns</option>
-          <option value="src">${esc(home.langName)} only</option>
-          <option value="tr">Facing text only</option>
-        </select>
-      </label>
-      ${home.site.collections.length > 1
-        ? `<label>Collection
-            <select id="sr-col">
-              <option value="all">All</option>
-              ${home.site.collections.map((c) => isCollectionInstalled(readerId, c.id)
-                ? `<option value="${esc(c.id)}">${esc(c.title)}</option>`
-                : `<option value="${esc(c.id)}" disabled>${esc(c.title)} (not downloaded)</option>`).join("")}
-            </select>
-          </label>`
-        : ""}
-      ${formExamples.length ? `<a href="#/${encodeURIComponent(readerId)}/forms" title="${formExamples.map((f) => `every ${esc(f)}`).join(", ")}">Search by grammatical form</a>` : ""}
-    </div>
     <div id="sr-results"></div>
   </main>`);
 
@@ -417,6 +430,29 @@ export async function renderSearch(host: ViewHost, readerId: string, initialQuer
   let shown = 0;
   let searchSeq = 0;
   let unmounted = false;
+  const srcLabel = home.site.sides.find((s) => s.role === "source")?.label ?? home.langName;
+  const srcAttrs = `lang="${esc(pack.code)}"${pack.dir ? ` dir="${pack.dir}"` : ""}`;
+  const trSides = home.site.sides.filter((s) => s.role === "translation");
+  const workBySlug = new Map(home.works.map((w) => [w.slug, w]));
+
+  // Only offer expansion when the facing passage actually exceeds two rendered lines.
+  const previews = new ResizeObserver((entries) => {
+    const changes: HTMLButtonElement[] = [];
+    for (const { target } of entries) {
+      const button = target.nextElementSibling as HTMLButtonElement;
+      if (button.getAttribute("aria-expanded") === "true") continue;
+      const fits = target.scrollHeight <= target.clientHeight;
+      if (button.hidden !== fits) changes.push(button);
+    }
+    for (const button of changes) button.hidden = !button.hidden;
+  });
+  resultsEl.addEventListener("click", (e) => {
+    const button = (e.target as HTMLElement).closest<HTMLButtonElement>(".sr-toggle");
+    if (!button) return;
+    const expanded = button.getAttribute("aria-expanded") === "true";
+    button.setAttribute("aria-expanded", String(!expanded));
+    button.textContent = expanded ? `Show full ${button.dataset.label}` : "Show less";
+  });
 
   const runSearch = async (more = false) => {
     const seq = ++searchSeq;
@@ -426,11 +462,11 @@ export async function renderSearch(host: ViewHost, readerId: string, initialQuer
       if (location.hash !== hash) history.replaceState(null, "", hash);
     }
     if (!q) {
+      previews.disconnect();
       countEl.textContent = "";
       resultsEl.innerHTML = "";
       return;
     }
-    const t0 = performance.now();
     const parsed = buildFtsQuery(q, pack.searchKey, pack.searchContext, sideFilter === "all" ? undefined : sideFilter);
     const res = await db.call("searchCorpus", {
       readerId,
@@ -443,44 +479,57 @@ export async function renderSearch(host: ViewHost, readerId: string, initialQuer
       offset: more ? shown : 0,
     });
     if (unmounted || seq !== searchSeq) return;
-    const ms = Math.max(0.1, performance.now() - t0).toFixed(1);
-    countEl.textContent = `${res.total.toLocaleString("en")} passage${res.total === 1 ? "" : "s"} (${ms} ms)`;
+    countEl.textContent = `${res.total.toLocaleString("en")} passage${res.total === 1 ? "" : "s"}`;
 
-    if (!more && !res.hits.length) {
+    if (!more) {
+      previews.disconnect();
       shown = 0;
-      resultsEl.innerHTML = `<p class="muted">No passages match “${esc(q)}”.</p>`;
-      return;
+      if (!res.hits.length) {
+        resultsEl.innerHTML = `<p class="muted">No passages match “${esc(q)}”.</p>`;
+        return;
+      }
+      resultsEl.innerHTML = `<ul class="passage-list" id="sr-list"></ul><div class="work-foot" id="sr-foot"></div>`;
     }
     const wholeWords = Boolean(activeDisplayScript(readerId, pack));
-    const trSides = home.site.sides.filter((s) => s.role === "translation");
-    const workBySlug = new Map(home.works.map((w) => [w.slug, w]));
-    const itemsHtml = res.hits.map((h) => {
+    const context = Math.max(100, q.length + 40);
+    const itemsHtml = res.hits.map((h, i) => {
       const href = `#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(h.workSlug)}?cite=${encodeURIComponent(h.cite)}`;
-      const srcHtml = highlightSnippet(h.srcText, parsed.terms, pack, 240, wholeWords);
-      const trHtml = h.trText ? highlightSnippet(h.trText, parsed.trTerms) : "";
+      const srcHtml = sideFilter === "tr" ? "" : highlightSnippet(h.srcText, parsed.terms, pack, context, wholeWords);
+      const trHtml = h.trText && sideFilter !== "src" ? highlightSnippet(h.trText, parsed.trTerms, undefined, context) : "";
       const citeLang = scriptLangForText(h.workTitle, pack.code);
       const sources = workBySlug.get(h.workSlug)?.meta.sources;
       const trSide = (sources ? trSides.find((s) => Boolean(sources[s.id])) : undefined) ?? trSides[0];
       const detectedTr = h.trText ? scriptLangForText(h.trText, trSide?.lang) : "";
       const trLang = !trSide?.lang || (detectedTr && trSide.lang.toLowerCase().split("-")[0] === "en") ? detectedTr : trSide.lang;
       const trRtl = trSide?.dir === "rtl" || isRtlLang(trLang);
-      const trAttrs = `${trLang ? ` lang="${esc(trLang)}"` : ""}${trRtl ? ' dir="rtl" style="font-style:normal"' : ""}`;
+      const trAttrs = `${trLang ? `lang="${esc(trLang)}"` : ""}${trRtl ? ' dir="rtl" style="font-style:normal"' : ""}`;
+
+      // The highlighter escapes passage text, so only an actual hit can produce a mark.
+      const srcHit = srcHtml.includes("<mark>");
+      const trHit = trHtml.includes("<mark>");
+      const trFirst = sideFilter === "tr" || (trHit && !srcHit);
+      let pair = trFirst ? `<p class="passage-tr" ${trAttrs}>${trHtml}</p>` : `<p class="passage-src" ${srcAttrs}>${srcHtml}</p>`;
+      if (srcHit && trHit) {
+        pair += `<p class="passage-tr" ${trAttrs}>${trHtml}</p>`;
+      } else if (h.trText && h.srcText) {
+        const id = `sr-other-${shown + i}`;
+        const label = esc(trFirst ? srcLabel : trSide?.label ?? "facing text");
+        const text = (trFirst ? h.srcText : h.trText).replaceAll(SIDE_SEP, " ").replaceAll(UNIT_SEP, " ");
+        pair += `<p id="${id}" class="${trFirst ? "passage-src" : "passage-tr"} sr-other" ${trFirst ? srcAttrs : trAttrs}>${esc(text)}</p>
+          <button type="button" class="text-action sr-toggle" aria-expanded="false" aria-controls="${id}" data-label="${label}" hidden>Show full ${label}</button>`;
+      }
       return `<li class="passage-item">
         <div class="passage-top">
           <a class="passage-cite" href="${href}"><bdi${citeLang ? ` lang="${esc(citeLang)}"` : ""}>${esc(h.workTitle)}</bdi> · ${esc(h.cite)}</a>
         </div>
-        <p class="passage-src" lang="${esc(pack.code)}"${pack.dir ? ` dir="${pack.dir}"` : ""}>${srcHtml}</p>
-        ${trHtml ? `<p class="passage-tr"${trAttrs}>${trHtml}</p>` : ""}
+        ${pair}
       </li>`;
     }).join("");
-    if (!more) {
-      shown = 0;
-      resultsEl.innerHTML = `<ul class="passage-list" id="sr-list"></ul><div class="work-foot" id="sr-foot"></div>`;
-    }
     const listEl = document.getElementById("sr-list")!;
     const tmp = document.createElement("ul");
     tmp.innerHTML = itemsHtml;
     applyDisplayScript(tmp, readerId, pack);
+    for (const preview of tmp.querySelectorAll(".sr-other")) previews.observe(preview);
     listEl.append(...tmp.children);
     shown += res.hits.length;
     document.getElementById("sr-foot")!.innerHTML = shown < res.total
@@ -513,6 +562,7 @@ export async function renderSearch(host: ViewHost, readerId: string, initialQuer
   const unwire = wireTopbar({ readerId, pack, onScriptChange: () => applyDisplayScript(resultsEl, readerId, pack) });
   return () => {
     unmounted = true;
+    previews.disconnect();
     unwire();
     if (debounce !== null) clearTimeout(debounce);
   };
