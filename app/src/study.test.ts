@@ -1,3 +1,4 @@
+import { Database } from "bun:sqlite";
 import { describe, expect, test } from "bun:test";
 import { pack as angPack } from "../../packs/ang/index";
 import { pack as araPack } from "../../packs/ara/index";
@@ -168,7 +169,7 @@ describe("i+1 passage ranking", () => {
 describe("FTS5 query builder & snippet highlighter", () => {
   test("escapes FTS5 operators, supports phrases, prefix matching, and CJK splitting", () => {
     const q1 = buildFtsQuery('NOT "principe nuovo" virtù', itaPack.searchKey, itaPack.searchContext, "src");
-    expect(q1.ftsQuery).toBe('src:"not" src:"principe nuovo" src:"virtu"*');
+    expect(q1.ftsQuery).toBe('src:"not" AND src:"principe nuovo" AND src:"virtu"*');
 
     const q2 = buildFtsQuery("學而", lzhPack.searchKey, lzhPack.searchContext, "src");
     expect(q2.ftsQuery).toBe('src:"學 而"');
@@ -177,10 +178,19 @@ describe("FTS5 query builder & snippet highlighter", () => {
     expect(q3.ftsQuery).toBe('"عمران"*');
   });
 
+  test("matches terms across columns when one term needs different source and translation folds", () => {
+    using db = new Database(":memory:");
+    db.exec(`CREATE VIRTUAL TABLE rows_fts USING fts5(src, tr, content='');
+      INSERT INTO rows_fts(src, tr) VALUES ('loue', 'song'), ('loue', 'other'), ('other', 'love song'), ('other', 'song');`);
+    const query = buildFtsQuery("love song", latPack.searchKey, latPack.searchContext);
+    expect(db.query("SELECT rowid FROM rows_fts WHERE rows_fts MATCH ? ORDER BY rowid").values(query.ftsQuery))
+      .toEqual([[1], [3]]);
+  });
+
   test("preserves unfolded English translation terms in Latin, Italian, and Old Norse queries", () => {
     // Latin folds v->u and j->i on src, but English translations stay unfolded.
     const latTr = buildFtsQuery("love Juno", latPack.searchKey, latPack.searchContext, "tr");
-    expect(latTr.ftsQuery).toBe('tr:"love" tr:"juno"*');
+    expect(latTr.ftsQuery).toBe('tr:"love" AND tr:"juno"*');
     expect(latTr.trTerms).toEqual(["love", "juno"]);
 
     const latBoth = buildFtsQuery("love", latPack.searchKey, latPack.searchContext);
@@ -190,7 +200,7 @@ describe("FTS5 query builder & snippet highlighter", () => {
 
     // Apostrophes and hyphens remain intact for unicode61 phrase matching on tr without trailing *.
     const itaTr = buildFtsQuery("God's grace", itaPack.searchKey, itaPack.searchContext, "tr");
-    expect(itaTr.ftsQuery).toBe('tr:"god\'s" tr:"grace"*');
+    expect(itaTr.ftsQuery).toBe('tr:"god\'s" AND tr:"grace"*');
     const nonTr = buildFtsQuery("well-known", nonPack.searchKey, nonPack.searchContext, "tr");
     expect(nonTr.ftsQuery).toBe('tr:"well-known"');
 

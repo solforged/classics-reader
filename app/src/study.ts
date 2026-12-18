@@ -328,7 +328,8 @@ export function buildFtsQuery(
     }
   }
 
-  return { terms, trTerms, ftsQuery: clauses.join(" ") };
+  // FTS5 does not allow implicit AND next to a parenthesized column alternative.
+  return { terms, trTerms, ftsQuery: clauses.join(" AND ") };
 }
 
 /**
