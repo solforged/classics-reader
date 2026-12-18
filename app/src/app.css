@@ -297,11 +297,19 @@ mark { background: var(--hit); color: inherit; padding: 0; border-radius: var(--
   align-items: center;
   gap: 0.75rem;
   padding-inline: max(1.2rem, env(safe-area-inset-left, 0px)) max(1.2rem, env(safe-area-inset-right, 0px));
-  background: color-mix(in srgb, var(--bg) 93%, transparent);
-  backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
   font-family: var(--sans);
   font-size: 0.78rem;
+}
+/* The frosted backdrop is a layer of its own: backdrop-filter on the bar itself would make the bar the containing block of
+   the phone Aa sheet, which is position: fixed to the bottom of the viewport. */
+.topbar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in srgb, var(--bg) 93%, transparent);
+  backdrop-filter: blur(8px);
 }
 
 .topbar-left {
@@ -557,8 +565,53 @@ mark { background: var(--hit); color: inherit; padding: 0; border-radius: var(--
 .tb-menu-link:hover { background: var(--surface); color: var(--fg); }
 .tb-menu-link.is-active { color: var(--accent); font-weight: 500; }
 .tb-menu-link.is-active::before { content: "• "; }
-.tb-aa-hl:empty { display: none; }
-.tb-aa-hl { border-top: 1px solid var(--border); }
+/* Aa: one row per setting, labels in a slim left column, so the panel previews the passage rather than covering it. */
+.tb-aa {
+  --aa-pad: 0.75rem;
+  --aa-label: 4.75rem;
+  --aa-control: 40px;
+  padding: 0;
+}
+.tb-aa-head { padding: 0.65rem var(--aa-pad) 0.45rem; }
+.tb-aa .tb-pop-title { padding: 0; }
+.tb-aa-body {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0 var(--aa-pad) var(--aa-pad);
+}
+.tb-aa-row {
+  display: grid;
+  grid-template-columns: var(--aa-label) minmax(0, 1fr);
+  align-items: center;
+  column-gap: 0.75rem;
+}
+.tb-aa-row .tb-pop-label { margin: 0; }
+.tb-aa .tb-seg-btn { min-height: var(--aa-control); }
+/* The note sits under the Translation buttons, with the key hint below the label beside it. */
+.tb-aa-key { grid-column: 1; justify-self: start; margin-top: 0.3rem; }
+.tb-aa-note { grid-column: 2; margin: 0.3rem 0 0; }
+.tb-aa-more {
+  margin: 0.25rem calc(-1 * var(--aa-pad)) calc(-1 * var(--aa-pad));
+  border-top: 1px solid var(--border);
+}
+.tb-aa-more > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: var(--aa-control);
+  padding-inline: var(--aa-pad);
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+.tb-aa-more > summary::-webkit-details-marker { display: none; }
+.tb-aa-more > summary::after { content: "▸"; color: var(--muted); }
+.tb-aa-more[open] > summary::after { content: "▾"; }
+/* The summary names the block, so its popover title is redundant here. */
+.tb-aa-more .tb-pop-title { display: none; }
+.tb-aa-more .tb-pop-sec { padding-inline: var(--aa-pad); }
+.tb-aa-more .tb-switch,
+.tb-aa-more select { min-height: var(--aa-control); }
 
 .bar-group {
   display: inline-flex;
@@ -2999,6 +3052,49 @@ abbr[title] { text-decoration: underline dotted var(--faint); text-underline-off
     overflow-y: auto;
   }
   .tb-pop-menu { left: auto !important; width: min(12rem, calc(100vw - 1rem)); right: max(0.5rem, env(safe-area-inset-right, 0px)); }
+  /* Aa is a bottom sheet capped at half the viewport, leaving the passage it changes visible above it. */
+  .tb-aa {
+    --aa-pad: 1rem;
+    --aa-label: 5rem;
+    --aa-control: 44px;
+  }
+  .tb-pop.tb-aa {
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    max-height: 50vh;
+    max-height: 50dvh;
+    overflow: hidden;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    border-width: 1px 0 0;
+    border-radius: 0;
+    box-shadow: 0 -8px 28px rgb(0 0 0 / 0.28);
+  }
+  .tb-aa:not([hidden]) { display: flex; flex-direction: column; }
+  .tb-aa-head {
+    display: flex;
+    align-items: center;
+    flex: none;
+    min-height: 48px;
+    padding-block: 0;
+  }
+  .tb-aa-body {
+    gap: 0.75rem;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .tb-aa-close {
+    position: absolute;
+    top: 2px;
+    inset-inline-end: max(0.25rem, env(safe-area-inset-right, 0px));
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+    font-size: 1.35rem;
+    line-height: 1;
+    color: var(--muted);
+  }
   .tb-key { display: none; }
   .scholia-back { min-width: 44px; min-height: 44px; }
   .scholia-close {

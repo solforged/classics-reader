@@ -322,7 +322,7 @@ export function renderTopbar(options: TopbarOptions): string {
       { id: "", label: pack!.scriptLabel ?? pack!.name },
       { id: scripts[0]!.id, label: scripts[0]!.label, tag: scripts[0]!.tag },
     ];
-    scriptSec = `<div class="tb-pop-sec">
+    scriptSec = `<div class="tb-aa-row">
       <span class="tb-pop-label" id="tb-script-label">Script</span>
       <div class="tb-seg tb-seg-2" role="group" aria-labelledby="tb-script-label">
         ${segs.map((s) => `<button type="button" class="tb-seg-btn" data-script="${esc(s.id)}"${s.tag ? ` lang="${esc(s.tag)}" data-script-lang="${esc(s.tag)}"` : ""} aria-pressed="${(cur?.id ?? "") === s.id}">${esc(s.label)}</button>`).join("")}
@@ -330,40 +330,46 @@ export function renderTopbar(options: TopbarOptions): string {
     </div>`;
   }
   const translationSec = reading?.hasTranslation
-    ? `<div class="tb-pop-sec">
-        <div class="tb-pop-row"><span class="tb-pop-label" id="tb-tr-label">Translation</span><kbd class="tb-key">v</kbd></div>
-        <div class="tb-seg tb-seg-3" role="group" aria-labelledby="tb-tr-label">
+    ? `<div class="tb-aa-row">
+        <span class="tb-pop-label" id="tb-tr-label">Translation</span>
+        <div class="tb-seg tb-seg-3" role="group" aria-labelledby="tb-tr-label" aria-describedby="tb-tr-help">
           ${TRANSLATION.map((t) => `<button type="button" class="tb-seg-btn" data-read-mode="${t.mode}" aria-pressed="${reading.mode === t.mode}">${t.label}</button>`).join("")}
         </div>
-        <p class="tb-pop-note" id="tb-tr-help">${translationHelp(reading.mode)}</p>
+        <kbd class="tb-key tb-aa-key">v</kbd>
+        <p class="tb-pop-note tb-aa-note" id="tb-tr-help">${translationHelp(reading.mode)}</p>
       </div>`
     : "";
   const curTheme = getTheme();
   const curSize = getFontSize();
   const curLeading = getLineHeight();
-  const aaPop = `<div class="tb-pop no-print" id="tb-pop-aa" role="dialog" aria-labelledby="tb-aa-title" hidden>
-      <h2 class="tb-pop-title" id="tb-aa-title">Reading settings</h2>
+  // One row per setting with its label on the left, so the panel stays short enough to preview the passage it changes.
+  // Phones show it as a bottom sheet; their Highlight block moves into the closed "Highlights and grammar" expander.
+  const aaPop = `<div class="tb-pop tb-aa no-print" id="tb-pop-aa" role="dialog" aria-labelledby="tb-aa-title" hidden>
+      <div class="tb-aa-head"><h2 class="tb-pop-title" id="tb-aa-title">Reading settings</h2></div>
+      <div class="tb-aa-body">
       ${translationSec}
       ${scriptSec}
-      <div class="tb-pop-sec">
+      <div class="tb-aa-row">
         <span class="tb-pop-label" id="tb-theme-label">Paper</span>
         <div class="tb-seg tb-seg-3" role="group" aria-labelledby="tb-theme-label">
           ${PAPER_THEMES.map((t) => `<button type="button" class="tb-seg-btn" data-theme-set="${t.id}" aria-pressed="${curTheme === t.id}">${t.label}</button>`).join("")}
         </div>
       </div>
-      <div class="tb-pop-sec">
+      <div class="tb-aa-row">
         <span class="tb-pop-label" id="tb-size-label">Size</span>
         <div class="tb-seg tb-seg-4" role="group" aria-labelledby="tb-size-label">
           ${FONT_SIZES.map((s) => `<button type="button" class="tb-seg-btn" data-size-set="${s.id}" aria-label="${s.name}" aria-pressed="${curSize === s.id}">${s.label}</button>`).join("")}
         </div>
       </div>
-      <div class="tb-pop-sec">
+      <div class="tb-aa-row">
         <span class="tb-pop-label" id="tb-leading-label">Spacing</span>
         <div class="tb-seg tb-seg-3" role="group" aria-labelledby="tb-leading-label">
           ${LINE_HEIGHTS.map((l) => `<button type="button" class="tb-seg-btn" data-leading-set="${l.id}" aria-pressed="${curLeading === l.id}">${l.label}</button>`).join("")}
         </div>
       </div>
-      ${reading ? '<div class="tb-aa-hl" id="tb-aa-hl"></div>' : ""}
+      ${reading ? '<details class="tb-aa-more" id="tb-aa-more" hidden><summary>Highlights and grammar</summary><div id="tb-aa-hl"></div></details>' : ""}
+      </div>
+      <button type="button" class="tb-aa-close mobile-only" id="tb-aa-close" aria-label="Close reading settings">×</button>
     </div>`;
   const highlightPop = reading
     ? `<div class="tb-pop no-print" id="tb-pop-highlight" role="dialog" aria-labelledby="tb-hl-title" hidden>${highlightBody}</div>`
@@ -484,19 +490,29 @@ export function wireTopbar(options: {
   document.addEventListener("click", onDocClick);
   document.querySelectorAll(".tb-pop-menu a").forEach((a) => a.addEventListener("click", () => closePop()));
 
-  // On phones the Highlight block is a section of the Aa sheet instead of a popover of its own.
+  document.getElementById("tb-aa-close")?.addEventListener("click", () => closePop(true));
+
+  // On phones the Highlight block sits in the Aa sheet's expander instead of a popover of its own.
   const hlBody = document.getElementById("tb-hl-body");
   const hlHome = document.getElementById("tb-pop-highlight");
   const hlSlot = document.getElementById("tb-aa-hl");
+  const aaMore = document.getElementById("tb-aa-more") as HTMLDetailsElement | null;
   const placeHighlight = () => {
     closePop();
     if (hlBody && hlHome && hlSlot) (phone.matches ? hlSlot : hlHome).append(hlBody);
+    if (aaMore) aaMore.hidden = !phone.matches;
     const activeMode = document.querySelector<HTMLButtonElement>('[data-read-mode][aria-pressed="true"]')?.dataset.readMode as ReadingMode | undefined;
     const help = document.getElementById("tb-tr-help");
     if (help && activeMode) help.textContent = translationHelp(activeMode);
   };
   placeHighlight();
   phone.addEventListener("change", placeHighlight);
+  // The sheet is already at its height cap, so bring the opened controls up into view.
+  aaMore?.addEventListener("toggle", () => {
+    if (!aaMore.open) return;
+    const body = aaMore.parentElement!;
+    body.scrollTo({ top: aaMore.offsetTop - body.offsetTop, behavior: "smooth" });
+  });
   window.addEventListener("resize", placePop);
 
   wireStorageBannerButton();
@@ -531,6 +547,7 @@ export function wireTopbar(options: {
         const btn = phone.matches ? aaBtn : hlBtn;
         if (!btn) return;
         if (openBtn !== btn) openPop(btn);
+        if (phone.matches && aaMore) aaMore.open = true;
         lens.focus();
       });
     };
