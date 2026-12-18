@@ -2874,25 +2874,23 @@ abbr[title] { text-decoration: underline dotted var(--faint); text-underline-off
 }
 .palette-item {
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 1rem;
+  gap: 0 1rem;
   padding: 0.4rem 1rem;
+  overflow-wrap: anywhere;
   cursor: pointer;
 }
 .palette-item[aria-selected="true"],
 .palette-item:hover { background: var(--surface); }
 .palette-item[aria-selected="true"] .palette-title { color: var(--accent); }
-.palette-title { flex: 1; font-size: 1rem; min-width: 0; overflow-wrap: anywhere; }
+.palette-title { flex: auto; font-size: 1rem; }
 .palette-hint {
-  flex: none;
-  max-width: 50%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  font-family: var(--sans);
-  font-size: 0.72rem;
+  font: 0.72rem/1.4 var(--sans);
   color: var(--muted);
-  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .palette-item { display: grid; line-height: 1.35; }
 }
 .palette-group > ul { list-style: none; margin: 0; padding: 0; }
 .palette-group + .palette-group { margin-top: 0.2rem; border-top: 1px solid var(--border); }
