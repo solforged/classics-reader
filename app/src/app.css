@@ -914,6 +914,20 @@ mark { background: var(--hit); color: inherit; padding: 0; border-radius: var(--
 .index-tabs a { border-bottom: 2px solid transparent; margin-bottom: -1px; }
 .index-tabs a[aria-current] { color: var(--accent); border-color: currentColor; font-weight: 600; }
 .index-tabs a:hover, .offline-filter:hover, .offline-filter[aria-current], .index-downloads summary:hover { color: var(--accent); }
+/* Phones only: one jump per author, so authors below the fold are a tap away. */
+.index-jumps { display: none; }
+.reader-index li[id^="idx-"] { scroll-margin-top: calc(var(--topbar-h) + 0.75rem); }
+@media (max-width: 760px) {
+  .index-jumps {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.1rem;
+    margin-bottom: 0.4rem;
+    border-bottom: 1px solid var(--border);
+    font: 0.86rem/1.5 var(--sans);
+  }
+  .index-jumps button { min-height: 40px; color: var(--accent); }
+}
 .offline-filter, .index-downloads { margin-left: auto; }
 .offline-filter::before {
   content: "";

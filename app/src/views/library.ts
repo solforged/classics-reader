@@ -757,7 +757,14 @@ export async function renderReaderContents(
     }).join("")}</ul>`;
   };
 
-  const scholars = isIndex && readerId === "altertum" ? authorsFor(catalogReader!) : undefined;
+  const indexAuthors = isIndex && catalogReader ? authorsFor(catalogReader) : [];
+  const scholars = isIndex && readerId === "altertum" ? indexAuthors : undefined;
+  // A reader split one collection per author gets a phone strip of surnames that reaches every author's block.
+  const authorJumps = new Map<string, string>();
+  // Work-level bylines (a preface's editor) carry a slug; only the collection's own author names it.
+  for (const a of indexAuthors) if (a.collection && !a.slug) authorJumps.set(a.collection, a.sort ?? a.name);
+  const jumpByAuthor = sections.length > 1 && sections.every((s) => authorJumps.has(s.id))
+    && new Set(authorJumps.values()).size === authorJumps.size;
   const collectionEntry = (sec: DisplayCollection): string => {
     const update = sec.installed && collectionUpdateBytes(catalogReader!, sec.catalogCol!);
     const state = update ? "Update available" : sec.works.some((w) => w.progress) ? "Reading"
@@ -789,7 +796,7 @@ export async function renderReaderContents(
       }
       if (titles.size && titles.size <= 3 && !titles.has(sec.title)) summary = [...titles].join(" · ");
     }
-    return `<li><a class="directory-link" href="${collectionHash(readerId, sec.id)}">
+    return `<li id="idx-${esc(sec.id)}"><a class="directory-link" href="${collectionHash(readerId, sec.id)}">
       <span class="index-collection-title">${esc(label)}${dates ? ` <small>${esc(dates)}</small>` : ""}</span><small>${esc(state)}</small>
       ${book || (summary ? `<bdi class="index-sub"${inlineLangAttr(summary)}>${esc(summary)}</bdi>` : "")}
     </a>${shortIndex ? openings(sec) : ""}</li>`;
@@ -819,6 +826,8 @@ export async function renderReaderContents(
           `<a href="#/${encodeURIComponent(readerId)}${key ? `?order=${key}` : ""}"${selected === key ? ' aria-current="page"' : ""}>${label}</a>`).join("")}</nav>
         ${downloads}
       </div>
+      ${jumpByAuthor ? `<nav class="index-jumps" aria-label="Authors">${groups.flatMap(([, cols]) => cols).map((sec) =>
+        `<button type="button" data-index-jump="idx-${esc(sec.id)}">${esc(authorJumps.get(sec.id)!)}</button>`).join("")}</nav>` : ""}
       <div class="${shortIndex ? "short-index" : "directory-columns"}">${groups.map(([heading, cols]) =>
         `<section class="index-group${heading ? " grouped" : ""}">
           ${heading ? `<h2>${esc(heading)}</h2>` : ""}
@@ -964,6 +973,11 @@ export async function renderReaderContents(
   </main>`);
 
   const unwireShortIndex = shortIndex ? wireShortIndex(root) : null;
+  root.querySelectorAll<HTMLButtonElement>("[data-index-jump]").forEach((btn) => btn.addEventListener("click", () => {
+    const entry = document.getElementById(btn.dataset.indexJump!)!;
+    entry.scrollIntoView({ block: "start" });
+    entry.querySelector<HTMLElement>(".directory-link")!.focus({ preventScroll: true });
+  }));
   document.getElementById("toc-storage")?.addEventListener("click", () => openStorageModal());
 
   document.title = page ? `${page.title} · ${readerShortName}` : `${readerName} · Glossa`;
