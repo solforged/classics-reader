@@ -13,6 +13,7 @@ import type { Paradigm } from "../../src/lib/paradigm";
 import type { AnalysisSummary, DecodedRow } from "./protocol";
 import { renderRowHtml, renderWordPanelBody } from "./render";
 import {
+  availableParadigmKinds,
   buildFtsQuery,
   buildParadigmDrill,
   checkParadigmAnswer,
@@ -20,6 +21,7 @@ import {
   createGrammarMatcher,
   formatInterval,
   grammarFeatureLabel,
+  isRtlLang,
   packGrammarFeatureLabel,
   grammarFeaturesOf,
   highlightSnippet,
@@ -31,8 +33,12 @@ import {
   pickMorphDistractors,
   planBulkVocabChanges,
   rankPassagesIPlusOne,
+  requeueReviewCard,
   scheduleReview,
+  scriptLangForText,
+  snapPreviewEllipsis,
   toCsv,
+  truncateAtWord,
   VOCAB_KNOWN,
   VOCAB_LEARNING,
   VOCAB_NEW,
@@ -75,6 +81,13 @@ describe("spaced repetition scheduler", () => {
     expect(lapsed.status).toBe(VOCAB_LEARNING);
     expect(lapsed.stability).toBeLessThan(state.stability!);
     expect(lapsed.difficulty).toBeGreaterThan(state.difficulty!);
+
+    // Lapsing a mature card caps stability at 3 days instead of weeks out; short cards keep the 6h floor.
+    const matureLapse = scheduleReview({ stability: 100, difficulty: 4, dueAt: now, updatedAt: now - 100 * 86_400_000, status: VOCAB_KNOWN }, 1, now);
+    expect(matureLapse.stability).toBe(3);
+    expect(matureLapse.intervalDays).toBe(3);
+    const shortLapse = scheduleReview({ stability: 0.5, difficulty: 5, dueAt: now, updatedAt: now - 43_200_000, status: VOCAB_LEARNING }, 1, now);
+    expect(shortLapse.stability).toBe(0.25);
   });
 
   test("early same-day cramming (Practice saved) does not inflate stability or promote to Known", () => {
@@ -978,6 +991,14 @@ describe("grammar feature tracking", () => {
     expect(grammarFeatureLabel("Voice=Act", (m) => nonPack.describeMorph(m))).toBe("");
   });
 
+  test("Hebrew Number feature labels omit unmarked nominal absolute state", () => {
+    const hboLabel = (key: string) => grammarFeatureLabel(key, (m) => hboPack.describeMorph(m));
+    expect(hboLabel("Number=Sing")).toBe("singular");
+    expect(hboLabel("Number=Plur")).toBe("plural");
+    expect(hboLabel("Number=Dual")).toBe("dual");
+    expect(hboPack.describeMorph("NOUN Number=Sing").form).toBe("singular absolute");
+  });
+
   test("features the pack cannot label are dropped from the highlight menu, not shown as raw keys", () => {
     const unlabelled = () => { throw new Error("no label"); };
     expect(packGrammarFeatureLabel("Mood=Des", unlabelled)).toBe(null);
@@ -991,6 +1012,57 @@ describe("CSV export", () => {
       ["Front", "Back"],
       ["μῆνιν <b>ἄειδε</b>", "sing, goddess"],
       ['he said "no"', "line one\nline two"],
-    ])).toBe('Front,Back\r\nμῆνιν <b>ἄειδε</b>,"sing, goddess"\r\n"he said ""no""","line one\nline two"\r\n');
+      ['<div dir="rtl"><b>بِسْمِ</b></div>', "name"],
+    ])).toBe('Front,Back\r\nμῆνιν <b>ἄειδε</b>,"sing, goddess"\r\n"he said ""no""","line one\nline two"\r\n"<div dir=""rtl""><b>بِسْمِ</b></div>",name\r\n');
+  });
+});
+
+describe("review queue, truncation, paradigm kinds, and script tags", () => {
+  test("requeueReviewCard inserts lapsed card offset ahead or at queue end", () => {
+    expect(requeueReviewCard(["a", "b", "c", "d", "e"], 0, 3)).toEqual(["a", "b", "c", "d", "a", "e"]);
+    expect(requeueReviewCard(["a", "b"], 0, 3, "a2")).toEqual(["a", "b", "a2"]);
+    expect(requeueReviewCard(["a"], 0, 3)).toEqual(["a", "a"]);
+  });
+
+  test("truncateAtWord caps line count and snaps character limit to whitespace", () => {
+    expect(truncateAtWord("short line", 280, 3)).toEqual({ text: "short line", truncated: false });
+    expect(truncateAtWord("one\ntwo\nthree\nfour", 280, 3)).toEqual({ text: "one\ntwo\nthree", truncated: true });
+    expect(truncateAtWord("Sing, goddess, the wrath of Achilles", 22, 3)).toEqual({ text: "Sing, goddess, the", truncated: true });
+    // Giant unspaced token still truncates cleanly at maxChars.
+    expect(truncateAtWord("a".repeat(30), 20)).toEqual({ text: "a".repeat(20), truncated: true });
+  });
+
+  test("snapPreviewEllipsis drops trailing partial word from fixed-length slices", () => {
+    const base = `${"word ".repeat(43)}shie …`;
+    expect(snapPreviewEllipsis(base)).toBe(`${"word ".repeat(42)}word …`);
+    const complete = `${"word ".repeat(43)}end. …`;
+    expect(snapPreviewEllipsis(complete)).toBe(complete);
+    expect(snapPreviewEllipsis("short …")).toBe("short …");
+  });
+
+  test("availableParadigmKinds exposes only kinds each pack actually declares", () => {
+    expect(availableParadigmKinds(grcPack.tables)).toEqual(["noun", "verb", "adj"]);
+    expect(availableParadigmKinds(latPack.tables)).toEqual(["noun", "verb", "adj"]);
+    expect(availableParadigmKinds(itaPack.tables)).toEqual(["noun", "verb", "adj"]);
+    expect(availableParadigmKinds(angPack.tables)).toEqual(["noun", "verb", "adj", "personal"]);
+    expect(availableParadigmKinds(nonPack.tables)).toEqual(["noun", "verb", "adj", "personal", "pron"]);
+    expect(availableParadigmKinds(undefined)).toEqual([]);
+  });
+
+  test("scriptLangForText and isRtlLang tag non-Latin scripts without altering Latin titles", () => {
+    expect(scriptLangForText("道經 Dàojīng", "lzh-Hant")).toBe("lzh-Hant");
+    expect(scriptLangForText("مقدمة المؤلف", "ar")).toBe("ar");
+    expect(scriptLangForText("التفهیم", "fa")).toBe("fa");
+    expect(scriptLangForText("ישוע בן סירא", "grc")).toBe("hbo");
+    expect(scriptLangForText("कालिदास", "sa-Latn")).toBe("sa-Deva");
+    expect(scriptLangForText("Лекция I", "ru")).toBe("ru");
+    expect(scriptLangForText("Оть Матѳеа", "cu")).toBe("cu");
+    expect(scriptLangForText("Maṇḍala I", "sa-Latn")).toBe("");
+    expect(scriptLangForText("Matthew", "got")).toBe("");
+    expect(isRtlLang("ar")).toBe(true);
+    expect(isRtlLang("fa")).toBe(true);
+    expect(isRtlLang("hbo")).toBe(true);
+    expect(isRtlLang("he-IL")).toBe(true);
+    expect(isRtlLang("lzh-Hant")).toBe(false);
   });
 });

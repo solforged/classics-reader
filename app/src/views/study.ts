@@ -9,14 +9,21 @@ import type { DueReviewItem, MorphDrillItem, ParadigmDrillItem, ReaderHomeData }
 import { esc } from "../render";
 import { appState, libraryCrumbs, packIdForReader, toast } from "../state";
 import {
+  availableParadigmKinds,
   checkParadigmAnswer,
   formatInterval,
   grammarFeatureLabel,
+  isRtlLang,
   learningGrammarKeys,
+  mergeVocabStatusAfterReview,
   mulberry32,
   pickMorphDistractors,
+  requeueReviewCard,
   scheduleReview,
+  scriptLangForText,
   shuffleInPlace,
+  snapPreviewEllipsis,
+  truncateAtWord,
   VOCAB_LEARNING,
   type MorphChoiceCandidate,
   type MorphDrillChoice,
@@ -26,6 +33,26 @@ import { partialCoverageHtml, wirePartialCoverage } from "./library";
 import type { ViewHost } from "../view-host";
 
 type StudyTab = "passages" | "parsing" | "paradigms" | "review";
+
+const REVIEW_BATCH_LIMIT = 30;
+const REVIEW_TR_MAX_CHARS = 280;
+const REVIEW_TR_MAX_LINES = 3;
+
+function translationAttrsForWork(home: ReaderHomeData | undefined, workSlug: string, text: string, fallbackHint?: string): string {
+  let lang = "";
+  let rtl = false;
+  if (home) {
+    const trSides = home.site.sides.filter((s) => s.role === "translation");
+    const sources = home.works.find((w) => w.slug === workSlug)?.meta.sources;
+    const side = (sources ? trSides.find((s) => Boolean(sources[s.id])) : undefined) ?? trSides[0];
+    if (side?.lang) lang = side.lang;
+    if (side?.dir === "rtl") rtl = true;
+  }
+  const detected = scriptLangForText(text, lang || fallbackHint);
+  if (!lang || (detected && lang.toLowerCase().split("-")[0] === "en")) lang = detected;
+  if (isRtlLang(lang)) rtl = true;
+  return `${lang ? ` lang="${esc(lang)}"` : ""}${rtl ? ' dir="rtl" style="font-style:normal"' : ""}`;
+}
 
 export async function renderStudyRoom(
   host: ViewHost,
@@ -110,7 +137,7 @@ export async function renderStudyRoom(
     } else if (tab === "paradigms") {
       nextCleanup = await renderParadigmsTab(pane, readerId, packId, pack);
     } else {
-      nextCleanup = await renderReviewPane(pane, { lang: home.langCode });
+      nextCleanup = await renderReviewPane(pane, { lang: home.langCode, home });
     }
     if (unmounted || seq !== tabSeq) {
       nextCleanup?.();
@@ -148,34 +175,52 @@ async function renderPassagesTab(
   const coverage = await db.call("getWorkCoverage", { readerId });
   let selectedWork = "";
 
-  const covTableHtml = coverage.length > 1
+  const renderCovTable = (rows: typeof coverage) => `<table class="ruled-table">
+    <thead>
+      <tr>
+        <th>Work</th>
+        <th class="num">Running words known</th>
+        <th class="num">Lemmas</th>
+        <th class="num">i+1 passages</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${rows.map((c) => {
+        const wLang = scriptLangForText(c.workTitle, pack.code);
+        const wAttrs = wLang ? ` lang="${esc(wLang)}"${isRtlLang(wLang) ? ' dir="auto"' : ""}` : "";
+        return `<tr>
+          <td><a href="#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(c.workSlug)}"${wAttrs}>${esc(c.workTitle)}</a></td>
+          <td class="num">${Math.round(c.tokenCoverage * 100)}%</td>
+          <td class="num">${c.knownUnique.toLocaleString("en")} / ${c.uniqueLemmas.toLocaleString("en")}</td>
+          <td class="num">${c.iPlusOneRows.toLocaleString("en")}</td>
+        </tr>`;
+      }).join("")}
+    </tbody>
+  </table>`;
+
+  const started = coverage
+    .filter((c) => c.knownUnique > 0 || c.learningUnique > 0)
+    .sort((a, b) => b.tokenCoverage - a.tokenCoverage || b.knownUnique - a.knownUnique);
+  const unstarted = coverage.filter((c) => c.knownUnique === 0 && c.learningUnique === 0);
+
+  const startedCovHtml = coverage.length > 1 && started.length > 0
     ? `<section style="margin-bottom:2.2rem">
         <p class="lang-heading">Coverage by work</p>
-        <table class="ruled-table">
-          <thead>
-            <tr>
-              <th>Work</th>
-              <th class="num">Running words known</th>
-              <th class="num">Lemmas</th>
-              <th class="num">i+1 passages</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${coverage.map((c) => `<tr>
-              <td><a href="#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(c.workSlug)}">${esc(c.workTitle)}</a></td>
-              <td class="num">${Math.round(c.tokenCoverage * 100)}%</td>
-              <td class="num">${c.knownUnique} / ${c.uniqueLemmas}</td>
-              <td class="num">${c.iPlusOneRows}</td>
-            </tr>`).join("")}
-          </tbody>
-        </table>
+        ${renderCovTable(started)}
       </section>`
-    : (coverage[0]
+    : (coverage.length === 1 && coverage[0]
       ? `<p class="ui-sans muted" style="margin:0 0 1.4rem">
           ${Math.round(coverage[0].tokenCoverage * 100)}% of running words known ·
-          ${coverage[0].fluentRows} fluent passages · ${coverage[0].iPlusOneRows} i+1 passages
+          ${coverage[0].fluentRows.toLocaleString("en")} fluent passages · ${coverage[0].iPlusOneRows.toLocaleString("en")} i+1 passages
         </p>`
       : "");
+
+  const unstartedCovHtml = coverage.length > 1 && unstarted.length > 0
+    ? `<details class="index-edition" style="margin-top:2rem;max-width:none">
+        <summary>${started.length ? `Unstarted works (${unstarted.length.toLocaleString("en")})` : `Coverage by work (${unstarted.length.toLocaleString("en")} at 0%)`}</summary>
+        ${renderCovTable(unstarted)}
+      </details>`
+    : "";
 
   const workFilterHtml = home.works.length > 1
     ? `<div class="filter-strip">
@@ -188,10 +233,11 @@ async function renderPassagesTab(
       </div>`
     : "";
 
-  pane.innerHTML = `${covTableHtml}
+  pane.innerHTML = `${startedCovHtml}
     <p class="lang-heading">Recommended passages</p>
     ${workFilterHtml}
-    <div id="ps-list"></div>`;
+    <div id="ps-list"></div>
+    ${unstartedCovHtml}`;
 
   const listEl = pane.querySelector<HTMLElement>("#ps-list")!;
   const loadPassages = async () => {
@@ -216,13 +262,15 @@ async function renderPassagesTab(
               + (u.gloss ? ` <span class="faint">(${esc(u.gloss)})</span>` : ""),
             ).join(" · ")}</p>`
           : "";
+        const srcPreview = snapPreviewEllipsis(h.srcPreview);
+        const trPreview = h.trPreview ? snapPreviewEllipsis(h.trPreview) : null;
         return `<li class="passage-item">
           <div class="passage-top">
             <a class="passage-cite" href="${href}">${esc(citeLabel)}</a>
-            <span class="passage-stats">${Math.round(h.coverage * 100)}% known (${h.knownLemmas}/${h.totalLemmas} lemmas)</span>
+            <span class="passage-stats">${Math.round(h.coverage * 100)}% known (${h.knownLemmas.toLocaleString("en")}/${h.totalLemmas.toLocaleString("en")} lemmas)</span>
           </div>
-          <p class="passage-src" lang="${esc(pack.code)}"${pack.dir ? ` dir="${pack.dir}"` : ""}>${esc(h.srcPreview)}</p>
-          ${h.trPreview ? `<p class="passage-tr">${esc(h.trPreview)}</p>` : ""}
+          <p class="passage-src" lang="${esc(pack.code)}"${pack.dir ? ` dir="${pack.dir}"` : ""}>${esc(srcPreview)}</p>
+          ${trPreview ? `<p class="passage-tr"${translationAttrsForWork(home, h.workSlug, trPreview)}>${esc(trPreview)}</p>` : ""}
           ${unkHtml}
         </li>`;
       }).join("")}
@@ -307,7 +355,8 @@ async function renderParsingTab(
 
   const renderCurrent = () => {
     if (!items.length) {
-      stage.innerHTML = `<p class="muted">No inflected parsing prompts match this filter${home.langCode === "lzh" ? " (Classical Chinese is uninflected)" : ""}${grammarFilter ? ". Try another work or word class, or All words" : ""}.</p>`;
+      const isClassicalChinese = home.langCode === "lzh" || home.langCode.startsWith("lzh-");
+      stage.innerHTML = `<p class="muted">No inflected parsing prompts match this filter${isClassicalChinese ? " (Classical Chinese is uninflected)" : ""}${grammarFilter ? ". Try another work or word class, or All words" : ""}.</p>`;
       return;
     }
     if (idx >= items.length) {
@@ -334,7 +383,7 @@ async function renderParsingTab(
         <span>${esc(citeLabel)}</span>
         ${item.translation ? `<button class="text-action muted-action" type="button" id="md-peek">${peekTr ? "Hide translation" : "Peek translation"}</button>` : ""}
       </div>
-      ${peekTr && item.translation ? `<p class="wb-tr-peek">${esc(item.translation)}</p>` : ""}
+      ${peekTr && item.translation ? `<p class="wb-tr-peek"${translationAttrsForWork(home, item.workSlug, item.translation)}>${esc(item.translation)}</p>` : ""}
       <ul class="choice-list" id="md-choices">
         ${item.choices.map((ch, i) => `<li>
           <button class="choice-btn" type="button" data-ci="${i}">
@@ -480,14 +529,22 @@ async function renderParadigmsTab(
   let answered = false;
   let showChoices = false;
 
+  const candidateKinds = availableParadigmKinds(pack.tables);
+  const kindLabel = (kind: string, allKinds: readonly string[]) => {
+    if (kind === "noun") return "Nouns";
+    if (kind === "verb") return "Verbs";
+    if (kind === "adj") return "Adjectives";
+    if (kind === "personal") return allKinds.includes("pron") ? "Personal pronouns" : "Pronouns";
+    if (kind === "pron") return "Pronouns";
+    return kind.charAt(0).toUpperCase() + kind.slice(1);
+  };
+  let unmounted = false;
+
   pane.innerHTML = `<div class="filter-strip">
       <label>Class
         <select id="pd-kind">
           <option value="">All classes</option>
-          <option value="noun">Nouns</option>
-          <option value="verb">Verbs</option>
-          <option value="adj">Adjectives</option>
-          <option value="personal">Pronouns</option>
+          ${candidateKinds.map((k) => `<option value="${esc(k)}">${esc(kindLabel(k, candidateKinds))}</option>`).join("")}
         </select>
       </label>
       <label>Vocabulary
@@ -537,7 +594,7 @@ async function renderParadigmsTab(
       ${!showChoices
         ? `<form class="cloze-form" id="pd-form">
             <input class="cloze-input" id="pd-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
-              placeholder="Type the highlighted form…" lang="${esc(pack.code)}" />
+              placeholder="Type the highlighted form…" lang="${esc(pack.code)}" dir="auto" />
             <button class="rule-btn primary" type="submit">Check</button>
             <button class="text-action muted-action" type="button" id="pd-toggle-mc">Show choices</button>
           </form>`
@@ -572,7 +629,7 @@ async function renderParadigmsTab(
       const fb = stage.querySelector<HTMLElement>("#pd-fb")!;
       fb.innerHTML = `<div class="wb-feedback">
         <div class="wb-feedback-text">
-          <span class="${ok ? "wb-feedback-ok" : "wb-feedback-err"}">${ok ? "Correct" : `Expected ${target.forms.join(" / ")}`}</span>
+          <span class="${ok ? "wb-feedback-ok" : "wb-feedback-err"}">${ok ? "Correct" : `Expected <span lang="${esc(pack.code)}">${esc(target.forms.join(" / "))}</span>`}</span>
           ${!ok && given ? `<span class="muted">(you wrote “${esc(given)}”)</span>` : ""}
         </div>
         <button class="rule-btn primary" type="button" id="pd-next">${idx + 1 < flatPrompts.length ? "Next →" : "Finish"}</button>
@@ -660,30 +717,76 @@ async function renderParadigmsTab(
   };
   document.addEventListener("keydown", onKey);
   await loadSet();
-  return () => document.removeEventListener("keydown", onKey);
+  // Prune any paradigm class that yields no drills in the currently installed texts.
+  if (candidateKinds.length > 1) {
+    void Promise.all(candidateKinds.map(async (k) => {
+      const probe = await db.call("getParadigmDrills", {
+        readerId,
+        packId,
+        kind: k,
+        vocabFocus: "frequent",
+        cellsPerParadigm: 1,
+        limit: 1,
+      });
+      return probe.length ? k : null;
+    })).then((present) => {
+      if (unmounted) return;
+      const kept = present.filter((k): k is string => k !== null);
+      const select = pane.querySelector<HTMLSelectElement>("#pd-kind");
+      if (!select || kept.length === candidateKinds.length) return;
+      const prev = select.value;
+      select.innerHTML = `<option value="">All classes</option>`
+        + kept.map((k) => `<option value="${esc(k)}">${esc(kindLabel(k, kept))}</option>`).join("");
+      if (kept.includes(prev)) select.value = prev;
+      else if (prev) {
+        kindFilter = "";
+        select.value = "";
+        void loadSet();
+      }
+    });
+  }
+  return () => {
+    unmounted = true;
+    document.removeEventListener("keydown", onKey);
+  };
 }
 
 // ---------------------------------------------------------------------------------------------------------------
 // Tab 4 & Standalone Global Route: Contextual FSRS Review
 
-async function renderReviewPane(pane: HTMLElement, options: { lang?: string }): Promise<() => void> {
+async function renderReviewPane(pane: HTMLElement, options: { lang?: string; home?: ReaderHomeData }): Promise<() => void> {
   let queue: DueReviewItem[] = [];
   let totalSaved = 0;
   let practiceAll = false;
   let idx = 0;
   let revealed = false;
+  let trExpanded = false;
+  let ratingInFlight = false;
+  let reviewedIds = new Set<number>();
+  let renderSeq = 0;
+  let unmounted = false;
+
+  const notifyReviewUpdated = () => {
+    window.dispatchEvent(new Event("glossa:review-updated"));
+  };
 
   const loadQueue = async (includeAll: boolean) => {
-    const res = await db.call("getDueReviews", { lang: options.lang, limit: 30, includeAll });
+    const res = await db.call("getDueReviews", { lang: options.lang, limit: REVIEW_BATCH_LIMIT, includeAll });
+    if (unmounted) return;
     practiceAll = includeAll;
     queue = res.items;
     totalSaved = res.totalSaved;
     idx = 0;
     revealed = false;
+    trExpanded = false;
+    ratingInFlight = false;
+    reviewedIds = new Set();
     await renderCard();
   };
 
   const renderCard = async () => {
+    const seq = ++renderSeq;
+    ratingInFlight = false;
     if (!queue.length) {
       pane.innerHTML = `<div class="workbook">
         <p class="wb-prompt">Nothing due for review.</p>
@@ -696,20 +799,41 @@ async function renderReviewPane(pane: HTMLElement, options: { lang?: string }): 
       return;
     }
     if (idx >= queue.length) {
+      let remainingDue = 0;
+      if (!practiceAll) {
+        const check = await db.call("getDueReviews", { lang: options.lang, limit: 1, includeAll: false });
+        if (unmounted || seq !== renderSeq) return;
+        remainingDue = check.dueCount;
+        totalSaved = check.totalSaved;
+      }
+      const doneCount = reviewedIds.size || queue.length;
+      const heading = practiceAll
+        ? "Practice session complete."
+        : remainingDue > 0
+          ? "Batch complete."
+          : "Review session complete.";
+      const detail = practiceAll
+        ? `Practiced ${doneCount} passage card${doneCount === 1 ? "" : "s"} (schedules unchanged).`
+        : remainingDue > 0
+          ? `Reviewed ${doneCount} passage card${doneCount === 1 ? "" : "s"}. ${remainingDue} more due for review.`
+          : `Reviewed ${doneCount} passage card${doneCount === 1 ? "" : "s"}.`;
       pane.innerHTML = `<div class="workbook">
-        <p class="wb-prompt">${practiceAll ? "Practice session complete." : "Review session complete."}</p>
-        <p class="muted">Reviewed ${queue.length} passage card${queue.length === 1 ? "" : "s"}.</p>
+        <p class="wb-prompt">${heading}</p>
+        <p class="muted">${detail}</p>
         <div class="wb-meta">
+          ${remainingDue > 0 ? `<button class="rule-btn primary" type="button" id="rv-continue">Review next batch (${Math.min(REVIEW_BATCH_LIMIT, remainingDue)})</button>` : ""}
           <a href="#/">Return to catalogue</a>
-          ${totalSaved > 0 ? `<button class="text-action" type="button" id="rv-practice">Practice saved (${totalSaved})</button>` : ""}
+          ${!remainingDue && totalSaved > 0 ? `<button class="text-action" type="button" id="rv-practice">Practice saved (${totalSaved})</button>` : ""}
         </div>
       </div>`;
+      pane.querySelector("#rv-continue")?.addEventListener("click", () => void loadQueue(false));
       pane.querySelector("#rv-practice")?.addEventListener("click", () => void loadQueue(true));
       return;
     }
 
     const item = queue[idx]!;
     const pack = await loadLanguagePack(item.packId || item.langCode);
+    if (unmounted || seq !== renderSeq) return;
     const morphLabel = item.card.morphUd ? pack.describeMorph(item.card.morphUd) : null;
     const readHref = `#/${encodeURIComponent(item.card.corpusId)}/read/${encodeURIComponent(item.card.workSlug)}?cite=${encodeURIComponent(item.card.cite)}&w=${encodeURIComponent(item.excerpt.match)}`;
     const lemmaHtml = item.lemmaId !== null
@@ -742,6 +866,17 @@ async function renderReviewPane(pane: HTMLElement, options: { lang?: string }): 
     const parseHtml = morphLabel
       ? `${esc(morphLabel.form || morphLabel.pos)}${morphLabel.form ? ` <span class="muted" style="font-style:italic">${esc(morphLabel.pos)}</span>` : ""}`
       : "";
+    let trHtml = "";
+    if (item.translation) {
+      const hint = item.langCode === "ar" ? "fa" : item.langCode === "fa" ? "ar" : undefined;
+      const trAttrs = translationAttrsForWork(options.home, item.card.workSlug, item.translation, hint);
+      const cut = truncateAtWord(item.translation, REVIEW_TR_MAX_CHARS, REVIEW_TR_MAX_LINES);
+      const shown = cut.truncated && !trExpanded ? `${esc(cut.text)}…` : esc(item.translation);
+      const toggle = cut.truncated
+        ? ` <button type="button" class="rev-more" id="rv-tr-toggle">${trExpanded ? "Show less" : "Show full"}</button>`
+        : "";
+      trHtml = `<p class="wb-tr-peek"${trAttrs}>${shown}${toggle}</p>`;
+    }
     pane.innerHTML = `<div class="workbook">
       <div class="wb-progress">
         <span>Card ${idx + 1} of ${queue.length}${practiceAll ? " · Practice" : ""} · ${isForm ? "Form" : "Word"} · ${esc(item.langName)}</span>
@@ -763,13 +898,13 @@ async function renderReviewPane(pane: HTMLElement, options: { lang?: string }): 
             </p>
             ${item.gloss && !isForm ? `<p style="margin:0.2rem 0 0.55rem">${esc(item.gloss)}</p>` : ""}
             ${item.card.userNote ? `<p class="wb-note">${esc(item.card.userNote)}</p>` : ""}
-            ${item.translation ? `<p class="wb-tr-peek">${esc(item.translation)}</p>` : ""}
+            ${trHtml}
             <div class="wb-meta">
               <a href="${readHref}">Open passage</a>
               <button class="text-action muted-action" type="button" id="rv-delete">Remove card</button>
             </div>
             <div class="rate-strip">
-              ${ratings.map((x) => `<button class="rate-btn" type="button" data-rate="${x.r}">${x.label}<small>${x.r} · ${x.ivl}</small></button>`).join("")}
+              ${ratings.map((x) => `<button class="rate-btn" type="button" data-rate="${x.r}">${x.label}<small>${practiceAll ? x.r : `${x.r} · ${x.ivl}`}</small></button>`).join("")}
             </div>
           </div>`}
     </div>`;
@@ -778,23 +913,71 @@ async function renderReviewPane(pane: HTMLElement, options: { lang?: string }): 
       revealed = true;
       void renderCard();
     });
-    pane.querySelector("#rv-delete")?.addEventListener("click", async () => {
-      const res = await db.call("deleteCard", { cardId: item.card.id });
-      queue.splice(idx, 1);
-      totalSaved = Math.max(0, totalSaved - 1);
-      appState.bootInfo.dueReviewCount = res.dueReviewCount;
-      revealed = false;
-      toast("Card removed");
+    pane.querySelector("#rv-tr-toggle")?.addEventListener("click", () => {
+      trExpanded = !trExpanded;
       void renderCard();
     });
-    pane.querySelectorAll<HTMLButtonElement>("[data-rate]").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        const rating = Number(btn.dataset.rate) as ReviewRating;
-        const res = await db.call("submitReview", { cardId: item.card.id, rating });
+    pane.querySelector("#rv-delete")?.addEventListener("click", async () => {
+      if (ratingInFlight) return;
+      ratingInFlight = true;
+      try {
+        const res = await db.call("deleteCard", { cardId: item.card.id });
+        if (unmounted) return;
+        queue = queue.filter((q, i) => i < idx || q.card.id !== item.card.id);
+        totalSaved = Math.max(0, totalSaved - 1);
         appState.bootInfo.dueReviewCount = res.dueReviewCount;
-        idx++;
+        notifyReviewUpdated();
         revealed = false;
+        trExpanded = false;
+        toast("Card removed");
         void renderCard();
+      } finally {
+        ratingInFlight = false;
+      }
+    });
+    const rateButtons = [...pane.querySelectorAll<HTMLButtonElement>("[data-rate]")];
+    rateButtons.forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        if (ratingInFlight) return;
+        ratingInFlight = true;
+        rateButtons.forEach((b) => { b.disabled = true; });
+        try {
+          const rating = Number(btn.dataset.rate) as ReviewRating;
+          let requeuedItem = item;
+          if (!practiceAll) {
+            const now = Date.now();
+            const res = await db.call("submitReview", { cardId: item.card.id, rating });
+            if (unmounted) return;
+            appState.bootInfo.dueReviewCount = res.dueReviewCount;
+            notifyReviewUpdated();
+            if (rating === 1) {
+              requeuedItem = {
+                ...item,
+                card: {
+                  ...item.card,
+                  stability: res.stability,
+                  difficulty: res.difficulty,
+                  dueAt: res.dueAt,
+                  reviewedAt: now,
+                },
+                vocab: {
+                  ...item.vocab,
+                  status: mergeVocabStatusAfterReview(item.vocab.status, res.status),
+                },
+              };
+            }
+          }
+          reviewedIds.add(item.card.id);
+          if (rating === 1) queue = requeueReviewCard(queue, idx, 3, requeuedItem);
+          idx++;
+          revealed = false;
+          trExpanded = false;
+          void renderCard();
+        } catch (err) {
+          ratingInFlight = false;
+          rateButtons.forEach((b) => { b.disabled = false; });
+          toast(`Could not save review: ${err instanceof Error ? err.message : String(err)}`);
+        }
       });
     });
     applyDisplayScript(pane, item.card.corpusId, pack);
@@ -811,7 +994,7 @@ async function renderReviewPane(pane: HTMLElement, options: { lang?: string }): 
       }
     } else if (revealed && e.key >= "1" && e.key <= "4") {
       const btn = pane.querySelector<HTMLButtonElement>(`[data-rate="${e.key}"]`);
-      if (btn) {
+      if (btn && !btn.disabled) {
         e.preventDefault();
         btn.click();
       }
@@ -819,7 +1002,11 @@ async function renderReviewPane(pane: HTMLElement, options: { lang?: string }): 
   };
   document.addEventListener("keydown", onKey);
   await loadQueue(false);
-  return () => document.removeEventListener("keydown", onKey);
+  return () => {
+    unmounted = true;
+    renderSeq++;
+    document.removeEventListener("keydown", onKey);
+  };
 }
 
 export async function renderGlobalReview(host: ViewHost): Promise<() => void> {

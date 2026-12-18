@@ -95,7 +95,7 @@ export function scheduleReview(prev: ReviewState, rating: ReviewRating, nowMs = 
     const retrievability = 1 / (1 + elapsedDays / (9 * Math.max(0.1, prevS)));
     if (rating === 1) {
       difficulty = clamp(prevD + 1.1, 1, 10);
-      stability = clamp(prevS * 0.35, 0.25, 30);
+      stability = clamp(prevS * 0.35, 0.25, 3);
     } else {
       // Scale stability growth by elapsed fraction of the current interval so early cramming
       // ("Practice saved") cannot multiply stability or promote cards to Known in seconds.
@@ -940,7 +940,13 @@ export function packGrammarFeatureLabel(
   const verbal = Object.keys(pairs).some((name) => VERBAL_FEATS.has(name));
   if (verbal && !feats.VerbForm) feats.VerbForm = ["Fin"];
   let labelled = false;
-  for (const upos of verbal ? ["VERB"] : ["ADJ", "NOUN", "PRON"]) {
+  // Probe PRON first for bare Number so packs that mark unmarked nominal state (e.g. Hebrew "singular absolute") yield pure number labels.
+  const probeClasses = verbal
+    ? ["VERB"]
+    : Object.keys(pairs).length === 1 && "Number" in pairs
+      ? ["PRON", "ADJ", "NOUN"]
+      : ["ADJ", "NOUN", "PRON"];
+  for (const upos of probeClasses) {
     try {
       const d = describe(formatMorph({ upos, feats }));
       labelled = true;
@@ -968,4 +974,103 @@ export function toCsv(rows: readonly (readonly string[])[]): string {
   return rows
     .map((row) => row.map((field) => (/[",\r\n]/.test(field) ? `"${field.replace(/"/g, '""')}"` : field)).join(","))
     .join("\r\n") + "\r\n";
+}
+
+/** BCP-47 lang tag for a title or name carrying a non-Latin script, or "" when purely Latin-script. */
+export function scriptLangForText(text: string, hintCode?: string): string {
+  if (/\p{Script=Hebrew}/u.test(text)) return "hbo";
+  if (/\p{Script=Arabic}/u.test(text)) return hintCode === "fa" ? "fa" : "ar";
+  if (/\p{Script=Han}/u.test(text)) return "lzh-Hant";
+  if (/\p{Script=Devanagari}/u.test(text)) return "sa-Deva";
+  if (/\p{Script=Gothic}/u.test(text)) return "got-Goth";
+  if (/\p{Script=Greek}/u.test(text)) return "grc";
+  if (/\p{Script=Cyrillic}/u.test(text)) return hintCode === "cu" ? "cu" : "ru";
+  return "";
+}
+
+/** Whether a BCP-47 language tag uses a right-to-left script. */
+export function isRtlLang(lang?: string): boolean {
+  if (!lang) return false;
+  const base = lang.toLowerCase().split("-")[0];
+  return base === "ar" || base === "fa" || base === "he" || base === "hbo";
+}
+
+/** Truncates text to at most `maxChars` characters and `maxLines` lines, snapping back to a whitespace boundary when available. */
+export function truncateAtWord(text: string, maxChars: number, maxLines?: number): { text: string; truncated: boolean } {
+  let out = text;
+  let truncated = false;
+  if (maxLines !== undefined) {
+    const lines = out.split(/\r?\n/);
+    if (lines.length > maxLines) {
+      out = lines.slice(0, maxLines).join("\n");
+      truncated = true;
+    }
+  }
+  if (out.length > maxChars) {
+    const slice = out.slice(0, maxChars);
+    const minBreak = Math.floor(maxChars * 0.5);
+    let breakAt = -1;
+    for (let i = slice.length - 1; i >= minBreak; i--) {
+      if (/\s/.test(slice[i]!)) {
+        breakAt = i;
+        break;
+      }
+    }
+    out = (breakAt >= minBreak ? slice.slice(0, breakAt) : slice).trimEnd();
+    truncated = true;
+  } else if (truncated) {
+    out = out.trimEnd();
+  }
+  return { text: out, truncated };
+}
+
+/** Trims a trailing partial word left behind by a fixed-length `" …"` passage preview slice (e.g. `"shie …"`). */
+export function snapPreviewEllipsis(text: string): string {
+  if (!text.endsWith(" …")) return text;
+  const body = text.slice(0, -2);
+  if (body.length < 180) return text;
+  const lastSpace = body.lastIndexOf(" ");
+  if (lastSpace < Math.floor(body.length * 0.6)) return text;
+  const tail = body.slice(lastSpace + 1);
+  if (/[.!?؟।,:;]$/.test(tail) || /\p{Script=Han}/u.test(tail)) return text;
+  return `${body.slice(0, lastSpace).trimEnd()} …`;
+}
+
+/** Re-inserts a lapsed review card `offset` cards ahead of `idx` (or at the end of the queue). */
+export function requeueReviewCard<T>(queue: readonly T[], idx: number, offset = 3, replacement?: T): T[] {
+  const item = replacement ?? queue[idx];
+  if (item === undefined) return [...queue];
+  const next = [...queue];
+  const insertAt = Math.min(next.length, idx + 1 + Math.max(0, offset));
+  next.splice(insertAt, 0, item);
+  return next;
+}
+
+const PARADIGM_KIND_PROBES: readonly [morph: string, lemma: string][] = [
+  ["NOUN Case=Nom|Number=Sing", ""],
+  ["VERB VerbForm=Fin", ""],
+  ["ADJ Case=Nom|Number=Sing|Gender=Masc", ""],
+  ["PRON Case=Nom|Person=1|Number=Sing|PronType=Prs", ""],
+  ["PRON Case=Nom|Number=Sing|PronType=Dem", ""],
+  ["DET Case=Nom|Number=Sing|PronType=Dem", ""],
+];
+
+/** Paradigm kinds declared by a language pack's table mapper, in filter-display order. */
+export function availableParadigmKinds(tables: LanguagePack["tables"]): string[] {
+  if (!tables) return [];
+  const kinds = new Set<string>();
+  for (const [morph, lemma] of PARADIGM_KIND_PROBES) {
+    try {
+      const kind = tables.kind(morph, lemma);
+      if (kind) kinds.add(kind);
+    } catch {
+      // Ignore probe combinations unsupported by this pack.
+    }
+  }
+  const order = ["noun", "verb", "adj", "personal", "pron"];
+  return [...kinds].sort((a, b) => {
+    const ia = order.indexOf(a);
+    const ib = order.indexOf(b);
+    return (ia === -1 ? order.length : ia) - (ib === -1 ? order.length : ib) || a.localeCompare(b);
+  });
 }
