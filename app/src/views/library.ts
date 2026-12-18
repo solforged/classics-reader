@@ -214,7 +214,7 @@ function readingDesk(offline: boolean): string {
           `<button type="button" data-sample="${i}" aria-pressed="${i === 0}">${word}</button>`).join(" ")}</p>
         <p class="reading-sub">The wrath sing, goddess, of Peleus’ son, Achilles…</p>
         <a class="reading-cta" href="${workHash(reader.id, work.slug, "1.1")}">Read the Iliad →</a>
-        ${installed ? "" : `<small>${formatBytes(bytes)} download</small>`}
+        ${installed ? "" : `<small>download ${formatBytes(bytes)}</small>`}
       </div>
       ${bookplate(reader.id, work.slug)}
       <div class="reading-side">

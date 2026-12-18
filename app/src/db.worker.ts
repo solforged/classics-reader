@@ -511,7 +511,11 @@ function listInstalledPacks(): InstalledPackRecord[] {
       let collections: Record<string, string> | undefined;
       if (row.kind === "corpus") {
         try {
-          const rawCols = getPackMeta(row.file).installed_collections;
+          const db = getPackDb(row.file);
+          const meta = getPackMeta(row.file, db);
+          // Site metadata sync can grow the database after the installer records its size.
+          if (meta.site_sha256) row.bytes = dbByteSize(db);
+          const rawCols = meta.installed_collections;
           if (rawCols) collections = JSON.parse(rawCols) as Record<string, string>;
         } catch {
           // Ignore malformed/legacy metadata.

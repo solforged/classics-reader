@@ -2940,6 +2940,29 @@ abbr[title] { text-decoration: underline dotted var(--faint); text-underline-off
   scrollbar-width: thin;
   font-size: 0.94rem;
 }
+.storage-table th {
+  font: inherit;
+  color: inherit;
+  white-space: normal;
+  border-bottom-color: var(--border);
+}
+.storage-table th, .storage-table td { vertical-align: middle; overflow-wrap: anywhere; }
+.storage-table td.num { width: 1%; white-space: nowrap; }
+.storage-table td:last-child { padding-right: 0; }
+.storage-table thead tr:first-child > * {
+  padding-block: 0;
+  border: 0;
+  font: 600 0.94rem/1.4 var(--sans);
+}
+.storage-table thead td[colspan] { padding-top: 0.15rem; }
+.storage-backup {
+  padding: 0.9rem 0 1rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0.8rem;
+}
+.storage-backup h3 { margin: 0; font-size: 1rem; }
+.storage-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.75rem; }
+#cr-storage-modal .rule-btn { min-height: 2.5rem; }
 
 /* ------------------------------------------------------------------ Responsive & Print */
 @media (max-width: 1119px) {

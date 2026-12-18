@@ -1088,13 +1088,27 @@ export function openStorageModal(): void {
 
   const renderInner = () => {
     const info = appState.bootInfo;
-    const totalBytes = info.installed.reduce((sum, p) => sum + p.bytes, 0);
-    const corpusPacks = info.installed.filter((p) => p.kind === "corpus");
-    const langPacks = info.installed.filter((p) => p.kind === "lang");
+    const { corpus: corpusPacks = [], lang: langPacks = [] } = Object.groupBy(info.installed, (p) => p.kind);
+    const sharedBytes = langPacks.reduce((sum, p) => sum + p.bytes, 0);
+    const totalBytes = corpusPacks.reduce((sum, p) => sum + p.bytes, sharedBytes);
 
-    const rowsHtml = corpusPacks.length
-      ? `<table class="ruled-table">
-          <thead><tr><th>Reader</th><th class="num" title="Unpacked size; downloads are compressed and smaller">On device</th><th class="num"></th></tr></thead>
+    backdrop.innerHTML = `<div class="modal-panel" role="dialog" aria-modal="true" aria-label="Offline storage">
+      <div class="modal-head">
+        <h2>Offline storage &amp; backup</h2>
+        <button class="scholia-close" type="button" id="st-close" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <table class="ruled-table storage-table" aria-label="Installed texts and language packs">
+          <thead>
+            <tr>
+              <th scope="row" title="Installed size, not compressed download size">${info.storageMode === "opfs" ? "On device" : "In memory"}</th>
+              <td class="num">${formatBytes(totalBytes)}</td>
+              <td class="num"></td>
+            </tr>
+            <tr><td colspan="3" class="ui-sans muted">
+              ${corpusPacks.length} text${corpusPacks.length === 1 ? "" : "s"}, ${langPacks.length} language pack${langPacks.length === 1 ? "" : "s"}
+            </td></tr>
+          </thead>
           <tbody>
             ${corpusPacks.map((p) => {
               const cat = appState.catalog?.readers.find((r) => r.id === p.packId);
@@ -1105,40 +1119,37 @@ export function openStorageModal(): void {
                   return `<tr class="storage-sub-row">
                     <td>${esc(colInfo?.title ?? cid)}</td>
                     <td class="num muted">collection</td>
-                    <td class="num"><button class="text-action muted-action" type="button" data-rm-col-reader="${esc(p.packId)}" data-rm-col="${esc(cid)}" data-rm-pack="${esc(cat?.pack ?? "")}">Remove</button></td>
+                    <td class="num"><button class="rule-btn" type="button" data-rm-col-reader="${esc(p.packId)}" data-rm-col="${esc(cid)}" data-rm-pack="${esc(cat?.pack ?? "")}">Remove</button></td>
                   </tr>`;
                 }).join("")
                 : "";
               return `<tr>
-                <td>${esc(cat?.name ?? p.packId)}</td>
+                <th scope="row">${esc(cat?.name ?? p.packId)}</th>
                 <td class="num">${formatBytes(p.bytes)}</td>
-                <td class="num"><button class="text-action muted-action" type="button" data-rm-reader="${esc(p.packId)}" data-rm-pack="${esc(cat?.pack ?? "")}">${colIds.length > 1 ? "Remove all" : "Remove"}</button></td>
+                <td class="num"><button class="rule-btn" type="button" data-rm-reader="${esc(p.packId)}" data-rm-pack="${esc(cat?.pack ?? "")}">${colIds.length > 1 ? "Remove all" : "Remove"}</button></td>
               </tr>${colRows}`;
             }).join("")}
+            ${langPacks.length ? `<tr>
+              <th scope="row"><span class="ui-sans">Shared language data</span></th>
+              <td class="num">${formatBytes(sharedBytes)}</td>
+              <td></td>
+            </tr>` : ""}
+            ${corpusPacks.length ? "" : `<tr><td colspan="3" class="muted">No texts cached locally yet. Open any text from the catalog to download it automatically.</td></tr>`}
           </tbody>
-        </table>`
-      : `<p class="muted">No texts cached locally yet. Open any text from the catalogue to download it automatically.</p>`;
-
-    backdrop.innerHTML = `<div class="modal-panel" role="dialog" aria-modal="true" aria-label="Offline storage">
-      <div class="modal-head">
-        <h2>Offline storage &amp; backup</h2>
-        <button class="scholia-close" type="button" id="st-close" aria-label="Close">×</button>
-      </div>
-      <div class="modal-body">
-        <p class="ui-sans muted" style="margin:0 0 1rem">
-          SQLite ${esc(info.sqliteVersion)} · ${info.storageReason === "locked"
-            ? info.storageMode === "opfs" ? "Paused (used by another tab)" : "Temporary memory (locked by another tab)"
-            : info.storageMode === "opfs" ? "OPFS persistent" : "Session memory"}
-          · ${corpusPacks.length} text${corpusPacks.length === 1 ? "" : "s"}, ${langPacks.length} language pack${langPacks.length === 1 ? "" : "s"} (${formatBytes(totalBytes)})
-        </p>
-        ${rowsHtml}
-        <div style="margin-top:1.4rem;padding-top:1rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0.75rem">
-          <span class="ui-sans muted">Learner database (progress, bookmarks, vocabulary, cards)</span>
-          <span style="display:inline-flex;gap:0.6rem">
+        </table>
+        <section class="storage-backup">
+          <h3>Learner database</h3>
+          <div class="ui-sans muted">Progress, bookmarks, vocabulary, cards</div>
+          <div class="storage-actions">
             <button class="rule-btn" type="button" id="st-export">Export user.db</button>
             <button class="rule-btn" type="button" id="st-import">Import</button>
             <input type="file" id="st-import-file" accept=".db,.sqlite,.sqlite3" hidden />
-          </span>
+          </div>
+        </section>
+        <div class="ui-sans muted">
+          SQLite ${esc(info.sqliteVersion)} · ${info.storageReason === "locked"
+            ? info.storageMode === "opfs" ? "Paused (used by another tab)" : "Temporary memory (locked by another tab)"
+            : info.storageMode === "opfs" ? "OPFS persistent" : "Session memory"}
         </div>
       </div>
     </div>`;
