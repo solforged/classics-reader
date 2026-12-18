@@ -89,6 +89,19 @@ if (!existsSync(join(appDir, "index.html"))) {
   throw new Error("dist/app/index.html not found; run `bun run build` first.");
 }
 
+// A shell built without VITE_PACKS_URL fetches same-origin /packs/, which Pages answers with index.html:
+// the catalog fails to parse and every pack download fails its integrity check.
+let builtForPacksUrl = false;
+for (const name of await readdir(join(appDir, "assets"))) {
+  if (name.endsWith(".js") && (await Bun.file(join(appDir, "assets", name)).text()).includes(packsUrl)) {
+    builtForPacksUrl = true;
+    break;
+  }
+}
+if (!builtForPacksUrl) {
+  throw new Error(`dist/app/ was not built for ${packsUrl}; drop --no-build or rebuild with VITE_PACKS_URL=${packsUrl}.`);
+}
+
 await rm(stageDir, { recursive: true, force: true });
 await mkdir(stageDir, { recursive: true });
 await cp(appDir, stageDir, { recursive: true });
