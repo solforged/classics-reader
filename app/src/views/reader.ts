@@ -452,16 +452,39 @@ export async function renderWorkView(
   let lookupSeq = 0;
   let unmounted = false;
 
+  const setScholiaOpen = (open: boolean, word?: HTMLElement | null) => {
+    if (scholiaOpen === open) return;
+    const top = !sheetMq.matches && word?.isConnected ? word.getBoundingClientRect().top : undefined;
+    scholiaOpen = open;
+    if (open) {
+      if (outlineOpen && window.innerWidth < 1560) {
+        setDeskOutline(false, false);
+        if (!sheetMq.matches) deskEl.classList.add("outline-retracted");
+      }
+      deskEl.classList.toggle("is-rtl", textEl.dir === "rtl");
+    } else if (deskEl.classList.contains("outline-retracted")) {
+      setDeskOutline(true, false);
+    }
+    deskEl.classList.toggle("has-scholia", open);
+
+    // Correct any reflow at the word itself, not at the start of a multi-line passage.
+    if (word && top !== undefined) {
+      const delta = word.getBoundingClientRect().top - top;
+      if (delta) window.scrollBy({ top: delta, behavior: "instant" });
+    }
+  };
+
   const closeScholia = () => {
     lookupSeq++;
-    scholiaOpen = false;
-    deskEl.classList.remove("has-scholia");
-    textEl.querySelector(".w.is-active")?.classList.remove("is-active");
+    const word = textEl.querySelector<HTMLElement>(".w.is-active");
+    setScholiaOpen(false, word);
+    word?.classList.remove("is-active");
   };
 
   const setDeskOutline = (open: boolean, persist = true) => {
     outlineOpen = hasOutline && open;
     if (persist) setOutlineOpen(outlineOpen);
+    deskEl.classList.remove("outline-retracted");
     deskEl.classList.toggle("has-outline", outlineOpen);
     document.getElementById("tb-outline")?.setAttribute("aria-pressed", String(outlineOpen));
     if (outlineOpen) {
@@ -471,7 +494,7 @@ export async function renderWorkView(
   };
 
   const onSheetChange = () => {
-    if (sheetMq.matches && outlineOpen) setDeskOutline(false, false);
+    if (sheetMq.matches) setDeskOutline(false, false);
   };
   sheetMq.addEventListener("change", onSheetChange);
 
@@ -492,15 +515,6 @@ export async function renderWorkView(
     setMarksEnabled(marksOn);
     syncBodyClasses();
     syncReadingBar({ marksOn });
-  };
-
-  const openScholia = () => {
-    if (outlineOpen && (sheetMq.matches || (hasTranslation && readingMode !== "source" && window.innerWidth < 1280))) {
-      setDeskOutline(false, false);
-    }
-    scholiaOpen = true;
-    deskEl.classList.toggle("is-rtl", textEl.dir === "rtl");
-    deskEl.classList.add("has-scholia");
   };
 
   // Refresh data-s attributes on rendered tokens & any open scholia pills whenever vocab statuses change.
@@ -549,7 +563,7 @@ export async function renderWorkView(
     scholiaTitle.innerHTML = `Words in <span${labelAttrs}>${esc(label)}</span>`;
     scholiaBack.hidden = true;
     scholiaBody.innerHTML = `<p class="wp-empty">Counting words…</p>`;
-    openScholia();
+    setScholiaOpen(true);
     const vocab = await db.call("getSectionVocab", {
       readerId,
       slug,
@@ -647,7 +661,7 @@ export async function renderWorkView(
     }
     scholiaBody.innerHTML = `<p class="wp-empty">Looking up…</p>`;
     applyDisplayScript(scholiaEl, readerId, pack);
-    openScholia();
+    setScholiaOpen(true, entry.el);
     if (entry.el) keepAboveSheet(entry.el);
 
     const result = await db.call("lookupWord", {
@@ -1129,7 +1143,7 @@ export async function renderWorkView(
       scholiaBody.innerHTML = html
         ? `<div class="wp-note">${html}</div>${creditLine}`
         : `<p class="wp-empty">Note unavailable.</p>${creditLine}`;
-      openScholia();
+      setScholiaOpen(true);
       return;
     }
 

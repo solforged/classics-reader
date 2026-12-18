@@ -1355,13 +1355,17 @@ mark { background: var(--hit); color: inherit; padding: 0; border-radius: var(--
 @property --outline-w { syntax: "<length>"; inherits: false; initial-value: 0px; }
 .desk {
   --outline-w: 0px;
+  --rail-size: 13.75rem;
+  --parallel-w: 58rem;
+  --desk-pad: clamp(1.2rem, 3.6vw, 3.2rem);
+  --scholia-w: 22.5rem;
   display: grid;
   grid-template-columns: var(--outline-w) minmax(0, 1fr);
   grid-template-areas: "outline main";
   min-height: calc(100vh - var(--topbar-h));
   overflow-x: clip;
 }
-.desk.has-outline { --outline-w: 13.75rem; }
+.desk.has-outline { --outline-w: var(--rail-size); }
 /* The word panel (.scholia) is out of this grid on purpose: opening it must not change the reading column's width,
    or both columns re-wrap and the clicked word jumps. See .scholia. */
 
@@ -1456,10 +1460,10 @@ mark { background: var(--hit); color: inherit; padding: 0; border-radius: var(--
 
 /* Center reading canvas */
 .desk-main {
-  --col-w: 58rem;
+  --col-w: var(--parallel-w);
   grid-area: main;
   min-width: 0;
-  padding: var(--space-6) clamp(1.2rem, 3.6vw, 3.2rem) calc(var(--space-8) + env(safe-area-inset-bottom, 0px));
+  padding: var(--space-6) var(--desk-pad) calc(var(--space-8) + env(safe-area-inset-bottom, 0px));
   transition: transform 180ms ease;
 }
 .desk-inner {
@@ -1484,40 +1488,39 @@ body.mode-source .desk-main:has(:is([lang="fa"], [lang="ar"]) .hem) { --col-w: 4
 @media (min-width: 1120px) and (max-width: 1559px) {
   body:not(.mode-source) .desk.has-outline.has-scholia .desk-main {
     transform: none;
-    margin-right: 22.5rem;
+    margin-right: var(--scholia-w);
     padding-inline: 1.2rem;
   }
   body:not(.mode-source) .desk.has-outline.has-scholia.is-rtl .desk-main {
-    transform: none;
     margin-right: 0;
-    margin-left: 22.5rem;
-    padding-inline: 1.2rem;
+    margin-left: var(--scholia-w);
   }
 }
 @media (min-width: 1120px) and (max-width: 1339px) {
+  /* Use the retracted rail and the previous gutters, less the two new 1.2rem gutters.
+     A full-size dock would still narrow the columns at the tight end of this range. */
+  body:not(.mode-source) .desk.outline-retracted :is(.desk-main, .scholia) {
+    --scholia-w: min(22.5rem, max(100% - var(--parallel-w), var(--rail-size) + 2 * var(--desk-pad)) - 2.4rem);
+  }
   body:not(.mode-source) .desk.has-scholia .desk-main {
     transform: none;
-    margin-right: 22.5rem;
+    margin-right: var(--scholia-w);
     padding-inline: 1.2rem;
   }
   body:not(.mode-source) .desk.has-scholia.is-rtl .desk-main {
-    transform: none;
     margin-right: 0;
-    margin-left: 22.5rem;
-    padding-inline: 1.2rem;
+    margin-left: var(--scholia-w);
   }
 }
 @media (min-width: 1120px) and (max-width: 1219px) {
   body.mode-source .desk.has-outline.has-scholia .desk-main {
     transform: none;
-    margin-right: 22.5rem;
+    margin-right: var(--scholia-w);
     padding-inline: 1.2rem;
   }
   body.mode-source .desk.has-outline.has-scholia.is-rtl .desk-main {
-    transform: none;
     margin-right: 0;
-    margin-left: 22.5rem;
-    padding-inline: 1.2rem;
+    margin-left: var(--scholia-w);
   }
 }
 
@@ -2054,15 +2057,12 @@ body.mode-veil .col.translation[aria-expanded="true"] {
 
 /* ------------------------------------------------------------------ Right Scholia / Apparatus Margin */
 .scholia {
-  /* Fixed on the right edge, over the gutter: the reading column keeps its width and place whether the panel is open
-     or not. Where the centered column leaves room (about 1870px with the outline open) it sits in free space;
-     otherwise it overlays the translation's tail. Right-to-left texts keep the source on the right, so the panel
-     docks beside the outline on the left. Below 1120px it becomes a bottom sheet (see the responsive block). */
+  /* Dock in the space beside the translation, on the left for RTL. Below 1120px use a bottom sheet. */
   position: fixed;
   top: var(--topbar-h);
   right: 0;
   bottom: 0;
-  width: 22.5rem;
+  width: var(--scholia-w);
   z-index: 40;
   border-left: 1px solid var(--border);
   background: var(--surface);
@@ -2101,6 +2101,8 @@ body.mode-veil .col.translation[aria-expanded="true"] {
   white-space: nowrap;
 }
 .scholia-back {
+  min-width: 40px;
+  min-height: 40px;
   font-family: var(--sans);
   font-size: 0.74rem;
   color: var(--accent);
@@ -2986,6 +2988,7 @@ abbr[title] { text-decoration: underline dotted var(--faint); text-underline-off
   }
   .tb-pop-menu { left: auto !important; width: min(12rem, calc(100vw - 1rem)); right: max(0.5rem, env(safe-area-inset-right, 0px)); }
   .tb-key { display: none; }
+  .scholia-back { min-width: 44px; min-height: 44px; }
   .scholia-close {
     min-width: 36px;
     min-height: 36px;
