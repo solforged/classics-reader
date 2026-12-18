@@ -35,5 +35,5 @@ for (const unit of requested) {
   if (!sectionKey) throw new Error(`Unknown unit "${unit}"`);
   const section = essay.sections.find((s) => s.key === sectionKey);
   if (!section) throw new Error(`Essay has no section "${sectionKey}"`);
-  await tagToFile(join(outDir, `${unit}.conllu`), unit, section.paragraphs, UDPIPE);
+  await tagToFile(join(outDir, `${unit}.conllu.zst`), unit, section.paragraphs, UDPIPE);
 }

@@ -28,6 +28,7 @@ import { DISCORSI_SECTIONS } from "../corpora/italian/machiavelli/discorsi-sourc
 import { loadUnits, readEnglish, readNotes } from "../corpora/arabic/muqaddimah/lib/units";
 import { textData } from "../corpora/arabic/muqaddimah/lib/texts";
 import { TEXT_IDS } from "../corpora/arabic/muqaddimah/sources";
+import { readTextSync } from "./core/pins";
 import { EMPIRIOMONISM_WORKS } from "../corpora/russian-radicals/bogdanov/empiriomonism";
 import { missingTerms, type TermScope } from "../corpora/russian-radicals/bogdanov/lib/termbase";
 import { CONLLU_SHA as BOGDANOV_CONLLU, TEKTOLOGY_CONLLU_SHA } from "../corpora/russian-radicals/bogdanov/sources";
@@ -721,7 +722,7 @@ async function auditMuqaddimah(): Promise<CheckResult> {
     const arabicByPid = new Map<string, string>();
     const englishByPid = new Map<string, string>();
     for (const unit of unitsFile.units) {
-      const conllu = readFileSync(join(textData(text), "conllu", `${unit.id}.conllu`), "utf-8");
+      const conllu = readTextSync(join(textData(text), "conllu", `${unit.id}.conllu`));
       for (const [pid, arabic] of readMuqaddimahConlluArabic(conllu)) arabicByPid.set(pid, arabic);
       const english = await readEnglish(text, unit);
       const unitLines: string[] = [];
@@ -797,7 +798,7 @@ function auditRussianCorpus(spec: RussianCorpusSpec): CheckResult {
   const ruBySlugRow = new Map<string, string>();
 
   for (const { unit, dir, slug, terms } of spec.units) {
-    const conlluText = readFileSync(join(dir, "conllu", `${unit}.conllu`), "utf-8");
+    const conlluText = readTextSync(join(dir, "conllu", `${unit}.conllu`));
     const ruPars = spec.chunked
       ? new Map(chunkSection(parseConlluUnit(conlluText, unit, RUSSIAN)).map((c) => [c.id, c.text]))
       : new Map(parseConlluUnit(conlluText, unit, RUSSIAN).map((p) => [String(p.par), p.text]));
@@ -919,11 +920,13 @@ export function auditBogdanov(): CheckResult {
   });
 }
 
-function listUnits(dir: string, ext: string): string[] {
-  return readdirSync(dir)
-    .filter((f) => f.endsWith(ext))
-    .map((f) => f.slice(0, -ext.length))
-    .sort();
+function listUnits(dir: string, ...exts: string[]): string[] {
+  const names = new Set<string>();
+  for (const f of readdirSync(dir)) {
+    const ext = exts.find((e) => f.endsWith(e));
+    if (ext) names.add(f.slice(0, -ext.length));
+  }
+  return [...names].sort();
 }
 
 /** `path` is the corpus directory under corpora/, e.g. "klyuchevsky" or "russian-radicals/tkachev"; its last part labels the messages. */
@@ -934,7 +937,7 @@ function auditChunkedRussian(path: string, name: string, allowNonRowKeys?: RegEx
     label: basename(path),
     chunked: true,
     extraKeyRe: /^h\d+$/u,
-    units: listUnits(join(dir, "conllu"), ".conllu").map((unit) => ({ unit, dir })),
+    units: listUnits(join(dir, "conllu"), ".conllu.zst", ".conllu").map((unit) => ({ unit, dir })),
     noteFiles: [{ path: join(dir, "notes.tsv"), allowNonRowKeys }],
   });
 }
@@ -1232,7 +1235,7 @@ function auditClassicalChineseCorpus(opts: {
   let totalEnWords = 0;
 
   for (const slug of opts.slugs) {
-    const conllu = readFileSync(join(dataDir, "conllu", `${slug}.conllu`), "utf-8");
+    const conllu = readTextSync(join(dataDir, "conllu", `${slug}.conllu`));
     const taggedRows = parseClassicalChineseConllu(conllu, slug);
     const enPath = join(dataDir, "en", `${slug}.tsv`);
     if (!existsSync(enPath)) {

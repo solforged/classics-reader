@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { FRENCH } from "../../../packs/fra/build/reader";
 import { parseConlluUnit } from "../../../scripts/core/conllu";
+import { readTextSync } from "../../../scripts/core/pins";
 import { parseSourceTsv, parseTsvMap } from "../../../scripts/core/source-tsv";
 import { NOTE_MARK } from "./lib/works";
 import { WORK_SLUGS } from "./sources";
@@ -13,7 +14,7 @@ describe("sorel corpus integrity", () => {
   test("every work aligns French TSV, CoNLL-U, English TSV, and bilingual footnotes", () => {
     for (const slug of WORK_SLUGS) {
       const source = parseSourceTsv(readFileSync(join(DATA, "fr", `${slug}.tsv`), "utf8"), `data/fr/${slug}.tsv`);
-      const conllu = parseConlluUnit(readFileSync(join(DATA, "conllu", `${slug}.conllu`), "utf8"), slug, FRENCH.model);
+      const conllu = parseConlluUnit(readTextSync(join(DATA, "conllu", `${slug}.conllu`)), slug, FRENCH.model);
       const english = parseTsvMap(readFileSync(join(DATA, "en", `${slug}.tsv`), "utf8"), `data/en/${slug}.tsv`);
 
       expect(conllu).toHaveLength(source.paragraphs.length);

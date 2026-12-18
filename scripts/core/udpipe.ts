@@ -1,7 +1,7 @@
 // Tags numbered paragraphs with UDPipe 2 (LINDAT's REST service) into the CoNLL-U that scripts/core/conllu.ts reads:
 // one `# unit`, `# par`, `# sent_id` and `# text` per sentence, checked to rebuild every paragraph exactly. The tools/tag.ts
 // of the Russian and German readers call it with their paragraphs and their language's model (packs/<lang>/build/udpipe.ts).
-import { mkdir } from "node:fs/promises";
+import { mkdir, rm } from "node:fs/promises";
 import { dirname, join, relative } from "node:path";
 import { parseConlluUnit, type UdpipeModel } from "./conllu";
 import { ROOT } from "./outputs";
@@ -191,7 +191,9 @@ export async function tagParagraphs(
   return { conllu, sentences: blocks.length };
 }
 
-/** Tags a unit's paragraphs into `path` (a reader's data/conllu/<unit>.conllu) and prints the SHA-256 to pin. */
+const CONLLU_ZSTD_LEVEL = 12;
+
+/** Tags a unit's paragraphs into `path` (compressing when it ends with `.zst`) and prints the uncompressed SHA-256 to pin. */
 export async function tagToFile(
   path: string,
   unit: string,
@@ -201,14 +203,19 @@ export async function tagToFile(
 ): Promise<void> {
   const { conllu, sentences } = await tagParagraphs(unit, paragraphs, model, concurrency);
   await mkdir(dirname(path), { recursive: true });
-  await Bun.write(path, conllu);
+  if (path.endsWith(".zst")) {
+    await Bun.write(path, Bun.zstdCompressSync(new TextEncoder().encode(conllu), { level: CONLLU_ZSTD_LEVEL }));
+    await rm(path.slice(0, -".zst".length), { force: true });
+  } else {
+    await Bun.write(path, conllu);
+  }
   console.log(`wrote ${relative(ROOT, path)} (${paragraphs.length} pars, ${sentences} sentences) SHA-256 ${sha256(conllu)}`);
 }
 
-/** Tags <dataDir>/<lang>/<unit>.tsv (source TSV, scripts/core/source-tsv.ts) for each unit into <dataDir>/conllu/<unit>.conllu. */
+/** Tags <dataDir>/<lang>/<unit>.tsv (source TSV, scripts/core/source-tsv.ts) for each unit into <dataDir>/conllu/<unit>.conllu.zst. */
 export async function tagSourceTsvs(dataDir: string, units: readonly string[], model: UdpipeModel, lang = "de"): Promise<void> {
   for (const unit of units) {
     const source = parseSourceTsv(await Bun.file(join(dataDir, lang, `${unit}.tsv`)).text(), `data/${lang}/${unit}.tsv`);
-    await tagToFile(join(dataDir, "conllu", `${unit}.conllu`), unit, source.paragraphs.map((p) => ({ n: p.par, text: p.text })), model);
+    await tagToFile(join(dataDir, "conllu", `${unit}.conllu.zst`), unit, source.paragraphs.map((p) => ({ n: p.par, text: p.text })), model);
   }
 }

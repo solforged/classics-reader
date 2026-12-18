@@ -17,7 +17,7 @@ const plan = alignFaust1(deXml, enTxt);
 
 console.log(`Tagging ${plan.paragraphs.length} German paragraphs of faust-1 with UDPipe 2 (${UDPIPE.name})...`);
 await tagToFile(
-  join(import.meta.dir, "..", "data", "conllu", "faust-1.conllu"),
+  join(import.meta.dir, "..", "data", "conllu", "faust-1.conllu.zst"),
   "faust-1",
   plan.paragraphs.map((p) => ({ n: p.par, text: p.text })),
   UDPIPE,

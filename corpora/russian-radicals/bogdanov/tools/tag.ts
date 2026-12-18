@@ -34,5 +34,5 @@ async function resolveUnit(unit: string): Promise<{ paragraphs: { n: number; tex
 
 for (const unit of requested) {
   const { paragraphs, outDir } = await resolveUnit(unit);
-  await tagToFile(join(outDir, `${unit}.conllu`), unit, paragraphs, UDPIPE);
+  await tagToFile(join(outDir, `${unit}.conllu.zst`), unit, paragraphs, UDPIPE);
 }

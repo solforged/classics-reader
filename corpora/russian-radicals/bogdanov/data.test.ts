@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { pack } from "../../../packs/rus";
 import { UDPIPE } from "../../../packs/rus/build/udpipe";
 import { parseConlluUnit } from "../../../scripts/core/conllu";
+import { readText } from "../../../scripts/core/pins";
 import { CONLLU_SHA } from "./sources";
 
 describe("Bogdanov vendored CoNLL-U units", () => {
@@ -10,7 +11,7 @@ describe("Bogdanov vendored CoNLL-U units", () => {
     const dir = join(import.meta.dir, "data", "conllu");
     let totalTokens = 0;
     for (const unit of Object.keys(CONLLU_SHA)) {
-      const text = await Bun.file(join(dir, `${unit}.conllu`)).text();
+      const text = await readText(join(dir, `${unit}.conllu`));
       const pars = parseConlluUnit(text, unit, UDPIPE);
       expect(pars.length).toBeGreaterThan(0);
       for (const par of pars) {

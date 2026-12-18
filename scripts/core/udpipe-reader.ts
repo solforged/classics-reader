@@ -15,7 +15,7 @@ import { parseConlluUnit, type Paragraph, type Sentence, type Surface, type Toke
 import { buildGlossary, type GlossaryItem } from "./glossary";
 import { esc } from "./html";
 import { Concordance, Outputs, statsLine } from "./outputs";
-import { readPinned } from "./pins";
+import { readPinned, readText } from "./pins";
 import { parseSourceTsv, parseTsvMap } from "./source-tsv";
 import type { Piece, Row, SourceUnit, TextUnit, Work } from "./types";
 import { Wiktionary } from "./wiktionary";
@@ -77,9 +77,9 @@ export function mergeStrings(pieces: readonly Piece[]): Piece[] {
   }, []);
 }
 
-/** A pinned CoNLL-U unit read from `path`, parsed for the language (unchecked if `sha` is not given). */
+/** A pinned CoNLL-U unit read from `path` (or `${path}.zst`), parsed for the language (unchecked if `sha` is not given). */
 export async function readConllu(language: UdpipeLanguage, unit: string, path: string, sha?: string): Promise<Paragraph[]> {
-  const text = sha ? await readPinned(path, sha, path) : await Bun.file(path).text();
+  const text = sha ? await readPinned(path, sha, path) : await readText(path);
   return parseConlluUnit(text, unit, language.model);
 }
 

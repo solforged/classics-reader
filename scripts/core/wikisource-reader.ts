@@ -112,7 +112,7 @@ export async function tagWikisourceReader(reader: WikisourceCollection, slugs: r
     const work = reader.works.find((w) => w.slug === slug);
     if (!work) throw new Error(`unknown work "${slug}"; expected one of ${reader.works.map((w) => w.slug).join(", ")}`);
     const pars = paragraphsOf(await loadWork(reader, work));
-    await tagToFile(join(reader.dir, "data", "conllu", `${slug}.conllu`), slug, pars, reader.language.model);
+    await tagToFile(join(reader.dir, "data", "conllu", `${slug}.conllu.zst`), slug, pars, reader.language.model);
   }
 }
 
