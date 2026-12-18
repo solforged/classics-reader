@@ -9,6 +9,9 @@ import type { BootInfo, InstallProgress, InstalledPackRecord } from "./protocol"
 export const PACKS_BASE = (import.meta.env.VITE_PACKS_URL as string | undefined) ?? "/packs";
 
 export type ReadingMode = "parallel" | "veil" | "source";
+export type Theme = "light" | "sepia" | "dark";
+export type FontSize = "sm" | "md" | "lg" | "xl";
+export type LineHeight = "tight" | "normal" | "loose";
 
 export interface PaletteContext {
   readerId?: string;
@@ -98,14 +101,21 @@ export function findCollectionForWork(reader: CatalogReader | undefined, workSlu
 }
 
 /**
- * A reader in more collections than this opens on an index of them, and each has a page of its own; so does a reader
- * whose collections wear editions of their own (one page wears one).
+ * A reader in more collections than this (or with multiple collections totaling more than MAX_WORKS_ON_ONE_PAGE works)
+ * opens on an index of them, and each has a page of its own; so does a reader whose collections wear editions of their
+ * own (one page wears one).
  */
 const MAX_COLLECTIONS_ON_ONE_PAGE = 5;
+const MAX_WORKS_ON_ONE_PAGE = 40;
 
 export function hasCollectionPages(reader: CatalogReader | undefined): boolean {
-  const count = reader?.collections?.length ?? 0;
-  return count > MAX_COLLECTIONS_ON_ONE_PAGE || (count > 0 && hasCollectionEditions(reader?.id));
+  const cols = reader?.collections;
+  const count = cols?.length ?? 0;
+  if (!count) return false;
+  if (count > MAX_COLLECTIONS_ON_ONE_PAGE || hasCollectionEditions(reader?.id)) return true;
+  if (count === 1) return false;
+  const totalWorks = reader?.works?.length || cols!.reduce((sum, c) => sum + c.works.length, 0);
+  return totalWorks > MAX_WORKS_ON_ONE_PAGE;
 }
 
 /** A collection's own page: its contents, downloads and progress. */
@@ -353,15 +363,48 @@ export function toast(msg: string, options?: ToastOptions): void {
   timer = window.setTimeout(() => el.remove(), ms);
 }
 
+const THEME_COLORS: Readonly<Record<Theme, string>> = {
+  light: "#faf9f6",
+  sepia: "#f5efe2",
+  dark: "#141618",
+};
+
+export function getTheme(): Theme {
+  const t = document.documentElement.dataset.theme;
+  return t === "dark" || t === "sepia" ? t : "light";
+}
+
+export function setTheme(theme: Theme): void {
+  if (theme === "light") delete document.documentElement.dataset.theme;
+  else document.documentElement.dataset.theme = theme;
+  localStorage.setItem("theme", theme);
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", THEME_COLORS[theme]);
+}
+
 export function toggleTheme(): void {
-  const dark = document.documentElement.dataset.theme === "dark";
-  if (dark) {
-    delete document.documentElement.dataset.theme;
-    localStorage.setItem("theme", "light");
-  } else {
-    document.documentElement.dataset.theme = "dark";
-    localStorage.setItem("theme", "dark");
-  }
+  setTheme(getTheme() === "dark" ? "light" : "dark");
+}
+
+export function getFontSize(): FontSize {
+  const s = document.documentElement.dataset.size;
+  return s === "sm" || s === "lg" || s === "xl" ? s : "md";
+}
+
+export function setFontSize(size: FontSize): void {
+  if (size === "md") delete document.documentElement.dataset.size;
+  else document.documentElement.dataset.size = size;
+  localStorage.setItem("cr-font-size", size);
+}
+
+export function getLineHeight(): LineHeight {
+  const l = document.documentElement.dataset.leading;
+  return l === "tight" || l === "loose" ? l : "normal";
+}
+
+export function setLineHeight(leading: LineHeight): void {
+  if (leading === "normal") delete document.documentElement.dataset.leading;
+  else document.documentElement.dataset.leading = leading;
+  localStorage.setItem("cr-line-height", leading);
 }
 
 export function getReadingMode(): ReadingMode {

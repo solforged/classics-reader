@@ -11,9 +11,14 @@
     <link rel="apple-touch-icon" href="/icons/classics-192.png" />
     <script>
       (() => {
-        const stored = localStorage.getItem("theme");
-        const dark = stored === "dark" || (!stored && matchMedia("(prefers-color-scheme: dark)").matches);
-        if (dark) document.documentElement.dataset.theme = "dark";
+        const d = document.documentElement.dataset;
+        const theme = localStorage.getItem("theme");
+        if (theme === "dark" || theme === "sepia") d.theme = theme;
+        else if (!theme && matchMedia("(prefers-color-scheme: dark)").matches) d.theme = "dark";
+        const size = localStorage.getItem("cr-font-size");
+        if (size === "sm" || size === "lg" || size === "xl") d.size = size;
+        const leading = localStorage.getItem("cr-line-height");
+        if (leading === "tight" || leading === "loose") d.leading = leading;
       })();
     </script>
   </head>
