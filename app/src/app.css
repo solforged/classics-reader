@@ -1990,6 +1990,23 @@ body.mode-source .source-notes { display: flex; }
   margin: 0;
   vertical-align: baseline;
 }
+/* Touch: a 40px hit area around the small marker and the review toggle, without moving the text around them. */
+@media (pointer: coarse) {
+  .note-btn { position: relative; }
+  /* Rows contain their paint, so the start side grows only over the marker's own margin; the end side takes the rest. */
+  .note-btn::after {
+    content: "";
+    position: absolute;
+    inset-block: calc(50% - 20px);
+    inset-inline: -0.35rem calc(1.4rem - 40px);
+  }
+  /* Mirrored markers get whole 40px slots, so neither neighbors' nor the source text's taps are stolen. */
+  .source-notes {
+    gap: calc(40px - 1.05rem);
+    margin-top: 0;
+    padding: calc((40px - 1.05rem) / 2);
+  }
+}
 
 /* Clickable source words — pure ink on paper by default */
 .w {
@@ -2634,6 +2651,14 @@ abbr[title] { text-decoration: underline dotted var(--faint); text-underline-off
   border-bottom: 1px solid transparent;
 }
 .rev-more:hover { border-bottom-color: var(--accent); }
+@media (pointer: coarse) {
+  .rev-more { position: relative; display: inline-block; }
+  .rev-more::after {
+    content: "";
+    position: absolute;
+    inset: calc(50% - 20px) -0.5rem;
+  }
+}
 .wb-ask {
   margin: -0.4rem 0 1rem;
   font-family: var(--sans);
