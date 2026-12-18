@@ -111,4 +111,24 @@ describe("Upaniṣads SBE English, Sanskrit Wikisource, and DCS alignment", () =
     expect(chu.map((v) => `${v.division}.${v.verse}`)).toEqual(["2.23.1", "2.23.2"]);
     expect(chu[0]!.paragraphs).toEqual(["Three branches", "Austerity the second"]);
   });
+
+  test("parseKathaDcsValli repairs DCS U+FFB1 mojibake in surface tokens, words, and Unsandhied", () => {
+    const dcs = [
+      "## text: Kaṭhopaniṣad",
+      "# text = manasābhik\uFFB1pto",
+      "# sent_id = 100",
+      "# sent_counter = 9",
+      "# sent_subcounter = 1",
+      "1-2\tmanasābhik\uFFB1pto\t_\t_\t_\t_\t_\t_\t_\t_",
+      "1\tmanasā\tmanas\tNOUN\t_\tCase=Ins|Gender=Neut|Number=Sing\t_\t_\t_\tLemmaId=1|Unsandhied=manasā",
+      "2\tabhik\uFFB1ptaḥ\tabhik\uFFB1p\tVERB\t_\tCase=Nom|Gender=Masc|Number=Sing|VerbForm=Part\t_\t_\t_\tLemmaId=2|Unsandhied=abhik\uFFB1ptaḥ",
+      "",
+    ].join("\n");
+    const [verse] = parseKathaDcsValli(6, dcs);
+    const tok = verse!.lines[0]![0]!;
+    expect(tok.form).toBe("manasābhikḷpto");
+    expect(tok.words[1]!.form).toBe("abhikḷptaḥ");
+    expect(tok.words[1]!.lemma).toBe("abhikḷp");
+    expect(tok.words[1]!.misc.Unsandhied).toBe("abhikḷptaḥ");
+  });
 });

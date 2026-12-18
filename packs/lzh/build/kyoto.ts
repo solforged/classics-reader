@@ -87,7 +87,8 @@ export function parseKyotoDocs(source: string): KyotoDoc[] {
     const cols = line.split("\t");
     if (cols.length !== 10) throw new Error(`${sent.id}: expected 10 columns, got ${cols.length}`);
     const [, form, lemma, upos, xpos, featsStr, , , , misc] = cols as unknown as [string, string, string, string, string, string, string, string, string, string];
-    if (upos === "PUNCT") continue;
+    // Skip PUNCT tokens and rare stray punctuation mis-tagged as a content word (e.g. “ tagged VERB/INTJ in Zhanguoce).
+    if (upos === "PUNCT" || !/[\p{L}\p{N}]/u.test(form)) continue;
     const extra = parsePairs(misc);
     const gloss = extra.Gloss ?? "";
     const tok: KyotoWord = { form, lemma, upos, xpos, feats: parsePairs(featsStr), gloss };

@@ -85,6 +85,9 @@ const works: Work[] = books.map(({ book, verses, jps, morphemes }) => {
       return out;
     }, []);
   });
+  // Keep the three poetic books (Sifrei Emet) as stanzas; emit prose elsewhere without `label` (matching greek-bible
+  // and vulgate, since render.ts prints `.prose-label` inline even when it repeats the gutter citation).
+  const unitKind = book.group === "Psalms, Proverbs and Job" ? "stanza" : "prose";
   const rows: Row[] = verses.map((verse, v) => {
     const id = `${verse.chapter}.${verse.verse}`;
     const label = String(verse.verse);
@@ -92,13 +95,14 @@ const works: Work[] = books.map(({ book, verses, jps, morphemes }) => {
     const head = { key: `c${verse.chapter}`, kind: "head" as const, label: String(verse.chapter) };
     // The heading of a book of the Psalms stands in the English only, so the outline keeps the psalm's opening words.
     const heading = jps.headings.get(verse.chapter);
+    const verseLabel = unitKind === "stanza" ? { label } : {};
     const hebrewUnits: SourceUnit[] = [
       ...(opens ? [{ ...head, lines: [] }] : []),
-      { key: `hbo-${id}`, kind: "stanza", label, lines: [lines[v]!] },
+      { key: `hbo-${id}`, kind: unitKind, ...verseLabel, lines: [lines[v]!] },
     ];
     const englishUnits: TextUnit[] = [
       ...(opens ? [{ ...head, lines: heading ? [heading] : [] }] : []),
-      { key: `jps-${id}`, kind: "stanza", label, lines: [jps.verses[v]!.text] },
+      { key: `jps-${id}`, kind: unitKind, ...verseLabel, lines: [jps.verses[v]!.text] },
     ];
     return { id, sides: { hbo: hebrewUnits, en: englishUnits } };
   });

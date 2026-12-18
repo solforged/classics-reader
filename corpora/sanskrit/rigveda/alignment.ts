@@ -128,7 +128,7 @@ export function alignRigvedaHymn(
     if (!source.includes(RV_10_4_BLANK_TARGET)) throw new Error("Changed DCS RV 10.4 blank-form exception");
     source = source.replace(RV_10_4_BLANK_TARGET, RV_10_4_BLANK_FIXED);
   }
-  const sentences = parseConllu(source);
+  const sentences = parseConllu(source, repairDcsForm);
   const { units, stats } = alignSanskritSection(
     stanzas.map((st) => st.lines),
     sentences,

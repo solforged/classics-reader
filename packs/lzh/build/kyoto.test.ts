@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { alignKyotoToPunctuated, parseLeggeWikisource, type KyotoWord } from "./kyoto";
+import { alignKyotoToPunctuated, parseKyotoDocs, parseLeggeWikisource, type KyotoWord } from "./kyoto";
 
 const tok = (form: string): KyotoWord => ({
   form, lemma: form, upos: "NOUN", xpos: "n,名詞,人,人", feats: {}, gloss: "test",
@@ -36,5 +36,21 @@ What the Great Learning teaches, is to ''illustrate'' illustrious virtue.
     expect(aligned.blocks[1]!.tokens.map((t) => t.form).join("")).toBe("在明明德在親民");
     expect(aligned.blocks[1]!.punctAfter.get(3)).toBe("，");
     expect(aligned.blocks[1]!.punctAfter.get(6)).toBe("。");
+  });
+
+  test("skips stray punctuation mis-tagged as a content word", () => {
+    const raw = [
+      "# newdoc id = test_1",
+      "# sent_id = test_1_1",
+      "# text = “",
+      "1\t“\t“\tVERB\tv,動詞,行為,動作\t_\t0\troot\t_\tSpaceAfter=No",
+      "",
+      "# sent_id = test_1_2",
+      "# text = 諾",
+      "1\t諾\t諾\tVERB\tv,動詞,行為,伝達\t_\t0\troot\t_\tGloss=agree",
+      "",
+    ].join("\n");
+    const [doc] = parseKyotoDocs(raw);
+    expect(doc!.tokens.map((t) => t.form)).toEqual(["諾"]);
   });
 });

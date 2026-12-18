@@ -8,6 +8,8 @@ const LEVELS = [{ name: "Chapter", list: true, opening: true }, { name: "Verse" 
 const SOURCE = "PROIEL (CC BY-NC-SA 4.0); Jagić’s transcription (1883) of the Codex Marianus";
 const KJV = "King James Version (1611), verse by verse";
 
+const ocs = (text: string) => `<span lang="cu">${text}</span>`;
+
 export const site: ReaderSite = {
   id: "slavonic",
   name: "Codex Marianus",
@@ -20,20 +22,20 @@ export const site: ReaderSite = {
     "after Vatroslav Jagić’s edition (1883) as the Corpus Cyrillo-Methodianum Helsingiense transcribed it, " +
     '<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>: this reader’s Old Church ' +
     "Slavonic data may be reused only non-commercially and under the same licence. The Greek each word translates comes " +
-    "from PROIEL’s alignment with its Greek New Testament (same licence), glossed from the Middle Liddell (Perseus, " +
-    '<a href="https://creativecommons.org/licenses/by-sa/3.0/us/">CC BY-SA</a>). English: the King James Version ' +
+    "from PROIEL’s alignment with its Greek New Testament (same licence), glossed from Jeffrey Dodson’s lexicon " +
+    "(public domain). English: the King James Version " +
     "(1611), public domain, via Project Gutenberg. Dictionary: Wiktionary’s Old Church Slavonic entries, " +
     '<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.',
   corpus: "the Codex Marianus",
-  searchHint: "Case, titlos and breathings are ignored, and the manuscript’s variant letters are one (<i>ꙇ</i> and " +
-    "<i>и</i>, <i>ѹ</i> and <i>оу</i>, <i>ѡ</i> and <i>о</i>). Type Cyrillic, or Latin letters as Wiktionary romanizes " +
-    "them without diacritics: <i>bogu</i> finds <i>богъ</i>, <i>ja</i> is <i>ꙗ</i>, <i>y</i> is <i>ꙑ</i>, <i>x</i> is " +
-    "<i>х</i>, and <i>оу</i> is <i>ou</i>. Words the manuscript abbreviates under a titlo are found as " +
-    "written: <i>г҃ла</i> (<i>glagola</i>) by <i>gla</i>; the lexicon’s concordance finds every form of a lemma.",
+  searchHint: `Case, titlos and breathings are ignored, and the manuscript’s variant letters are one (${ocs("ꙇ")} and ` +
+    `${ocs("и")}, ${ocs("ѹ")} and ${ocs("оу")}, ${ocs("ѡ")} and ${ocs("о")}). Type Cyrillic, or Latin letters as Wiktionary romanizes ` +
+    `them without diacritics: <i>bogu</i> finds ${ocs("богъ")}, <i>ja</i> is ${ocs("ꙗ")}, <i>y</i> is ${ocs("ꙑ")}, <i>x</i> is ` +
+    `${ocs("х")}, and ${ocs("оу")} is <i>ou</i>. Words the manuscript abbreviates under a titlo are found as ` +
+    `written: ${ocs("г҃ла")} (<i>glagola</i>) by <i>gla</i>; the lexicon’s concordance finds every form of a lemma.`,
   searchPlaceholder: "e.g. слово, glagola, “царьство небесьное”, kingdom",
   countNote: "Counts use the PROIEL treebank’s lemmas, without its homograph numbers. A written form that joins two " +
     "words counts once for each. Glosses come from Wiktionary (CC BY-SA 4.0) or, for words it lacks, the Greek word the " +
-    "lemma most often translates, glossed from the Middle Liddell.",
+    "lemma most often translates, glossed from Dodson’s lexicon.",
   sides: [{ id: "cu", role: "source", label: "Old Church Slavonic" }, { id: "en", role: "translation", label: "English", lang: "en" }],
   collections: [{ id: "codex-marianus", title: "Codex Marianus" }],
   groups: GROUPS,

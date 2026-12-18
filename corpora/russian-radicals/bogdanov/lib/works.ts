@@ -157,7 +157,8 @@ export async function bogdanovWorks(words: Words): Promise<Work[]> {
           continue;
         }
         if (block.kind === "figure") {
-          // A diagram: its English row is the image's alt text; the Russian side repeats the image without one.
+          // Emit each diagram once on the source side (carrying the English alt text) so it stays visible in Source
+          // mode without duplicating side by side on desktop or stacked on mobile.
           const key = `f${++figures}`;
           expected.add(key);
           const alt = enMap.get(key);
@@ -166,8 +167,8 @@ export async function bogdanovWorks(words: Words): Promise<Work[]> {
           rows.push({
             id,
             sides: {
-              ru: [{ key: `ru-${id}`, kind: "figure", lines: [], figure: { src: block.src, alt: "" } } satisfies SourceUnit],
-              en: [{ key: `en-${id}`, kind: "figure", lines: [], figure: { src: block.src, alt } } satisfies TextUnit],
+              ru: [{ key: `ru-${id}`, kind: "figure", lines: [], figure: { src: block.src, alt } } satisfies SourceUnit],
+              en: [],
             },
           });
           continue;
