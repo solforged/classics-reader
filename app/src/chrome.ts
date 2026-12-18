@@ -221,6 +221,13 @@ function wireStorageBannerButton(): void {
   btn?.addEventListener("click", () => void claimStorageWithFeedback(btn));
 }
 
+const PHONE_BACK_LABELS: Record<string, string> = {
+  [collectionHash("greek-bible", "septuagint")]: "LXX",
+  [collectionHash("greek-bible", "new-testament")]: "NT",
+  [collectionHash("vulgate", "old-testament")]: "VT",
+  [collectionHash("vulgate", "new-testament")]: "NT",
+};
+
 export function renderTopbar(options: TopbarOptions): string {
   // Ancestors carry "anc": CSS collapses them into the single ‹ parent link below 1100px.
   const pageLang = options.pack?.code ?? readerLangCode(options.readerId);
@@ -235,10 +242,16 @@ export function renderTopbar(options: TopbarOptions): string {
     return `${sep}${inner}`;
   }).join("");
 
-  const parentCrumb = options.crumbs.length >= 2 ? options.crumbs[options.crumbs.length - 2] : undefined;
-  const backHtml = parentCrumb?.href
-    ? `<a class="crumb-back" href="${parentCrumb.href}">‹ <span dir="auto"${langAttrFor(parentCrumb.label, pageLang)}>${esc(parentCrumb.label)}</span></a>`
-    : "";
+  const parentCrumb = options.crumbs.at(-2);
+  let backHtml = "";
+  if (parentCrumb?.href) {
+    const label = esc(parentCrumb.label);
+    const short = options.reading && PHONE_BACK_LABELS[parentCrumb.href];
+    const backLabel = short
+      ? `<span class="mobile-hide">${label}</span><span class="mobile-only">${short}</span>`
+      : `<span dir="auto"${langAttrFor(parentCrumb.label, pageLang)}>${label}</span>`;
+    backHtml = `<a class="crumb-back" href="${parentCrumb.href}" aria-label="Back to ${label}" title="${label}">‹ ${backLabel}</a>`;
+  }
 
   const reading = options.reading;
   const outlineBtn = reading?.hasOutline

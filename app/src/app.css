@@ -2961,6 +2961,18 @@ abbr[title] { text-decoration: underline dotted var(--faint); text-underline-off
   }
   .topbar .bar-sep,
   .crumbs .sep { display: none; }
+  /* Budget a back target first, then give its label only the space left by the running title. */
+  .topbar-left { gap: 0.2rem; }
+  .topbar .bar-toggle { padding-inline: 0; min-width: 40px; }
+  .topbar:has(.crumb-back) { gap: 0.2rem; }
+  .topbar .crumb-back {
+    flex: 1 0 40px;
+    min-width: 40px;
+    max-width: max-content;
+    justify-content: center;
+    padding-inline: 0.15rem;
+  }
+  .crumb-back span { min-width: 0; }
   .bar-pop.mobile-only { display: inline-flex; }
   .bar-pop .tb-caret { display: none; }
   .bar-pop[data-pop="aa"] .tb-dot { display: inline-block; }
