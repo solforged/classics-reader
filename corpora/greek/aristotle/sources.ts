@@ -63,7 +63,7 @@ const PERSEUS_WORKS: Readonly<Record<string, readonly [
     "009", "perseus-grc2", "rackham.xml",
     "13af0a98be83b7f4aaf93f98a500c5bd3871b64d54fc71cb5dfadc27410c106d",
     "4786d6b8e62ce36e74a08174efae0ff5e4daf77ac2e8438eaea8ff999cc0d98b",
-    "498a2e5224f51d3a80c5857e845d3bbacb39f5bdc84cd6a3052b1749d80e0881",
+    "498a2e5224f51d3a80c25d911fc152641cc5857e845d3bbacb39f5bdc84cd6a3",
   ],
   metaphysics: [
     "025", "perseus-grc2", "english.xml",
