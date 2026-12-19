@@ -3,21 +3,21 @@
 import { READERS, type ReaderId } from "../../src/sites/registry";
 import type { WorkInfo } from "../../src/sites/types";
 import { renderHistoricalFigureHtml } from "./manuscript/helpers";
-import type { ContentsGroupSpec, EditionVisuals, PlateSpec } from "./manuscript/types";
+import type { CollectionContentsSpec, ContentsGroupSpec, EditionVisuals, PlateSpec, ReaderContentsSpec } from "./manuscript/types";
 import { esc, escInlineHtml } from "./render";
 
-/** One edition's look: how it counts a reader's works and how its visuals load. */
+/** One edition: how it counts a reader's works and, if it has a manuscript look, how its visuals load. */
 interface EditionMeta {
   unitLabel: string;
-  load: () => Promise<EditionVisuals>;
+  load?: () => Promise<EditionVisuals>;
 }
 
 /**
  * A reader wears one edition on every page, or, with `collections`, one edition for each of its collections (a
  * collection without one has no manuscript look, nor has the reader's own page). One page wears one theme, so such a
- * reader's collections have pages of their own (hasCollectionEditions).
+ * reader's collections have pages of their own (hasCollectionEditions). `contents` arranges its contents pages.
  */
-type ReaderEntryMeta = EditionMeta | { collections: Readonly<Record<string, EditionMeta>> };
+type ReaderEntryMeta = (EditionMeta | { collections: Readonly<Record<string, EditionMeta>> }) & { contents?: ReaderContentsSpec };
 
 const READER_META: Readonly<Record<string, ReaderEntryMeta>> = {
   italian: {
@@ -47,6 +47,7 @@ const READER_META: Readonly<Record<string, ReaderEntryMeta>> = {
   greek: {
     unitLabel: "work",
     load: async () => (await import("./manuscript/greek")).greekEdition,
+    contents: { collections: { homer: { exclusiveGroups: true } } },
   },
   latin: {
     unitLabel: "work",
@@ -88,6 +89,26 @@ const READER_META: Readonly<Record<string, ReaderEntryMeta>> = {
     unitLabel: "gospel",
     load: async () => (await import("./manuscript/slavonic")).slavonicEdition,
   },
+  // Each German Scholarship collection divides a single title into separately addressable sections.
+  altertum: {
+    unitLabel: "section",
+    contents: {
+      scholarIndex: true,
+      collections: {
+        // Droysen names each book "Volume, Erstes Buch" etc. The preface and appendices are not books.
+        droysen: { divisions: { kind: "volumes", heading: /^(.+), \S+ Buch$/ } },
+        meyer: {
+          divisions: { kind: "books", heading: /^Book \d+ · / },
+          notice: "Machine-aided drafts: German and English.",
+        },
+      },
+    },
+  },
+  // These collections group by author, not book.
+  gcr: {
+    unitLabel: "work",
+    contents: { bookTitles: true },
+  },
 };
 
 let baseCssPromise: Promise<unknown> | undefined;
@@ -115,13 +136,24 @@ export function hasCollectionEditions(readerId: string | undefined): boolean {
 }
 
 export function hasManuscript(readerId: string | undefined, collectionId?: string): boolean {
-  return editionMeta(readerId, collectionId) !== undefined;
+  return editionMeta(readerId, collectionId)?.load !== undefined;
+}
+
+/** How the reader's contents pages arrange its works. */
+export function readerContents(readerId: string): ReaderContentsSpec | undefined {
+  return Object.hasOwn(READER_META, readerId) ? READER_META[readerId]!.contents : undefined;
+}
+
+/** How the collection's page and its entry on the reader index arrange its works. */
+export function collectionContents(readerId: string, collectionId: string): CollectionContentsSpec | undefined {
+  const collections = readerContents(readerId)?.collections;
+  return collections && Object.hasOwn(collections, collectionId) ? collections[collectionId] : undefined;
 }
 
 /** Lazy-loads manuscript-base.css, the tradition's stylesheet, and its edition visual module in parallel. */
 export function ensureManuscriptCss(readerId: string | undefined, collectionId?: string): Promise<unknown> | null {
   const meta = editionMeta(readerId, collectionId);
-  if (!meta) return null;
+  if (!meta?.load) return null;
   const cached = loadedEditions.get(meta);
   if (cached) return Promise.resolve(cached);
 
@@ -139,8 +171,6 @@ export function ensureManuscriptCss(readerId: string | undefined, collectionId?:
 }
 
 export function manuscriptUnitLabel(readerId: string | undefined, collectionId?: string): string {
-  // Each German Scholarship collection divides a single title into separately addressable sections.
-  if (readerId === "altertum") return "section";
   return editionMeta(readerId, collectionId)?.unitLabel ?? "work";
 }
 

@@ -1426,9 +1426,9 @@ mark { background: var(--hit); color: inherit; padding: 0; border-radius: var(--
 }
 .toc-group { scroll-margin-top: calc(var(--topbar-h) + 1rem); }
 .toc-group + .toc-group { margin-top: 0.55rem; }
-.toc-group[name="epics"][open] > .toc-group-head { border-color: var(--accent); }
+.toc-group[name][open] > .toc-group-head { border-color: var(--accent); }
 /* The engraving's meander is the inner edge of the mat. */
-:root[data-manuscript] .toc-group[name="epics"] .ms-cantica-woodcut {
+:root[data-manuscript] .toc-group[name] .ms-cantica-woodcut {
   border-color: var(--accent);
   padding: 2px;
 }

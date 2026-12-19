@@ -56,6 +56,31 @@ export interface ContentsGroupSpec {
   plate?: PlateSpec;
 }
 
+/** How a collection's contents page and its entry on the reader index arrange its works. */
+export interface CollectionContentsSpec {
+  /**
+   * Each group is one long work in parts (Homer's epics): one group is open at a time, the last-read one first,
+   * and the page's facts count the parts too.
+   */
+  exclusiveGroups?: true;
+  /**
+   * The divisions the reader index opens, by index heading: books (the first also opens by default on the contents
+   * page), or each volume's books, the heading's first capture naming the volume.
+   */
+  divisions?: { kind: "books" | "volumes"; heading: RegExp };
+  /** A line above the contents, e.g. that the texts are drafts. */
+  notice?: string;
+}
+
+/** How a reader's contents pages arrange its works, whether or not its edition has a look. */
+export interface ReaderContentsSpec {
+  /** One scholar per collection: index entries give the author's dates, the totals and the first book. */
+  scholarIndex?: true;
+  /** Work titles name their book before " — ": counts and index openings go book by book. */
+  bookTitles?: true;
+  collections?: Readonly<Record<string, CollectionContentsSpec>>;
+}
+
 export interface EditionVisuals {
   theme: ManuscriptTheme;
   /** HTML data-* attribute used for section-level pigment shifts. */

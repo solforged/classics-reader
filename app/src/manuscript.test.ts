@@ -20,6 +20,10 @@ describe("manuscript edition registry metadata", () => {
     expect(hasManuscript("arabic", "muqaddimah")).toBe(true);
     expect(hasCollectionEditions("arabic")).toBe(true);
     expect(hasManuscript("french-history")).toBe(false);
+    // An edition without a look still names its units.
+    expect(hasManuscript("altertum")).toBe(false);
+    expect(ensureManuscriptCss("altertum")).toBeNull();
+    expect(manuscriptUnitLabel("altertum")).toBe("section");
     expect(hasManuscript(undefined)).toBe(false);
     expect(manuscriptUnitLabel("italian", "dante")).toBe("canto");
     expect(manuscriptUnitLabel("italian", "machiavelli")).toBe("work");
