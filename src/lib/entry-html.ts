@@ -25,6 +25,8 @@ const HTML_ENTITIES: Readonly<Record<string, string>> = {
 const LANG_TAGGED_CODES = new Set(["cu", "lzh-Hant"]);
 /** Packs whose underlying script has no letter case even when headwords are stored in Latin transliteration. */
 const CASELESS_PACK_CODES = new Set(["got", "sa-Latn"]);
+/** Persian alef-with-madda vs. plain alef skeleton (`packs/fas/spelling.ts` folds آ into ا for lookup). */
+const persianAlefs = (s: string): string => s.normalize("NFC").replace(/[^آا]/gu, "");
 
 /** Decodes named (see `HTML_ENTITIES`) and numeric character references; anything else stays as written. */
 const unescapeHtml = (s: string): string =>
@@ -281,6 +283,7 @@ export function briefGlossFor(
   const upos = options.morph === undefined ? undefined : parseMorph(options.morph).upos;
   const proper = options.properNoun || upos === "PROPN";
   const capitalized = (article: Article) => headFitsProper(pack, article, options.lemma);
+  const lemmaAlefs = pack.code === "fa" && options.lemma ? persianAlefs(options.lemma) : undefined;
 
   for (const dict of pack.dictionaries) {
     const all = hit.entries[dict.id];
@@ -288,19 +291,28 @@ export function briefGlossFor(
     const primary = dict.fallbackFor ? hit.entries[dict.fallbackFor] : undefined;
     if (primary?.some((a) => (!proper || capitalized(a))
       && (!upos || a.sections.some((s) => !s.classes || s.classes.includes(upos))))) continue;
-    const articles = dict.style === "names"
+    const baseArticles = dict.style === "names"
       ? (proper || dict.anyPos ? applicableNames(dict, all, options.lemma, upos, options.work) : [])
       : (proper ? all.filter(capitalized) : all);
+    // Prefer articles with a section fitting the reading's POS (skipping unrelated homographs or affixes),
+    // and in Persian break ties on آ vs. ا spelling so folded headwords (آگر/اگر, آبرو/ابرو) stay distinct.
+    const rankArticle = (article: Article): number =>
+      (upos && article.sections.some((s) => sectionFits(dict, s, upos, options.morph)) ? 0 : 2)
+      + (lemmaAlefs !== undefined && persianAlefs(article.head) === lemmaAlefs ? 0 : 1);
+    const articles = dict.style !== "names" && baseArticles.length > 1 && (upos || lemmaAlefs !== undefined)
+      ? [...baseArticles].sort((a, b) => rankArticle(a) - rankArticle(b))
+      : baseArticles;
     for (const article of articles) {
       const section = (upos ? article.sections.find((s) => sectionFits(dict, s, upos, options.morph)) : undefined)
         ?? article.sections[0];
       if (!section) continue;
       const raw = section.senses?.[0]?.gloss ?? section.text ?? "";
       if (!raw) continue;
-      // Classic sense-structured lexicons italicize the head gloss; running-text entries (Steingass) italicize
-      // transliterations, and class-tagged entries (Wiktionary/Frieze) use plain glosses with parenthetical labels.
+      // Classic sense-structured lexicons italicize the head gloss; names entries italicize foreign terms in
+      // English prose, running-text entries (Steingass) italicize transliterations, and class-tagged entries
+      // (Wiktionary/Frieze) use plain glosses with parenthetical labels.
       let picked: string | undefined;
-      if (section.senses?.length && !section.classes) {
+      if (dict.style !== "names" && section.senses?.length && !section.classes) {
         for (const match of raw.matchAll(/<i>([^]*?)<\/i>/g)) {
           const candidate = stripGlossHtml(match[1]!);
           if (candidate && !candidate.startsWith("(")) {
@@ -375,8 +387,9 @@ export function dictionaryHtmlFor(pack: LanguagePack, hit: DictHit | undefined, 
       `${common.join("")}</details>`);
   }
   const defined = pack.dictionaries.some((dict) => dict.style !== "names" && hit.entries[dict.id]?.length);
-  const glossary = pack.dictionaries.find((dict) => dict.style === "article");
-  if (hit.parts?.length && !defined && glossary) {
+  const glossaries = pack.dictionaries.filter((dict) => dict.style === "article");
+  const fallbackGlossary = glossaries.find((dict) => !dict.corpusOnly) ?? glossaries[0];
+  if (hit.parts?.length && !defined && fallbackGlossary) {
     const partAttrs = tagsBareHeadwords(pack) ? headLangAttrs(pack) : "";
     const partHead = (part: string) => {
       const href = options.lemmaHref?.(part);
@@ -388,7 +401,9 @@ export function dictionaryHtmlFor(pack: LanguagePack, hit: DictHit | undefined, 
       : `<p class="compound">Compound: `;
     blocks.push(`${line}${hit.parts.map(partHead).join(" + ")}</p>`);
     for (const part of hit.parts) {
-      const articles = options.parts?.get(part)?.entries[glossary.id] ?? [];
+      const partEntries = options.parts?.get(part)?.entries;
+      const glossary = glossaries.find((dict) => partEntries?.[dict.id]?.length) ?? fallbackGlossary;
+      const articles = partEntries?.[glossary.id] ?? [];
       // A running text (Steingass) holds several senses, and its first homograph is often not the compound's: the
       // part's entries are shown whole, folded, where a sense-structured entry (Zoëga) gives its first gloss.
       if (articles[0] && !articles[0].sections[0]?.senses) {

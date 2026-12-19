@@ -9,6 +9,7 @@ import { pack as hebrew } from "../../packs/hbo";
 import { pack } from "../../packs/lat";
 import { pack as chinese } from "../../packs/lzh";
 import { pack as sanskrit } from "../../packs/san";
+import type { DictHit } from "./dict";
 import { briefGlossFor, dictionaryHtmlFor, isRtlLang } from "./entry-html";
 
 test("collapsed plain homograph summaries strip formatting, truncate, then escape text", () => {
@@ -239,4 +240,93 @@ test("briefGlossFor picks concise head glosses without italic qualifiers or runn
   })).toBe("study");
 
   expect(briefGlossFor(greek, undefined)).toBe("");
+});
+
+test("briefGlossFor does not pull italicized terms out of names entries as the head gloss", () => {
+  expect(briefGlossFor(sanskrit, {
+    entries: {
+      names: [{ head: "Agni", sections: [{ senses: [{ gloss: "<p>God of fire and the sacrificial hearth, priest (<i>hotṛ</i>) and messenger.</p>" }] }] }],
+    },
+  }, { lemma: "agni", morph: "NOUN" })).toBe("God of fire and the sacrificial hearth, priest ( hotṛ ) and messenger");
+
+  expect(briefGlossFor(sanskrit, {
+    entries: {
+      names: [{ head: "Indra", sections: [{ senses: [{ gloss: "<p>Warrior king, wielder of the thunderbolt (<i>vajra</i>).</p>" }] }] }],
+    },
+  }, { lemma: "indra", morph: "NOUN" })).toBe("Warrior king, wielder of the thunderbolt ( vajra )");
+});
+
+test("briefGlossFor and dictionaryHtmlFor rank Persian glossary, Wiktionary, POS fits, and alef-madda", () => {
+  // Reading glossary leads when present, followed by Wiktionary, then Steingass (matching Arabic).
+  expect(briefGlossFor(persian, {
+    entries: {
+      steingass: [{ head: "دار", sections: [{ text: "A house, dwelling." }] }],
+      wikt: [{ head: "دار", sections: [{ classes: ["NOUN"], senses: [{ gloss: "tree" }] }] }],
+      glossary: [{ head: "دار", sections: [{ senses: [{ gloss: "gallows" }] }] }],
+    },
+  }, { lemma: "دار", morph: "NOUN" })).toBe("gallows");
+
+  // POS-fitting article wins over an earlier unrelated homograph or affix article.
+  expect(briefGlossFor(persian, {
+    entries: {
+      steingass: [
+        { head: "آز", sections: [{ text: "Desire, love, passion." }] },
+        { head: "از", sections: [{ text: "From; of." }] },
+      ],
+      wikt: [
+        { head: "آز", sections: [{ classes: ["NOUN"], senses: [{ gloss: "greed, avidity" }] }] },
+        { head: "از", sections: [{ classes: ["ADP"], senses: [{ gloss: "of, from" }] }] },
+      ],
+    },
+  }, { lemma: "از", morph: "ADP" })).toBe("of, from");
+
+  // POS match beats literal vowel-mark equality (نَه ADV "not" over نه NUM "nine").
+  expect(briefGlossFor(persian, {
+    entries: {
+      wikt: [
+        { head: "نَه", sections: [{ classes: ["ADV"], senses: [{ gloss: "not" }] }] },
+        { head: "نه", sections: [{ classes: ["NUM"], senses: [{ gloss: "nine" }] }] },
+      ],
+    },
+  }, { lemma: "نه", morph: "ADV" })).toBe("not");
+
+  // When POS ties (or is absent, as in Steingass), Persian matches آ vs. ا spelling.
+  expect(briefGlossFor(persian, {
+    entries: {
+      wikt: [
+        { head: "آبرو", sections: [{ classes: ["NOUN"], senses: [{ gloss: "face" }] }] },
+        { head: "ابرو", sections: [{ classes: ["NOUN"], senses: [{ gloss: "eyebrow" }] }] },
+      ],
+    },
+  }, { lemma: "ابرو", morph: "NOUN" })).toBe("eyebrow");
+
+  expect(briefGlossFor(persian, {
+    entries: {
+      steingass: [
+        { head: "آگر", sections: [{ text: "The buttocks." }] },
+        { head: "اگر", sections: [{ text: "If; although." }] },
+      ],
+    },
+  }, { lemma: "اگر", morph: "SCONJ" })).toBe("If; although");
+
+  // Same-POS tie without a literal match preserves source order for other scripts (e.g., Latin macrons).
+  expect(briefGlossFor(pack, {
+    entries: {
+      wikt: [
+        { head: "dē", sections: [{ classes: ["ADP"], senses: [{ gloss: "of; concerning" }] }] },
+        { head: "de", sections: [{ classes: ["ADP"], senses: [{ gloss: "on this side" }] }] },
+      ],
+    },
+  }, { lemma: "de", morph: "ADP" })).toBe("of; concerning");
+
+  // Persian compound parts prefer Wiktionary when present, fall back to Steingass, and skip corpus-only titles.
+  const html = dictionaryHtmlFor(persian, { entries: {}, parts: ["تیره", "بیکلاه", "ناشناس"] }, {
+    parts: new Map<string, DictHit>([
+      ["تیره", { entries: { wikt: [{ head: "تیره", sections: [{ senses: [{ gloss: "dark; dim" }] }] }] } }],
+      ["بیکلاه", { entries: { steingass: [{ head: "بی", sections: [{ text: "Without." }] }] } }],
+    ]),
+  });
+  expect(html).toContain('<p class="compound-part"><b lang="fa" dir="rtl">تیره</b> — dark; dim</p>');
+  expect(html).toContain('<details class="compound-part"><summary><b lang="fa" dir="rtl">بیکلاه</b></summary>');
+  expect(html).toContain("No Wiktionary entry found.");
 });
