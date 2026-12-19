@@ -655,9 +655,17 @@ async function renderParadigmsTab(
       cellEl.innerHTML = "_____";
     });
 
+    const formEl = stage.querySelector<HTMLFormElement>("#pd-form");
+    const inputEl = stage.querySelector<HTMLInputElement>("#pd-input");
+    const submitBtn = formEl?.querySelector<HTMLButtonElement>('button[type="submit"]');
+    const toggleMcBtn = stage.querySelector<HTMLButtonElement>("#pd-toggle-mc");
+
     const revealResult = (ok: boolean, given: string) => {
       if (answered) return;
       answered = true;
+      if (inputEl) inputEl.disabled = true;
+      if (submitBtn) submitBtn.disabled = true;
+      if (toggleMcBtn) toggleMcBtn.disabled = true;
       if (ok) score++;
       stage.querySelector(".wb-progress-score")!.textContent = `${score} / ${idx + 1} correct`;
       for (const b of blankedCells) {
@@ -677,17 +685,15 @@ async function renderParadigmsTab(
       applyDisplayScript(fb, readerId, pack);
     };
 
-    const formEl = stage.querySelector<HTMLFormElement>("#pd-form");
-    const inputEl = stage.querySelector<HTMLInputElement>("#pd-input");
     formEl?.addEventListener("submit", (e) => {
       e.preventDefault();
       if (!inputEl || answered) return;
       const val = inputEl.value;
       if (!val.trim()) return;
-      inputEl.disabled = true;
       revealResult(checkParadigmAnswer(val, target.acceptedForms, pack.fold), val);
     });
-    stage.querySelector("#pd-toggle-mc")?.addEventListener("click", () => {
+    toggleMcBtn?.addEventListener("click", () => {
+      if (answered) return;
       showChoices = true;
       renderCurrent();
     });

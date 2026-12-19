@@ -4,6 +4,7 @@ import { dictionaryHtmlFor } from "../../../src/lib/entry-html";
 import { renderTopbar, wireTopbar } from "../chrome";
 import { db } from "../db.client";
 import { activeDisplayScript, applyDisplayScript, loadLanguagePack } from "../packs";
+import type { SearchResultHit } from "../protocol";
 import { esc, formSearchExamples, grammarInventoryGroups, renderVocabStatusBar } from "../render";
 import { appState, findCatalogReader, isCollectionInstalled, libraryCrumbs, packIdForReader, toast } from "../state";
 import { buildFtsQuery, highlightSnippet, isRtlLang, nextVocabStatus, scriptLangForText, VOCAB_KNOWN, VOCAB_LABELS, VOCAB_NEW, type VocabStatus } from "../study";
@@ -438,8 +439,16 @@ export async function renderSearch(host: ViewHost, readerId: string, initialQuer
   const inputEl = document.getElementById("sr-q") as HTMLInputElement;
   const countEl = document.getElementById("sr-count")!;
   const resultsEl = document.getElementById("sr-results")!;
+  interface RenderedSearch {
+    q: string;
+    terms: string[];
+    trTerms: string[];
+    sideFilter: "all" | "src" | "tr";
+    hits: SearchResultHit[];
+    total: number;
+  }
   const pageSize = 100;
-  let shown = 0;
+  let lastSearch: RenderedSearch | null = null;
   let searchSeq = 0;
   let unmounted = false;
   const srcLabel = home.site.sides.find((s) => s.role === "source")?.label ?? home.langName;
@@ -466,48 +475,13 @@ export async function renderSearch(host: ViewHost, readerId: string, initialQuer
     button.textContent = expanded ? `Show full ${button.dataset.label}` : "Show less";
   });
 
-  const runSearch = async (more = false) => {
-    const seq = ++searchSeq;
-    const q = rawQuery.trim();
-    if (!more) {
-      const hash = `#/${encodeURIComponent(readerId)}/search${q ? `?q=${encodeURIComponent(q)}` : ""}`;
-      if (location.hash !== hash) history.replaceState(null, "", hash);
-    }
-    if (!q) {
-      previews.disconnect();
-      countEl.textContent = "";
-      resultsEl.innerHTML = "";
-      return;
-    }
-    const parsed = buildFtsQuery(q, pack.searchKey, pack.searchContext, sideFilter === "all" ? undefined : sideFilter);
-    const res = await db.call("searchCorpus", {
-      readerId,
-      ftsQuery: parsed.ftsQuery,
-      rawTerms: parsed.terms,
-      trTerms: parsed.trTerms,
-      sideFilter,
-      collection,
-      limit: pageSize,
-      offset: more ? shown : 0,
-    });
-    if (unmounted || seq !== searchSeq) return;
-    countEl.textContent = `${res.total.toLocaleString("en")} passage${res.total === 1 ? "" : "s"}`;
-
-    if (!more) {
-      previews.disconnect();
-      shown = 0;
-      if (!res.hits.length) {
-        resultsEl.innerHTML = `<p class="muted">No passages match “${esc(q)}”.</p>`;
-        return;
-      }
-      resultsEl.innerHTML = `<ul class="passage-list" id="sr-list"></ul><div class="work-foot" id="sr-foot"></div>`;
-    }
+  const appendHits = (hits: readonly SearchResultHit[], offset: number, state: RenderedSearch) => {
     const wholeWords = Boolean(activeDisplayScript(readerId, pack));
-    const context = Math.max(100, q.length + 40);
-    const itemsHtml = res.hits.map((h, i) => {
+    const context = Math.max(100, state.q.length + 40);
+    const itemsHtml = hits.map((h, i) => {
       const href = `#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(h.workSlug)}?cite=${encodeURIComponent(h.cite)}`;
-      const srcHtml = sideFilter === "tr" ? "" : highlightSnippet(h.srcText, parsed.terms, pack, context, wholeWords);
-      const trHtml = h.trText && sideFilter !== "src" ? highlightSnippet(h.trText, parsed.trTerms, undefined, context) : "";
+      const srcHtml = state.sideFilter === "tr" ? "" : highlightSnippet(h.srcText, state.terms, pack, context, wholeWords);
+      const trHtml = h.trText && state.sideFilter !== "src" ? highlightSnippet(h.trText, state.trTerms, undefined, context) : "";
       const citeLang = scriptLangForText(h.workTitle, pack.code);
       const sources = workBySlug.get(h.workSlug)?.meta.sources;
       const trSide = (sources ? trSides.find((s) => Boolean(sources[s.id])) : undefined) ?? trSides[0];
@@ -519,12 +493,12 @@ export async function renderSearch(host: ViewHost, readerId: string, initialQuer
       // The highlighter escapes passage text, so only an actual hit can produce a mark.
       const srcHit = srcHtml.includes("<mark>");
       const trHit = trHtml.includes("<mark>");
-      const trFirst = sideFilter === "tr" || (trHit && !srcHit);
+      const trFirst = state.sideFilter === "tr" || (trHit && !srcHit);
       let pair = trFirst ? `<p class="passage-tr" ${trAttrs}>${trHtml}</p>` : `<p class="passage-src" ${srcAttrs}>${srcHtml}</p>`;
       if (srcHit && trHit) {
         pair += `<p class="passage-tr" ${trAttrs}>${trHtml}</p>`;
       } else if (h.trText && h.srcText) {
-        const id = `sr-other-${shown + i}`;
+        const id = `sr-other-${offset + i}`;
         const label = esc(trFirst ? srcLabel : trSide?.label ?? "facing text");
         const text = (trFirst ? h.srcText : h.trText).replaceAll(SIDE_SEP, " ").replaceAll(UNIT_SEP, " ");
         pair += `<p id="${id}" class="${trFirst ? "passage-src" : "passage-tr"} sr-other" ${trFirst ? srcAttrs : trAttrs}>${esc(text)}</p>
@@ -543,13 +517,62 @@ export async function renderSearch(host: ViewHost, readerId: string, initialQuer
     applyDisplayScript(tmp, readerId, pack);
     for (const preview of tmp.querySelectorAll(".sr-other")) previews.observe(preview);
     listEl.append(...tmp.children);
-    shown += res.hits.length;
-    document.getElementById("sr-foot")!.innerHTML = shown < res.total
+    const shown = state.hits.length;
+    document.getElementById("sr-foot")!.innerHTML = shown < state.total
       ? `<span></span>
-        <span class="ui-sans muted">1–${shown.toLocaleString("en")} of ${res.total.toLocaleString("en")}</span>
+        <span class="ui-sans muted">1–${shown.toLocaleString("en")} of ${state.total.toLocaleString("en")}</span>
         <span><button class="text-action" type="button" id="sr-more">More →</button></span>`
       : "";
     document.getElementById("sr-more")?.addEventListener("click", () => void runSearch(true));
+  };
+
+  const renderResults = (state: RenderedSearch) => {
+    previews.disconnect();
+    if (!state.hits.length) {
+      resultsEl.innerHTML = `<p class="muted">No passages match “${esc(state.q)}”.</p>`;
+      return;
+    }
+    resultsEl.innerHTML = `<ul class="passage-list" id="sr-list"></ul><div class="work-foot" id="sr-foot"></div>`;
+    appendHits(state.hits, 0, state);
+  };
+
+  const runSearch = async (more = false) => {
+    const seq = ++searchSeq;
+    const q = rawQuery.trim();
+    if (!more) {
+      const hash = `#/${encodeURIComponent(readerId)}/search${q ? `?q=${encodeURIComponent(q)}` : ""}`;
+      if (location.hash !== hash) history.replaceState(null, "", hash);
+    }
+    if (!q) {
+      lastSearch = null;
+      previews.disconnect();
+      countEl.textContent = "";
+      resultsEl.innerHTML = "";
+      return;
+    }
+    const parsed = buildFtsQuery(q, pack.searchKey, pack.searchContext, sideFilter === "all" ? undefined : sideFilter);
+    const res = await db.call("searchCorpus", {
+      readerId,
+      ftsQuery: parsed.ftsQuery,
+      rawTerms: parsed.terms,
+      trTerms: parsed.trTerms,
+      sideFilter,
+      collection,
+      limit: pageSize,
+      offset: more && lastSearch ? lastSearch.hits.length : 0,
+    });
+    if (unmounted || seq !== searchSeq) return;
+    countEl.textContent = `${res.total.toLocaleString("en")} passage${res.total === 1 ? "" : "s"}`;
+
+    if (more && lastSearch) {
+      const offset = lastSearch.hits.length;
+      lastSearch.hits.push(...res.hits);
+      lastSearch.total = res.total;
+      appendHits(res.hits, offset, lastSearch);
+    } else {
+      lastSearch = { q, terms: parsed.terms, trTerms: parsed.trTerms, sideFilter, hits: [...res.hits], total: res.total };
+      renderResults(lastSearch);
+    }
   };
 
   let debounce: number | null = null;
@@ -571,7 +594,13 @@ export async function renderSearch(host: ViewHost, readerId: string, initialQuer
   else inputEl.focus();
   wirePartialCoverage(root, readerId);
 
-  const unwire = wireTopbar({ readerId, pack, onScriptChange: () => applyDisplayScript(resultsEl, readerId, pack) });
+  const unwire = wireTopbar({
+    readerId,
+    pack,
+    onScriptChange: () => {
+      if (lastSearch) renderResults(lastSearch);
+    },
+  });
   return () => {
     unmounted = true;
     previews.disconnect();
