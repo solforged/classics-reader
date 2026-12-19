@@ -2,16 +2,27 @@
 // and global Review view (#/review).
 import type { LanguagePack } from "../../../src/lang/types";
 import { formatCite } from "../../../src/lib/cite";
+import { setReviewInProgress } from "../account";
 import { readerHasForms, renderTopbar, wireTopbar } from "../chrome";
 import { db } from "../db.client";
 import { applyDisplayScript, loadLanguagePack } from "../packs";
-import type { CardsElsewhere, DueReviewItem, MorphDrillItem, ParadigmDrillItem, ReaderHomeData } from "../protocol";
-import { esc } from "../render";
+import type {
+  CardKind,
+  CardsElsewhere,
+  DueReviewItem,
+  MorphDrillItem,
+  ParadigmDrillItem,
+  ReaderHomeData,
+  ReviewFacet,
+  ReviewSnapshot,
+} from "../protocol";
+import { esc, renderLemmaReadingHtml } from "../render";
 import { appState, findCatalogReader, libraryCrumbs, packIdForReader, toast } from "../state";
 import {
   availableParadigmKinds,
   checkParadigmAnswer,
   formatInterval,
+  formatSessionDuration,
   grammarFeatureLabel,
   isRtlLang,
   learningGrammarKeys,
@@ -24,6 +35,7 @@ import {
   shuffleInPlace,
   snapPreviewEllipsis,
   truncateAtWord,
+  VOCAB_KNOWN,
   VOCAB_LEARNING,
   type MorphChoiceCandidate,
   type MorphDrillChoice,
@@ -57,7 +69,7 @@ function translationAttrsForWork(home: ReaderHomeData | undefined, workSlug: str
 /** Suppresses study keyboard shortcuts while modals, topbar popovers, or active interactive controls hold focus. */
 function studyShortcutBlocked(e: KeyboardEvent): boolean {
   if (e.metaKey || e.ctrlKey || e.altKey) return true;
-  if (document.getElementById("cr-palette-modal") || document.getElementById("cr-storage-modal") || document.getElementById("cr-sync-modal")) return true;
+  if (document.getElementById("cr-palette-modal") || document.getElementById("cr-storage-modal") || document.getElementById("cr-sync-modal") || document.querySelector("dialog[open]")) return true;
   if (document.querySelector(".tb-pop:not([hidden])")) return true;
   const t = e.target;
   if (!(t instanceof HTMLElement)) return false;
@@ -99,6 +111,9 @@ export async function renderStudyRoom(
     review: "Review",
   };
 
+  const vocabMetaText = (h: ReaderHomeData) =>
+    `${h.langName} · ${h.vocab.known} of ${h.vocab.totalLemmas.toLocaleString("en")} lemmas known${h.vocab.learning ? ` · ${h.vocab.learning} learning` : ""}`;
+
   host.commit(`${renderTopbar({
     crumbs: [
       ...libraryCrumbs(),
@@ -115,7 +130,7 @@ export async function renderStudyRoom(
       <div class="folio-row">
         <div class="folio-title">
           <h1>Study · ${esc(home.site.shortName)}</h1>
-          <p class="folio-meta">${esc(home.langName)} · ${home.vocab.known} of ${home.vocab.totalLemmas.toLocaleString("en")} lemmas known${home.vocab.learning ? ` · ${home.vocab.learning} learning` : ""}</p>
+          <p class="folio-meta" id="study-vocab-meta">${esc(vocabMetaText(home))}</p>
         </div>
         ${partialCoverageHtml(readerId)}
       </div>
@@ -141,7 +156,18 @@ export async function renderStudyRoom(
   wirePartialCoverage(root, readerId);
 
   let tabSeq = 0;
+  let metaSeq = 0;
   let unmounted = false;
+
+  const refreshStudyMeta = () => {
+    const seq = ++metaSeq;
+    void db.call("getReaderHome", { readerId, packId }).then((fresh) => {
+      if (unmounted || seq !== metaSeq) return;
+      home.vocab = fresh.vocab;
+      const el = document.getElementById("study-vocab-meta");
+      if (el) el.textContent = vocabMetaText(fresh);
+    }).catch(() => {});
+  };
 
   const switchTab = async (tab: StudyTab) => {
     const seq = ++tabSeq;
@@ -165,7 +191,7 @@ export async function renderStudyRoom(
     } else if (tab === "paradigms") {
       nextCleanup = await renderParadigmsTab(pane, readerId, packId, pack, isActive);
     } else {
-      nextCleanup = await renderReviewPane(pane, { lang: home.langCode, home, isActive });
+      nextCleanup = await renderReviewPane(pane, { lang: home.langCode, home, isActive, onVocabChange: refreshStudyMeta });
     }
     if (!isActive()) {
       nextCleanup?.();
@@ -822,93 +848,361 @@ function elsewhereHtml(works: readonly CardsElsewhere[]): string {
   </div>`;
 }
 
+const RATING_LABELS: readonly (readonly [ReviewRating, string])[] = [
+  [1, "Again"],
+  [2, "Hard"],
+  [3, "Good"],
+  [4, "Easy"],
+];
+
+interface LapsedKnown {
+  lang: string;
+  lemma: string;
+  homograph: string;
+}
+
+interface ReviewUndoEntry {
+  idx: number;
+  item: DueReviewItem;
+  rating: ReviewRating;
+  snapshot: ReviewSnapshot | null;
+  promoted: boolean;
+  requeuedItem?: DueReviewItem;
+  wasReviewedBefore: boolean;
+  wasPracticedBefore: boolean;
+  prevLapsedKnown: LapsedKnown | null;
+}
+
 async function renderReviewPane(
   pane: HTMLElement,
-  options: { lang?: string; home?: ReaderHomeData; isActive?: () => boolean },
+  options: { lang?: string; home?: ReaderHomeData; isActive?: () => boolean; onVocabChange?: () => void },
 ): Promise<() => void> {
   const isActive = options.isActive ?? (() => true);
+  pane.innerHTML = `<div id="rv-filters"></div><div id="rv-stage"></div>`;
+  const filtersEl = pane.querySelector<HTMLElement>("#rv-filters")!;
+  const stageEl = pane.querySelector<HTMLElement>("#rv-stage")!;
+
   let queue: DueReviewItem[] = [];
   let elsewhere: CardsElsewhere[] = [];
+  let facets: ReviewFacet[] = [];
+  let availableKinds: CardKind[] = [];
   let totalSaved = 0;
   let practiceAll = false;
+  let practiceRemaining = 0;
+  let corpusFilter = "";
+  let kindFilter: CardKind | "" = "";
   let idx = 0;
   let revealed = false;
   let trExpanded = false;
-  let ratingInFlight = false;
+  let editingNote = false;
+  let busy = false;
   let reviewedIds = new Set<number>();
+  const practicedIds = new Set<number>();
+  let ratingCounts: Record<ReviewRating, number> = { 1: 0, 2: 0, 3: 0, 4: 0 };
+  let promotedCount = 0;
+  let sessionStartedAt: number | null = null;
+  let sessionEndedAt: number | null = null;
+  let undoStack: ReviewUndoEntry[] = [];
+  let lastLapsedKnown: LapsedKnown | null = null;
   let renderSeq = 0;
+  let queueGen = 0;
   let unmounted = false;
   /** True once the pane is torn down, its tab was switched away, or a newer render superseded `seq`. */
   const stale = (seq: number) => unmounted || !isActive() || seq !== renderSeq;
+  const sameLemma = (a: LapsedKnown, b: LapsedKnown) =>
+    a.lang === b.lang && a.lemma === b.lemma && a.homograph === b.homograph;
 
   const notifyReviewUpdated = () => {
     window.dispatchEvent(new Event("glossa:review-updated"));
   };
 
-  const loadQueue = async (includeAll: boolean) => {
+  const syncReviewGuard = () => {
+    setReviewInProgress(
+      !unmounted && isActive() && queue.length > 0 && idx < queue.length && (revealed || undoStack.length > 0 || editingNote),
+    );
+  };
+
+  const resetSession = () => {
+    reviewedIds = new Set();
+    ratingCounts = { 1: 0, 2: 0, 3: 0, 4: 0 };
+    promotedCount = 0;
+    sessionStartedAt = null;
+    sessionEndedAt = null;
+    undoStack = [];
+    lastLapsedKnown = null;
+  };
+
+  const renderFilters = () => {
+    const showCorpus = !options.lang && facets.length > 1;
+    const showKind = availableKinds.length > 1;
+    if (!showCorpus && !showKind) {
+      filtersEl.innerHTML = "";
+      return;
+    }
+    const allDue = facets.reduce((n, f) => n + f.due, 0);
+    filtersEl.innerHTML = `<div class="filter-strip rv-filters">
+      ${showCorpus
+        ? `<label>Reader
+            <select id="rv-corpus">
+              <option value="">All readers${allDue > 0 ? ` (${allDue} due)` : ""}</option>
+              ${facets.map((f) => {
+                const name = findCatalogReader(f.corpusId)?.shortName ?? f.corpusId;
+                const count = f.due > 0 ? `${f.due} due` : String(f.total);
+                return `<option value="${esc(f.corpusId)}"${f.corpusId === corpusFilter ? " selected" : ""}>${esc(name)} (${count})</option>`;
+              }).join("")}
+            </select>
+          </label>`
+        : ""}
+      ${showKind
+        ? `<label>Cards
+            <select id="rv-kind">
+              <option value=""${kindFilter === "" ? " selected" : ""}>All</option>
+              <option value="word"${kindFilter === "word" ? " selected" : ""}>Words</option>
+              <option value="form"${kindFilter === "form" ? " selected" : ""}>Forms</option>
+            </select>
+          </label>`
+        : ""}
+    </div>`;
+  };
+
+  filtersEl.addEventListener("change", (e) => {
+    const target = e.target as HTMLSelectElement;
+    if (target.id === "rv-corpus") {
+      corpusFilter = target.value;
+      kindFilter = "";
+      practicedIds.clear();
+      void loadQueue(false);
+    } else if (target.id === "rv-kind") {
+      kindFilter = target.value as CardKind | "";
+      practicedIds.clear();
+      void loadQueue(false);
+    }
+  });
+
+  const loadQueue = async (includeAll: boolean, opts?: { continuePractice?: boolean; _retried?: boolean }) => {
+    if (!includeAll || !opts?.continuePractice) practicedIds.clear();
     const seq = ++renderSeq;
-    const res = await db.call("getDueReviews", { lang: options.lang, limit: REVIEW_BATCH_LIMIT, includeAll });
+    queueGen++;
+    const res = await db.call("getDueReviews", {
+      lang: options.lang,
+      corpusId: corpusFilter || undefined,
+      kind: kindFilter || undefined,
+      excludeIds: includeAll && practicedIds.size ? [...practicedIds] : undefined,
+      limit: REVIEW_BATCH_LIMIT,
+      includeAll,
+    });
     if (stale(seq)) return;
+    if (!opts?._retried) {
+      if (corpusFilter && !res.facets.some((f) => f.corpusId === corpusFilter)) {
+        corpusFilter = "";
+        kindFilter = "";
+        await loadQueue(includeAll, { ...opts, _retried: true });
+        return;
+      }
+      if (kindFilter && !res.availableKinds.includes(kindFilter)) {
+        kindFilter = "";
+        await loadQueue(includeAll, { ...opts, _retried: true });
+        return;
+      }
+    }
     practiceAll = includeAll;
     queue = res.items;
     elsewhere = res.elsewhere;
+    facets = res.facets;
+    availableKinds = res.availableKinds;
     totalSaved = res.totalSaved;
+    practiceRemaining = includeAll ? res.remaining : 0;
     idx = 0;
     revealed = false;
     trExpanded = false;
-    ratingInFlight = false;
-    reviewedIds = new Set();
+    editingNote = false;
+    busy = false;
+    resetSession();
+    renderFilters();
     await renderCard();
+  };
+
+  const setQueuedVocabStatus = (target: LapsedKnown, status: typeof VOCAB_LEARNING | typeof VOCAB_KNOWN) => {
+    for (const q of queue) {
+      if (sameLemma(q.vocab, target)) q.vocab = { ...q.vocab, status };
+    }
+  };
+
+  const demoteToLearning = async (target: LapsedKnown) => {
+    if (busy) return;
+    busy = true;
+    try {
+      await db.call("setVocabStatus", { lang: target.lang, lemma: target.lemma, homograph: target.homograph, status: VOCAB_LEARNING });
+      setQueuedVocabStatus(target, VOCAB_LEARNING);
+      if (lastLapsedKnown && sameLemma(lastLapsedKnown, target)) lastLapsedKnown = null;
+      options.onVocabChange?.();
+      if (!unmounted && isActive()) await renderCard();
+      toast("Moved back to Learning", {
+        actionLabel: "Undo",
+        onAction: () => {
+          void db.call("setVocabStatus", { lang: target.lang, lemma: target.lemma, homograph: target.homograph, status: VOCAB_KNOWN })
+            .then(() => {
+              setQueuedVocabStatus(target, VOCAB_KNOWN);
+              options.onVocabChange?.();
+              if (!unmounted && isActive()) void renderCard();
+              toast("Restored to Known");
+            })
+            .catch((err) => toast(`Could not update status: ${err instanceof Error ? err.message : String(err)}`));
+        },
+      });
+    } catch (err) {
+      toast(`Could not update status: ${err instanceof Error ? err.message : String(err)}`);
+    } finally {
+      busy = false;
+    }
+  };
+
+  const undoLastRating = async (expectedEntry?: ReviewUndoEntry) => {
+    if (busy || !undoStack.length) return;
+    if (expectedEntry && undoStack.at(-1) !== expectedEntry) return;
+    const entry = undoStack.pop()!;
+    busy = true;
+    document.querySelectorAll(".toast").forEach((n) => n.remove());
+    try {
+      let restoredItem = entry.item;
+      if (entry.snapshot) {
+        const res = await db.call("restoreReview", { snapshot: entry.snapshot });
+        if (unmounted || !isActive()) return;
+        if (!res.card) {
+          toast("Card was removed — cannot undo rating");
+          return;
+        }
+        const nextStatus = res.vocabStatus ?? entry.item.vocab.status;
+        restoredItem = { ...entry.item, card: res.card, vocab: { ...entry.item.vocab, status: nextStatus } };
+        if (entry.snapshot.vocabStatus !== undefined && res.vocabStatus !== null) {
+          for (const q of queue) {
+            if (sameLemma(q.vocab, entry.item.vocab)) q.vocab = { ...q.vocab, status: res.vocabStatus };
+          }
+          options.onVocabChange?.();
+        }
+        appState.bootInfo.dueReviewCount = res.dueReviewCount;
+        notifyReviewUpdated();
+      }
+      if (entry.requeuedItem) {
+        const rIdx = queue.indexOf(entry.requeuedItem, entry.idx + 1);
+        if (rIdx !== -1) queue.splice(rIdx, 1);
+      }
+      queue[entry.idx] = restoredItem;
+      if (!entry.wasReviewedBefore) reviewedIds.delete(restoredItem.card.id);
+      if (!entry.wasPracticedBefore) practicedIds.delete(restoredItem.card.id);
+      ratingCounts[entry.rating] = Math.max(0, ratingCounts[entry.rating] - 1);
+      if (entry.promoted) promotedCount = Math.max(0, promotedCount - 1);
+      lastLapsedKnown = entry.prevLapsedKnown;
+      sessionEndedAt = null;
+      idx = entry.idx;
+      revealed = true;
+      trExpanded = false;
+      editingNote = false;
+      await renderCard();
+      toast("Undid rating");
+    } catch (err) {
+      undoStack.push(entry);
+      toast(`Could not undo rating: ${err instanceof Error ? err.message : String(err)}`);
+    } finally {
+      busy = false;
+    }
+  };
+
+  const renderLapseCue = () => {
+    if (!lastLapsedKnown) return "";
+    const rtl = isRtlLang(lastLapsedKnown.lang);
+    return `<p class="wb-lapse-cue muted"><bdi lang="${esc(lastLapsedKnown.lang)}"${rtl ? ' dir="rtl"' : ""}>${esc(lastLapsedKnown.lemma)}</bdi> is still marked Known. <button class="text-action" type="button" id="rv-demote-lapsed">Move back to Learning</button></p>`;
   };
 
   const renderCard = async () => {
     const seq = ++renderSeq;
-    ratingInFlight = false;
+    syncReviewGuard();
+    const hasFilter = Boolean(corpusFilter || kindFilter);
     if (!queue.length) {
-      pane.innerHTML = `<div class="workbook">
-        <p class="wb-prompt">Nothing due for review.</p>
+      stageEl.innerHTML = `<div class="workbook">
+        <p class="wb-prompt">${hasFilter ? "Nothing due for this filter." : "Nothing due for review."}</p>
         ${totalSaved > 0
           ? `<p class="muted">${totalSaved} saved ${totalSaved === 1 ? "passage" : "passages"} scheduled for later.</p>
              <p><button class="rule-btn" type="button" id="rv-practice">Practice saved (${totalSaved})</button></p>`
           : elsewhere.length
           ? ""
+          : hasFilter
+          ? `<p><button class="text-action" type="button" id="rv-clear-filters">Clear filters</button></p>`
           : `<p class="muted">While reading any text, click a word and select <em>Save word</em> or <em>Save form</em> in the margin to build contextual review cards.</p>`}
         ${elsewhereHtml(elsewhere)}
       </div>`;
-      pane.querySelector("#rv-practice")?.addEventListener("click", () => void loadQueue(true));
+      stageEl.querySelector("#rv-practice")?.addEventListener("click", () => void loadQueue(true));
+      stageEl.querySelector("#rv-clear-filters")?.addEventListener("click", () => {
+        corpusFilter = "";
+        kindFilter = "";
+        practicedIds.clear();
+        void loadQueue(false);
+      });
       return;
     }
     if (idx >= queue.length) {
+      sessionEndedAt ??= Date.now();
       let remainingDue = 0;
       if (!practiceAll) {
-        const check = await db.call("getDueReviews", { lang: options.lang, limit: 1, includeAll: false });
+        const check = await db.call("getDueReviews", {
+          lang: options.lang,
+          corpusId: corpusFilter || undefined,
+          kind: kindFilter || undefined,
+          limit: 0,
+          includeAll: false,
+        });
         if (stale(seq)) return;
         remainingDue = check.dueCount;
         totalSaved = check.totalSaved;
+        elsewhere = check.elsewhere;
+        facets = check.facets;
+        availableKinds = check.availableKinds;
+        renderFilters();
       }
       const doneCount = reviewedIds.size || queue.length;
       const heading = practiceAll
-        ? "Practice session complete."
+        ? (practiceRemaining > 0 ? "Practice batch complete." : "Practice session complete.")
         : remainingDue > 0
           ? "Batch complete."
           : "Review session complete.";
       const detail = practiceAll
-        ? `Practiced ${doneCount} passage card${doneCount === 1 ? "" : "s"} (schedules unchanged).`
+        ? `Practiced ${doneCount} passage card${doneCount === 1 ? "" : "s"}${practiceRemaining > 0 ? ` · ${practiceRemaining} more remaining` : ""} (schedules unchanged).`
         : remainingDue > 0
           ? `Reviewed ${doneCount} passage card${doneCount === 1 ? "" : "s"}. ${remainingDue} more due for review.`
           : `Reviewed ${doneCount} passage card${doneCount === 1 ? "" : "s"}.`;
-      pane.innerHTML = `<div class="workbook">
+      const statParts: string[] = [];
+      for (const [r, label] of RATING_LABELS) {
+        if (ratingCounts[r] > 0) statParts.push(`${ratingCounts[r]} ${label}`);
+      }
+      if (!practiceAll && promotedCount > 0) {
+        statParts.push(`${promotedCount} promoted to known`);
+      }
+      if (sessionStartedAt !== null) {
+        statParts.push(formatSessionDuration(Math.max(0, sessionEndedAt - sessionStartedAt)));
+      }
+      stageEl.innerHTML = `<div class="workbook">
         <p class="wb-prompt">${heading}</p>
         <p class="muted">${detail}</p>
+        ${statParts.length ? `<p class="wb-stats muted">${esc(statParts.join(" · "))}</p>` : ""}
+        ${renderLapseCue()}
         <div class="wb-meta">
-          ${remainingDue > 0 ? `<button class="rule-btn primary" type="button" id="rv-continue">Review next batch (${Math.min(REVIEW_BATCH_LIMIT, remainingDue)})</button>` : ""}
+          ${!practiceAll && remainingDue > 0 ? `<button class="rule-btn primary" type="button" id="rv-continue">Review next batch (${Math.min(REVIEW_BATCH_LIMIT, remainingDue)})</button>` : ""}
+          ${practiceAll && practiceRemaining > 0 ? `<button class="rule-btn primary" type="button" id="rv-practice-next">Practice next ${Math.min(REVIEW_BATCH_LIMIT, practiceRemaining)}</button>` : ""}
+          ${practiceAll && totalSaved > 0 ? `<button class="text-action" type="button" id="rv-practice-reset">Start over</button>` : ""}
+          ${!practiceAll && !remainingDue && totalSaved > 0 ? `<button class="text-action" type="button" id="rv-practice">Practice saved (${totalSaved})</button>` : ""}
+          ${undoStack.length ? `<button class="text-action muted-action" type="button" id="rv-undo" title="Undo last rating (z)">Undo last</button>` : ""}
           <a href="#/">Return to catalogue</a>
-          ${!remainingDue && totalSaved > 0 ? `<button class="text-action" type="button" id="rv-practice">Practice saved (${totalSaved})</button>` : ""}
         </div>
         ${elsewhereHtml(elsewhere)}
       </div>`;
-      pane.querySelector("#rv-continue")?.addEventListener("click", () => void loadQueue(false));
-      pane.querySelector("#rv-practice")?.addEventListener("click", () => void loadQueue(true));
+      stageEl.querySelector("#rv-continue")?.addEventListener("click", () => void loadQueue(false));
+      stageEl.querySelector("#rv-practice")?.addEventListener("click", () => void loadQueue(true));
+      stageEl.querySelector("#rv-practice-next")?.addEventListener("click", () => void loadQueue(true, { continuePractice: true }));
+      stageEl.querySelector("#rv-practice-reset")?.addEventListener("click", () => void loadQueue(true));
+      stageEl.querySelector("#rv-undo")?.addEventListener("click", () => void undoLastRating());
+      stageEl.querySelector("#rv-demote-lapsed")?.addEventListener("click", () => {
+        if (lastLapsedKnown) void demoteToLearning(lastLapsedKnown);
+      });
       return;
     }
 
@@ -917,9 +1211,11 @@ async function renderReviewPane(
     if (stale(seq)) return;
     const morphLabel = item.card.morphUd ? pack.describeMorph(item.card.morphUd) : null;
     const readHref = `#/${encodeURIComponent(item.card.corpusId)}/read/${encodeURIComponent(item.card.workSlug)}?cite=${encodeURIComponent(item.card.cite)}&w=${encodeURIComponent(item.excerpt.match)}`;
+    const rtl = pack.dir === "rtl" || isRtlLang(item.langCode);
+    const dirAttr = rtl ? ' dir="rtl"' : "";
     const lemmaHtml = item.lemmaId !== null
-      ? `<a href="#/${encodeURIComponent(item.card.corpusId)}/lemma/${item.lemmaId}" lang="${esc(item.langCode)}"><strong>${esc(item.card.lemma)}</strong></a>`
-      : `<strong lang="${esc(item.langCode)}">${esc(item.card.lemma)}</strong>`;
+      ? `<a href="#/${encodeURIComponent(item.card.corpusId)}/lemma/${item.lemmaId}" lang="${esc(item.langCode)}"${dirAttr}><strong>${esc(item.card.lemma)}</strong></a>`
+      : `<strong lang="${esc(item.langCode)}"${dirAttr}>${esc(item.card.lemma)}</strong>`;
 
     const cardState = {
       stability: item.card.stability,
@@ -928,15 +1224,11 @@ async function renderReviewPane(
       updatedAt: item.card.reviewedAt,
       status: item.vocab.status,
     };
-    const ratings: { r: ReviewRating; label: string; ivl: string }[] = ([
-      [1, "Again"],
-      [2, "Hard"],
-      [3, "Good"],
-      [4, "Easy"],
-    ] as const).map(([r, label]) => {
+    const ratings: { r: ReviewRating; label: string; ivl: string }[] = RATING_LABELS.map(([r, label]) => {
       const next = scheduleReview(cardState, r);
       return { r, label, ivl: formatInterval(next.intervalDays) };
     });
+    const allSameIvl = !practiceAll && ratings.every((x) => x.ivl === ratings[0]!.ivl);
 
     const citeLabel = formatCite(
       { slug: item.card.workSlug, abbr: item.workAbbr, levels: item.workLevels },
@@ -944,9 +1236,49 @@ async function renderReviewPane(
     );
 
     const isForm = item.card.kind === "form";
+    const cueTarget = item.seg || item.card.lemma;
+    const showCompoundCue = !isForm && Boolean(item.isCompound) && Boolean(cueTarget)
+      && pack.searchKey(cueTarget) !== pack.searchKey(item.excerpt.match);
+    const askHtml = isForm
+      ? `Parse this form of ${lemmaHtml}${item.gloss ? ` <span class="muted">(${esc(item.gloss)})</span>` : ""}`
+      : showCompoundCue
+        ? `What does <bdi class="wb-cue" lang="${esc(item.langCode)}"${dirAttr}>${esc(cueTarget)}</bdi> <span class="muted">(in <bdi lang="${esc(item.langCode)}"${dirAttr}>${esc(item.excerpt.match)}</bdi>)</span> mean here?`
+        : "What does the highlighted word mean here?";
+
     const parseHtml = morphLabel
       ? `${esc(morphLabel.form || morphLabel.pos)}${morphLabel.form ? ` <span class="muted" style="font-style:italic">${esc(morphLabel.pos)}</span>` : ""}`
       : "";
+
+    let answerReadingHtml = "";
+    if (revealed) {
+      const lemmaTranslit = pack.readingAid?.transliterate?.(item.card.lemma) || "";
+      const segText = item.seg && item.seg !== item.card.lemma && (item.isCompound || pack.readingAid?.hasVowels?.(item.seg))
+        ? item.seg
+        : "";
+      const rawSegTranslit = segText && pack.readingAid?.transliterate ? pack.readingAid.transliterate(segText) : "";
+      const segTranslit = rawSegTranslit && rawSegTranslit !== segText && rawSegTranslit !== lemmaTranslit ? rawSegTranslit : "";
+      const readingHtml = renderLemmaReadingHtml(
+        pack,
+        item.card.lemma,
+        item.reading ? { entries: {}, reading: item.reading } : undefined,
+        rtl,
+      );
+      const rawSurfaceTranslit = !readingHtml && !segTranslit && !item.isCompound && pack.readingAid?.transliterate
+        ? pack.readingAid.transliterate(item.excerpt.match)
+        : "";
+      const surfaceTranslit = rawSurfaceTranslit && rawSurfaceTranslit !== item.excerpt.match ? rawSurfaceTranslit : "";
+      const translitDir = rtl ? ' dir="ltr"' : "";
+      const parts: string[] = [];
+      if (segText && segText !== item.excerpt.match) {
+        parts.push(`<bdi lang="${esc(item.langCode)}"${dirAttr}>${esc(segText)}</bdi>${segTranslit ? ` <span class="translit"${translitDir}>${esc(segTranslit)}</span>` : ""}`);
+      } else if (segTranslit) {
+        parts.push(`<span class="translit"${translitDir}>${esc(segTranslit)}</span>`);
+      }
+      if (readingHtml) parts.push(readingHtml);
+      else if (surfaceTranslit) parts.push(`<span class="reading translit"${translitDir}>${esc(surfaceTranslit)}</span>`);
+      if (parts.length) answerReadingHtml = `<p class="wb-reading">${parts.join(" · ")}</p>`;
+    }
+
     let trHtml = "";
     if (item.translation) {
       const hint = item.langCode === "ar" ? "fa" : item.langCode === "fa" ? "ar" : undefined;
@@ -958,17 +1290,29 @@ async function renderReviewPane(
         : "";
       trHtml = `<p class="wb-tr-peek"${trAttrs}>${shown}${toggle}</p>`;
     }
-    pane.innerHTML = `<div class="workbook">
+
+    const noteHtml = editingNote
+      ? `<div class="wb-note-edit">
+          <textarea class="mw-note" id="rv-note-input" rows="2" dir="auto" placeholder="Add a note for future reviews…">${esc(item.card.userNote ?? "")}</textarea>
+          <div class="wb-note-actions">
+            <button class="text-action" type="button" id="rv-note-save">Save</button>
+            <button class="text-action muted-action" type="button" id="rv-note-cancel">Cancel</button>
+          </div>
+        </div>`
+      : item.card.userNote
+        ? `<p class="wb-note">${esc(item.card.userNote)}</p>`
+        : "";
+
+    stageEl.innerHTML = `<div class="workbook">
       <div class="wb-progress">
         <span>Card ${idx + 1} of ${queue.length}${practiceAll ? " · Practice" : ""} · ${isForm ? "Form" : "Word"} · ${esc(item.langName)}</span>
-        <span>${esc(citeLabel)}</span>
+        <span class="wb-progress-right">${undoStack.length ? `<button class="text-action muted-action" type="button" id="rv-undo" title="Undo last rating (z)">Undo</button>` : ""}<span>${esc(citeLabel)}</span></span>
       </div>
-      <p class="wb-prompt" lang="${esc(item.langCode)}"${item.langDir ? ` dir="${item.langDir}"` : ""}>
+      ${renderLapseCue()}
+      <p class="wb-prompt" lang="${esc(item.langCode)}"${dirAttr}>
         ${esc(item.excerpt.before)}<span class="wb-target">${esc(item.excerpt.match)}</span>${esc(item.excerpt.after)}
       </p>
-      <p class="wb-ask">${isForm
-        ? `Parse this form of ${lemmaHtml}${item.gloss ? ` <span class="muted">(${esc(item.gloss)})</span>` : ""}`
-        : "What does the highlighted word mean here?"}</p>
+      <p class="wb-ask">${askHtml}</p>
       ${!revealed
         ? `<p><button class="rule-btn primary" type="button" id="rv-reveal">Show answer <span class="kbd-hint" style="margin-left:0.35rem;border-color:currentColor;color:inherit">Space</span></button></p>`
         : `<div style="border-top:1px solid var(--border);padding-top:0.9rem">
@@ -977,11 +1321,14 @@ async function renderReviewPane(
                 ? parseHtml
                 : `${lemmaHtml}${morphLabel ? ` <span class="muted" style="font-style:italic">${esc(morphLabel.pos)}${morphLabel.form ? ` · ${esc(morphLabel.form)}` : ""}</span>` : ""}`}
             </p>
+            ${answerReadingHtml}
             ${item.gloss && !isForm ? `<p style="margin:0.2rem 0 0.55rem">${esc(item.gloss)}</p>` : ""}
-            ${item.card.userNote ? `<p class="wb-note">${esc(item.card.userNote)}</p>` : ""}
+            ${noteHtml}
             ${trHtml}
             <div class="wb-meta">
               <a href="${readHref}">Open passage</a>
+              ${!editingNote ? `<button class="text-action muted-action" type="button" id="rv-note-edit">${item.card.userNote ? "Edit note" : "Add note"}</button>` : ""}
+              ${!isForm && item.vocab.status === VOCAB_KNOWN ? `<button class="text-action muted-action" type="button" id="rv-demote">Move back to Learning</button>` : ""}
               <button class="text-action muted-action" type="button" id="rv-delete">Remove card</button>
             </div>
             <div class="rate-strip${trExpanded ? " docked" : ""}">
@@ -989,52 +1336,190 @@ async function renderReviewPane(
                 practiceAll ? `<small class="rate-key">${x.r}</small>` : `<small><span class="rate-key">${x.r} · </span>${x.ivl}</small>`
               }</button>`).join("")}
             </div>
+            ${allSameIvl ? `<p class="wb-ivl-note faint">Reviewed recently — intervals stay at ${ratings[0]!.ivl} until more time passes.</p>` : ""}
           </div>`}
     </div>`;
 
-    pane.querySelector("#rv-reveal")?.addEventListener("click", () => {
+    stageEl.querySelector("#rv-undo")?.addEventListener("click", () => void undoLastRating());
+    stageEl.querySelector("#rv-demote-lapsed")?.addEventListener("click", () => {
+      if (lastLapsedKnown) void demoteToLearning(lastLapsedKnown);
+    });
+    stageEl.querySelector("#rv-demote")?.addEventListener("click", () => {
+      void demoteToLearning({ lang: item.card.lang, lemma: item.card.lemma, homograph: item.card.homograph });
+    });
+    stageEl.querySelector("#rv-reveal")?.addEventListener("click", () => {
+      sessionStartedAt ??= Date.now();
       revealed = true;
       void renderCard();
     });
-    pane.querySelector("#rv-tr-toggle")?.addEventListener("click", () => {
+    stageEl.querySelector("#rv-tr-toggle")?.addEventListener("click", () => {
       trExpanded = !trExpanded;
       void renderCard();
     });
-    pane.querySelector("#rv-delete")?.addEventListener("click", async () => {
-      if (ratingInFlight) return;
-      ratingInFlight = true;
+    stageEl.querySelector("#rv-note-edit")?.addEventListener("click", () => {
+      editingNote = true;
+      void renderCard();
+    });
+
+    const noteInput = stageEl.querySelector<HTMLTextAreaElement>("#rv-note-input");
+    if (noteInput) {
+      let noteDone = false;
+      const cancelNote = () => {
+        if (noteDone) return;
+        noteDone = true;
+        editingNote = false;
+        void renderCard();
+      };
+      const saveNote = async () => {
+        if (noteDone) return;
+        noteDone = true;
+        const nextNote = noteInput.value.trim() || null;
+        if (nextNote === (item.card.userNote ?? null)) {
+          editingNote = false;
+          void renderCard();
+          return;
+        }
+        try {
+          await db.call("setCardNote", { cardId: item.card.id, note: noteInput.value });
+          for (const q of queue) {
+            if (q.card.id === item.card.id) q.card = { ...q.card, userNote: nextNote };
+          }
+          editingNote = false;
+          toast("Saved");
+          if (!unmounted && isActive()) void renderCard();
+        } catch (err) {
+          noteDone = false;
+          toast(`Could not save note: ${err instanceof Error ? err.message : String(err)}`);
+        }
+      };
+      stageEl.querySelector("#rv-note-save")?.addEventListener("pointerdown", (e) => e.preventDefault());
+      stageEl.querySelector("#rv-note-cancel")?.addEventListener("pointerdown", (e) => e.preventDefault());
+      stageEl.querySelector("#rv-note-save")?.addEventListener("click", () => void saveNote());
+      stageEl.querySelector("#rv-note-cancel")?.addEventListener("click", cancelNote);
+      noteInput.addEventListener("blur", () => void saveNote());
+      noteInput.addEventListener("keydown", (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+          e.preventDefault();
+          void saveNote();
+        } else if (e.key === "Escape") {
+          e.preventDefault();
+          e.stopPropagation();
+          cancelNote();
+        }
+      });
+    }
+
+    stageEl.querySelector("#rv-delete")?.addEventListener("click", async () => {
+      if (busy) return;
+      busy = true;
+      const snapshotIdx = idx;
+      const wasRevealed = revealed;
+      const wasDue = item.card.dueAt === null || item.card.dueAt <= Date.now();
+      const sessionGen = queueGen;
+      const removedEntries = queue.map((q, i) => ({ q, i })).filter(({ q, i }) => i >= idx && q.card.id === item.card.id);
       try {
         const res = await db.call("deleteCard", { cardId: item.card.id });
         if (unmounted) return;
         queue = queue.filter((q, i) => i < idx || q.card.id !== item.card.id);
         totalSaved = Math.max(0, totalSaved - 1);
+        const facet = facets.find((f) => f.corpusId === item.card.corpusId);
+        if (facet) {
+          facet.total = Math.max(0, facet.total - 1);
+          if (wasDue) facet.due = Math.max(0, facet.due - 1);
+          renderFilters();
+        }
         appState.bootInfo.dueReviewCount = res.dueReviewCount;
         notifyReviewUpdated();
         revealed = false;
         trExpanded = false;
-        toast("Card removed");
-        void renderCard();
+        editingNote = false;
+        if (res.card) {
+          const deletedCard = res.card;
+          const deletedAt = res.deletedAt;
+          let restored = false;
+          toast("Card removed", {
+            actionLabel: "Undo",
+            onAction: () => {
+              if (restored) return;
+              restored = true;
+              void (async () => {
+                try {
+                  const r = await db.call("restoreCard", { card: deletedCard, deletedAt });
+                  appState.bootInfo.dueReviewCount = r.dueReviewCount;
+                  notifyReviewUpdated();
+                  if (!unmounted && isActive()) {
+                    if (sessionGen === queueGen) {
+                      if (r.card.id !== deletedCard.id) {
+                        for (const u of undoStack) {
+                          if (u.item.card.id === deletedCard.id) u.item = { ...u.item, card: { ...u.item.card, id: r.card.id } };
+                          if (u.snapshot?.cardId === deletedCard.id) u.snapshot = { ...u.snapshot, cardId: r.card.id };
+                        }
+                        if (reviewedIds.delete(deletedCard.id)) reviewedIds.add(r.card.id);
+                        if (practicedIds.delete(deletedCard.id)) practicedIds.add(r.card.id);
+                      }
+                      for (const { q, i } of removedEntries) {
+                        queue.splice(Math.min(i, queue.length), 0, { ...q, card: r.card });
+                      }
+                      totalSaved++;
+                      if (facet) {
+                        facet.total++;
+                        if (wasDue) facet.due++;
+                        renderFilters();
+                      }
+                      idx = Math.min(snapshotIdx, Math.max(0, queue.length - 1));
+                      revealed = wasRevealed;
+                      sessionEndedAt = null;
+                      await renderCard();
+                    } else {
+                      await loadQueue(practiceAll);
+                    }
+                  }
+                  toast("Card restored");
+                } catch (err) {
+                  restored = false;
+                  toast(`Could not restore card: ${err instanceof Error ? err.message : String(err)}`);
+                }
+              })();
+            },
+          });
+        } else {
+          toast("Card removed");
+        }
+        await renderCard();
       } catch (err) {
         toast(`Could not remove card: ${err instanceof Error ? err.message : String(err)}`);
       } finally {
-        ratingInFlight = false;
+        busy = false;
       }
     });
-    const rateButtons = [...pane.querySelectorAll<HTMLButtonElement>("[data-rate]")];
+
+    const rateButtons = [...stageEl.querySelectorAll<HTMLButtonElement>("[data-rate]")];
     rateButtons.forEach((btn) => {
       btn.addEventListener("click", async () => {
-        if (ratingInFlight) return;
-        ratingInFlight = true;
+        if (busy) return;
+        busy = true;
+        sessionStartedAt ??= Date.now();
         rateButtons.forEach((b) => { b.disabled = true; });
         try {
           const rating = Number(btn.dataset.rate) as ReviewRating;
-          let requeuedItem = item;
+          const label = RATING_LABELS.find(([r]) => r === rating)![1];
+          let snapshot: ReviewSnapshot | null = null;
+          let promoted = false;
+          let requeuedItem: DueReviewItem | undefined;
           if (!practiceAll) {
-            const now = Date.now();
             const res = await db.call("submitReview", { cardId: item.card.id, rating });
             if (unmounted) return;
+            snapshot = res.snapshot;
+            promoted = res.promoted;
             appState.bootInfo.dueReviewCount = res.dueReviewCount;
             notifyReviewUpdated();
+            const nextStatus = mergeVocabStatusAfterReview(item.vocab.status, res.status);
+            if (res.snapshot.vocabStatus !== undefined) {
+              for (const q of queue) {
+                if (sameLemma(q.vocab, item.vocab)) q.vocab = { ...q.vocab, status: nextStatus };
+              }
+              options.onVocabChange?.();
+            }
             if (rating === 1) {
               requeuedItem = {
                 ...item,
@@ -1043,41 +1528,71 @@ async function renderReviewPane(
                   stability: res.stability,
                   difficulty: res.difficulty,
                   dueAt: res.dueAt,
-                  reviewedAt: now,
+                  reviewedAt: res.snapshot.changedAt,
                 },
-                vocab: {
-                  ...item.vocab,
-                  status: mergeVocabStatusAfterReview(item.vocab.status, res.status),
-                },
+                vocab: { ...item.vocab, status: nextStatus },
               };
             }
+          } else if (rating === 1) {
+            requeuedItem = { ...item };
           }
+          const wasReviewedBefore = reviewedIds.has(item.card.id);
+          const wasPracticedBefore = practicedIds.has(item.card.id);
+          const entry: ReviewUndoEntry = {
+            idx,
+            item,
+            rating,
+            snapshot,
+            promoted,
+            requeuedItem,
+            wasReviewedBefore,
+            wasPracticedBefore,
+            prevLapsedKnown: lastLapsedKnown,
+          };
+          undoStack.push(entry);
           reviewedIds.add(item.card.id);
-          if (rating === 1) queue = requeueReviewCard(queue, idx, 3, requeuedItem);
+          if (practiceAll) practicedIds.add(item.card.id);
+          ratingCounts[rating]++;
+          if (promoted) promotedCount++;
+          lastLapsedKnown = rating === 1 && !isForm && item.vocab.status === VOCAB_KNOWN
+            ? { lang: item.card.lang, lemma: item.card.lemma, homograph: item.card.homograph }
+            : null;
+          if (requeuedItem) queue = requeueReviewCard(queue, idx, 3, requeuedItem);
           idx++;
           revealed = false;
           trExpanded = false;
-          void renderCard();
+          editingNote = false;
+          await renderCard();
+          toast(`Rated ${label}`, { actionLabel: "Undo", onAction: () => void undoLastRating(entry) });
         } catch (err) {
-          ratingInFlight = false;
           rateButtons.forEach((b) => { b.disabled = false; });
           toast(`Could not save review: ${err instanceof Error ? err.message : String(err)}`);
+        } finally {
+          busy = false;
         }
       });
     });
-    applyDisplayScript(pane, item.card.corpusId, pack);
+
+    applyDisplayScript(stageEl, item.card.corpusId, pack);
+    if (noteInput) {
+      noteInput.focus();
+      noteInput.setSelectionRange(noteInput.value.length, noteInput.value.length);
+    }
   };
 
   const onKey = (e: KeyboardEvent) => {
-    if (studyShortcutBlocked(e)) return;
-    if (!revealed && (e.key === " " || e.key === "Enter")) {
-      const btn = pane.querySelector<HTMLButtonElement>("#rv-reveal");
+    if (studyShortcutBlocked(e) || busy || editingNote) return;
+    if ((e.key === "z" || e.key === "Z") && !e.shiftKey && undoStack.length > 0) {
+      e.preventDefault();
+      void undoLastRating();
+    } else if (!revealed && (e.key === " " || e.key === "Enter")) {
+      const btn = stageEl.querySelector<HTMLButtonElement>("#rv-reveal");
       if (btn) {
         e.preventDefault();
         btn.click();
       }
     } else if (revealed && e.key >= "1" && e.key <= "4") {
-      const btn = pane.querySelector<HTMLButtonElement>(`[data-rate="${e.key}"]`);
+      const btn = stageEl.querySelector<HTMLButtonElement>(`[data-rate="${e.key}"]`);
       if (btn && !btn.disabled) {
         e.preventDefault();
         btn.click();
@@ -1089,6 +1604,7 @@ async function renderReviewPane(
   return () => {
     unmounted = true;
     renderSeq++;
+    setReviewInProgress(false);
     document.removeEventListener("keydown", onKey);
   };
 }

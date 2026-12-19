@@ -3218,10 +3218,55 @@ abbr[title] { text-decoration: underline dotted var(--faint); text-underline-off
 .wb-note {
   margin: 0.2rem 0 0.8rem;
   font-size: 0.95rem;
-  padding-left: 0.9rem;
-  border-left: 1.5px solid var(--mark-learning);
+  padding-inline-start: 0.9rem;
+  border-inline-start: 1.5px solid var(--mark-learning);
   white-space: pre-wrap;
 }
+.wb-note-edit {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0.35rem 0 0.9rem;
+}
+.wb-note-edit .mw-note { width: 100%; }
+.wb-note-actions {
+  display: flex;
+  gap: 0.85rem;
+  font-family: var(--sans);
+  font-size: 0.75rem;
+}
+.wb-progress-right {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.85rem;
+  flex: none;
+  white-space: nowrap;
+}
+.wb-cue { font-weight: 600; color: var(--fg); }
+.wb-reading {
+  margin: 0 0 0.45rem;
+  font-size: 0.94rem;
+  color: var(--muted);
+}
+.wb-reading .translit { font-style: italic; }
+.wb-stats {
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  margin: -0.25rem 0 1rem;
+}
+.wb-lapse-cue {
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  margin: 0 0 1.1rem;
+}
+.wb-progress + .wb-lapse-cue { margin-top: -0.8rem; }
+.wb-ivl-note {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  margin: 0.45rem 0 0;
+}
+.rv-filters { margin-bottom: 1.2rem; }
 
 /* My words */
 .mw-filters label { display: flex; align-items: center; gap: 0.4rem; min-width: 0; }
