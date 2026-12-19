@@ -24,6 +24,7 @@ import type { DictHit } from "../../src/lib/dict";
 import { parseMorph } from "../../src/lib/morph";
 import { buildWorkOutline } from "../../src/lib/outline";
 import {
+  assertPackSchemaVersion,
   decodeIdList,
   decodePostings,
   decodeRowSource,
@@ -301,6 +302,25 @@ function invalidateFormSearchCache(langCode?: string): void {
   }
 }
 
+function validateOpenPack(file: string, db: Database): Record<string, string> {
+  let meta: Record<string, string>;
+  try {
+    meta = readMetaMap(db);
+  } catch {
+    assertPackSchemaVersion(file, undefined);
+    throw new Error(`Pack "${file}" is missing metadata`);
+  }
+  assertPackSchemaVersion(file, meta.schema_version);
+  return meta;
+}
+
+/** A corpus DB being created has no meta table yet; an existing one must carry a schema this build understands. */
+function validateExistingCorpusPack(file: string, db: Database): void {
+  const hasMeta = queryOne<{ name: string }>(db, "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'meta'");
+  if (!hasMeta) return;
+  validateOpenPack(file, db);
+}
+
 function ensureJournaled(db: Database): void {
   db.exec("PRAGMA journal_mode = DELETE");
   db.exec("PRAGMA synchronous = NORMAL");
@@ -313,6 +333,12 @@ function getPackDb(file: string): Database {
   const db = poolUtil
     ? new poolUtil.OpfsSAHPoolDb(`/${file}`)
     : openMemoryDbFromBytes(memoryPackBytes.get(file)!);
+  try {
+    packMetaCache.set(file, validateOpenPack(file, db));
+  } catch (err) {
+    db.close();
+    throw err;
+  }
   openPacks.set(file, db);
   return db;
 }
@@ -397,21 +423,13 @@ function dbByteSize(db: Database): number {
 
 async function ensureWritableCorpusDb(file: string): Promise<Database> {
   const existing = openPacks.get(file);
-  if (existing) {
-    // In memory mode, openMemoryDbFromBytes(readonly) cannot be mutated: reopen resizeable if needed.
-    if (!poolUtil && memoryPackBytes.has(file)) {
-      const bytes = memoryPackBytes.get(file)!;
-      existing.close();
-      openPacks.delete(file);
-      const rw = openMemoryDbFromBytes(bytes, true);
-      memoryPackBytes.delete(file);
-      ensureJournaled(rw);
-      openPacks.set(file, rw);
-      return rw;
-    }
+  if (existing && (poolUtil || !memoryPackBytes.has(file))) {
+    validateExistingCorpusPack(file, existing);
     ensureJournaled(existing);
     return existing;
   }
+
+  let db: Database;
   if (poolUtil) {
     if (!getOpfsFiles().has(`/${file}`)) {
       const needed = Number(poolUtil.getFileCount()) + 6;
@@ -419,26 +437,35 @@ async function ensureWritableCorpusDb(file: string): Promise<Database> {
         await poolUtil.reserveMinimumCapacity(needed);
       }
     }
-    const db = new poolUtil.OpfsSAHPoolDb(`/${file}`);
+    db = new poolUtil.OpfsSAHPoolDb(`/${file}`);
     cachedOpfsFiles = null;
+  } else if (memoryPackBytes.has(file)) {
+    // In memory mode, openMemoryDbFromBytes(readonly) cannot be mutated: reopen resizeable.
+    db = openMemoryDbFromBytes(memoryPackBytes.get(file)!, true);
+  } else {
+    db = new sqlite3.oo1.DB(":memory:", "ct");
+  }
+
+  try {
+    validateExistingCorpusPack(file, db);
     ensureJournaled(db);
-    openPacks.set(file, db);
-    return db;
+  } catch (err) {
+    db.close();
+    throw err;
   }
-  if (memoryPackBytes.has(file)) {
-    const rw = openMemoryDbFromBytes(memoryPackBytes.get(file)!, true);
-    memoryPackBytes.delete(file);
-    ensureJournaled(rw);
-    openPacks.set(file, rw);
-    return rw;
-  }
-  const db = new sqlite3.oo1.DB(":memory:", "ct");
-  ensureJournaled(db);
+  existing?.close();
+  memoryPackBytes.delete(file);
   openPacks.set(file, db);
   return db;
 }
 
 async function storePackBytes(file: string, bytes: Uint8Array): Promise<number> {
+  const probe = openMemoryDbFromBytes(bytes);
+  try {
+    validateOpenPack(file, probe);
+  } finally {
+    probe.close();
+  }
   closePackDb(file);
   if (poolUtil) {
     const needed = Number(poolUtil.getFileCount()) + 6;
