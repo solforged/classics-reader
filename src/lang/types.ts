@@ -104,6 +104,30 @@ export interface DisplayScript {
   convert(text: string): string;
 }
 
+/** Sync-independent inline reading-aid mode rendered over native script (app/src/render.ts). */
+export type ReadingAidMode = "off" | "vowels" | "translit";
+
+export interface ReadingAidOption {
+  id: ReadingAidMode;
+  label: string;
+  /** Optional quiet caption shown below the Aa toggle while this mode is active. */
+  note?: string;
+}
+
+/** Optional inline vocalization and/or interlinear transliteration provided lazily by a language pack. */
+export interface ReadingAid {
+  /** Row label in Aa (e.g. "Reading"). */
+  label: string;
+  /** Ordered options for the segmented control, beginning with `"off"`. */
+  modes: readonly ReadingAidOption[];
+  /** Reconstructs a vocalized surface form from a token's morphological segments, when available. */
+  vocalize?(surface: string, segs: readonly string[]): string;
+  /** Transliterates vocalized source-script text to Latin, or returns "" when unvocalized. */
+  transliterate?(text: string): string;
+  /** Extracts a lemma reading from a dictionary entry when `DictHit.reading` is absent (e.g. Steingass). */
+  extractReading?(hit: DictHit, lemma: string): string | undefined;
+}
+
 export interface LanguagePack {
   /** BCP 47 tag for lang attributes on source-language text, e.g. "non", "sa-Latn". */
   code: string;
@@ -134,4 +158,6 @@ export interface LanguagePack {
   scripts?: readonly DisplayScript[];
   /** DisplayScript `id` to activate by default when the reader has no saved script preference. */
   defaultScript?: string;
+  /** Optional inline reading aid (vocalization / interlinear ruby) and panel transliteration. */
+  readingAid?: ReadingAid;
 }

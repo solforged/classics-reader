@@ -902,6 +902,8 @@ mark { background: var(--hit); color: inherit; padding: 0; border-radius: var(--
   color: var(--muted);
   font-size: 1.05rem;
 }
+.folio-sub .reading { font-style: normal; }
+.folio-sub .translit { font-style: italic; }
 .folio-meta {
   margin: 0.55rem 0 0;
   font-family: var(--sans);
@@ -2589,7 +2591,8 @@ body.mode-veil .col.translation[aria-expanded="true"] > * {
   font-weight: 400;
   font-size: 0.82em;
   color: var(--muted);
-  margin-left: 0.25rem;
+  margin-inline-start: 0.25rem;
+  unicode-bidi: isolate;
 }
 .sandhi-strip {
   display: flex;

@@ -26,6 +26,7 @@ import {
   renderRowHtml,
   renderSectionVocabBody,
   renderWordPanelBody,
+  resolveTokenAid,
 } from "../render";
 import {
   appState,
@@ -716,17 +717,31 @@ export async function renderWorkView(
     entry.el?.classList.add("is-active");
 
     const showTranslit = Boolean(activeDisplayScript(readerId, pack));
-    scholiaTitle.title = "";
-    if (showTranslit) {
-      scholiaTitle.setAttribute("lang", "en");
-      scholiaTitle.removeAttribute("dir");
-      scholiaTitle.innerHTML = `<span lang="${esc(pack.code)}"${packRtl ? ' dir="rtl"' : ""}>${esc(entry.word)}</span> <span class="title-translit">${esc(entry.word)}</span>`;
-    } else {
-      scholiaTitle.textContent = entry.word;
+    const renderWordTitle = (analyses: readonly AnalysisSummary[]) => {
+      if (showTranslit) {
+        scholiaTitle.title = "";
+        scholiaTitle.setAttribute("lang", "en");
+        scholiaTitle.removeAttribute("dir");
+        scholiaTitle.innerHTML = `<span lang="${esc(pack.code)}"${packRtl ? ' dir="rtl"' : ""}>${esc(entry.word)}</span> <span class="title-translit">${esc(entry.word)}</span>`;
+        return;
+      }
+      const translit = pack.readingAid?.transliterate
+        ? (resolveTokenAid(entry.word, analyses, pack, "translit").ruby ?? "")
+        : "";
+      scholiaTitle.title = translit ? `${entry.word} — ${translit}` : "";
       scholiaTitle.setAttribute("lang", pack.code);
       if (packRtl) scholiaTitle.setAttribute("dir", "rtl");
       else scholiaTitle.removeAttribute("dir");
-    }
+      if (translit) {
+        scholiaTitle.innerHTML = `<span lang="${esc(pack.code)}"${packRtl ? ' dir="rtl"' : ""}>${esc(entry.word)}</span> <span class="title-translit" lang="en" dir="ltr">${esc(translit)}</span>`;
+      } else {
+        scholiaTitle.textContent = entry.word;
+      }
+    };
+    const cachedAnalyses = entry.analysisIds
+      .map((id) => analysesCache[id])
+      .filter((a): a is AnalysisSummary => Boolean(a));
+    renderWordTitle(cachedAnalyses);
     scholiaBody.innerHTML = `<p class="wp-empty">Looking up…</p>`;
     applyDisplayScript(scholiaEl, readerId, pack);
     setScholiaOpen(true, entry.el);
@@ -747,6 +762,8 @@ export async function renderWorkView(
       scholiaBody.innerHTML = `<p class="wp-empty">Lookup failed: ${esc(result.message)}</p>`;
       return;
     }
+
+    if (result.analyses.length !== cachedAnalyses.length) renderWordTitle(result.analyses);
 
     scholiaBody.innerHTML = renderWordPanelBody({
       readerId,

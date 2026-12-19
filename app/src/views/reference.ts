@@ -5,7 +5,7 @@ import { readerHasForms, renderTopbar, wireTopbar } from "../chrome";
 import { db } from "../db.client";
 import { activeDisplayScript, applyDisplayScript, loadLanguagePack } from "../packs";
 import type { SearchResultHit } from "../protocol";
-import { esc, formSearchExamples, grammarInventoryGroups, renderVocabStatusBar } from "../render";
+import { esc, formSearchExamples, grammarInventoryGroups, renderLemmaReadingHtml, renderVocabStatusBar } from "../render";
 import { appState, findCatalogReader, isCollectionInstalled, libraryCrumbs, packIdForReader, toast } from "../state";
 import { buildFtsQuery, highlightSnippet, isRtlLang, nextVocabStatus, scriptLangForText, VOCAB_KNOWN, VOCAB_LABELS, VOCAB_NEW, type VocabStatus } from "../study";
 import { partialCoverageHtml, wirePartialCoverage } from "./library";
@@ -240,6 +240,7 @@ export async function renderLemmaDetail(host: ViewHost, readerId: string, lemmaI
   ]);
   const pack = await loadLanguagePack(packId || data.langCode);
   const morphLabel = pack.describeMorph(data.lemma.morph);
+  const lemmaReadingHtml = renderLemmaReadingHtml(pack, data.lemma.lemma, data.dict ?? undefined, pack.dir === "rtl" || isRtlLang(pack.code));
 
   const partsMap = new Map(Object.entries(data.partDicts).map(([k, v]) => [k, v ?? undefined]));
   const dictHtml = dictionaryHtmlFor(pack, data.dict ?? undefined, {
@@ -294,7 +295,7 @@ export async function renderLemmaDetail(host: ViewHost, readerId: string, lemmaI
         <div class="folio-title">
           <h1 lang="${esc(pack.code)}">${esc(data.lemma.lemma)}</h1>
         </div>
-        <p class="folio-sub">${data.dict?.reading ? `<span class="reading">${esc(data.dict.reading)}</span> · ` : ""}${esc(morphLabel.pos)}${data.lemma.gloss ? ` — ${esc(data.lemma.gloss)}` : ""}</p>
+        <p class="folio-sub">${lemmaReadingHtml ? `${lemmaReadingHtml} · ` : ""}${esc(morphLabel.pos)}${data.lemma.gloss ? ` — ${esc(data.lemma.gloss)}` : ""}</p>
         <p class="folio-meta">${data.lemma.count.toLocaleString("en")} occurrence${data.lemma.count === 1 ? "" : "s"}${data.vocab.lookups ? ` · looked up ${data.vocab.lookups}×` : ""}</p>
         ${byWorkHtml}
         <div class="wp-learn-bar">

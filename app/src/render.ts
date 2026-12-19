@@ -1,7 +1,7 @@
 // Pure HTML renderers for the offline-first web shell, built on src/lib/entry-html.ts, src/lib/morph.ts and
 // src/lib/paradigm.ts.
 import type { Piece, SourceUnit, TextUnit } from "../../scripts/core/types";
-import type { LanguagePack } from "../../src/lang/types";
+import type { LanguagePack, ReadingAid, ReadingAidMode } from "../../src/lang/types";
 import type { DictHit } from "../../src/lib/dict";
 import { briefGlossFor, dictionaryHtmlFor, isRtlLang } from "../../src/lib/entry-html";
 import { renderReadingsHtml as renderSharedReadingsHtml } from "../../src/lib/morph";
@@ -486,9 +486,56 @@ function displayLemmaFor(pack: LanguagePack, lemma: string, hit: DictHit | undef
 }
 
 /** Tags RTL runs inside a mixed reading (such as Arabic `root ع.ب.د`) with `lang` and `dir="rtl"`. */
-function formatReadingHtml(reading: string, pack: LanguagePack, rtl: boolean): string {
+export function formatReadingHtml(reading: string, pack: LanguagePack, rtl: boolean): string {
   const escaped = esc(reading);
   return rtl ? escaped.replace(RTL_RUN, (run) => `<span lang="${esc(pack.code)}" dir="rtl">${run}</span>`) : escaped;
+}
+
+function transliterateText(aid: ReadingAid | undefined, text: string): string {
+  if (!aid?.transliterate || !text) return "";
+  const out = aid.transliterate(text);
+  return out && out !== text ? out : "";
+}
+
+/** Resolves the base text and optional interlinear transliteration for one token under `mode`. */
+export function resolveTokenAid(
+  surface: string,
+  analyses: readonly AnalysisSummary[],
+  pack: LanguagePack,
+  mode: ReadingAidMode,
+): { base: string; ruby?: string } {
+  const aid = pack.readingAid;
+  if (!aid || mode === "off") return { base: surface };
+  const segs = analyses.map((a) => a.seg).filter((s): s is string => Boolean(s));
+  const vocalized = segs.length && aid.vocalize ? aid.vocalize(surface, segs) : surface;
+  if (mode === "vowels") return { base: vocalized };
+  const ruby = transliterateText(aid, vocalized);
+  return ruby ? { base: vocalized, ruby } : { base: surface };
+}
+
+/** Renders a lemma's reading metadata alongside any lazy-pack transliteration (or stored spelling under `showTranslit`). */
+export function renderLemmaReadingHtml(
+  pack: LanguagePack,
+  lemma: string,
+  hit: DictHit | undefined,
+  rtl: boolean,
+  showTranslit = false,
+): string {
+  const aid = pack.readingAid;
+  const extracted = !showTranslit && !hit?.reading && hit && aid?.extractReading
+    ? (aid.extractReading(hit, lemma) ?? "")
+    : "";
+  const aidTranslit = extracted || (!showTranslit ? transliterateText(aid, lemma) : "");
+  const translitDir = rtl ? ' dir="ltr"' : "";
+  if (hit?.reading) {
+    const readingHtml = formatReadingHtml(hit.reading, pack, rtl);
+    return aidTranslit
+      ? `<span class="reading"><span class="translit"${translitDir}>${esc(aidTranslit)}</span> · ${readingHtml}</span>`
+      : `<span class="reading">${readingHtml}</span>`;
+  }
+  if (aidTranslit) return `<span class="reading translit"${translitDir}>${esc(aidTranslit)}</span>`;
+  if (showTranslit) return `<span class="reading translit">${esc(lemma)}</span>`;
+  return "";
 }
 
 export function renderWordPanelBody(input: WordPanelRenderInput): string {
@@ -516,6 +563,7 @@ export function renderWordPanelBody(input: WordPanelRenderInput): string {
   const candidates = analyses.some((a) => a.src === "a" || a.src === "w");
   const rtl = pack.dir === "rtl" || isRtlLang(pack.code);
   const dirAttr = rtl ? ' dir="rtl"' : "";
+  const translitDir = rtl ? ' dir="ltr"' : "";
   const partsMap = new Map<string, DictHit | undefined>(Object.entries(partDicts).map(([k, v]) => [k, v ?? undefined]));
 
   const blocks = groups.map((readings, i) => {
@@ -573,17 +621,19 @@ export function renderWordPanelBody(input: WordPanelRenderInput): string {
 
     const lemmaHref = `#/${esc(readerId)}/lemma/${first.lemmaId}`;
     const displayLemma = displayLemmaFor(pack, first.lemma, hit);
-    const readingTag = hit?.reading
-      ? ` <span class="reading">${formatReadingHtml(hit.reading, pack, rtl)}</span>`
-      : (showTranslit ? ` <span class="reading translit">${esc(first.lemma)}</span>` : "");
+    const readingHtml = renderLemmaReadingHtml(pack, first.lemma, hit, rtl, Boolean(showTranslit));
+    const readingTag = readingHtml ? ` ${readingHtml}` : "";
     const quickGloss = i === 0 && contextGloss
       ? ""
       : briefGlossFor(pack, hit, { lemma: first.lemma, morph: first.morph, work: workSlug, properNoun: first.src === "n" });
     const quickGlossHtml = quickGloss
       ? `<span class="wp-gloss" lang="en">${pos ? " — " : " "}${esc(quickGloss)}</span>`
       : "";
+    const segTranslit = showTranslit
+      ? words.join(" / ")
+      : words.map((w) => transliterateText(pack.readingAid, w!)).filter(Boolean).join(" / ");
     const seg = words.length
-      ? `<div class="seg"><span lang="${esc(pack.code)}"${dirAttr}>${esc(words.join(" / "))}</span>${showTranslit ? ` <span class="translit">${esc(words.join(" / "))}</span>` : ""}</div>`
+      ? `<div class="seg"><span lang="${esc(pack.code)}"${dirAttr}>${esc(words.join(" / "))}</span>${segTranslit ? ` <span class="translit"${translitDir}>${esc(segTranslit)}</span>` : ""}</div>`
       : "";
     const occurs = first.count
       ? `<div class="meta">${first.count.toLocaleString("en")} occurrence${first.count === 1 ? "" : "s"} · `
@@ -610,10 +660,16 @@ export function renderWordPanelBody(input: WordPanelRenderInput): string {
   const segParts = enclitic && !candidates
     ? analyses.map((a) => a.seg || a.lemma).filter(Boolean)
     : [];
+  const sandhiTranslitParts = !showTranslit && pack.readingAid?.transliterate
+    ? segParts.map((p) => transliterateText(pack.readingAid, p))
+    : [];
+  const sandhiTranslit = showTranslit
+    ? segParts.join(" + ")
+    : (sandhiTranslitParts.length && sandhiTranslitParts.every(Boolean) ? sandhiTranslitParts.join(" + ") : "");
   const sandhiStrip = segParts.length > 1
     ? `<div class="sandhi-strip" aria-label="Word breakdown"${dirAttr}>
         <span class="sandhi-parts">${segParts.map((p) => `<span lang="${esc(pack.code)}"${dirAttr}>${esc(p)}</span>`).join('<span class="sandhi-plus" aria-hidden="true"> + </span>')}</span>
-        ${showTranslit ? `<span class="sandhi-translit">${esc(segParts.join(" + "))}</span>` : ""}
+        ${sandhiTranslit ? `<span class="sandhi-translit"${translitDir}>${esc(sandhiTranslit)}</span>` : ""}
       </div>`
     : "";
 
