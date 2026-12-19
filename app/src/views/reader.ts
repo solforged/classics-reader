@@ -267,6 +267,7 @@ export async function renderWorkView(
     return `<bdi${lang ? ` lang="${esc(lang)}"` : ""}>${esc(title)}</bdi>`;
   };
   const colophonFiguresHtml = isManuscriptReader ? renderColophonFigures(readerId, meta.work.collection, slug) : "";
+  const packRtl = pack.dir === "rtl" || isRtlLang(pack.code);
   const deskCls = `desk${outlineOpen ? " has-outline" : ""}${meta.langDir === "rtl" ? " is-rtl" : ""}${isRtlFacing ? " is-rtl-facing" : ""}`;
 
   host.commit(`${renderTopbar({
@@ -333,7 +334,7 @@ export async function renderWorkView(
 
     <aside class="scholia no-print" id="scholia" aria-live="polite" aria-label="Word analysis">
       <div class="scholia-head">
-        <button class="scholia-back" type="button" id="sc-back" hidden>‹ <span></span></button>
+        <button class="scholia-back" type="button" id="sc-back" hidden>${packRtl ? "<span></span> ›" : "‹ <span></span>"}</button>
         <h2 id="sc-title" lang="en"></h2>
         <button class="scholia-close" type="button" id="sc-close" aria-label="Close margin">×</button>
       </div>
@@ -352,11 +353,18 @@ export async function renderWorkView(
   const scholiaTitle = document.getElementById("sc-title")!;
   const scholiaBody = document.getElementById("sc-body")!;
   const scholiaBack = document.getElementById("sc-back") as HTMLButtonElement;
-  const packRtl = pack.dir === "rtl" || isRtlLang(pack.code);
   const loadPrevBar = document.getElementById("load-prev-bar")!;
   const loadNextBar = document.getElementById("load-next-bar")!;
   const loadPrevBtn = document.getElementById("load-prev-btn") as HTMLButtonElement;
   const loadNextBtn = document.getElementById("load-next-btn") as HTMLButtonElement;
+  const tailpieceEl = deskEl.querySelector<HTMLElement>(".ms-tailpiece");
+  const syncChunkBars = () => {
+    const atEnd = loadedEnd >= meta.rowCount;
+    loadPrevBar.hidden = loadedStart === 0;
+    loadNextBar.hidden = atEnd;
+    if (tailpieceEl) tailpieceEl.hidden = !atEnd;
+  };
+  syncChunkBars();
 
   // Stacks translation under source in a squeezed column (.desk-main.is-narrow in app.css); 640px = the content width.
   const deskMain = deskEl.querySelector<HTMLElement>(".desk-main")!;
@@ -903,7 +911,7 @@ export async function renderWorkView(
         textEl.append(...frag.childNodes);
         if (isManuscriptReader) decorateManuscriptText(readerId, meta.work.collection, textEl, slug);
         loadedEnd += chunk.rows.length;
-        loadNextBar.hidden = loadedEnd >= meta.rowCount;
+        syncChunkBars();
       } else if (direction === "prev" && loadedStart > 0) {
         const prevStart = Math.max(0, loadedStart - CHUNK_SIZE);
         const count = loadedStart - prevStart;
@@ -921,7 +929,7 @@ export async function renderWorkView(
         textEl.prepend(...frag.childNodes);
         if (isManuscriptReader) decorateManuscriptText(readerId, meta.work.collection, textEl, slug);
         loadedStart = prevStart;
-        loadPrevBar.hidden = loadedStart === 0;
+        syncChunkBars();
         window.scrollBy(0, document.documentElement.scrollHeight - prevHeight);
       }
     } catch (err) {
@@ -1003,8 +1011,7 @@ export async function renderWorkView(
       markGrammar(textEl);
       decorateRows(textEl);
       if (isManuscriptReader) decorateManuscriptText(readerId, meta.work.collection, textEl, slug);
-      loadPrevBar.hidden = loadedStart === 0;
-      loadNextBar.hidden = loadedEnd >= meta.rowCount;
+      syncChunkBars();
     }
 
     const rowEl = textEl.querySelector<HTMLElement>(`.row[data-cite="${CSS.escape(found.cite)}"]`);
@@ -1220,8 +1227,8 @@ export async function renderWorkView(
       const html = await db.call("getNote", { readerId, workSlug: slug, key })
         .catch((err: unknown) => (err instanceof Error ? err : new Error(String(err))));
       if (unmounted || seq !== lookupSeq) return;
+      textEl.querySelector(".w.is-active")?.classList.remove("is-active");
       if (html instanceof Error) {
-        textEl.querySelector(".w.is-active")?.classList.remove("is-active");
         scholiaTitle.textContent = "Translator’s note";
         scholiaTitle.setAttribute("lang", "en");
         scholiaTitle.removeAttribute("dir");
@@ -1344,7 +1351,7 @@ export async function renderWorkView(
         const now = Date.now();
         if (now - lastNoEntryToast > 4000) {
           lastNoEntryToast = now;
-          toast("No word entry for this passage");
+          toast(srcCol.closest(".row")?.querySelector(".w") ? "No word entry for this word" : "No word entry for this passage");
         }
       }
     }
@@ -1473,7 +1480,12 @@ export async function renderWorkView(
 
   // Keyboard ergonomics on the reading desk
   const onDeskKey = (e: KeyboardEvent) => {
-    if (document.getElementById("cr-palette-modal") || document.getElementById("cr-storage-modal")) return;
+    if (
+      document.getElementById("cr-palette-modal")
+      || document.getElementById("cr-storage-modal")
+      || document.getElementById("cr-sync-modal")
+      || document.querySelector("dialog[open]")
+    ) return;
     const target = e.target as HTMLElement | null;
     if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT" || target.isContentEditable)) {
       return;
