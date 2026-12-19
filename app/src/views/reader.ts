@@ -57,6 +57,7 @@ import {
 } from "../study";
 
 const CHUNK_SIZE = 45;
+const PASSAGE_JUMP_CHARS = 360;
 const UNANNOTATED_SKIP = ".w, .speaker, .slabel, .lnum, .chap, .prose-label, .note-btn, .source-notes, .hist-fig-btn";
 
 /** True when a click target inside `.col.source` sits on plain, unannotated letter text. */
@@ -367,9 +368,13 @@ export async function renderWorkView(
   };
   syncChunkBars();
 
-  // Stacks translation under source in a squeezed column (.desk-main.is-narrow in app.css); 640px = the content width.
+  // Stacks translation under source in a squeezed column (.desk-main.is-narrow in app.css). RTL and Classical Chinese
+  // stack slightly earlier (760px content width) so 768px portrait tablets stay comfortably single-column instead of
+  // pinching Arabic/Persian/Han lines to ~297px, while Greek/Latin/English remain two-column until 640px.
+  const isRtlOrCjk = packRtl || isRtlFacing || pack.code === "lzh" || pack.code.startsWith("lzh-");
+  const narrowThreshold = isRtlOrCjk ? 760 : 640;
   const deskMain = deskEl.querySelector<HTMLElement>(".desk-main")!;
-  const narrowObs = new ResizeObserver((entries) => deskMain.classList.toggle("is-narrow", entries[0]!.contentRect.width <= 640));
+  const narrowObs = new ResizeObserver((entries) => deskMain.classList.toggle("is-narrow", entries[0]!.contentRect.width <= narrowThreshold));
   narrowObs.observe(deskMain);
 
   const sheetMq = window.matchMedia("(max-width: 1119px)");
@@ -377,7 +382,8 @@ export async function renderWorkView(
   const sideById = new Map(meta.site.sides.map((s) => [s.id, s]));
   const credit = notes?.credit?.trim() ?? "";
   const noteBtnTitle = credit || "Note";
-  const originalPositions = meta.work.collection === "rostam-and-sohrab" && hasTranslation
+  const isRostam = meta.work.collection === "rostam-and-sohrab";
+  const originalPositions = hasTranslation
     ? new WeakMap<HTMLElement, { anchor: HTMLElement; top: number }>()
     : null;
 
@@ -422,13 +428,22 @@ export async function renderWorkView(
           if (col.hasChildNodes()) col.prepend(colHeadersEl.children[i]!.cloneNode(true));
         });
       }
-      if (originalPositions && row.querySelector(".source .hemi") && row.querySelector(".translation:not(:empty)")) {
-        row.querySelector(".row-actions")!.insertAdjacentHTML("beforebegin",
-          `<div class="passage-jump" dir="ltr" role="group" aria-label="Jump within passage ${esc(row.dataset.cite!)}">
-            <button type="button" data-jump-side="source">Original</button>
-            <span aria-hidden="true">↔</span>
-            <button type="button" data-jump-side="translation">Translation</button>
-          </div>`);
+      if (originalPositions && !row.classList.contains("aligned") && !row.querySelector(".passage-jump")) {
+        const srcCol = row.querySelector<HTMLElement>(".col.source:not(:empty)");
+        const trCol = row.querySelector<HTMLElement>(".col.translation:not(:empty)");
+        const needsJump = srcCol && trCol && (
+          (isRostam && Boolean(srcCol.querySelector(".hemi")))
+          || (srcCol.textContent?.trim().length ?? 0) > PASSAGE_JUMP_CHARS
+          || (trCol.textContent?.trim().length ?? 0) > PASSAGE_JUMP_CHARS
+        );
+        if (needsJump) {
+          row.querySelector(".row-actions")!.insertAdjacentHTML("beforebegin",
+            `<div class="passage-jump" dir="ltr" role="group" aria-label="Jump within passage ${esc(row.dataset.cite!)}">
+              <button type="button" data-jump-side="source">Original</button>
+              <span aria-hidden="true">↔</span>
+              <button type="button" data-jump-side="translation">Translation</button>
+            </div>`);
+        }
       }
       const trNotes = [...row.querySelectorAll<HTMLButtonElement>(".col.translation .note-btn")];
       trNotes.forEach((btn, i) => {
@@ -1265,8 +1280,6 @@ export async function renderWorkView(
 
     const jump = originalPositions && target.closest<HTMLButtonElement>("[data-jump-side]");
     if (jump) {
-      // Warner is aligned to a run of bayts, not to individual lines. Remember the Persian
-      // reading line and its screen position, but always enter the English at the start of the run.
       const row = jump.closest<HTMLElement>(".row")!;
       const source = row.querySelector<HTMLElement>(".source")!;
       const translation = row.querySelector<HTMLElement>(".translation")!;
@@ -1274,9 +1287,12 @@ export async function renderWorkView(
       const saved = originalPositions.get(row);
       const gutter = row.querySelector<HTMLElement>(".row-gutter")!;
       const start = document.querySelector(".topbar")!.getBoundingClientRect().bottom + gutter.offsetHeight + 8;
+      // Remember the reader's verse line (or prose word/paragraph) and screen position when leaving a long stacked
+      // original, and always enter the translation at the top of its block. A second tap on Original jumps to the top.
       if (toEnglish && source.getBoundingClientRect().bottom > start) {
-        const line = document.elementFromPoint(window.innerWidth / 2, readingLineY())?.closest<HTMLElement>(".l");
-        const anchor = line && source.contains(line) ? line : source;
+        const hit = document.elementFromPoint(window.innerWidth / 2, readingLineY());
+        const unit = hit?.closest<HTMLElement>(".l") ?? hit?.closest<HTMLElement>(".w, .prose");
+        const anchor = unit && source.contains(unit) ? unit : source;
         originalPositions.set(row, { anchor, top: anchor.getBoundingClientRect().top });
       } else if (!toEnglish) {
         originalPositions.delete(row);

@@ -1894,7 +1894,7 @@ body.mode-source .desk-main:has(:is([lang="fa"], [lang="ar"]) .hem) { --col-w: 4
 .col-headers {
   display: grid;
   grid-template-columns: 3.4rem repeat(2, minmax(0, 1fr));
-  gap: 0 var(--space-6);
+  gap: 0 var(--row-gap, var(--space-6));
   padding: 0 0 var(--space-2);
   margin-bottom: var(--space-1);
   border-bottom: 1px solid var(--border);
@@ -1923,7 +1923,7 @@ body:not(.mode-source) .desk-main.is-narrow .col > .col-head { display: block; }
 .row {
   display: grid;
   grid-template-columns: 3.4rem repeat(var(--cols, 2), minmax(0, 1fr));
-  gap: 0 var(--space-6);
+  gap: 0 var(--row-gap, var(--space-6));
   padding: 0.9rem 0;
   border-top: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
   scroll-margin-top: calc(var(--topbar-h) + 1rem);
@@ -1961,7 +1961,7 @@ body.mode-source .row {
   body:not(.mode-source) :where(.desk-main:not(.is-narrow)) .text[dir="rtl"]:not(.single) .row:not(.no-source) > .col.source::after {
     content: "";
     position: absolute;
-    inset-inline-end: -1rem;
+    inset-inline-end: calc(-0.5 * var(--row-gap, var(--space-6)));
     inset-block: 0;
     width: 1px;
     background: color-mix(in srgb, var(--border) 78%, transparent);
@@ -2006,25 +2006,95 @@ body.mode-source .row {
 .row:focus-within .row-actions,
 .row-actions:has(.is-saved) { opacity: 1; }
 .passage-jump { display: none; }
+.passage-jump button { min-height: 40px; padding-inline: 0.35rem; }
+.passage-jump button:hover { text-decoration: underline; }
 
 /* N source lines beside N translated paragraphs (Legge's Analects): the columns share the row's grid rows, pair by pair. */
 .row.aligned { grid-template-rows: repeat(var(--pairs), auto); row-gap: 0.6rem; }
 .row.aligned > * { grid-row: 1 / span var(--pairs); }
-.row.aligned > .col { display: grid; grid-template-rows: subgrid; align-content: start; }
+.row.aligned > .col { display: grid; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); align-content: start; }
 .row.aligned > .col.source > .stanza { display: contents; }
-.row.aligned > .col.translation > .prose { margin: 0; }
+.row.aligned > .col.source > .stanza > .l { min-width: 0; }
+.row.aligned > .col.translation > .prose { margin: 0; min-width: 0; }
 
 /* A reading column squeezed by the outline (.is-narrow, set by a ResizeObserver in the reader at
-   640px; the px is deliberate, rem in container conditions resolved far smaller than the layout's rem in Tern's WebKit)
-   stacks the translation under the source. This is a class and not an @container query because every width change,
-   such as opening or closing the word panel, made WebKit re-resolve style for the whole subtree, 200 ms at 40K nodes. */
-:where(.desk-main.is-narrow) .row { grid-template-columns: 3.4rem minmax(0, 1fr); }
-:where(.desk-main.is-narrow) .row > .col.translation { grid-column: 2; margin-top: 0.55rem; }
-/* Stacked, the pairs no longer sit side by side. */
-:where(.desk-main.is-narrow) .row.aligned { grid-template-rows: none; row-gap: 0; }
-:where(.desk-main.is-narrow) .row.aligned > * { grid-row: auto; }
-:where(.desk-main.is-narrow) .row.aligned > .col { display: block; }
-:where(.desk-main.is-narrow) .row.aligned > .col.translation > .prose:not(:last-child) { margin-bottom: 0.7rem; }
+   640px — or 760px for RTL and Classical Chinese; the px is deliberate, rem in container conditions resolved far
+   smaller than the layout's rem in Tern's WebKit) stacks the translation under the source. This is a class and not an
+   @container query because every width change, such as opening or closing the word panel, made WebKit re-resolve style
+   for the whole subtree, 200 ms at 40K nodes. */
+@media (min-width: 761px) {
+  :where(.desk-main.is-narrow) .row { grid-template-columns: 3.4rem minmax(0, 1fr); }
+  :where(.desk-main.is-narrow) .row > .col.translation {
+    grid-column: 2;
+    margin-top: 0.5rem;
+    padding-top: 0.45rem;
+    border-top: 1px dotted color-mix(in srgb, var(--rule) 65%, transparent);
+  }
+  /* Stacked aligned rows interleave each source line above its paired translation paragraph. */
+  :where(.desk-main.is-narrow) .row.aligned { grid-template-rows: none; row-gap: 0; }
+  body.mode-source :where(.desk-main.is-narrow) .row.aligned > * { grid-row: auto; }
+  body.mode-source :where(.desk-main.is-narrow) .row.aligned > .col.source { display: block; }
+  body:not(.mode-source) :where(.desk-main.is-narrow) .row.aligned {
+    grid-template-rows: repeat(calc(var(--pairs) * 2), auto);
+  }
+  body:not(.mode-source) :where(.desk-main.is-narrow) .row.aligned > .row-gutter {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    align-self: start;
+  }
+  body:not(.mode-source) :where(.desk-main.is-narrow) .row.aligned > .col { display: contents; }
+  body:not(.mode-source) :where(.desk-main.is-narrow) .row.aligned > .col.source > .stanza > .l {
+    grid-column: 2;
+    grid-row: calc(var(--pair) * 2 - 1);
+    margin-bottom: 0.2rem;
+  }
+  body:not(.mode-source) :where(.desk-main.is-narrow) .row.aligned > .col.source > .stanza > .l + .l {
+    margin-top: 0.65rem;
+    padding-top: 0.55rem;
+    border-top: 1px dotted color-mix(in srgb, var(--rule) 55%, transparent);
+  }
+  body:not(.mode-source) :where(.desk-main.is-narrow) .row.aligned > .col.translation > .prose {
+    grid-column: 2;
+    grid-row: calc(var(--pair) * 2);
+    margin: 0;
+  }
+  /* Sticky Original ↔ Translation bar across the top of a long stacked passage above the phone breakpoint. */
+  body:not(.mode-source) :where(.desk-main.is-narrow) .row-gutter:has(.passage-jump) {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 0;
+    padding-top: 0;
+    margin-bottom: 0.35rem;
+    position: sticky;
+    top: var(--topbar-h);
+    z-index: 1;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+  body:not(.mode-source) :where(.desk-main.is-narrow) .row-gutter:has(.passage-jump) .cite { text-align: start; }
+  body:not(.mode-source) :where(.desk-main.is-narrow) .row-gutter:has(.passage-jump) .row-actions {
+    position: static;
+    flex-direction: row;
+    gap: 0.35rem;
+    margin-top: 0;
+    opacity: 0.85;
+  }
+  body:not(.mode-source) :where(.desk-main.is-narrow) .row:has(.passage-jump) > .col.source { grid-column: 2; }
+  body:not(.mode-source) :where(.desk-main.is-narrow) .passage-jump {
+    display: flex;
+    align-items: center;
+    font: var(--text-xs) var(--sans);
+    color: var(--accent);
+  }
+}
+@media (min-width: 761px) and (max-width: 960px) {
+  .desk {
+    --desk-pad: clamp(1rem, 2.4vw, 1.8rem);
+    --row-gap: 1.25rem;
+  }
+}
 
 .bm-btn,
 .mark-known-btn {
@@ -2181,6 +2251,9 @@ body.mode-source .row {
 :is([lang="fa"], [lang="ar"]) .l:has(.hem):last-child { margin-bottom: 0; }
 :is([lang="fa"], [lang="ar"]) .l:has(.hem) .hem { display: none; }
 :is([lang="fa"], [lang="ar"]) .l:has(.hem) .hemi:last-child { padding-inline-start: 2.2em; }
+@media (max-width: 960px) {
+  :is([lang="fa"], [lang="ar"]) .l:has(.hem) .hemi:last-child { padding-inline-start: 1.4em; }
+}
 @media (min-width: 761px) {
   :is(body.mode-source, .text.single) :is([lang="fa"], [lang="ar"]) .l:has(.hem) {
     display: grid;
@@ -2265,6 +2338,15 @@ body.marks-on .w[data-s="1"] {
   text-underline-offset: 0.22em;
   text-decoration-thickness: 1.2px;
 }
+/* Lower-offset, softened dotted underlines keep dense Hanzi bottom strokes readable while preserving word breaks. */
+body.marks-on .w:lang(lzh)[data-s="0"],
+body.marks-on .w:lang(lzh)[data-s="1"] {
+  text-underline-offset: 0.28em;
+  text-decoration-skip-ink: none;
+}
+body.marks-on .w:lang(lzh)[data-s="0"] {
+  text-decoration-color: color-mix(in srgb, var(--accent) 34%, transparent);
+}
 /* Scripts with below-baseline marks (niqqud, harakāt, Devanagari matras/virama) use soft tints instead of underlines. */
 body.marks-on .w:is(:lang(hbo), :lang(he), :lang(ar), :lang(fa), :lang(sa-Deva))[data-s="0"] {
   text-decoration: none;
@@ -2291,24 +2373,31 @@ body.marks-on .w:is(:lang(hbo), :lang(he), :lang(sa-Deva))[data-g].is-active {
 body.mode-source .col.translation { display: none; }
 body.mode-source .row.no-source { display: none; }
 body.mode-veil .col.translation {
-  opacity: 0.11;
-  filter: blur(3.5px);
   cursor: pointer;
   user-select: none;
+}
+body.mode-veil .col.translation > * {
+  opacity: 0.11;
+  filter: blur(3.5px);
   transition: opacity 160ms ease, filter 160ms ease;
 }
 body.mode-veil .row.is-peeked .col.translation,
 body.mode-veil .col.translation[aria-expanded="true"] {
+  user-select: text;
+}
+body.mode-veil .row.is-peeked .col.translation > *,
+body.mode-veil .col.translation[aria-expanded="true"] > * {
   opacity: 1;
   filter: none;
-  user-select: text;
 }
 @media (hover: hover) {
   /* When RTL scholia is open on the left, require click/keyboard so crossing to the panel does not flash the translation. */
   body.mode-veil .desk:not(.is-rtl.has-scholia) .col.translation:hover {
+    user-select: text;
+  }
+  body.mode-veil .desk:not(.is-rtl.has-scholia) .col.translation:hover > * {
     opacity: 1;
     filter: none;
-    user-select: text;
   }
 }
 
@@ -3753,7 +3842,7 @@ abbr[title] { text-decoration: underline dotted var(--faint); text-underline-off
   .row,
   .text.single .row,
   body.mode-source .row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.35rem;
     padding: 0.72rem 0;
   }
@@ -3763,10 +3852,26 @@ abbr[title] { text-decoration: underline dotted var(--faint); text-underline-off
     padding-top: 0.42rem;
     border-top: 1px dotted color-mix(in srgb, var(--rule) 65%, transparent);
   }
-  .row.aligned { grid-template-rows: none; }
+  .row.aligned { grid-template-rows: none; row-gap: 0; }
   .row.aligned > * { grid-row: auto; }
-  .row.aligned > .col { display: block; }
-  .row.aligned > .col.translation > .prose:not(:last-child) { margin-bottom: 0.7rem; }
+  body:not(.mode-source) .row.aligned > .row-gutter { grid-row: 1; margin-bottom: 0.25rem; }
+  body:not(.mode-source) .row.aligned > .col { display: contents; }
+  body:not(.mode-source) .row.aligned > .col.source > .stanza > .l {
+    grid-column: 1;
+    grid-row: calc(var(--pair) * 2);
+    margin-bottom: 0.18rem;
+  }
+  body:not(.mode-source) .row.aligned > .col.source > .stanza > .l + .l {
+    margin-top: 0.6rem;
+    padding-top: 0.5rem;
+    border-top: 1px dotted color-mix(in srgb, var(--rule) 55%, transparent);
+  }
+  body:not(.mode-source) .row.aligned > .col.translation > .prose {
+    grid-column: 1;
+    grid-row: calc(var(--pair) * 2 + 1);
+    margin: 0;
+  }
+  body.mode-source .row.aligned > .col.source { display: block; }
   .row-gutter {
     flex-direction: row;
     align-items: center;
@@ -3791,8 +3896,6 @@ abbr[title] { text-decoration: underline dotted var(--faint); text-underline-off
     font: var(--text-xs) var(--sans);
     color: var(--accent);
   }
-  .passage-jump button { min-height: 40px; padding-inline: 0.35rem; }
-  .passage-jump button:hover { text-decoration: underline; }
   .bm-btn,
   .mark-known-btn {
     min-width: 36px;
@@ -4116,7 +4219,20 @@ dialog.fig-lightbox::backdrop {
   .row { content-visibility: visible; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: 0 var(--space-6); }
   .text.single .row,
   body.mode-source .row { grid-template-columns: minmax(0, 1fr); }
-  .row > .col.translation { grid-column: auto; margin-top: 0; padding-top: 0; border-top: 0; }
+  .row > .col.translation,
+  body:not(.mode-source) .row:has(.passage-jump) > .col.source { grid-column: auto; margin-top: 0; padding-top: 0; border-top: 0; }
+  body:not(.mode-source) .row.aligned { grid-template-rows: repeat(var(--pairs), auto); row-gap: 0.6rem; }
+  body:not(.mode-source) .row.aligned > * { grid-row: 1 / span var(--pairs); }
+  body:not(.mode-source) .row.aligned > .col { display: grid; grid-template-rows: subgrid; }
+  body:not(.mode-source) .row.aligned > .col.source > .stanza { display: contents; }
+  body:not(.mode-source) .row.aligned > .col.source > .stanza > .l,
+  body:not(.mode-source) .row.aligned > .col.translation > .prose {
+    grid-column: auto;
+    grid-row: auto;
+    margin: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
   .col-headers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .col-head:first-child { grid-column: 1; }
   .col-head:nth-child(2) { grid-column: 2; }
@@ -4125,7 +4241,8 @@ dialog.fig-lightbox::backdrop {
   body::before, body::after { display: none !important; content: none !important; }
   .desk { display: block; }
   .desk-main { transform: none !important; margin: 0 !important; padding: 0 !important; }
-  body.mode-veil .col.translation { opacity: 1 !important; filter: none !important; }
+  body.mode-veil .col.translation,
+  body.mode-veil .col.translation > * { opacity: 1 !important; filter: none !important; }
   html { background: #fff; }
   body { background: #fff; color: #000; font-size: 11pt; }
 }

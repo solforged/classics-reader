@@ -76,6 +76,7 @@ function renderSourceUnit(
   tokCursor: { idx: number },
   analyses: Readonly<Record<number, AnalysisSummary>>,
   vocabStatuses: Readonly<Record<number, VocabStatus>>,
+  indexed = false,
 ): string {
   const renderPieces = (line: Piece[], textFn: (s: string) => string): string =>
     line.map((p) => {
@@ -124,7 +125,7 @@ function renderSourceUnit(
     }).join("")}</div>`;
   }
   if (u.hemistichs) return `<div class="stanza stichic">${label}${speaker}${u.lines.map((l) => `<div class="l">${line(l)}</div>`).join("")}</div>`;
-  return `<div class="stanza">${label}${speaker}${u.lines.map((l) => `<div class="l">${pieces(l)}</div>`).join("")}</div>`;
+  return `<div class="stanza">${label}${speaker}${u.lines.map((l, i) => `<div class="l"${indexed ? ` style="--pair:${i + 1}"` : ""}>${pieces(l)}</div>`).join("")}</div>`;
 }
 
 const proseLabel = (u: Pick<SourceUnit, "label">): string =>
@@ -170,6 +171,7 @@ function renderTextUnit(
   labeledStanzaCount: number,
   sourceHeadLabel?: string,
   stanzaTranslator?: string,
+  pairIndex?: number,
 ): string {
   const notes = (u.notes ?? [])
     .map((k) => `<button class="note-btn" type="button" data-note="${esc(k)}" title="Translator’s note">n</button>`)
@@ -182,7 +184,7 @@ function renderTextUnit(
     return `<h3 class="rubric">${label}${label && text ? " " : ""}${text}${notes}</h3>`;
   }
   if (u.kind === "prose") {
-    return `<p class="prose">${proseLabel(u)}${speakerCue(u)}${u.lines.map(plainTrText).join(" ")}${notes}</p>`;
+    return `<p class="prose"${pairIndex ? ` style="--pair:${pairIndex}"` : ""}>${proseLabel(u)}${speakerCue(u)}${u.lines.map(plainTrText).join(" ")}${notes}</p>`;
   }
   const credit = stanzaTranslator && u.label !== rowCite ? `${stanzaTranslator} ` : "";
   const label = u.label && !isRedundantStanzaLabel(u.label, rowCite, labeledStanzaCount)
@@ -216,12 +218,25 @@ export function renderRowHtml(
     ? row.sourceUnits.find((u) => u.kind === "head" && u.label && u.label !== row.cite)
     : undefined;
 
+  // A source of N plain lines beside N translated paragraphs (Legge's numbered Analects paragraphs) lines up pair by
+  // pair: the columns share the row's grid rows (and interleave pair-by-pair when stacked via `--pair`).
+  const only = row.sourceUnits.length === 1 ? row.sourceUnits[0] : undefined;
+  const activeTr = trSides.filter((s) => activeSideIds.includes(s.id));
+  const trUnits = activeTr.length === 1 ? row.translationSides[trSides.indexOf(activeTr[0]!)] ?? [] : [];
+  const sourceShown = !!sourceSide && activeSideIds.includes(sourceSide.id);
+  // The stanza's own label may be set only when the gutter already shows it (and so it is not rendered).
+  const pairs = sourceShown && only?.kind === "stanza" && (!only.label || isRedundantStanzaLabel(only.label, row.cite, 1))
+    && !only.speaker && only.firstLine === undefined
+    && !only.hemistichs && only.lines.length > 1 && trUnits.length === only.lines.length && trUnits.every((u) => u.kind === "prose")
+    ? trUnits.length
+    : 0;
+
   for (const side of site.sides) {
     if (!activeSideIds.includes(side.id)) continue;
     if (side.role === "source") {
       const srcLabeled = row.sourceUnits.filter((u) => u.kind === "stanza" && u.label).length;
       const inner = row.sourceUnits.map((u) =>
-        renderSourceUnit(u, listed, row.cite, srcLabeled, site.id === "latin", tokCursor, analyses, vocabStatuses),
+        renderSourceUnit(u, listed, row.cite, srcLabeled, site.id === "latin", tokCursor, analyses, vocabStatuses, pairs > 0),
       ).join("");
       const srcDirAttr = pack.dir || isRtlLang(pack.code) ? ' dir="rtl"' : "";
       cols.push(`<div class="col source" data-side="${esc(side.id)}" lang="${esc(pack.code)}"${srcDirAttr}>${inner}</div>`);
@@ -236,23 +251,10 @@ export function renderRowHtml(
       const stanzaTranslator = site.id === "edda" && trLabeled
         ? work.sources[side.id]?.match(/\b(?:Bellows|Brodeur)\b/)?.[0]
         : undefined;
-      const inner = units.map((u) => renderTextUnit(u, row.cite, trLabeled, sourceHead?.label, stanzaTranslator)).join("");
+      const inner = units.map((u, i) => renderTextUnit(u, row.cite, trLabeled, sourceHead?.label, stanzaTranslator, pairs > 0 ? i + 1 : undefined)).join("");
       cols.push(`<div class="col translation" data-side="${esc(side.id)}"${langAttr}${dirAttr}>${inner}</div>`);
     }
   }
-
-  // A source of N plain lines beside N translated paragraphs (Legge's numbered Analects paragraphs) lines up pair by
-  // pair: the columns share the row's grid rows.
-  const only = row.sourceUnits.length === 1 ? row.sourceUnits[0] : undefined;
-  const activeTr = trSides.filter((s) => activeSideIds.includes(s.id));
-  const trUnits = activeTr.length === 1 ? row.translationSides[trSides.indexOf(activeTr[0]!)] ?? [] : [];
-  const sourceShown = !!sourceSide && activeSideIds.includes(sourceSide.id);
-  // The stanza's own label may be set only when the gutter already shows it (and so it is not rendered).
-  const pairs = sourceShown && only?.kind === "stanza" && (!only.label || isRedundantStanzaLabel(only.label, row.cite, 1))
-    && !only.speaker && only.firstLine === undefined
-    && !only.hemistichs && only.lines.length > 1 && trUnits.length === only.lines.length && trUnits.every((u) => u.kind === "prose")
-    ? trUnits.length
-    : 0;
 
   const isTitle = row.cite === "t";
   const cite = esc(row.cite);
