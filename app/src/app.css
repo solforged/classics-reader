@@ -705,6 +705,7 @@ mark { background: var(--hit); color: inherit; padding: 0; border-radius: var(--
   align-items: center;
   gap: 0.45rem;
   width: 13rem;
+  min-width: 0;
   padding: 0.26rem 0.35rem 0.26rem 0.55rem;
   border: 1px solid var(--control-border);
   border-radius: var(--radius-md);
@@ -833,10 +834,13 @@ mark { background: var(--hit); color: inherit; padding: 0; border-radius: var(--
   mask: url("./glossa.svg") center / contain no-repeat;
 }
 .crumbs a[href="#/"]::before { margin-right: 0.45rem; font-size: 1.1rem; }
-.library-bar .topbar-right { gap: clamp(0.65rem, 1.8vw, 1.45rem); font-size: 0.84rem; }
+.library-bar .topbar-right,
+.library-bar .bar-group { gap: clamp(0.65rem, 1.8vw, 1.45rem); }
+.library-bar .topbar-right { font-size: 0.84rem; }
 .topbar.library-bar .bar-search {
   display: flex;
   width: 100%;
+  min-width: 0;
   min-height: 2.35rem;
   padding-inline: 0.85rem 0.65rem;
   gap: 0.75rem;
@@ -847,7 +851,7 @@ mark { background: var(--hit); color: inherit; padding: 0; border-radius: var(--
 }
 .library-bar .bar-search:hover { border-color: var(--accent); }
 .library-bar .bar-search-text { display: block; }
-.library-bar .bar-search .kbd-hint { border-color: var(--control-border); }
+.library-bar .bar-search .kbd-hint { flex: none; border-color: var(--control-border); }
 .library-home {
   max-width: var(--measure);
   margin: 0 auto;
@@ -1159,15 +1163,15 @@ mark { background: var(--hit); color: inherit; padding: 0; border-radius: var(--
 
 @media (max-width: 1070px) {
   .shelf-directory:has(.broad) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .library-bar { grid-template-columns: auto minmax(0, 1fr) auto; }
 }
 @media (max-width: 960px) {
   .reading-strip:has(.reading-side) .bookplate { display: none; }
   .reading-side { width: 40%; }
-  .library-bar { grid-template-columns: auto 1fr auto; }
 }
 @media (max-width: 760px) {
   .topbar.library-bar {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     padding: calc(0.4rem + env(safe-area-inset-top, 0px))
       max(var(--gutter), env(safe-area-inset-right, 0px))
       0.8rem
@@ -1176,7 +1180,9 @@ mark { background: var(--hit); color: inherit; padding: 0; border-radius: var(--
   }
   .wordmark { font-size: 1.65rem; gap: 0.4rem; }
   .wordmark::before { width: 1em; }
-  .library-bar .topbar-right { gap: 0.15rem; font-size: 0.78rem; }
+  .library-bar .topbar-right,
+  .library-bar .bar-group { gap: 0.15rem; }
+  .library-bar .topbar-right { font-size: 0.78rem; min-width: 0; }
   .library-bar .bar-search { grid-row: 2; grid-column: 1 / -1; }
   .reading-strip { display: block; padding-block: 0.85rem; }
   .reading-strip .bookplate { display: none; }
@@ -1231,6 +1237,20 @@ mark { background: var(--hit); color: inherit; padding: 0; border-radius: var(--
   .index-title .bookplate { width: 4.4rem; }
   .index-title { gap: 0.5rem; padding-block: 0.75rem; }
   .index-sub { font-size: 0.96rem; }
+}
+@media (max-width: 460px) {
+  /* Move library links onto their own row so due badges and longer sync labels never push Aa off-screen. */
+  .topbar.library-bar { row-gap: 0.1rem; }
+  .library-bar .topbar-right { display: contents; }
+  .library-bar .bar-group {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    flex-wrap: wrap;
+    gap: 0 0.75rem;
+    margin-inline: -0.35rem;
+  }
+  .library-bar .bar-pop { grid-row: 1; grid-column: 2; margin-inline-end: -0.35rem; }
+  .library-bar .bar-search { grid-row: 3; margin-top: 0.25rem; }
 }
 @media (max-width: 370px) {
   .wordmark { font-size: 1.45rem; gap: 0.25rem; }
@@ -3401,7 +3421,7 @@ abbr[title] { text-decoration: underline dotted var(--faint); text-underline-off
   .topbar .bar-sep,
   .crumbs .sep { display: none; }
   /* Budget a back target first, then give its label only the space left by the running title. */
-  .topbar-left { gap: 0.2rem; }
+  .topbar-left { gap: 0.3rem; }
   .topbar .bar-toggle { padding-inline: 0; min-width: 40px; }
   .topbar:has(.crumb-back) { gap: 0.2rem; }
   .topbar .crumb-back {
@@ -3412,6 +3432,14 @@ abbr[title] { text-decoration: underline dotted var(--faint); text-underline-off
     padding-inline: 0;
   }
   .crumb-back span { min-width: 0; }
+  .topbar .crumb-back + .crumbs { gap: 0.3rem; }
+  .topbar .crumb-back + .crumbs::before {
+    content: "";
+    width: 1px;
+    height: 0.85rem;
+    background: var(--rule);
+    flex: none;
+  }
   .bar-pop.mobile-only { display: inline-flex; }
   .bar-pop .tb-caret { display: none; }
   .bar-pop {

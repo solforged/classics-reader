@@ -240,6 +240,7 @@ const PHONE_BACK_LABELS: Record<string, string> = {
   [collectionHash("vulgate", "old-testament")]: "Vulgate",
   [collectionHash("vulgate", "new-testament")]: "Vulgate",
   [collectionHash("latin", "vergil")]: "Latin",
+  "#/slavonic": "OCS",
 };
 
 export function renderTopbar(options: TopbarOptions): string {
@@ -415,12 +416,14 @@ export function renderTopbar(options: TopbarOptions): string {
     return `<header class="topbar library-bar no-print">
       <a class="wordmark" href="#/" aria-label="Glossa home">Glossa</a>
       ${search}
-      <nav class="topbar-right" aria-label="Library tools">
-        ${review}
-        ${syncButtonHtml()}
-        <button type="button" class="bar-btn" id="cat-storage">Downloads</button>
+      <div class="topbar-right">
+        <nav class="bar-group" aria-label="Library tools">
+          ${review}
+          ${syncButtonHtml()}
+          <button type="button" class="bar-btn" id="cat-storage">Downloads</button>
+        </nav>
         ${popBtn("aa", "dialog", "Aa", false)}
-      </nav>
+      </div>
       ${aaPop}
     </header>${storageBanner}`;
   }
