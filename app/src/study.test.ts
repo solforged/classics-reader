@@ -21,6 +21,7 @@ import {
   computeWorkCoverage,
   createGrammarMatcher,
   formatInterval,
+  formatSessionDuration,
   grammarFeatureLabel,
   isRtlLang,
   packGrammarFeatureLabel,
@@ -30,14 +31,17 @@ import {
   mergeVocabStatusAfterReview,
   morphDrillTier,
   mulberry32,
+  nextSyncTimestamp,
   paradigmDrillTier,
   pickMorphDistractors,
   planBulkVocabChanges,
   rankPassagesIPlusOne,
   requeueReviewCard,
+  resolveCardSegment,
   scheduleReview,
   scriptLangForText,
   snapPreviewEllipsis,
+  summarizeReviewScope,
   toCsv,
   truncateAtWord,
   VOCAB_KNOWN,
@@ -1085,5 +1089,69 @@ describe("review queue, truncation, paradigm kinds, and script tags", () => {
     expect(isRtlLang("lzh-Hant")).toBe(false);
     expect(isRtlLang("")).toBe(false);
     expect(isRtlLang(undefined)).toBe(false);
+  });
+
+  test("nextSyncTimestamp stays strictly above prior timestamps and watermarks", () => {
+    expect(nextSyncTimestamp(1000, 1000)).toBe(1001);
+    expect(nextSyncTimestamp(900, 1000, 1200)).toBe(1201);
+    expect(nextSyncTimestamp(2000, 1000, null, undefined)).toBe(2000);
+    expect(nextSyncTimestamp(500)).toBe(500);
+  });
+
+  test("formatSessionDuration formats sub-minute, minute, and hour spans", () => {
+    expect(formatSessionDuration(0)).toBe("< 1 min");
+    expect(formatSessionDuration(59_999)).toBe("< 1 min");
+    expect(formatSessionDuration(60_000)).toBe("1 min");
+    expect(formatSessionDuration(240_000)).toBe("4 min");
+    expect(formatSessionDuration(3_600_000)).toBe("1h");
+    expect(formatSessionDuration(4_320_000)).toBe("1h 12m");
+  });
+
+  test("resolveCardSegment identifies matching proclitic segment and ignores candidate analyses", () => {
+    const arabic = [
+      { lemma: "وَ", homograph: "", morph: "CCONJ", src: "e", seg: "وَ" },
+      { lemma: "حَضَر", homograph: "", morph: "NOUN Case=Gen", src: "e", seg: "الحَضَرِ" },
+    ];
+    expect(resolveCardSegment(arabic, { lemma: "حَضَر", homograph: "", morphUd: "NOUN Case=Gen" }))
+      .toEqual({ seg: "الحَضَرِ", isCompound: true });
+    expect(resolveCardSegment(arabic, { lemma: "حَضَر", homograph: "", morphUd: "NOUN Case=Nom" }))
+      .toEqual({ seg: "الحَضَرِ", isCompound: true });
+    expect(resolveCardSegment([{ lemma: "كتاب", homograph: "", morph: "NOUN", src: "e", seg: "كِتابٌ" }], { lemma: "كتاب", homograph: "", morphUd: null }))
+      .toEqual({ seg: "كِتابٌ", isCompound: false });
+    const candidates = [
+      { lemma: "a", homograph: "", morph: "NOUN", src: "a", seg: "x" },
+      { lemma: "b", homograph: "", morph: "VERB", src: "w", seg: "y" },
+    ];
+    expect(resolveCardSegment(candidates, { lemma: "a", homograph: "", morphUd: null }))
+      .toEqual({ seg: "x", isCompound: false });
+  });
+
+  test("summarizeReviewScope builds sorted reader facets, available kinds, and filtered counts", () => {
+    const rows = [
+      { lang: "grc", corpusId: "greek", kind: "word" as const, dueAt: 100 },
+      { lang: "grc", corpusId: "greek", kind: "form" as const, dueAt: 900 },
+      { lang: "grc", corpusId: "greek-bible", kind: "word" as const, dueAt: null },
+      { lang: "grc", corpusId: "greek-bible", kind: "word" as const, dueAt: 200 },
+      { lang: "ar", corpusId: "arabic", kind: "word" as const, dueAt: 950 },
+    ];
+    const all = summarizeReviewScope(rows, 500);
+    expect(all.facets).toEqual([
+      { lang: "grc", corpusId: "greek-bible", due: 2, total: 2 },
+      { lang: "grc", corpusId: "greek", due: 1, total: 2 },
+      { lang: "ar", corpusId: "arabic", due: 0, total: 1 },
+    ]);
+    expect(all.availableKinds).toEqual(["word", "form"]);
+    expect(all.totalSaved).toBe(5);
+    expect(all.dueCount).toBe(3);
+
+    const greekForms = summarizeReviewScope(rows, 500, { corpusId: "greek", kind: "form" });
+    expect(greekForms.availableKinds).toEqual(["word", "form"]);
+    expect(greekForms.totalSaved).toBe(1);
+    expect(greekForms.dueCount).toBe(0);
+
+    const bible = summarizeReviewScope(rows, 500, { corpusId: "greek-bible" });
+    expect(bible.availableKinds).toEqual(["word"]);
+    expect(bible.totalSaved).toBe(2);
+    expect(bible.dueCount).toBe(2);
   });
 });

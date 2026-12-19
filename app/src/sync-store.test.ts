@@ -2,7 +2,8 @@ import { Database, type SQLQueryBindings } from "bun:sqlite";
 import { describe, expect, test } from "bun:test";
 import { ensureUserDbSchema } from "../../src/lib/pack-codec";
 import type { SyncItem } from "../../src/lib/sync-wire";
-import { applyItems, collectChanges, deleteCard, readSyncMeta, type SyncSql } from "./sync-store";
+import { applyItems, cardKey, collectChanges, deleteCard, readSyncMeta, type SyncSql } from "./sync-store";
+import { nextSyncTimestamp } from "./study";
 
 /** A fresh user.db on its own device. */
 function device(): { raw: Database; sql: SyncSql } {
@@ -97,5 +98,83 @@ describe("sync store", () => {
     expect(applyItems(phone.sql, items, { cursor: 9 })).toBe(0);
     expect(collectChanges(phone.sql, 0)).toEqual([]);
     expect(readSyncMeta(phone.sql).cursor).toBe(9);
+  });
+
+  test("undoing a rating after a debounced sync propagates card, vocab, and grammar reverts", () => {
+    const desktop = device();
+    const phone = device();
+    const id = saveCard(desktop.raw, 100);
+    desktop.raw.exec(`
+      INSERT INTO vocab (lang, lemma, homograph, status, lookups, updated_at, status_at) VALUES ('grc', 'λόγος', '', 1, 1, 100, 100);
+      INSERT INTO grammar (lang, feat, status, updated_at) VALUES ('grc', 'Mood=Opt', 1, 100);
+    `);
+
+    const init = collectChanges(desktop.sql, 0);
+    applyItems(desktop.sql, [], { cursor: 1, pushedThrough: 100 });
+    applyItems(phone.sql, init, { cursor: 1 });
+
+    // Rate at t=1000 promoting vocab and grammar to Known (3), then debounced sync pushes at t=3000.
+    const ratedAt = 1000;
+    desktop.raw.query("UPDATE cards SET due_at = 99999, stability = 25, difficulty = 3.5, reviewed_at = ?, changed_at = ? WHERE id = ?")
+      .run(ratedAt, ratedAt, id);
+    desktop.raw.query("UPDATE vocab SET status = 3, updated_at = ?, status_at = ? WHERE lemma = 'λόγος'").run(ratedAt, ratedAt);
+    desktop.raw.query("UPDATE grammar SET status = 3, updated_at = ? WHERE feat = 'Mood=Opt'").run(ratedAt);
+    const pushed = collectChanges(desktop.sql, readSyncMeta(desktop.sql).pushedThrough);
+    expect(pushed).toHaveLength(3);
+    applyItems(desktop.sql, [], { cursor: 2, pushedThrough: 2999 });
+    expect(applyItems(phone.sql, pushed, { cursor: 2 })).toBe(3);
+
+    // Undo even when wall clock trails pushedThrough: monotonic timestamp clears the watermark.
+    const restoreAt = nextSyncTimestamp(2500, ratedAt, readSyncMeta(desktop.sql).pushedThrough);
+    expect(restoreAt).toBe(3000);
+    desktop.raw.query("UPDATE cards SET due_at = 5000, stability = 2.5, difficulty = 4.1, reviewed_at = 300, changed_at = ? WHERE id = ?")
+      .run(restoreAt, id);
+    desktop.raw.query("UPDATE vocab SET status = 1, updated_at = ?, status_at = ? WHERE lemma = 'λόγος'").run(restoreAt, restoreAt);
+    desktop.raw.query("UPDATE grammar SET status = 1, updated_at = ? WHERE feat = 'Mood=Opt'").run(restoreAt);
+
+    const reverted = collectChanges(desktop.sql, readSyncMeta(desktop.sql).pushedThrough);
+    expect(reverted).toHaveLength(3);
+    expect(applyItems(phone.sql, reverted, { cursor: 3 })).toBe(3);
+    expect(phone.raw.query("SELECT due_at, stability, reviewed_at FROM cards").get()).toEqual({ due_at: 5000, stability: 2.5, reviewed_at: 300 });
+    expect(phone.raw.query("SELECT status, status_at FROM vocab").get()).toEqual({ status: 1, status_at: 3000 });
+    expect(phone.raw.query("SELECT status, updated_at FROM grammar").get()).toEqual({ status: 1, updated_at: 3000 });
+  });
+
+  test("restoring a deleted card clears its tombstone and revives exact state after deletion synced", () => {
+    const desktop = device();
+    const phone = device();
+    const id = saveCard(desktop.raw, 200, "keep this note");
+    const saved = desktop.raw.query<Record<string, unknown>, [number]>(`SELECT id, ${CARD_COLUMNS} FROM cards WHERE id = ?`).get(id)!;
+    applyItems(phone.sql, collectChanges(desktop.sql, 0), { cursor: 1 });
+    applyItems(desktop.sql, [], { cursor: 1, pushedThrough: 200 });
+
+    deleteCard(desktop.sql, id, 400);
+    const delItems = collectChanges(desktop.sql, 200);
+    applyItems(desktop.sql, [], { cursor: 2, pushedThrough: 400 });
+    expect(applyItems(phone.sql, delItems, { cursor: 2 })).toBe(1);
+    expect(cards(phone.raw)).toEqual([]);
+
+    // Same-millisecond restore beats the deletion tombstone and clears card_tombstones.
+    const key = cardKey({
+      lang: "grc", lemma: "λόγος", homograph: "", corpus_id: "greek", work_slug: "iliad", cite: "1.1", tok_idx: 3, kind: "word",
+    });
+    const restoreAt = nextSyncTimestamp(400, 400, readSyncMeta(desktop.sql).pushedThrough);
+    expect(restoreAt).toBe(401);
+    desktop.raw.query("DELETE FROM card_tombstones WHERE key = ?").run(key);
+    desktop.raw.query(`INSERT INTO cards (id, ${CARD_COLUMNS}) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+      .run(
+        saved.id as number, saved.lang as string, saved.lemma as string, saved.homograph as string,
+        saved.corpus_id as string, saved.work_slug as string, saved.cite as string, saved.tok_idx as number,
+        saved.kind as string, saved.morph_ud as string | null, saved.user_note as string | null,
+        saved.due_at as number | null, saved.stability as number | null, saved.difficulty as number | null,
+        saved.reviewed_at as number | null, saved.created_at as number, restoreAt,
+      );
+
+    const restoredItems = collectChanges(desktop.sql, 400);
+    expect(restoredItems).toHaveLength(1);
+    expect(restoredItems[0]!.value).not.toBeNull();
+    expect(desktop.raw.query("SELECT * FROM card_tombstones").all()).toEqual([]);
+    expect(applyItems(phone.sql, restoredItems, { cursor: 3 })).toBe(1);
+    expect(cards(phone.raw)).toEqual([{ ...Object.fromEntries(Object.entries(saved).filter(([k]) => k !== "id")), changed_at: 401 }]);
   });
 });

@@ -143,6 +143,116 @@ export function formatInterval(days: number): string {
   return `${(days / 365).toFixed(1).replace(/\.0$/, "")}y`;
 }
 
+/**
+ * Returns a fresh monotonic sync timestamp (ms) strictly greater than every supplied prior write timestamp or
+ * sync watermark (`pushedThrough`), so undo writes always advance past debounced syncs and LWW tombstones.
+ */
+export function nextSyncTimestamp(nowMs: number, ...prevTimestamps: (number | null | undefined)[]): number {
+  let next = nowMs;
+  for (const ts of prevTimestamps) {
+    if (typeof ts === "number" && Number.isFinite(ts) && ts + 1 > next) next = ts + 1;
+  }
+  return next;
+}
+
+/** Compact elapsed-time label for a completed review session (e.g. "< 1 min", "4 min", "1h 12m"). */
+export function formatSessionDuration(ms: number): string {
+  if (ms < 60_000) return "< 1 min";
+  const mins = Math.round(ms / 60_000);
+  if (mins < 60) return `${mins} min`;
+  const hours = Math.floor(mins / 60);
+  const rem = mins % 60;
+  return rem ? `${hours}h ${rem}m` : `${hours}h`;
+}
+
+export interface TokenAnalysisCandidate {
+  lemma: string;
+  homograph: string;
+  morph: string;
+  src: string;
+  seg: string | null;
+}
+
+/**
+ * Resolves the analysis segment matching a saved card on a token, and reports whether the token combines
+ * multiple distinct edition segments (e.g. Arabic proclitic `والحضر`, Hebrew `הָאָרֶץ`, Sanskrit sandhi).
+ */
+export function resolveCardSegment(
+  analyses: readonly TokenAnalysisCandidate[],
+  target: { lemma: string; homograph: string; morphUd: string | null },
+): { seg?: string; isCompound: boolean } {
+  if (!analyses.length) return { isCompound: false };
+  const hasCandidates = analyses.some((a) => a.src === "a" || a.src === "w");
+  const distinctSegs = new Set<string>();
+  for (const a of analyses) {
+    if (a.seg) distinctSegs.add(a.seg);
+  }
+  const isCompound = !hasCandidates && distinctSegs.size > 1;
+  const matched =
+    analyses.find(
+      (a) => a.lemma === target.lemma && a.homograph === target.homograph && (target.morphUd === null || a.morph === target.morphUd),
+    )
+    ?? analyses.find((a) => a.lemma === target.lemma && a.homograph === target.homograph)
+    ?? analyses.find((a) => a.lemma === target.lemma);
+  return matched?.seg ? { seg: matched.seg, isCompound } : { isCompound };
+}
+
+export interface ReviewScopeRow {
+  lang: string;
+  corpusId: string;
+  kind: "word" | "form";
+  dueAt: number | null;
+}
+
+export interface ReviewScopeSummary {
+  facets: { lang: string; corpusId: string; due: number; total: number }[];
+  availableKinds: ("word" | "form")[];
+  totalSaved: number;
+  dueCount: number;
+}
+
+/** Aggregates per-reader facets, available card kinds, and filtered totals for installed review cards. */
+export function summarizeReviewScope(
+  rows: readonly ReviewScopeRow[],
+  nowMs: number,
+  filter: { corpusId?: string; kind?: "word" | "form" } = {},
+): ReviewScopeSummary {
+  const isDue = (dueAt: number | null) => dueAt === null || dueAt <= nowMs;
+  const facetMap = new Map<string, { lang: string; corpusId: string; due: number; total: number }>();
+  let hasWord = false;
+  let hasForm = false;
+  let totalSaved = 0;
+  let dueCount = 0;
+
+  for (const r of rows) {
+    const due = isDue(r.dueAt);
+    const key = `${r.lang}\0${r.corpusId}`;
+    let facet = facetMap.get(key);
+    if (!facet) {
+      facet = { lang: r.lang, corpusId: r.corpusId, due: 0, total: 0 };
+      facetMap.set(key, facet);
+    }
+    facet.total++;
+    if (due) facet.due++;
+
+    if (filter.corpusId && r.corpusId !== filter.corpusId) continue;
+    if (r.kind === "form") hasForm = true;
+    else hasWord = true;
+
+    if (filter.kind && r.kind !== filter.kind) continue;
+    totalSaved++;
+    if (due) dueCount++;
+  }
+
+  const facets = [...facetMap.values()].sort(
+    (a, b) => b.due - a.due || b.total - a.total || a.corpusId.localeCompare(b.corpusId),
+  );
+  const availableKinds: ("word" | "form")[] = [];
+  if (hasWord) availableKinds.push("word");
+  if (hasForm) availableKinds.push("form");
+  return { facets, availableKinds, totalSaved, dueCount };
+}
+
 // ---------------------------------------------------------------------------------------------------------------
 // i+1 comprehensible passage scoring over `rows.lemmas_blob`
 

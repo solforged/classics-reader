@@ -240,6 +240,8 @@ export interface ConcordanceHit {
   workAbbr: string;
   workLevels: PackedWorkMeta["levels"];
   rowCite: string;
+  tokIdx: number;
+  morph: string;
   excerpt: TokenExcerpt;
   probable: boolean;
 }
@@ -377,6 +379,35 @@ export interface DueReviewItem {
   langName: string;
   langDir?: "rtl";
   packId: string;
+  /** Matched morphological segment from `tok.analyses`, when present (e.g. Arabic vocalized `الحَضَرِ`). */
+  seg?: string;
+  /** True when the token combines multiple distinct edition segments (proclitic/enclitic/sandhi). */
+  isCompound?: boolean;
+  /** Dictionary reading metadata (e.g. Chinese pinyin/MC, Arabic root). */
+  reading?: string;
+}
+
+/** Per-reader installed card counts returned by `getDueReviews` for `#/review` filtering. */
+export interface ReviewFacet {
+  lang: string;
+  corpusId: string;
+  due: number;
+  total: number;
+}
+
+/** Previous scheduling and promoted status values returned by `submitReview` for sync-safe undo. */
+export interface ReviewSnapshot {
+  cardId: number;
+  dueAt: number | null;
+  stability: number | null;
+  difficulty: number | null;
+  reviewedAt: number | null;
+  /** Pre-rating `vocab.status` when a word card changed the lemma's status. */
+  vocabStatus?: VocabStatus;
+  /** Pre-rating `grammar.status` map for tracked features changed by a form card. */
+  grammarStatuses?: Record<string, VocabStatus>;
+  /** `changed_at` written by `submitReview`, so `restoreReview` writes strictly later. */
+  changedAt: number;
 }
 
 /** Cards saved in a work this device has not downloaded, which review cannot show until it is. */
@@ -390,6 +421,10 @@ export interface ReviewQueueResult {
   items: DueReviewItem[];
   totalSaved: number;
   dueCount: number;
+  /** Installed cards matching the active filter still queued after `items` (excluding `excludeIds`). */
+  remaining: number;
+  facets: ReviewFacet[];
+  availableKinds: CardKind[];
   elsewhere: CardsElsewhere[];
 }
 
@@ -547,7 +582,9 @@ export interface WorkerMethods {
     morphUd: string | null;
     userNote?: string | null;
   }) => { card: SavedCardRecord; dueReviewCount: number };
-  deleteCard: (args: { cardId: number }) => { dueReviewCount: number };
+  deleteCard: (args: { cardId: number }) => { card: SavedCardRecord | null; deletedAt: number; dueReviewCount: number };
+  /** Re-inserts a deleted card and removes its tombstone with a fresh monotonic `changed_at`. */
+  restoreCard: (args: { card: SavedCardRecord; deletedAt: number }) => { card: SavedCardRecord; dueReviewCount: number };
   setCardNote: (args: { cardId: number; note: string }) => void;
   getMyWords: (args: { readerId: string }) => MyWordsData;
   /** Unambiguous grammar feature keys attested in the reader's analyses, for pickers. */
@@ -561,8 +598,25 @@ export interface WorkerMethods {
     offset: number;
     limit: number;
   }) => FormSearchResponse;
-  getDueReviews: (args: { lang?: string; limit?: number; includeAll?: boolean }) => ReviewQueueResult;
-  submitReview: (args: { cardId: number; rating: ReviewRating }) => ReviewUpdate & { dueReviewCount: number };
+  getDueReviews: (args: {
+    lang?: string;
+    corpusId?: string;
+    kind?: CardKind;
+    excludeIds?: number[];
+    limit?: number;
+    includeAll?: boolean;
+  }) => ReviewQueueResult;
+  submitReview: (args: { cardId: number; rating: ReviewRating }) => ReviewUpdate & {
+    dueReviewCount: number;
+    snapshot: ReviewSnapshot;
+    promoted: boolean;
+  };
+  /** Reverts a review rating and any promoted vocab/grammar statuses with a fresh monotonic sync timestamp. */
+  restoreReview: (args: { snapshot: ReviewSnapshot }) => {
+    card: SavedCardRecord | null;
+    vocabStatus: VocabStatus | null;
+    dueReviewCount: number;
+  };
   getStudyPassages: (args: { readerId: string; packId: string; workSlug?: string; limit?: number }) => StudyPassageHit[];
   getWorkCoverage: (args: { readerId: string; workSlug?: string; includePassages?: boolean }) => WorkCoverageStats[];
   getMorphDrills: (args: {

@@ -89,6 +89,7 @@ import type {
   ProgressRecord,
   ReaderHomeData,
   ReviewQueueResult,
+  ReviewSnapshot,
   RpcRequest,
   RpcResponse,
   SavedCardRecord,
@@ -116,16 +117,20 @@ import {
   mergeVocabStatusAfterReview,
   morphDrillTier,
   mulberry32,
+  nextSyncTimestamp,
   paradigmDrillTier,
   planBulkVocabChanges,
   rankPassagesIPlusOne,
+  resolveCardSegment,
   scheduleReview,
   shuffleInPlace,
+  summarizeReviewScope,
   VOCAB_KNOWN,
   VOCAB_LEARNING,
   VOCAB_NEW,
   type BulkVocabChange,
   type DrillSource,
+  type TokenAnalysisCandidate,
   type VocabStatus,
 } from "./study";
 
@@ -918,12 +923,12 @@ function getLemmaCards(lang: string, lemma: string, homograph: string): SavedCar
 }
 
 /** Upserts even New, so a reset keeps the time it happened and can win over an older status from another device. */
-function writeGrammarStatus(lang: string, feat: string, status: VocabStatus): void {
+function writeGrammarStatus(lang: string, feat: string, status: VocabStatus, at = Date.now()): void {
   execSql(
     userDb,
     "INSERT INTO grammar (lang, feat, status, updated_at) VALUES (?, ?, ?, ?) "
     + "ON CONFLICT(lang, feat) DO UPDATE SET status = excluded.status, updated_at = excluded.updated_at",
-    [lang, feat, status, Date.now()],
+    [lang, feat, status, at],
   );
 }
 
@@ -2196,7 +2201,14 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
     }
 
     const tokenCache = new Map<number, ReturnType<typeof decodeTokenStream>>();
-    const concordance: ConcordanceHit[] = [];
+    const pendingHits: {
+      w: { slug: string; meta: PackedWorkMeta };
+      row: { cite: string; src_text: string; layout_json: string | null };
+      tokIdx: number;
+      tok: ReturnType<typeof decodeTokenStream>[number];
+      probable: boolean;
+    }[] = [];
+    const hitAnalysisIds = new Set<number>();
     for (const p of slicePostings) {
       const row = rowMap.get(p.rowId);
       const w = worksMap.get(p.workId);
@@ -2208,17 +2220,36 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
       }
       const tok = toks[p.tokIdx];
       if (!tok) continue;
+      for (const aid of tok.analyses) hitAnalysisIds.add(aid);
+      pendingHits.push({ w, row, tokIdx: p.tokIdx, tok, probable: p.probable });
+    }
+    const morphByAnalysis = new Map<number, string>();
+    const hitAidList = [...hitAnalysisIds];
+    for (let i = 0; i < hitAidList.length; i += 400) {
+      const slice = hitAidList.slice(i, i + 400);
+      for (const r of queryRows<{ id: number; ud: string }>(
+        corpusDb,
+        `SELECT a.id, m.ud FROM analyses a JOIN morphs m ON m.id = a.morph_id WHERE a.id IN (${slice.map(() => "?").join(",")}) AND a.lemma_id = ?`,
+        [...slice, lemmaId],
+      )) {
+        morphByAnalysis.set(r.id, r.ud);
+      }
+    }
+    const concordance: ConcordanceHit[] = pendingHits.map(({ w, row, tokIdx, tok, probable }) => {
       const excerpt = extractTokenExcerpt(row.cite, row.src_text, row.layout_json, tok, 64);
-      concordance.push({
+      const morph = tok.analyses.map((aid) => morphByAnalysis.get(aid)).find((ud): ud is string => ud !== undefined) ?? l.morph;
+      return {
         workSlug: w.slug,
         workTitle: w.meta.title,
         workAbbr: w.meta.abbr,
         workLevels: w.meta.levels,
         rowCite: row.cite,
+        tokIdx,
+        morph,
         excerpt,
-        probable: p.probable,
-      });
-    }
+        probable,
+      };
+    });
 
     const vocab = getVocabState(langCode, l.lemma, l.homograph);
     const cards = getLemmaCards(langCode, l.lemma, l.homograph);
@@ -2447,8 +2478,76 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
   },
 
   deleteCard({ cardId }) {
-    deleteCardRow(syncSqlOf(userDb), cardId, Date.now());
-    return { dueReviewCount: getDueReviewCount() };
+    const existing = queryOne<CardRow>(userDb, `SELECT ${CARD_COLUMNS} FROM cards WHERE id = ?`, [cardId]);
+    const deletedAt = Date.now();
+    deleteCardRow(syncSqlOf(userDb), cardId, deletedAt);
+    return { card: existing ? cardRecord(existing) : null, deletedAt, dueReviewCount: getDueReviewCount() };
+  },
+
+  restoreCard({ card, deletedAt }) {
+    const identity = {
+      lang: card.lang,
+      lemma: card.lemma,
+      homograph: card.homograph,
+      corpus_id: card.corpusId,
+      work_slug: card.workSlug,
+      cite: card.cite,
+      tok_idx: card.tokIdx,
+      kind: card.kind,
+    };
+    const key = cardKey(identity);
+    const tombstone = queryOne<{ at: number }>(userDb, "SELECT at FROM card_tombstones WHERE key = ?", [key]);
+    const existing = queryOne<CardRow & { changed_at: number | null }>(
+      userDb,
+      `SELECT ${CARD_COLUMNS}, changed_at FROM cards `
+      + "WHERE lang = ? AND lemma = ? AND homograph = ? AND corpus_id = ? AND work_slug = ? AND cite = ? AND tok_idx = ? AND kind = ? LIMIT 1",
+      [card.lang, card.lemma, card.homograph, card.corpusId, card.workSlug, card.cite, card.tokIdx, card.kind],
+    );
+    const idCollision = !existing && Boolean(queryOne<{ id: number }>(userDb, "SELECT id FROM cards WHERE id = ?", [card.id]));
+    const { pushedThrough } = readSyncMeta(syncSqlOf(userDb));
+    const restoreAt = nextSyncTimestamp(Date.now(), deletedAt, tombstone?.at, existing?.changed_at, pushedThrough);
+    let restoredId: number;
+    userDb.exec("BEGIN");
+    try {
+      execSql(userDb, "DELETE FROM card_tombstones WHERE key = ?", [key]);
+      if (existing) {
+        execSql(
+          userDb,
+          "UPDATE cards SET morph_ud = ?, user_note = ?, due_at = ?, stability = ?, difficulty = ?, reviewed_at = ?, created_at = ?, "
+          + "changed_at = ? WHERE id = ?",
+          [card.morphUd, card.userNote, card.dueAt, card.stability, card.difficulty, card.reviewedAt, card.createdAt, restoreAt, existing.id],
+        );
+        restoredId = existing.id;
+      } else if (!idCollision) {
+        execSql(
+          userDb,
+          "INSERT INTO cards (id, lang, lemma, homograph, corpus_id, work_slug, cite, tok_idx, kind, morph_ud, user_note, due_at, "
+          + "stability, difficulty, reviewed_at, created_at, changed_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+          [
+            card.id, card.lang, card.lemma, card.homograph, card.corpusId, card.workSlug, card.cite, card.tokIdx, card.kind,
+            card.morphUd, card.userNote, card.dueAt, card.stability, card.difficulty, card.reviewedAt, card.createdAt, restoreAt,
+          ],
+        );
+        restoredId = card.id;
+      } else {
+        execSql(
+          userDb,
+          "INSERT INTO cards (lang, lemma, homograph, corpus_id, work_slug, cite, tok_idx, kind, morph_ud, user_note, due_at, "
+          + "stability, difficulty, reviewed_at, created_at, changed_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+          [
+            card.lang, card.lemma, card.homograph, card.corpusId, card.workSlug, card.cite, card.tokIdx, card.kind,
+            card.morphUd, card.userNote, card.dueAt, card.stability, card.difficulty, card.reviewedAt, card.createdAt, restoreAt,
+          ],
+        );
+        restoredId = Number(queryOne<{ id: number }>(userDb, "SELECT last_insert_rowid() AS id")!.id);
+      }
+      userDb.exec("COMMIT");
+    } catch (err) {
+      userDb.exec("ROLLBACK");
+      throw err;
+    }
+    const row = queryOne<CardRow>(userDb, `SELECT ${CARD_COLUMNS} FROM cards WHERE id = ?`, [restoredId])!;
+    return { card: cardRecord(row), dueReviewCount: getDueReviewCount() };
   },
 
   setCardNote({ cardId, note }): void {
@@ -2696,24 +2795,54 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
     };
   },
 
-  getDueReviews({ lang, limit = 25, includeAll = false }): ReviewQueueResult {
+  async getDueReviews({ lang, corpusId, kind, excludeIds, limit = 25, includeAll = false }): Promise<ReviewQueueResult> {
     const now = Date.now();
     // Cards in works not downloaded here (saved on another device) wait for them, and the learner hears where.
     const elsewhere = new Map<string, CardsElsewhere>();
-    const scopeRows = queryRows<{ corpus_id: string; work_slug: string; due_at: number | null }>(
+    const installedIds = new Set<number>();
+    const excluded = excludeIds?.length ? new Set(excludeIds) : null;
+    const scopeRows = queryRows<{ id: number; lang: string; corpus_id: string; work_slug: string; kind: string; due_at: number | null }>(
       userDb,
-      lang ? "SELECT corpus_id, work_slug, due_at FROM cards WHERE lang = ?" : "SELECT corpus_id, work_slug, due_at FROM cards",
+      lang
+        ? "SELECT id, lang, corpus_id, work_slug, kind, due_at FROM cards WHERE lang = ?"
+        : "SELECT id, lang, corpus_id, work_slug, kind, due_at FROM cards",
       lang ? [lang] : undefined,
     ).filter((r) => {
-      if (isCardWorkInstalled(r.corpus_id, r.work_slug)) return true;
-      const key = `${r.corpus_id}\0${r.work_slug}`;
-      const work = elsewhere.get(key);
-      if (work) work.count++;
-      else elsewhere.set(key, { corpusId: r.corpus_id, workSlug: r.work_slug, count: 1 });
+      if (isCardWorkInstalled(r.corpus_id, r.work_slug)) {
+        installedIds.add(r.id);
+        return true;
+      }
+      const rowKind = r.kind === "form" ? "form" : "word";
+      if ((!corpusId || r.corpus_id === corpusId) && (!kind || rowKind === kind)) {
+        const key = `${r.corpus_id}\0${r.work_slug}`;
+        const work = elsewhere.get(key);
+        if (work) work.count++;
+        else elsewhere.set(key, { corpusId: r.corpus_id, workSlug: r.work_slug, count: 1 });
+      }
       return false;
     });
-    const totalSaved = scopeRows.length;
-    const dueCount = scopeRows.filter((r) => r.due_at === null || r.due_at <= now).length;
+    const summary = summarizeReviewScope(
+      scopeRows.map((r) => ({
+        lang: r.lang,
+        corpusId: r.corpus_id,
+        kind: r.kind === "form" ? "form" : "word",
+        dueAt: r.due_at,
+      })),
+      now,
+      { corpusId, kind },
+    );
+    if (limit <= 0) {
+      let remaining = 0;
+      for (const r of scopeRows) {
+        if (excluded?.has(r.id)) continue;
+        if (corpusId && r.corpus_id !== corpusId) continue;
+        const rowKind = r.kind === "form" ? "form" : "word";
+        if (kind && rowKind !== kind) continue;
+        if (!includeAll && r.due_at !== null && r.due_at > now) continue;
+        remaining++;
+      }
+      return { items: [], ...summary, remaining, elsewhere: [...elsewhere.values()] };
+    }
 
     const bind: unknown[] = [];
     const where: string[] = [];
@@ -2724,6 +2853,14 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
     if (lang) {
       where.push("c.lang = ?");
       bind.push(lang);
+    }
+    if (corpusId) {
+      where.push("c.corpus_id = ?");
+      bind.push(corpusId);
+    }
+    if (kind) {
+      where.push("c.kind = ?");
+      bind.push(kind);
     }
     const whereSql = where.length ? `WHERE ${where.join(" AND ")}` : "";
 
@@ -2748,27 +2885,37 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
 
     const corpusCtxCache = new Map<string, {
       db: Database;
+      corpusFile: string;
+      langFile: string;
       meta: Record<string, string>;
       worksBySlug: Map<string, { id: number; meta: PackedWorkMeta }>;
       resolvedPackId: string;
+      analysisCache: Map<number, TokenAnalysisCandidate>;
     }>();
-    const getCorpusCtx = (corpusId: string) => {
-      const cached = corpusCtxCache.get(corpusId);
+    const getCorpusCtx = (id: string) => {
+      const cached = corpusCtxCache.get(id);
       if (cached) return cached;
-      const corpusFile = `corpus-${corpusId}.db`;
+      const corpusFile = `corpus-${id}.db`;
       if (!hasPackFile(corpusFile)) return null;
       const corpusDb = getPackDb(corpusFile);
       const { meta, worksBySlug } = getCorpusCache(corpusFile);
       const langFile = resolveLangFile("", meta.lang_code!);
       const resolvedPackId = /^lang-(.+)\.db$/.exec(langFile)?.[1] ?? meta.lang_code!;
-      const ctx = { db: corpusDb, meta, worksBySlug, resolvedPackId };
-      corpusCtxCache.set(corpusId, ctx);
+      const ctx = { db: corpusDb, corpusFile, langFile, meta, worksBySlug, resolvedPackId, analysisCache: new Map<number, TokenAnalysisCandidate>() };
+      corpusCtxCache.set(id, ctx);
       return ctx;
     };
 
     const items: DueReviewItem[] = [];
+    const dictJobs: { item: DueReviewItem; promise: Promise<DictHit | null> }[] = [];
+    const dictPromises = new Map<string, Promise<DictHit | null>>();
+    let remaining = 0;
     for (const c of cardRows) {
-      if (items.length >= limit) break;
+      if (excluded?.has(c.id)) continue;
+      if (items.length >= limit) {
+        if (installedIds.has(c.id)) remaining++;
+        continue;
+      }
       const ctx = getCorpusCtx(c.corpus_id);
       if (!ctx) continue;
       const work = ctx.worksBySlug.get(c.work_slug);
@@ -2783,12 +2930,36 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
       const tok = toks[c.tok_idx];
       if (!tok) continue;
       const excerpt = extractTokenExcerpt(row.cite, row.src_text, row.layout_json, tok, 90);
-      const lemmaRow = queryOne<{ id: number; gloss: string }>(
+      const lemmaRow = queryOne<{ id: number; gloss: string; fold: string }>(
         ctx.db,
-        "SELECT id, gloss FROM lemmas WHERE lemma = ? AND homograph = ? LIMIT 1",
+        "SELECT id, gloss, fold FROM lemmas WHERE lemma = ? AND homograph = ? LIMIT 1",
         [c.lemma, c.homograph],
       );
-      items.push({
+      let seg: string | undefined;
+      let isCompound = false;
+      if (tok.analyses.length) {
+        const missing = tok.analyses.filter((aid) => !ctx.analysisCache.has(aid));
+        for (let i = 0; i < missing.length; i += 400) {
+          const slice = missing.slice(i, i + 400);
+          for (const a of queryRows<{ id: number; lemma: string; homograph: string; morph: string; src: string; seg: string | null }>(
+            ctx.db,
+            `SELECT a.id, l.lemma, l.homograph, m.ud AS morph, a.src, a.seg
+             FROM analyses a JOIN lemmas l ON l.id = a.lemma_id JOIN morphs m ON m.id = a.morph_id
+             WHERE a.id IN (${slice.map(() => "?").join(",")})`,
+            slice,
+          )) {
+            ctx.analysisCache.set(a.id, a);
+          }
+        }
+        const candidates = tok.analyses.flatMap((aid) => {
+          const an = ctx.analysisCache.get(aid);
+          return an ? [an] : [];
+        });
+        const resolved = resolveCardSegment(candidates, { lemma: c.lemma, homograph: c.homograph, morphUd: c.morph_ud });
+        seg = resolved.seg;
+        isCompound = resolved.isCompound;
+      }
+      const item: DueReviewItem = {
         card: cardRecord(c),
         vocab: {
           lang: c.lang,
@@ -2812,9 +2983,28 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
         langName: ctx.meta.lang_name!,
         ...(ctx.meta.lang_dir === "rtl" ? { langDir: "rtl" as const } : {}),
         packId: ctx.resolvedPackId,
-      });
+        ...(seg ? { seg } : {}),
+        ...(isCompound ? { isCompound: true } : {}),
+      };
+      items.push(item);
+      if (lemmaRow?.fold) {
+        const dKey = `${ctx.corpusFile}\0${ctx.langFile}\0${lemmaRow.fold}`;
+        let promise = dictPromises.get(dKey);
+        if (!promise) {
+          promise = lookupMergedDict(ctx.corpusFile, ctx.langFile, lemmaRow.fold);
+          dictPromises.set(dKey, promise);
+        }
+        dictJobs.push({ item, promise });
+      }
     }
-    return { items, totalSaved, dueCount, elsewhere: [...elsewhere.values()] };
+    if (dictJobs.length) {
+      const hits = await Promise.all(dictJobs.map((j) => j.promise));
+      for (let i = 0; i < dictJobs.length; i++) {
+        const reading = hits[i]?.reading;
+        if (reading) dictJobs[i]!.item.reading = reading;
+      }
+    }
+    return { items, ...summary, remaining, elsewhere: [...elsewhere.values()] };
   },
 
   submitReview({ cardId, rating }) {
@@ -2834,35 +3024,125 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
       rating,
       now,
     );
-    execSql(
-      userDb,
-      "UPDATE cards SET due_at = ?, stability = ?, difficulty = ?, reviewed_at = ?, changed_at = ? WHERE id = ?",
-      [update.dueAt, update.stability, update.difficulty, now, now, cardId],
-    );
+    const snapshot: ReviewSnapshot = {
+      cardId: card.id,
+      dueAt: card.due_at,
+      stability: card.stability,
+      difficulty: card.difficulty,
+      reviewedAt: card.reviewed_at,
+      changedAt: now,
+    };
+    let promoted = false;
+    let vocabChanged = false;
 
-    if (card.kind === "form") {
-      // A form card trains the tracked grammar it carries (the optative, the dative), never the word.
-      const tracked = loadGrammarStatuses(card.lang);
-      for (const feat of grammarFeaturesOf(card.morph_ud ?? "")) {
-        const current = tracked[feat];
-        if (current === undefined) continue;
-        const next = mergeVocabStatusAfterReview(current, update.status);
-        if (next !== current) writeGrammarStatus(card.lang, feat, next);
+    userDb.exec("BEGIN");
+    try {
+      execSql(
+        userDb,
+        "UPDATE cards SET due_at = ?, stability = ?, difficulty = ?, reviewed_at = ?, changed_at = ? WHERE id = ?",
+        [update.dueAt, update.stability, update.difficulty, now, now, cardId],
+      );
+
+      if (card.kind === "form") {
+        // A form card trains the tracked grammar it carries (the optative, the dative), never the word.
+        const tracked = loadGrammarStatuses(card.lang);
+        const prevGrammar: Record<string, VocabStatus> = {};
+        for (const feat of grammarFeaturesOf(card.morph_ud ?? "")) {
+          const current = tracked[feat];
+          if (current === undefined) continue;
+          const next = mergeVocabStatusAfterReview(current, update.status);
+          if (next !== current) {
+            if (!Object.hasOwn(prevGrammar, feat)) prevGrammar[feat] = current;
+            tracked[feat] = next;
+            writeGrammarStatus(card.lang, feat, next, now);
+            if (current !== VOCAB_KNOWN && next === VOCAB_KNOWN) promoted = true;
+          }
+        }
+        if (Object.keys(prevGrammar).length) snapshot.grammarStatuses = prevGrammar;
+      } else {
+        const nextVocabStatus = mergeVocabStatusAfterReview(prevVocab.status, update.status);
+        if (nextVocabStatus !== prevVocab.status) {
+          snapshot.vocabStatus = prevVocab.status;
+          vocabChanged = true;
+          if (prevVocab.status !== VOCAB_KNOWN && nextVocabStatus === VOCAB_KNOWN) promoted = true;
+          execSql(
+            userDb,
+            "INSERT INTO vocab (lang, lemma, homograph, status, lookups, updated_at, status_at) VALUES (?, ?, ?, ?, 0, ?, ?) "
+            + "ON CONFLICT(lang, lemma, homograph) DO UPDATE SET status = excluded.status, updated_at = excluded.updated_at, "
+            + "status_at = excluded.status_at",
+            [card.lang, card.lemma, card.homograph, nextVocabStatus, now, now],
+          );
+        }
       }
-    } else {
-      const nextVocabStatus = mergeVocabStatusAfterReview(prevVocab.status, update.status);
-      if (nextVocabStatus !== prevVocab.status) {
+      userDb.exec("COMMIT");
+    } catch (err) {
+      userDb.exec("ROLLBACK");
+      throw err;
+    }
+    if (vocabChanged) invalidateFormSearchCache(card.lang);
+    return { ...update, dueReviewCount: getDueReviewCount(), snapshot, promoted };
+  },
+
+  restoreReview({ snapshot }) {
+    const row = queryOne<CardRow & { changed_at: number | null }>(
+      userDb,
+      `SELECT ${CARD_COLUMNS}, changed_at FROM cards WHERE id = ?`,
+      [snapshot.cardId],
+    );
+    if (!row) return { card: null, vocabStatus: null, dueReviewCount: getDueReviewCount() };
+
+    const { pushedThrough } = readSyncMeta(syncSqlOf(userDb));
+    const prevTimes: (number | null | undefined)[] = [snapshot.changedAt, row.changed_at, pushedThrough];
+    if (snapshot.vocabStatus !== undefined) {
+      const v = queryOne<{ status_at: number | null }>(
+        userDb,
+        "SELECT status_at FROM vocab WHERE lang = ? AND lemma = ? AND homograph = ?",
+        [row.lang, row.lemma, row.homograph],
+      );
+      prevTimes.push(v?.status_at);
+    }
+    if (snapshot.grammarStatuses) {
+      for (const feat of Object.keys(snapshot.grammarStatuses)) {
+        const g = queryOne<{ updated_at: number }>(
+          userDb,
+          "SELECT updated_at FROM grammar WHERE lang = ? AND feat = ?",
+          [row.lang, feat],
+        );
+        prevTimes.push(g?.updated_at);
+      }
+    }
+    const restoreAt = nextSyncTimestamp(Date.now(), ...prevTimes);
+
+    userDb.exec("BEGIN");
+    try {
+      execSql(
+        userDb,
+        "UPDATE cards SET due_at = ?, stability = ?, difficulty = ?, reviewed_at = ?, changed_at = ? WHERE id = ?",
+        [snapshot.dueAt, snapshot.stability, snapshot.difficulty, snapshot.reviewedAt, restoreAt, snapshot.cardId],
+      );
+      if (snapshot.vocabStatus !== undefined) {
         execSql(
           userDb,
           "INSERT INTO vocab (lang, lemma, homograph, status, lookups, updated_at, status_at) VALUES (?, ?, ?, ?, 0, ?, ?) "
           + "ON CONFLICT(lang, lemma, homograph) DO UPDATE SET status = excluded.status, updated_at = excluded.updated_at, "
           + "status_at = excluded.status_at",
-          [card.lang, card.lemma, card.homograph, nextVocabStatus, now, now],
+          [row.lang, row.lemma, row.homograph, snapshot.vocabStatus, restoreAt, restoreAt],
         );
-        invalidateFormSearchCache(card.lang);
       }
+      if (snapshot.grammarStatuses) {
+        for (const [feat, prevStatus] of Object.entries(snapshot.grammarStatuses)) {
+          writeGrammarStatus(row.lang, feat, prevStatus, restoreAt);
+        }
+      }
+      userDb.exec("COMMIT");
+    } catch (err) {
+      userDb.exec("ROLLBACK");
+      throw err;
     }
-    return { ...update, dueReviewCount: getDueReviewCount() };
+    if (snapshot.vocabStatus !== undefined) invalidateFormSearchCache(row.lang);
+    const updated = queryOne<CardRow>(userDb, `SELECT ${CARD_COLUMNS} FROM cards WHERE id = ?`, [snapshot.cardId])!;
+    const vocabStatus = getVocabState(row.lang, row.lemma, row.homograph).status;
+    return { card: cardRecord(updated), vocabStatus, dueReviewCount: getDueReviewCount() };
   },
 
   getStudyPassages({ readerId, workSlug, limit = 25 }): StudyPassageHit[] {
