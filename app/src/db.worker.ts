@@ -56,10 +56,20 @@ import { isParadigmSpellingCompatible, type Paradigm } from "../../src/lib/parad
 import { MOVED, resolvePackId, type PackId } from "../../src/sites/registry";
 import { searchSql } from "./search-sql";
 import { createStorageGate } from "./storage-gate";
+import {
+  applyItems,
+  cardKey,
+  collectChanges,
+  deleteCard as deleteCardRow,
+  readSyncMeta,
+  resetSyncMeta,
+  type SyncSql,
+} from "./sync-store";
 import type {
   AnalysisSummary,
   BookmarkRecord,
   BootInfo,
+  CardsElsewhere,
   ConcordanceHit,
   DecodedRow,
   DueReviewItem,
@@ -251,6 +261,11 @@ function queryOne<T extends Record<string, unknown>>(db: Database, sql: string, 
 
 function execSql(db: Database, sql: string, bind?: unknown[]): void {
   db.exec({ sql, bind: bind as never });
+}
+
+/** A database as sync-store.ts reads and writes it. */
+function syncSqlOf(db: Database): SyncSql {
+  return { rows: (sql, bind) => queryRows(db, sql, bind), exec: (sql, bind) => execSql(db, sql, bind) };
 }
 
 function openMemoryDbFromBytes(bytes: Uint8Array, writable = false): Database {
@@ -2410,22 +2425,24 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
     if (!row) {
       execSql(
         userDb,
-        "INSERT INTO cards (lang, lemma, homograph, corpus_id, work_slug, cite, tok_idx, kind, morph_ud, user_note, due_at, created_at) "
-        + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-        [lang, lemma, homograph, corpusId, workSlug, cite, tokIdx, kind, morphUd, userNote ?? null, now, now],
+        "INSERT INTO cards (lang, lemma, homograph, corpus_id, work_slug, cite, tok_idx, kind, morph_ud, user_note, due_at, created_at, "
+        + "changed_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        [lang, lemma, homograph, corpusId, workSlug, cite, tokIdx, kind, morphUd, userNote ?? null, now, now, now],
       );
       row = queryOne<CardRow>(userDb, `SELECT ${CARD_COLUMNS} FROM cards WHERE id = last_insert_rowid()`)!;
+      const identity = { lang, lemma, homograph, corpus_id: corpusId, work_slug: workSlug, cite, tok_idx: tokIdx, kind };
+      execSql(userDb, "DELETE FROM card_tombstones WHERE key = ?", [cardKey(identity)]);
     }
     return { card: cardRecord(row), dueReviewCount: getDueReviewCount() };
   },
 
   deleteCard({ cardId }) {
-    execSql(userDb, "DELETE FROM cards WHERE id = ?", [cardId]);
+    deleteCardRow(syncSqlOf(userDb), cardId, Date.now());
     return { dueReviewCount: getDueReviewCount() };
   },
 
   setCardNote({ cardId, note }): void {
-    execSql(userDb, "UPDATE cards SET user_note = ? WHERE id = ?", [note.trim() || null, cardId]);
+    execSql(userDb, "UPDATE cards SET user_note = ?, changed_at = ? WHERE id = ?", [note.trim() || null, Date.now(), cardId]);
   },
 
   getGrammarInventory({ readerId }): string[] {
@@ -2671,11 +2688,20 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
 
   getDueReviews({ lang, limit = 25, includeAll = false }): ReviewQueueResult {
     const now = Date.now();
+    // Cards in works not downloaded here (saved on another device) wait for them, and the learner hears where.
+    const elsewhere = new Map<string, CardsElsewhere>();
     const scopeRows = queryRows<{ corpus_id: string; work_slug: string; due_at: number | null }>(
       userDb,
       lang ? "SELECT corpus_id, work_slug, due_at FROM cards WHERE lang = ?" : "SELECT corpus_id, work_slug, due_at FROM cards",
       lang ? [lang] : undefined,
-    ).filter((r) => isCardWorkInstalled(r.corpus_id, r.work_slug));
+    ).filter((r) => {
+      if (isCardWorkInstalled(r.corpus_id, r.work_slug)) return true;
+      const key = `${r.corpus_id}\0${r.work_slug}`;
+      const work = elsewhere.get(key);
+      if (work) work.count++;
+      else elsewhere.set(key, { corpusId: r.corpus_id, workSlug: r.work_slug, count: 1 });
+      return false;
+    });
     const totalSaved = scopeRows.length;
     const dueCount = scopeRows.filter((r) => r.due_at === null || r.due_at <= now).length;
 
@@ -2778,7 +2804,7 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
         packId: ctx.resolvedPackId,
       });
     }
-    return { items, totalSaved, dueCount };
+    return { items, totalSaved, dueCount, elsewhere: [...elsewhere.values()] };
   },
 
   submitReview({ cardId, rating }) {
@@ -2800,8 +2826,8 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
     );
     execSql(
       userDb,
-      "UPDATE cards SET due_at = ?, stability = ?, difficulty = ?, reviewed_at = ? WHERE id = ?",
-      [update.dueAt, update.stability, update.difficulty, now, cardId],
+      "UPDATE cards SET due_at = ?, stability = ?, difficulty = ?, reviewed_at = ?, changed_at = ? WHERE id = ?",
+      [update.dueAt, update.stability, update.difficulty, now, now, cardId],
     );
 
     if (card.kind === "form") {
@@ -3352,6 +3378,25 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
     return items;
   },
 
+  getSyncChanges() {
+    // A change made once this returns is at least as late as `through`, so the next push still finds it.
+    const through = Date.now() - 1;
+    const sql = syncSqlOf(userDb);
+    const { cursor, pushedThrough } = readSyncMeta(sql);
+    return { cursor, through, items: collectChanges(sql, pushedThrough) };
+  },
+
+  applySyncItems({ items, cursor, pushedThrough }) {
+    const changed = applyItems(syncSqlOf(userDb), items, { cursor, pushedThrough });
+    // Pulled word statuses change which forms a status-filtered form search returns.
+    if (changed > 0) invalidateFormSearchCache();
+    return { changed, dueReviewCount: getDueReviewCount() };
+  },
+
+  resetSync(): void {
+    resetSyncMeta(syncSqlOf(userDb));
+  },
+
   exportUserDb(): Uint8Array {
     if (poolUtil) {
       return poolUtil.exportFile("/user.db");
@@ -3389,6 +3434,8 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
       // Apply migrations on the staged copy, then reconcile installed_packs with this device's local packs
       // so importing a backup from another device never orphans OPFS files or drops installed packs.
       initUserDbSchema(probe);
+      // Another device's backup carries its sync position; this device starts over and merges it with the account.
+      resetSyncMeta(syncSqlOf(probe));
       const localInstalled = listInstalledPacks();
       probe.exec("BEGIN");
       try {

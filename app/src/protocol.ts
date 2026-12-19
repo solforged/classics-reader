@@ -10,6 +10,7 @@ import type {
   TokenExcerpt,
 } from "../../src/lib/pack-codec";
 import type { Paradigm } from "../../src/lib/paradigm";
+import type { SyncItem } from "../../src/lib/sync-wire";
 import type { BulkVocabChange, ParadigmClozeCell, ReviewRating, ReviewUpdate, VocabStatus } from "./study";
 
 export interface InstalledPackRecord {
@@ -376,10 +377,18 @@ export interface DueReviewItem {
   packId: string;
 }
 
+/** Cards saved in a work this device has not downloaded, which review cannot show until it is. */
+export interface CardsElsewhere {
+  corpusId: string;
+  workSlug: string;
+  count: number;
+}
+
 export interface ReviewQueueResult {
   items: DueReviewItem[];
   totalSaved: number;
   dueCount: number;
+  elsewhere: CardsElsewhere[];
 }
 
 export interface WorkCoverageStats {
@@ -575,6 +584,12 @@ export interface WorkerMethods {
     limit?: number;
     seed?: number;
   }) => ParadigmDrillItem[];
+  /** What changed since the last push, the server cursor, and the time the next push starts from once this one is through. */
+  getSyncChanges: () => { cursor: number; through: number; items: SyncItem[] };
+  /** Merges pulled items and records their cursor; after a sync's last push, also how far its changes reached. */
+  applySyncItems: (args: { items: SyncItem[]; cursor: number; pushedThrough?: number }) => { changed: number; dueReviewCount: number };
+  /** Forgets the sync position: the next sync pushes every change and pulls every item. */
+  resetSync: () => void;
   exportUserDb: () => Uint8Array;
   importUserDb: (args: { bytes: Uint8Array }) => BootInfo;
 }

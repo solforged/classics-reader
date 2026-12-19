@@ -1,133 +1,97 @@
-import { Database, type SQLQueryBindings } from "bun:sqlite";
 import { describe, expect, test } from "bun:test";
-import { join } from "node:path";
-import type { VocabStatus } from "../app/src/study";
-import {
-  createAccount,
-  type D1Database,
-  type D1PreparedStatement,
-  deleteAccount,
-  encodeSyncKey,
-  sync,
-  type SyncResponse,
-  type VocabChoice,
-} from "./sync";
+import { MAX_ITEMS, type SyncItem, type SyncResponse } from "../src/lib/sync-wire";
+import type { D1Database } from "./api";
+import { sync } from "./sync";
+import { createAccount, memoryD1, ORIGIN, post } from "./testing";
 
 const NOW = 1_000_000;
 const DAY = 86_400_000;
 
-/** D1's statement and batch API over an in-memory SQLite, with the production migration applied. */
-async function d1(): Promise<{ raw: Database; db: D1Database }> {
-  const raw = new Database(":memory:");
-  raw.run(await Bun.file(join(import.meta.dir, "migrations", "0001_sync.sql")).text());
-  type Statement = D1PreparedStatement & { rows(): Record<string, unknown>[] };
-  const statement = (sql: string, params: SQLQueryBindings[] = []): Statement => ({
-    bind: (...values) => statement(sql, values as SQLQueryBindings[]),
-    first: async <T>() => raw.query(sql).get(...params) as T | null,
-    run: async () => raw.query(sql).run(...params),
-    rows: () => raw.query(sql).all(...params) as Record<string, unknown>[],
-  });
-  const db: D1Database = {
-    prepare: (sql) => statement(sql),
-    batch: async <T>(stmts: D1PreparedStatement[]) =>
-      raw.transaction(() => stmts.map((s) => ({ results: (s as Statement).rows() as T[] })))(),
-  };
-  return { raw, db };
-}
-
-const accountRequest = (contentType: string | null = "application/json") =>
-  new Request("https://reader.example/api/accounts", {
-    method: "POST",
-    headers: contentType === null ? {} : { "Content-Type": contentType },
-  });
-
 async function account() {
-  const { raw, db } = await d1();
-  const res = await createAccount(db, accountRequest(), NOW);
-  expect(res.status).toBe(201);
-  const { key } = (await res.json()) as { key: string };
-  return { raw, db, key };
+  const { raw, db } = await memoryD1();
+  const { token } = await createAccount(db, NOW);
+  return { raw, db, token };
 }
 
-const request = (
-  method: string,
-  key: string | null,
-  body?: BodyInit,
-  contentType: string | null = method === "POST" ? "application/json" : null,
-  extraHeaders: Record<string, string> = {},
-) => {
-  const headers: Record<string, string> = { ...extraHeaders };
-  if (key !== null) headers.Authorization = `Bearer ${key}`;
-  if (contentType !== null) headers["Content-Type"] = contentType;
-  return new Request("https://reader.example/api/sync", {
-    method,
-    headers,
-    ...(body === undefined ? {} : { body }),
-  });
-};
-
-async function push(db: D1Database, key: string, body: object, now = NOW): Promise<SyncResponse> {
-  const res = await sync(db, request("POST", key, JSON.stringify(body)), now);
+async function push(db: D1Database, token: string, since: number, items: SyncItem[], now = NOW): Promise<SyncResponse> {
+  const res = await sync(db, post("/api/sync", { since, items }, { token }), now);
   expect(res.status).toBe(200);
   return (await res.json()) as SyncResponse;
 }
 
-const word = (lemma: string, status: number, at: number): VocabChoice => ({ lang: "grc", lemma, homograph: "", status: status as VocabStatus, at });
-const pull = async (db: D1Database, key: string) => (await push(db, key, { since: 0, vocab: [], grammar: [] })).vocab;
+const word = (lemma: string, value: string | null, at: number): SyncItem => ({ kind: "vocab", key: lemma, value, at });
+const byKey = (items: SyncItem[]) => items.toSorted((x, y) => x.key.localeCompare(y.key));
 
 describe("sync", () => {
-  test("a second device pulls what the first pushed without bumping seq, and its cursor then skips it", async () => {
-    const { raw, db, key } = await account();
-    const first = await push(db, key, { since: 0, vocab: [word("λόγος", 3, 900)], grammar: [] });
-    expect(first).toEqual({ cursor: 1, vocab: [word("λόγος", 3, 900)], grammar: [] });
+  test("a second device pulls what the first pushed; a read-only poll takes no seq, and the cursor then skips it", async () => {
+    const { raw, db, token } = await account();
+    expect(await push(db, token, 0, [word("λόγος", "3", 900)])).toEqual({ cursor: 1, items: [word("λόγος", "3", 900)] });
 
-    const second = await push(db, key, { since: 0, vocab: [], grammar: [] });
-    expect(second).toEqual({ cursor: 1, vocab: [word("λόγος", 3, 900)], grammar: [] });
-    expect((await push(db, key, { since: second.cursor, vocab: [], grammar: [] })).vocab).toEqual([]);
-    // Read-only polls must not increment accounts.seq.
+    const second = await push(db, token, 0, []);
+    expect(second).toEqual({ cursor: 1, items: [word("λόγος", "3", 900)] });
+    expect((await push(db, token, second.cursor, [])).items).toEqual([]);
     expect(raw.query<{ seq: number }, []>("SELECT seq FROM accounts").get()).toEqual({ seq: 1 });
   });
 
-  test("the later choice wins, a reset to New included, and equal times keep the higher status", async () => {
-    const { db, key } = await account();
-    const since = 0;
-    await push(db, key, { since, vocab: [word("a", 3, 500), word("b", 3, 500)], grammar: [{ lang: "grc", feat: "Mood=Opt", status: 1, at: 500 }] });
-    await push(db, key, {
-      since,
-      vocab: [word("a", 1, 400), word("b", 0, 600), word("b", 1, 600)],
-      grammar: [{ lang: "grc", feat: "Mood=Opt", status: 0, at: 700 }],
-    });
-    const state = await push(db, key, { since, vocab: [], grammar: [] });
-    expect(state.vocab.toSorted((x, y) => x.lemma.localeCompare(y.lemma))).toEqual([word("a", 3, 500), word("b", 1, 600)]);
-    expect(state.grammar).toEqual([{ lang: "grc", feat: "Mood=Opt", status: 0, at: 700 }]);
+  test("the later change wins, a deletion included; at equal times the greater value does, a deletion least", async () => {
+    const { db, token } = await account();
+    await push(db, token, 0, [word("a", "3", 500), word("b", "3", 500), word("c", "1", 500), word("d", null, 500)]);
+    await push(db, token, 0, [word("a", "1", 400), word("b", null, 600), word("c", null, 500), word("d", "1", 500)]);
+    expect(byKey((await push(db, token, 0, [])).items)).toEqual([
+      word("a", "3", 500),
+      word("b", null, 600),
+      word("c", "1", 500),
+      word("d", "1", 500),
+    ]);
   });
 
-  test("a choice dated ahead of the server is stored as made when it arrived", async () => {
-    const { db, key } = await account();
-    const echoed = await push(db, key, { since: 0, vocab: [word("a", 3, NOW + DAY)], grammar: [] });
-    expect(echoed.vocab).toEqual([word("a", 3, NOW)]);
-    await push(db, key, { since: 0, vocab: [word("a", 1, NOW + 1)], grammar: [] }, NOW + 2);
-    expect(await pull(db, key)).toEqual([word("a", 1, NOW + 1)]);
+  test("a push that loses comes back to its device with the winner; one that repeats the stored item stamps nothing", async () => {
+    const { db, token } = await account();
+    const first = await push(db, token, 0, [word("a", "3", 500)]);
+    const stale = await push(db, token, first.cursor, [word("a", "1", 400)]);
+    expect(stale.items).toEqual([word("a", "3", 500)]);
+
+    const echo = await push(db, token, stale.cursor, [word("a", "3", 500)]);
+    expect(echo.items).toEqual([]);
   });
 
-  test("enforces Content-Type: application/json on POST /api/accounts and POST /api/sync", async () => {
-    const { db } = await d1();
-    for (const badType of [null, "text/plain", "application/x-www-form-urlencoded", "multipart/form-data"]) {
-      expect((await createAccount(db, accountRequest(badType), NOW)).status).toBe(415);
+  test("a change dated ahead of the server is stored as made when it arrived", async () => {
+    const { db, token } = await account();
+    expect((await push(db, token, 0, [word("a", "3", NOW + DAY)])).items).toEqual([word("a", "3", NOW)]);
+    await push(db, token, 0, [word("a", "1", NOW + 1)], NOW + 2);
+    expect((await push(db, token, 0, [])).items).toEqual([word("a", "1", NOW + 1)]);
+  });
+
+  test("refuses requests without a session or JSON, and malformed bodies", async () => {
+    const { db, token } = await account();
+    const empty = JSON.stringify({ since: 0, items: [] });
+    const request = (headers: Record<string, string>, body: BodyInit = empty) =>
+      new Request(`${ORIGIN}/api/sync`, { method: "POST", headers, body });
+
+    for (const auth of [null, "Bearer nonsense", `Bearer ${"A".repeat(43)}`]) {
+      const headers: Record<string, string> = { "Content-Type": "application/json" };
+      if (auth) headers.Authorization = auth;
+      expect((await sync(db, request(headers), NOW)).status).toBe(401);
     }
-    const created = await createAccount(db, accountRequest("application/json; charset=utf-8"), NOW);
-    expect(created.status).toBe(201);
-    const { key } = (await created.json()) as { key: string };
-
-    const empty = JSON.stringify({ since: 0, vocab: [], grammar: [] });
-    for (const badType of [null, "text/plain", "application/x-www-form-urlencoded"]) {
-      expect((await sync(db, request("POST", key, empty, badType), NOW)).status).toBe(415);
+    for (const type of ["text/plain", "application/x-www-form-urlencoded", "multipart/form-data"]) {
+      expect((await sync(db, request({ "Content-Type": type, Authorization: `Bearer ${token}` }), NOW)).status).toBe(415);
     }
-    expect((await sync(db, request("POST", key, empty, "Application/JSON; charset=utf-8"), NOW)).status).toBe(200);
+    expect((await sync(db, request({ "Content-Type": "Application/JSON; charset=utf-8", Authorization: `Bearer ${token}` }), NOW)).status)
+      .toBe(200);
+    for (const body of [
+      "{",
+      JSON.stringify({ since: -1, items: [] }),
+      JSON.stringify({ since: 0, items: [{ kind: "Vocab", key: "a", value: "1", at: 1 }] }),
+      JSON.stringify({ since: 0, items: [{ kind: "vocab", key: "", value: "1", at: 1 }] }),
+      JSON.stringify({ since: 0, items: [{ kind: "vocab", key: "a", value: 1, at: 1 }] }),
+      JSON.stringify({ since: 0, items: Array.from({ length: MAX_ITEMS + 1 }, (_, i) => word(`w${i}`, "1", 1)) }),
+    ]) {
+      expect((await sync(db, request({ "Content-Type": "application/json", Authorization: `Bearer ${token}` }, body), NOW)).status).toBe(400);
+    }
   });
 
-  test("enforces body byte limit via Content-Length pre-check and bounded stream read", async () => {
-    const { db, key } = await account();
+  test("enforces the body byte limit by Content-Length before reading, and while streaming without one", async () => {
+    const { db, token } = await account();
     let streamRead = false;
     const precheckStream = new ReadableStream<Uint8Array>({
       pull(controller) {
@@ -136,13 +100,16 @@ describe("sync", () => {
         controller.close();
       },
     }, { highWaterMark: 0 });
-    const precheckReq = request("POST", key, precheckStream, "application/json", { "Content-Length": String((1 << 20) + 1) });
-    const prechecked = await sync(db, precheckReq, NOW);
-    expect(prechecked.status).toBe(413);
+    const headers = { "Content-Type": "application/json", Authorization: `Bearer ${token}` };
+    const precheckReq = new Request(`${ORIGIN}/api/sync`, {
+      method: "POST",
+      headers: { ...headers, "Content-Length": String((1 << 20) + 1) },
+      body: precheckStream,
+    });
+    expect((await sync(db, precheckReq, NOW)).status).toBe(413);
     expect(streamRead).toBe(false);
     expect(precheckReq.bodyUsed).toBe(false);
 
-    // Oversized stream without Content-Length stops reading as soon as the cap is exceeded.
     let chunksPulled = 0;
     let cancelled = false;
     const chunk = new Uint8Array(256 * 1024);
@@ -155,41 +122,9 @@ describe("sync", () => {
         cancelled = true;
       },
     }, { highWaterMark: 0 });
-    const streamed = await sync(db, request("POST", key, hugeStream, "application/json"), NOW);
+    const streamed = await sync(db, new Request(`${ORIGIN}/api/sync`, { method: "POST", headers, body: hugeStream }), NOW);
     expect(streamed.status).toBe(413);
-    expect(chunksPulled).toBe(5); // 4 × 256 KiB = 1 MiB, 5th chunk crosses limit and aborts
+    expect(chunksPulled).toBe(5); // 4 × 256 KiB = 1 MiB; the 5th chunk crosses the limit and aborts
     expect(cancelled).toBe(true);
-  });
-
-  test("accepts a key typed in lower case with dashes, and refuses unknown keys and malformed bodies", async () => {
-    const { db, key } = await account();
-    const typed = key.toLowerCase().replace(/(.{4})(?=.)/g, "$1-");
-    expect((await push(db, typed, { since: 0, vocab: [], grammar: [] })).cursor).toBe(0);
-
-    const empty = JSON.stringify({ since: 0, vocab: [], grammar: [] });
-    for (const bad of [null, "nonsense", encodeSyncKey(new Uint8Array(16))]) {
-      expect((await sync(db, request("POST", bad, empty), NOW)).status).toBe(401);
-    }
-    for (const body of [
-      "{",
-      JSON.stringify({ since: -1, vocab: [], grammar: [] }),
-      JSON.stringify({ since: 0, vocab: [word("a", 2, 1)], grammar: [] }),
-      JSON.stringify({ since: 0, vocab: [{ lang: "grc", lemma: "a", status: 1, at: 1 }], grammar: [] }),
-      JSON.stringify({ since: 0, vocab: Array.from({ length: 5001 }, (_, i) => word(`w${i}`, 1, 1)), grammar: [] }),
-    ]) {
-      expect((await sync(db, request("POST", key, body), NOW)).status).toBe(400);
-    }
-  });
-
-  test("deleting an account removes its statuses and retires its key", async () => {
-    const { raw, db, key } = await account();
-    const other = await account();
-    await push(db, key, { since: 0, vocab: [word("a", 3, 1)], grammar: [{ lang: "grc", feat: "Case=Dat", status: 1, at: 1 }] });
-
-    expect((await deleteAccount(db, request("DELETE", key))).status).toBe(204);
-    expect((await sync(db, request("POST", key, JSON.stringify({ since: 0, vocab: [], grammar: [] })), NOW)).status).toBe(401);
-    expect(raw.query("SELECT (SELECT COUNT(*) FROM vocab) + (SELECT COUNT(*) FROM grammar) + (SELECT COUNT(*) FROM accounts) AS n").get())
-      .toEqual({ n: 0 });
-    expect((await push(other.db, other.key, { since: 0, vocab: [], grammar: [] })).cursor).toBe(0);
   });
 });

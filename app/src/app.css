@@ -3284,6 +3284,15 @@ abbr[title] { text-decoration: underline dotted var(--faint); text-underline-off
 .storage-backup h3 { margin: 0; font-size: 1rem; }
 .storage-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.75rem; }
 #cr-storage-modal .rule-btn { min-height: 2.5rem; }
+.modal-body > p:first-child { margin-top: 0; }
+.sync-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1rem 0;
+}
+#cr-sync-modal .rule-btn { min-height: 2.5rem; }
+.sync-note { margin: 0.8rem 0 0; font-size: 0.85rem; }
 
 /* ------------------------------------------------------------------ Responsive & Print */
 @media (max-width: 1119px) {

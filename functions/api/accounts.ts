@@ -1,4 +1,4 @@
-import { createAccount, deleteAccount, type SyncContext } from "../../server/sync";
+import type { ApiContext } from "../../server/api";
+import { deleteAccount } from "../../server/accounts";
 
-export const onRequestPost = ({ request, env }: SyncContext) => createAccount(env.SYNC_DB, request, Date.now());
-export const onRequestDelete = ({ request, env }: SyncContext) => deleteAccount(env.SYNC_DB, request);
+export const onRequestDelete = ({ request, env }: ApiContext) => deleteAccount(env.SYNC_DB, request);

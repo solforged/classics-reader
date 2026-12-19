@@ -1,3 +1,4 @@
-import { sync, type SyncContext } from "../../server/sync";
+import type { ApiContext } from "../../server/api";
+import { sync } from "../../server/sync";
 
-export const onRequestPost = ({ request, env }: SyncContext) => sync(env.SYNC_DB, request, Date.now());
+export const onRequestPost = ({ request, env }: ApiContext) => sync(env.SYNC_DB, request, Date.now());

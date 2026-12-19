@@ -185,9 +185,17 @@ CREATE TABLE IF NOT EXISTS cards (
   stability REAL,
   difficulty REAL,
   reviewed_at INTEGER,
-  created_at INTEGER NOT NULL
+  created_at INTEGER NOT NULL,
+  -- When the card was last saved, reviewed or annotated. Sync merges cards by it.
+  changed_at INTEGER
 );
 CREATE INDEX IF NOT EXISTS idx_cards_lemma ON cards(lang, lemma, homograph);
+
+-- A deleted card's sync key (app/src/sync-store.ts) and when it was deleted, so the deletion reaches other devices.
+CREATE TABLE IF NOT EXISTS card_tombstones (
+  key TEXT PRIMARY KEY,
+  at INTEGER NOT NULL
+) WITHOUT ROWID;
 
 -- A reset to New stays as a status-0 row, so its updated_at can win over an older status from another device.
 CREATE TABLE IF NOT EXISTS grammar (
@@ -278,8 +286,8 @@ export function migrateMovedCorpora(
 /**
  * Applies `USER_DB_SCHEMA`, idempotently migrates legacy `user.db` databases whose `cards` table
  * predates per-card FSRS columns (`due_at`, `stability`, `difficulty`, `reviewed_at`) or card kinds
- * (`kind`, word or form), adds `vocab.status_at`, folds the retired Familiar word status (2) into Known (3),
- * and optionally migrates `corpus_id` references for moved readers.
+ * (`kind`, word or form), adds `vocab.status_at` and `cards.changed_at`, folds the retired Familiar word status (2)
+ * into Known (3), and optionally migrates `corpus_id` references for moved readers.
  */
 export function ensureUserDbSchema(
   adapter: UserDbSqlAdapter,
@@ -297,6 +305,7 @@ export function ensureUserDbSchema(
     if (!cardCols.has("difficulty")) adapter.exec("ALTER TABLE cards ADD COLUMN difficulty REAL");
     if (!cardCols.has("reviewed_at")) adapter.exec("ALTER TABLE cards ADD COLUMN reviewed_at INTEGER");
     if (!cardCols.has("kind")) adapter.exec("ALTER TABLE cards ADD COLUMN kind TEXT NOT NULL DEFAULT 'word'");
+    if (!cardCols.has("changed_at")) adapter.exec("ALTER TABLE cards ADD COLUMN changed_at INTEGER");
     if (addedDueAt) {
       adapter.exec(
         "UPDATE cards SET "
@@ -308,6 +317,8 @@ export function ensureUserDbSchema(
         + "WHERE due_at IS NULL",
       );
     }
+    // The last review is the latest change a card without changed_at shows; the backfill above may have just set it.
+    if (!cardCols.has("changed_at")) adapter.exec("UPDATE cards SET changed_at = COALESCE(reviewed_at, created_at)");
     if (addedStatusAt) {
       adapter.exec("ALTER TABLE vocab ADD COLUMN status_at INTEGER");
       // updated_at is the best surviving guess, late when lookups followed the choice. A status-0 row without lookups

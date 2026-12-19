@@ -3,6 +3,18 @@ import type { LanguagePack } from "../../src/lang/types";
 import { formatCite, resolveCite } from "../../src/lib/cite";
 import type { CatalogWork } from "../../src/lib/pack-codec";
 import { PACK_CODES, READERS, type ReaderId } from "../../src/sites/registry";
+import {
+  addPasskey,
+  createAccount,
+  deleteAccount,
+  onSyncStatus,
+  passkeysSupported,
+  signIn,
+  signOut,
+  syncNow,
+  syncStatus,
+  type SyncStatus,
+} from "./account";
 import { db } from "./db.client";
 import { activeDisplayScript, setDisplayScript } from "./packs";
 import { esc, formatBytes } from "./render";
@@ -405,6 +417,7 @@ export function renderTopbar(options: TopbarOptions): string {
       ${search}
       <nav class="topbar-right" aria-label="Library tools">
         ${review}
+        ${syncButtonHtml()}
         <button type="button" class="bar-btn" id="cat-storage">Downloads</button>
         ${popBtn("aa", "dialog", "Aa", false)}
       </nav>
@@ -637,7 +650,16 @@ export function wireTopbar(options: {
   };
   window.addEventListener("glossa:review-updated", refreshReviewBadge);
   document.addEventListener("keydown", onKey);
+  const syncBtn = document.getElementById("tb-sync");
+  syncBtn?.addEventListener("click", () => openSyncModal());
+  const unsubscribeSync = onSyncStatus((s) => {
+    if (!syncBtn) return;
+    const { label, title } = syncButton(s);
+    syncBtn.textContent = label;
+    syncBtn.title = title;
+  });
   return () => {
+    unsubscribeSync();
     document.removeEventListener("keydown", onKey);
     document.removeEventListener("click", onDocClick);
     window.removeEventListener("resize", placePop);
@@ -959,6 +981,7 @@ export function openCommandPalette(): void {
       add("App", [
         ...(ctx.workSlug ? [] : themeActions),
         { title: "Offline storage & backup", hint: "OPFS · user.db", run: () => openStorageModal() },
+        { title: "Sync across devices", hint: "Passkey", run: () => openSyncModal() },
       ], 4);
     }
     return out;
@@ -1137,6 +1160,7 @@ export function openStorageModal(): void {
           <h3>Learner database</h3>
           <div class="ui-sans muted">Progress, bookmarks, vocabulary, cards</div>
           <div class="storage-actions">
+            <button class="rule-btn" type="button" id="st-sync">Sync…</button>
             <button class="rule-btn" type="button" id="st-export">Export user.db</button>
             <button class="rule-btn" type="button" id="st-import">Import</button>
             <input type="file" id="st-import-file" accept=".db,.sqlite,.sqlite3" hidden />
@@ -1151,6 +1175,10 @@ export function openStorageModal(): void {
     </div>`;
 
     backdrop.querySelector("#st-close")?.addEventListener("click", close);
+    backdrop.querySelector("#st-sync")?.addEventListener("click", () => {
+      close();
+      openSyncModal();
+    });
     backdrop.querySelectorAll<HTMLButtonElement>("[data-rm-reader]").forEach((btn) => {
       btn.addEventListener("click", async () => {
         btn.disabled = true;
@@ -1246,5 +1274,153 @@ export function openStorageModal(): void {
   // Back or a link leaves the page; removing a pack re-renders the same route and keeps the modal open.
   window.addEventListener("hashchange", close);
   renderInner();
+  document.body.append(backdrop);
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Sync Modal: passkey sign-in and the account's devices
+
+const RELATIVE_TIME = new Intl.RelativeTimeFormat(undefined, { numeric: "auto" });
+
+function syncedAgo(at: number): string {
+  const minutes = Math.round((at - Date.now()) / 60_000);
+  if (minutes > -1) return "just now";
+  if (minutes > -60) return RELATIVE_TIME.format(minutes, "minute");
+  const hours = Math.round(minutes / 60);
+  return hours > -24 ? RELATIVE_TIME.format(hours, "hour") : RELATIVE_TIME.format(Math.round(hours / 24), "day");
+}
+
+/** The library bar's Sync button: a word or two, with the detail in its title. */
+function syncButton(s: SyncStatus): { label: string; title: string } {
+  switch (s.state) {
+    case "signed-out":
+      return { label: "Sign in", title: "Sign in with a passkey to sync your words and cards across devices" };
+    case "syncing":
+      return { label: "Syncing…", title: "Syncing your words and cards" };
+    case "failed":
+      return { label: "Not synced", title: `Sync failed: ${s.message}` };
+    case "idle":
+      return { label: "Synced", title: s.lastSyncedAt ? `Synced ${syncedAgo(s.lastSyncedAt)}` : "Signed in" };
+  }
+}
+
+function syncButtonHtml(): string {
+  const { label, title } = syncButton(syncStatus());
+  return `<button type="button" class="bar-btn" id="tb-sync" title="${esc(title)}">${esc(label)}</button>`;
+}
+
+let closeActiveSync: (() => void) | null = null;
+
+export function openSyncModal(): void {
+  closeActiveSync?.();
+  const backdrop = document.createElement("div");
+  backdrop.id = "cr-sync-modal";
+  backdrop.className = "modal-backdrop";
+  let busy = false;
+
+  const statusLine = (s: Exclude<SyncStatus, { state: "signed-out" }>): string => {
+    if (s.state === "syncing") return "Signed in · syncing…";
+    const last = s.lastSyncedAt ? `synced ${syncedAgo(s.lastSyncedAt)}` : "not synced yet";
+    return s.state === "failed" ? `Signed in · sync failed: ${esc(s.message)} (${last})` : `Signed in · ${last}`;
+  };
+
+  const render = () => {
+    const s = syncStatus();
+    let body: string;
+    if (!passkeysSupported()) {
+      body = `<p>This browser cannot use passkeys, so it cannot sign in to sync. Your words and cards stay on this device;
+        <em>Export user.db</em> under Offline storage moves them by hand.</p>`;
+    } else if (s.state === "signed-out") {
+      body = `<p>Sign in with a passkey to keep your words, tracked grammar and review cards the same on every device.
+          There is no email or password: the passkey stays in your password manager or on your phone.</p>
+        <div class="sync-actions">
+          <button class="rule-btn primary" type="button" data-sync="sign-in">Sign in with a passkey</button>
+          <button class="rule-btn" type="button" data-sync="create">Create an account</button>
+        </div>
+        <p class="ui-sans muted sync-note">On a device without the passkey, choose your phone when the browser asks for one.
+          Signing in merges this device's words and cards with the account's.</p>`;
+    } else {
+      body = `<p class="ui-sans" role="status">${statusLine(s)}</p>
+        <div class="sync-actions">
+          <button class="rule-btn" type="button" data-sync="now">Sync now</button>
+          <button class="rule-btn" type="button" data-sync="add">Add a passkey on this device</button>
+          <button class="rule-btn" type="button" data-sync="sign-out">Sign out</button>
+        </div>
+        <p class="ui-sans muted sync-note">Words, tracked grammar and review cards sync; reading progress and bookmarks stay
+          on each device. A card comes up for review once its text is downloaded here.</p>
+        <p class="sync-note"><button class="text-action muted-action" type="button" data-sync="delete">Delete account…</button></p>`;
+    }
+    backdrop.innerHTML = `<div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="sync-title">
+      <div class="modal-head">
+        <h2 id="sync-title">Sync across devices</h2>
+        <button class="scholia-close" type="button" id="sync-close" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">${body}</div>
+    </div>`;
+    backdrop.querySelector("#sync-close")?.addEventListener("click", close);
+    backdrop.querySelectorAll<HTMLButtonElement>("[data-sync]").forEach((btn) => {
+      btn.disabled = busy;
+      btn.addEventListener("click", () => void act(btn.dataset.sync!));
+    });
+  };
+
+  const act = async (action: string) => {
+    if (action === "delete") {
+      toast("Delete the account and everything synced to it? This device keeps its own copy.", {
+        actionLabel: "Delete",
+        onAction: () => void act("delete-confirmed"),
+      });
+      return;
+    }
+    busy = true;
+    render();
+    try {
+      if (action === "sign-in") {
+        await signIn();
+        toast("Signed in");
+      } else if (action === "create") {
+        await createAccount();
+        toast("Account created. Sign in with the same passkey on your other devices.", { durationMs: 5200 });
+      } else if (action === "now") {
+        await syncNow(true);
+      } else if (action === "add") {
+        await addPasskey();
+        toast("Added a passkey on this device");
+      } else if (action === "sign-out") {
+        await signOut();
+        toast("Signed out. Your words and cards stay on this device.");
+      } else if (action === "delete-confirmed") {
+        await deleteAccount();
+        toast("Deleted the account. Your words and cards stay on this device.");
+      }
+    } catch (err) {
+      toast(err instanceof Error ? err.message : String(err), { durationMs: 5200 });
+    } finally {
+      busy = false;
+      if (backdrop.isConnected) render();
+    }
+  };
+
+  const unsubscribe = onSyncStatus(() => {
+    if (backdrop.isConnected) render();
+  });
+  const close = () => {
+    if (closeActiveSync === close) closeActiveSync = null;
+    unsubscribe();
+    document.removeEventListener("keydown", onKey);
+    window.removeEventListener("hashchange", close);
+    backdrop.remove();
+  };
+  closeActiveSync = close;
+  const onKey = (e: KeyboardEvent) => {
+    if (e.key === "Escape") close();
+  };
+
+  backdrop.addEventListener("click", (e) => {
+    if (e.target === backdrop) close();
+  });
+  document.addEventListener("keydown", onKey);
+  window.addEventListener("hashchange", close);
+  render();
   document.body.append(backdrop);
 }

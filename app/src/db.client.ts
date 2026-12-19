@@ -5,6 +5,7 @@ import type { BootInfo, InstallProgress, RpcRequest, RpcResponse, WorkerMethodNa
 const CHANNEL_NAME = "classics-reader-storage";
 
 type Pending = {
+  method: WorkerMethodName;
   resolve: (value: unknown) => void;
   reject: (err: Error) => void;
 };
@@ -114,6 +115,7 @@ export class ReaderDbClient {
   private readonly disposers: (() => void)[] = [];
   private readonly pending = new Map<number, Pending>();
   private readonly progressListeners = new Set<(p: InstallProgress) => void>();
+  private readonly doneListeners = new Set<(method: WorkerMethodName) => void>();
   private readonly storageListeners = new Set<(event: StorageChangeEvent) => void>();
   private readonly beforePauseListeners = new Set<() => void>();
   private nextId = 1;
@@ -138,8 +140,12 @@ export class ReaderDbClient {
       const entry = this.pending.get(msg.id);
       if (!entry) return;
       this.pending.delete(msg.id);
-      if (msg.ok) entry.resolve(msg.result);
-      else entry.reject(new Error(msg.error));
+      if (msg.ok) {
+        entry.resolve(msg.result);
+        for (const fn of this.doneListeners) fn(entry.method);
+      } else {
+        entry.reject(new Error(msg.error));
+      }
     });
     this.worker.onError((message, fatal) => this.failPending(new Error(message || "SQLite worker crashed"), fatal));
 
@@ -193,6 +199,12 @@ export class ReaderDbClient {
   onProgress(listener: (p: InstallProgress) => void): () => void {
     this.progressListeners.add(listener);
     return () => this.progressListeners.delete(listener);
+  }
+
+  /** Hears each call that succeeded, by method: sync learns of writes this way. */
+  onDone(listener: (method: WorkerMethodName) => void): () => void {
+    this.doneListeners.add(listener);
+    return () => this.doneListeners.delete(listener);
   }
 
   onStorageChange(listener: (event: StorageChangeEvent) => void): () => void {
@@ -286,7 +298,7 @@ export class ReaderDbClient {
     if (this.fatalError) return Promise.reject(this.fatalError);
     const id = this.nextId++;
     return new Promise((resolve, reject) => {
-      this.pending.set(id, { resolve: resolve as (v: unknown) => void, reject });
+      this.pending.set(id, { method, resolve: resolve as (v: unknown) => void, reject });
       const payload: RpcRequest<K> = { id, method, args };
       try {
         this.worker.postMessage(payload);

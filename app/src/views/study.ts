@@ -5,9 +5,9 @@ import { formatCite } from "../../../src/lib/cite";
 import { renderTopbar, wireTopbar } from "../chrome";
 import { db } from "../db.client";
 import { applyDisplayScript, loadLanguagePack } from "../packs";
-import type { DueReviewItem, MorphDrillItem, ParadigmDrillItem, ReaderHomeData } from "../protocol";
+import type { CardsElsewhere, DueReviewItem, MorphDrillItem, ParadigmDrillItem, ReaderHomeData } from "../protocol";
 import { esc } from "../render";
-import { appState, libraryCrumbs, packIdForReader, toast } from "../state";
+import { appState, findCatalogReader, libraryCrumbs, packIdForReader, toast } from "../state";
 import {
   availableParadigmKinds,
   checkParadigmAnswer,
@@ -798,12 +798,30 @@ async function renderParadigmsTab(
 // ---------------------------------------------------------------------------------------------------------------
 // Tab 4 & Standalone Global Route: Contextual FSRS Review
 
+/** Cards saved in texts this device has not downloaded (on another device, then synced), with links that download them. */
+function elsewhereHtml(works: readonly CardsElsewhere[]): string {
+  if (!works.length) return "";
+  const total = works.reduce((n, w) => n + w.count, 0);
+  const items = works.map((w) => {
+    const reader = findCatalogReader(w.corpusId);
+    const work = [...(reader?.works ?? []), ...(reader?.collections?.flatMap((c) => c.works) ?? [])].find((x) => x.slug === w.workSlug);
+    const title = reader && work ? `${reader.shortName} · ${work.title}` : `${w.corpusId} · ${w.workSlug}`;
+    const href = `#/${encodeURIComponent(w.corpusId)}/read/${encodeURIComponent(w.workSlug)}`;
+    return `<li><a href="${href}">${esc(title)}</a> <span class="muted">(${w.count})</span></li>`;
+  });
+  return `<div class="wb-elsewhere">
+    <p class="muted">${total} saved ${total === 1 ? "card waits for a text" : "cards wait for texts"} not downloaded on this device. Open one to download it:</p>
+    <ul>${items.join("")}</ul>
+  </div>`;
+}
+
 async function renderReviewPane(
   pane: HTMLElement,
   options: { lang?: string; home?: ReaderHomeData; isActive?: () => boolean },
 ): Promise<() => void> {
   const isActive = options.isActive ?? (() => true);
   let queue: DueReviewItem[] = [];
+  let elsewhere: CardsElsewhere[] = [];
   let totalSaved = 0;
   let practiceAll = false;
   let idx = 0;
@@ -826,6 +844,7 @@ async function renderReviewPane(
     if (stale(seq)) return;
     practiceAll = includeAll;
     queue = res.items;
+    elsewhere = res.elsewhere;
     totalSaved = res.totalSaved;
     idx = 0;
     revealed = false;
@@ -844,7 +863,10 @@ async function renderReviewPane(
         ${totalSaved > 0
           ? `<p class="muted">${totalSaved} saved ${totalSaved === 1 ? "passage" : "passages"} scheduled for later.</p>
              <p><button class="rule-btn" type="button" id="rv-practice">Practice saved (${totalSaved})</button></p>`
+          : elsewhere.length
+          ? ""
           : `<p class="muted">While reading any text, click a word and select <em>Save word</em> or <em>Save form</em> in the margin to build contextual review cards.</p>`}
+        ${elsewhereHtml(elsewhere)}
       </div>`;
       pane.querySelector("#rv-practice")?.addEventListener("click", () => void loadQueue(true));
       return;
@@ -876,6 +898,7 @@ async function renderReviewPane(
           <a href="#/">Return to catalogue</a>
           ${!remainingDue && totalSaved > 0 ? `<button class="text-action" type="button" id="rv-practice">Practice saved (${totalSaved})</button>` : ""}
         </div>
+        ${elsewhereHtml(elsewhere)}
       </div>`;
       pane.querySelector("#rv-continue")?.addEventListener("click", () => void loadQueue(false));
       pane.querySelector("#rv-practice")?.addEventListener("click", () => void loadQueue(true));

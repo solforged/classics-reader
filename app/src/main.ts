@@ -1,6 +1,7 @@
 // Offline-first Glossa v2 entry point & hash router.
 import "./app.css";
 import { MOVED, READER_VIEWS } from "../../src/sites/registry";
+import { startSync } from "./account";
 import { syncStorageBanner } from "./chrome";
 import { db, type StorageChangeEvent } from "./db.client";
 import { applyManuscriptAttrs, clearManuscriptAttrs, ensureManuscriptCss } from "./manuscript";
@@ -314,6 +315,7 @@ async function main(): Promise<void> {
 
   window.addEventListener("hashchange", () => void renderRoute());
   await renderRoute();
+  startSync();
   // The library lists packs and their updates; other views pick up the new catalog on their next render.
   if (cached) {
     void appState.catalogSettled.then((changed) => {
