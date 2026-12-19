@@ -166,7 +166,7 @@ input, select { font: inherit; color: inherit; }
   letter-spacing: 0;
   text-transform: none;
 }
-.col.source:lang(sa-Deva) { font-size: 1.12em; line-height: 1.92; }
+.col.source:lang(sa-Deva) { font-size: 1.12em; line-height: calc(var(--reader-leading) * 1.92 / 1.66); }
 
 :lang(lzh) {
   font-family: "Noto Serif TC", "Source Han Serif TC", "Noto Serif CJK TC", "Songti TC", "STSongti-TC-Regular", "PMingLiU", "MingLiU", "AR PL UMing TW", var(--serif);
@@ -177,14 +177,14 @@ input, select { font: inherit; color: inherit; }
   hyphens: manual;
   line-break: strict;
 }
-.col.source:lang(lzh) { font-size: 1.18em; line-height: 1.95; }
+.col.source:lang(lzh) { font-size: 1.18em; line-height: calc(var(--reader-leading) * 1.95 / 1.66); }
 
 [lang="got-Goth"] {
   --serif: "Noto Sans Gothic", "Segoe UI Historic", "Noto Sans Gothic Subset", var(--font-serif);
   font-family: var(--serif);
   font-style: normal;
   font-size: 0.86em;
-  line-height: 1.72;
+  line-height: calc(var(--reader-leading) * 1.72 / 1.66);
 }
 [lang="got-Goth"] [lang="got-Goth"] { font-size: 1em; }
 
@@ -194,7 +194,7 @@ input, select { font: inherit; color: inherit; }
   font-family: var(--serif);
   font-style: normal;
 }
-.col.source[lang="cu"] { font-size: 1em; line-height: 1.8; }
+.col.source[lang="cu"] { font-size: 1em; line-height: calc(var(--reader-leading) * 1.8 / 1.66); }
 
 [lang="hbo"], [lang="he"] {
   font-size: 1.08em;
@@ -209,7 +209,7 @@ input, select { font: inherit; color: inherit; }
 }
 :is([lang="hbo"], [lang="he"]):not([dir]) { direction: rtl; }
 :is([lang="hbo"], [lang="he"]) :is([lang="hbo"], [lang="he"]) { font-size: 1em; }
-.col[lang="hbo"], .col[lang="he"] { font-size: 1.16em; line-height: 1.95; }
+.col[lang="hbo"], .col[lang="he"] { font-size: 1.16em; line-height: calc(var(--reader-leading) * 1.95 / 1.66); }
 
 [lang="ar"], [lang="fa"] {
   font-size: 1.18em;
@@ -223,11 +223,11 @@ input, select { font: inherit; color: inherit; }
 }
 :is([lang="ar"], [lang="fa"]):not([dir]) { direction: rtl; }
 :is([lang="ar"], [lang="fa"]) :is([lang="ar"], [lang="fa"]) { font-size: 1em; }
-.col[lang="ar"], .col[lang="fa"] { font-size: 1.3em; line-height: 1.9; }
+.col[lang="ar"], .col[lang="fa"] { font-size: 1.3em; line-height: calc(var(--reader-leading) * 1.9 / 1.66); }
 @media (min-width: 761px) {
-  .col[lang="ar"], .desk.is-rtl-facing .col[lang="fa"] { font-size: 1.26em; line-height: 1.92; }
+  .col[lang="ar"], .desk.is-rtl-facing .col[lang="fa"] { font-size: 1.26em; line-height: calc(var(--reader-leading) * 1.92 / 1.66); }
 }
-.col[lang="fa"] .stanza:has(.hemi) { line-height: 2.02; }
+.col[lang="fa"] .stanza:has(.hemi) { line-height: calc(var(--reader-leading) * 2.02 / 1.66); }
 h1:is([lang="ar"], [lang="fa"], [lang="hbo"], [lang="he"]) { line-height: 1.48; letter-spacing: 0; }
 .lane-raw { font-family: var(--mono); font-size: 0.84em; color: var(--muted); }
 
@@ -2022,6 +2022,7 @@ body.mode-source .row {
   left: -2.4rem;
   width: 1.9rem;
   text-align: right;
+  text-indent: 0;
   font-family: var(--sans);
   font-size: 0.66rem;
   color: var(--faint);
@@ -2029,7 +2030,8 @@ body.mode-source .row {
   top: 0.24em;
 }
 .hem { display: inline-block; width: 2.2em; }
-.hemi { display: inline-block; }
+/* Reset text-indent so inline-block hemistichs do not double-apply .stanza .l's hanging indent. */
+.hemi { display: inline-block; text-indent: 0; }
 .cz { display: inline-block; width: 1.1em; }
 
 /* Persian/Arabic bayts (e.g. Shahnameh): indented couplet pairs when narrow, 2-column paired grid in single-column/wide source mode. */
@@ -2110,6 +2112,11 @@ body.mode-source .source-notes { display: flex; }
   background: var(--accent-soft);
   box-shadow: inset 0 -1.5px var(--accent);
 }
+/* Hebrew niqqud/meteg and Devanagari subscript matras sit along the inline box bottom edge. */
+.w:is(:lang(hbo), :lang(he), :lang(sa-Deva)).is-active {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  box-shadow: 0 0 0 1px var(--accent-line);
+}
 
 /* Opt-in quiet vocabulary marks */
 body.marks-on .w[data-s="0"] {
@@ -2122,22 +2129,25 @@ body.marks-on .w[data-s="1"] {
   text-underline-offset: 0.22em;
   text-decoration-thickness: 1.2px;
 }
-/* RTL scripts carry niqqud/harakāt below the baseline: use a soft background tint instead of dotted underlines. */
-body.marks-on :is([lang="hbo"], [lang="he"], [lang="ar"], [lang="fa"]) .w[data-s="0"] {
+/* Scripts with below-baseline marks (niqqud, harakāt, Devanagari matras/virama) use soft tints instead of underlines. */
+body.marks-on .w:is(:lang(hbo), :lang(he), :lang(ar), :lang(fa), :lang(sa-Deva))[data-s="0"] {
   text-decoration: none;
   background: color-mix(in srgb, var(--accent) 10%, transparent);
 }
-body.marks-on :is([lang="hbo"], [lang="he"], [lang="ar"], [lang="fa"]) .w[data-s="1"] {
+body.marks-on .w:is(:lang(hbo), :lang(he), :lang(ar), :lang(fa), :lang(sa-Deva))[data-s="1"] {
   text-decoration: none;
   background: color-mix(in srgb, var(--mark-learning) 16%, transparent);
 }
-body.marks-on :is([lang="hbo"], [lang="he"], [lang="ar"], [lang="fa"]) .w[data-s]:hover,
-body.marks-on :is([lang="hbo"], [lang="he"], [lang="ar"], [lang="fa"]) .w[data-s].is-active {
+body.marks-on .w:is(:lang(hbo), :lang(he), :lang(ar), :lang(fa), :lang(sa-Deva))[data-s]:hover,
+body.marks-on .w:is(:lang(hbo), :lang(he), :lang(ar), :lang(fa), :lang(sa-Deva))[data-s].is-active {
   background: color-mix(in srgb, var(--accent) 18%, transparent);
 }
 /* Grammar being learned (the optative, the dative) in any word: a low highlighter band, beside the word marks */
 body.marks-on .w[data-g] { box-shadow: inset 0 -0.38em var(--mark-grammar); }
 body.marks-on .w[data-g].is-active { box-shadow: inset 0 -1.5px var(--accent), inset 0 -0.38em var(--mark-grammar); }
+body.marks-on .w:is(:lang(hbo), :lang(he), :lang(sa-Deva))[data-g].is-active {
+  box-shadow: 0 0 0 1px var(--accent-line), inset 0 -0.38em var(--mark-grammar);
+}
 /* Highlight lens: one form picked out on the page, with or without Marks */
 .w[data-lens] { background: var(--hit); border-radius: 2px; }
 
@@ -2363,7 +2373,7 @@ body.mode-veil .col.translation[aria-expanded="true"] {
   margin: 0 0 0.65rem;
   padding: 0.45rem 0.65rem;
   background: color-mix(in srgb, var(--surface-2) 60%, var(--bg));
-  border-left: 2px solid var(--accent-line);
+  border-inline-start: 2px solid var(--accent-line);
 }
 .sandhi-parts {
   font-size: 1.04rem;
@@ -3802,9 +3812,53 @@ dialog.fig-lightbox::backdrop {
 }
 
 @media print {
-  /* Printing must lay out every row, not just the ones near the viewport. */
-  .row { content-visibility: visible; }
-  .topbar, .outline-rail, .scholia, .no-print, .chunk-bar, .work-foot { display: none !important; }
+  /* Force white paper and print-legible inks over dark/sepia themes and lazily loaded manuscript sheets. */
+  :root,
+  :root :is([data-cantica], [data-realm]) {
+    --bg: #fff !important;
+    --surface: #f4f4f4 !important;
+    --surface-2: #eaeaea !important;
+    color-scheme: light !important;
+  }
+  :root[data-theme="dark"],
+  :root[data-theme="dark"] :is([data-cantica], [data-realm]),
+  :root[data-theme="sepia"],
+  :root[data-theme="sepia"] :is([data-cantica], [data-realm]) {
+    --fg: #1b1c1d !important;
+    --muted: #52565d !important;
+    --faint: #63676f !important;
+    --border: #d4d4d4 !important;
+    --rule: #b8b8b8 !important;
+    --control-border: #767676 !important;
+    --accent: #26466d !important;
+    --accent-soft: color-mix(in srgb, #26466d 9%, transparent) !important;
+    --accent-line: color-mix(in srgb, #26466d 42%, transparent) !important;
+    --mark-learning: #7a5012 !important;
+    --mark-grammar: rgb(40 118 80 / 0.16) !important;
+    --mark-grammar-fg: #1b5538 !important;
+    --hit: #efe5b8 !important;
+    --ok: #245d3e !important;
+    --err: #8e302c !important;
+    --ed-rubric-ink: var(--accent) !important;
+    --ed-ink-2: var(--accent) !important;
+    --ed-chapter-ink: var(--accent) !important;
+  }
+  :root[data-theme="dark"] .ms-woodcut,
+  :root[data-theme="dark"] .hist-fig-img.is-mono {
+    mix-blend-mode: multiply !important;
+    filter: contrast(1.06) !important;
+    opacity: 1 !important;
+  }
+  /* Printing must lay out every row, not just the ones near the viewport, without the hidden gutter track. */
+  .row { content-visibility: visible; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: 0 var(--space-6); }
+  .text.single .row,
+  body.mode-source .row { grid-template-columns: minmax(0, 1fr); }
+  .row > .col.translation { grid-column: auto; margin-top: 0; padding-top: 0; border-top: 0; }
+  .col-headers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .col-head:first-child { grid-column: 1; }
+  .col-head:nth-child(2) { grid-column: 2; }
+  .row > .col.source:has(> .fig:only-child):has(+ .col.translation:empty:last-child) { grid-column: 1 / -1; }
+  .topbar, .outline-rail, .scholia, .no-print, .chunk-bar, .work-foot, .toast, .modal-backdrop { display: none !important; }
   body::before, body::after { display: none !important; content: none !important; }
   .desk { display: block; }
   .desk-main { transform: none !important; margin: 0 !important; padding: 0 !important; }
