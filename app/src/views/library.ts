@@ -29,7 +29,6 @@ import {
   downloadBytes,
   findCatalogReader,
   findCollectionForWork,
-  getInstalledPack,
   go,
   hasCollectionPages,
   installCollectionPack,
@@ -121,76 +120,35 @@ function wireShortIndex(root: HTMLElement): () => void {
 const resumeLabel = (p: Pick<ProgressRecord, "lastCite">, work: CiteWork | undefined): string =>
   p.lastCite === "t" ? "Start" : work ? formatCite(work, p.lastCite) : p.lastCite;
 
-function expectedPackCount(
-  reader: CatalogReader,
-  options?: { collection?: CatalogCollection; onlyInstalled?: boolean },
-): number {
-  const lang = appState.catalog?.languages[reader.pack];
-  const langRec = lang ? getInstalledPack(lang.file) : undefined;
-  const needLang = Boolean(lang && (!langRec || (lang.sha256 && langRec.sha256 !== lang.sha256)));
-  let corpusCount = 0;
-  if (options?.collection) {
-    corpusCount = 1;
-  } else if (reader.collections?.length) {
-    const rec = getInstalledPack(reader.file);
-    for (const col of reader.collections) {
-      const installed = isCollectionInstalled(reader.id, col.id);
-      const installedSha = rec?.collections?.[col.id];
-      const stale = Boolean(col.sha256 && installedSha !== col.sha256);
-      if (options?.onlyInstalled) {
-        if (installed && stale) corpusCount++;
-      } else if (!installed || stale) {
-        corpusCount++;
-      }
-    }
-  } else {
-    const rec = getInstalledPack(reader.file);
-    const corpusStale = !rec || !reader.sha256 || rec.sha256 !== reader.sha256;
-    if (!options?.onlyInstalled || corpusStale) corpusCount = 1;
-  }
-  return Math.max(1, (needLang ? 1 : 0) + corpusCount);
-}
-
 /** Shared monotonic progress handler supporting single- and multi-file ("Pack X of Y") installs. */
 function makeProgressHandler(
   fill: HTMLElement | null | undefined,
   label: HTMLElement | null | undefined,
-  totalPacks: number,
   isActive: () => boolean = () => true,
 ): (p: InstallProgress) => void {
-  const activeFiles = new Map<string, number>();
-  const doneFiles = new Set<string>();
   let maxPct = 0;
   return (p) => {
     if (!isActive() || !fill || !label) return;
-    // Already-installed files emit a single `done` event immediately; ignore them so they never advance the bar.
-    if (p.phase === "done" && !activeFiles.has(p.file)) return;
-    if (p.phase !== "done" && !activeFiles.has(p.file)) {
-      activeFiles.set(p.file, activeFiles.size + 1);
-    }
-    if (p.phase === "done") {
-      doneFiles.add(p.file);
-    }
-    const fileIdx = activeFiles.get(p.file);
-    const total = Math.max(totalPacks, activeFiles.size);
+    const total = p.packCount ?? 1;
+    const idx = p.packIndex ?? 1;
     const pct = p.total > 0 ? Math.min(100, Math.round((p.loaded / p.total) * 100)) : 0;
     const phasePct = p.phase === "download"
       ? Math.round(pct * 0.72)
       : p.phase === "decompress" ? 80 : p.phase === "verify" ? 88 : p.phase === "import" ? 95 : 100;
     const overallPct = total > 1
-      ? Math.min(100, Math.round(((doneFiles.size + (p.phase === "done" ? 0 : phasePct / 100)) / total) * 100))
+      ? Math.min(100, Math.round(((idx - 1 + phasePct / 100) / total) * 100))
       : phasePct;
     maxPct = Math.max(maxPct, overallPct);
     fill.style.width = `${maxPct}%`;
 
-    const prefix = total > 1 && fileIdx ? `Pack ${fileIdx} of ${total} · ` : "";
+    const prefix = total > 1 ? `Pack ${idx} of ${total} · ` : "";
     label.textContent = p.phase === "download"
       ? `${prefix}Downloading ${p.file} (${formatBytes(p.loaded)} / ${formatBytes(p.total)})`
       : p.phase === "decompress" ? `${prefix}Decompressing ${p.file}…`
         : p.phase === "verify" ? `${prefix}Verifying ${p.file}…`
           : p.phase === "import" ? `${prefix}Saving to local storage…`
-            : total > 1 && doneFiles.size < total
-              ? `Pack ${doneFiles.size} of ${total} ready…`
+            : total > 1 && idx < total
+              ? `Pack ${idx} of ${total} ready…`
               : "Opening…";
   };
 }
@@ -198,7 +156,6 @@ function makeProgressHandler(
 /** The download bar under a catalogue card, shown, and the progress callback that fills it. */
 function cardProgress(
   slot: HTMLElement | null,
-  totalPacks = 1,
   isActive: () => boolean = () => true,
 ): (p: InstallProgress) => void {
   const fill = slot?.querySelector<HTMLElement>(".cat-dl-fill");
@@ -206,7 +163,7 @@ function cardProgress(
   if (fill) fill.style.width = "0%";
   if (label) label.textContent = "Preparing…";
   if (slot) slot.hidden = false;
-  return makeProgressHandler(fill, label, totalPacks, isActive);
+  return makeProgressHandler(fill, label, isActive);
 }
 
 const dlSlot = (readerId: string) => `<div class="cat-dl-slot" data-dl-slot="${esc(readerId)}" hidden>
@@ -251,8 +208,7 @@ export function wirePartialCoverage(root: HTMLElement, readerId: string): void {
     }
     btn.disabled = true;
     const slot = root.querySelector<HTMLElement>('[data-dl-slot="__partial__"]');
-    const totalPacks = expectedPackCount(reader);
-    const ok = await installReaderPack(reader, cardProgress(slot, totalPacks, stillHere));
+    const ok = await installReaderPack(reader, cardProgress(slot, stillHere));
     if (!stillHere()) return;
     if (ok) {
       void appState.renderRoute();
@@ -399,8 +355,7 @@ export async function renderLibrary(host: ViewHost, params = new URLSearchParams
       }
       btn.disabled = true;
       const slot = btn.parentElement!.querySelector<HTMLElement>(".cat-dl-slot");
-      const totalPacks = expectedPackCount(reader, { onlyInstalled: true });
-      const ok = await installReaderPack(reader, cardProgress(slot, totalPacks, isActive), { onlyInstalled: true });
+      const ok = await installReaderPack(reader, cardProgress(slot, isActive), { onlyInstalled: true });
       if (!active) return;
       if (ok) {
         toast(`Updated ${reader.shortName}`);
@@ -516,8 +471,7 @@ export function renderAutoInstall(
       return;
     }
 
-    const totalPacks = expectedPackCount(reader, targetCol ? { collection: targetCol } : undefined);
-    const onProgress = makeProgressHandler(fill, label, totalPacks, isActive);
+    const onProgress = makeProgressHandler(fill, label, isActive);
     const ok = targetCol
       ? await installCollectionPack(reader, targetCol, onProgress)
       : await installReaderPack(reader, onProgress);
@@ -1263,8 +1217,7 @@ export async function renderReaderContents(
         return;
       }
       const slot = root.querySelector<HTMLElement>(`[data-dl-slot="${CSS.escape(colId)}"]`);
-      const totalPacks = expectedPackCount(catalogReader, { collection: col });
-      const ok = await installCollectionPack(catalogReader, col, cardProgress(slot, totalPacks, isActive));
+      const ok = await installCollectionPack(catalogReader, col, cardProgress(slot, isActive));
       if (!active) return;
       if (ok) {
         if (openHref) go(openHref);
@@ -1316,8 +1269,7 @@ export async function renderReaderContents(
       }
       installAllBtn.disabled = true;
       const slot = root.querySelector<HTMLElement>('[data-dl-slot="__all__"]');
-      const totalPacks = expectedPackCount(catalogReader);
-      const ok = await installReaderPack(catalogReader, cardProgress(slot, totalPacks, isActive));
+      const ok = await installReaderPack(catalogReader, cardProgress(slot, isActive));
       if (!active) return;
       if (ok) {
         toast(`Installed all of ${readerShortName}`);
@@ -1336,8 +1288,7 @@ export async function renderReaderContents(
       }
       updateInstBtn.disabled = true;
       const slot = root.querySelector<HTMLElement>('[data-dl-slot="__all__"]');
-      const totalPacks = expectedPackCount(catalogReader, { onlyInstalled: true });
-      const ok = await installReaderPack(catalogReader, cardProgress(slot, totalPacks, isActive), { onlyInstalled: true });
+      const ok = await installReaderPack(catalogReader, cardProgress(slot, isActive), { onlyInstalled: true });
       if (!active) return;
       if (ok) {
         toast(`Updated installed collections`);

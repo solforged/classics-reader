@@ -932,14 +932,16 @@ class PackHttpError extends Error {
   }
 }
 
+type StepProgress = (phase: InstallProgress["phase"], loaded: number, total: number) => void;
+
 /** Reads a response straight into a buffer sized from the catalog, growing it only if the server sends more. */
-async function fetchWithProgress(url: string, file: string, expectedTotal: number, signal: AbortSignal): Promise<Uint8Array> {
+async function fetchWithProgress(url: string, expectedTotal: number, signal: AbortSignal, report: StepProgress): Promise<Uint8Array> {
   const res = await fetch(url, { signal });
   if (!res.ok) throw new PackHttpError(res.status, url);
   const total = expectedTotal || Number(res.headers.get("content-length")) || 0;
   if (!res.body) {
     const buf = new Uint8Array(await res.arrayBuffer());
-    emitProgress({ file, phase: "download", loaded: buf.byteLength, total: buf.byteLength });
+    report("download", buf.byteLength, buf.byteLength);
     return buf;
   }
   const reader = res.body.getReader();
@@ -955,7 +957,7 @@ async function fetchWithProgress(url: string, file: string, expectedTotal: numbe
     }
     out.set(value, loaded);
     loaded += value.byteLength;
-    emitProgress({ file, phase: "download", loaded, total });
+    report("download", loaded, total);
   }
   return loaded === out.byteLength ? out : out.subarray(0, loaded);
 }
@@ -965,6 +967,7 @@ async function downloadPackBytes(
   packsBaseUrl: string,
   progressLabel: string,
   signal: AbortSignal,
+  report: StepProgress,
 ): Promise<Uint8Array> {
   const base = packsBaseUrl.replace(/\/?$/, "/");
   const zstHash = info.zstSha256?.slice(0, 12) ?? "";
@@ -974,12 +977,12 @@ async function downloadPackBytes(
   let rawBytes: Uint8Array;
   let zstBytes: Uint8Array | null = null;
   try {
-    zstBytes = await fetchWithProgress(`${base}${info.zstFile}${zstQuery}`, progressLabel, info.zstBytes, signal);
+    zstBytes = await fetchWithProgress(`${base}${info.zstFile}${zstQuery}`, info.zstBytes, signal, report);
   } catch (err) {
     // Only fall back to uncompressed .db when the host specifically lacks .zst (404/405/501);
     // surface network errors and 5xx directly instead of masking them with a second 404.
     if (info.file && err instanceof PackHttpError && (err.status === 404 || err.status === 405 || err.status === 501)) {
-      rawBytes = await fetchWithProgress(`${base}${info.file}${rawQuery}`, progressLabel, info.bytes, signal);
+      rawBytes = await fetchWithProgress(`${base}${info.file}${rawQuery}`, info.bytes, signal, report);
     } else {
       throw err;
     }
@@ -987,25 +990,25 @@ async function downloadPackBytes(
   if (zstBytes) {
     let verifiedWire = false;
     if (info.zstSha256) {
-      emitProgress({ file: progressLabel, phase: "verify", loaded: zstBytes.byteLength, total: zstBytes.byteLength });
+      report("verify", zstBytes.byteLength, zstBytes.byteLength);
       const zstDigest = await sha256Hex(zstBytes);
       if (zstDigest && zstDigest !== info.zstSha256) {
         throw new Error(`Integrity check failed for ${info.zstFile} (expected ${info.zstSha256.slice(0, 12)}, got ${zstDigest.slice(0, 12)})`);
       }
       verifiedWire = Boolean(zstDigest);
     }
-    emitProgress({ file: progressLabel, phase: "decompress", loaded: info.zstBytes, total: info.zstBytes });
+    report("decompress", info.zstBytes, info.zstBytes);
     rawBytes = zstdDecompress(zstBytes);
     zstBytes = null;
     if (!verifiedWire && info.sha256) {
-      emitProgress({ file: progressLabel, phase: "verify", loaded: rawBytes.byteLength, total: rawBytes.byteLength });
+      report("verify", rawBytes.byteLength, rawBytes.byteLength);
       const digest = await sha256Hex(rawBytes);
       if (digest && digest !== info.sha256) {
         throw new Error(`Integrity check failed for ${progressLabel} (expected ${info.sha256.slice(0, 12)}, got ${digest.slice(0, 12)})`);
       }
     }
   } else if (info.sha256) {
-    emitProgress({ file: progressLabel, phase: "verify", loaded: rawBytes!.byteLength, total: rawBytes!.byteLength });
+    report("verify", rawBytes!.byteLength, rawBytes!.byteLength);
     const digest = await sha256Hex(rawBytes!);
     if (!digest) {
       console.warn(`[classics-reader] crypto.subtle unavailable; skipping SHA-256 verification for ${progressLabel}`);
@@ -1018,8 +1021,9 @@ async function downloadPackBytes(
 
 /** One pack to install: its download, and the step that writes the downloaded wire bytes to storage. */
 interface PackStep {
-  download: (signal: AbortSignal) => Promise<Uint8Array>;
-  install: (wireBytes: Uint8Array) => Promise<void>;
+  file: string;
+  download: (signal: AbortSignal, report: StepProgress) => Promise<Uint8Array>;
+  install: (wireBytes: Uint8Array, report: StepProgress) => Promise<void>;
 }
 
 /**
@@ -1028,19 +1032,27 @@ interface PackStep {
  */
 async function installPacks(steps: readonly (PackStep | null)[]): Promise<void> {
   const todo = steps.filter((s): s is PackStep => s !== null);
+  const packCount = todo.length;
   const abort = new AbortController();
-  const start = (step: PackStep | undefined): Promise<Uint8Array> | undefined => {
-    const pending = step?.download(abort.signal);
+  const reportFor = (index: number): StepProgress => {
+    const file = todo[index]!.file;
+    const packIndex = index + 1;
+    return (phase, loaded, total) => emitProgress({ file, phase, loaded, total, packIndex, packCount });
+  };
+  const start = (index: number): Promise<Uint8Array> | undefined => {
+    const step = todo[index];
+    if (!step) return undefined;
+    const pending = step.download(abort.signal, reportFor(index));
     // Awaited in order below; until then, a failed prefetch must not surface as an unhandled rejection.
-    pending?.catch(() => {});
+    pending.catch(() => {});
     return pending;
   };
   try {
-    let next = start(todo[0]);
+    let next = start(0);
     for (let i = 0; i < todo.length; i++) {
       const wireBytes = await next!;
-      next = start(todo[i + 1]);
-      await todo[i]!.install(wireBytes);
+      next = start(i + 1);
+      await todo[i]!.install(wireBytes, reportFor(i));
     }
   } catch (err) {
     abort.abort();
@@ -1048,7 +1060,7 @@ async function installPacks(steps: readonly (PackStep | null)[]): Promise<void> 
   }
 }
 
-/** Installs a standalone lang or corpus pack; null (after reporting it done) when the installed copy is current. */
+/** Installs a standalone lang or corpus pack; null when the installed copy is current. */
 function packStep(
   kind: "corpus" | "lang",
   packId: string,
@@ -1057,14 +1069,12 @@ function packStep(
   langCode?: string,
 ): PackStep | null {
   const existing = queryOne<{ sha256: string }>(userDb, "SELECT sha256 FROM installed_packs WHERE file = ?", [info.file]);
-  if (existing?.sha256 === info.sha256 && hasPackFile(info.file)) {
-    emitProgress({ file: info.file, phase: "done", loaded: info.bytes, total: info.bytes });
-    return null;
-  }
+  if (existing?.sha256 === info.sha256 && hasPackFile(info.file)) return null;
   return {
-    download: (signal) => downloadPackBytes(info, packsBaseUrl, info.file, signal),
-    async install(rawBytes) {
-      emitProgress({ file: info.file, phase: "import", loaded: rawBytes.byteLength, total: rawBytes.byteLength });
+    file: info.file,
+    download: (signal, report) => downloadPackBytes(info, packsBaseUrl, info.file, signal, report),
+    async install(rawBytes, report) {
+      report("import", rawBytes.byteLength, rawBytes.byteLength);
       const installedBytes = await runExclusive(async () => {
         const dbBytes = isWirePack(rawBytes)
           ? await hydrateWirePackToStorage(info.file, kind, rawBytes, langCode)
@@ -1077,12 +1087,12 @@ function packStep(
         );
         return dbBytes;
       });
-      emitProgress({ file: info.file, phase: "done", loaded: installedBytes, total: installedBytes });
+      report("done", installedBytes, installedBytes);
     },
   };
 }
 
-/** Ingests one collection into its reader's corpus DB; null (after reporting it done) when that version is installed. */
+/** Ingests one collection into its reader's corpus DB; null when that version is installed. */
 function collectionStep(
   readerId: string,
   collection: CatalogCollection,
@@ -1096,7 +1106,6 @@ function collectionStep(
       const rawCols = getPackMeta(corpusFile).installed_collections;
       const installedCols = rawCols ? (JSON.parse(rawCols) as Record<string, string>) : null;
       if (installedCols && Object.hasOwn(installedCols, collection.id) && installedCols[collection.id] === collection.sha256) {
-        emitProgress({ file: progressLabel, phase: "done", loaded: collection.bytes, total: collection.bytes });
         return null;
       }
     } catch {
@@ -1105,9 +1114,10 @@ function collectionStep(
   }
 
   return {
-    download: (signal) => downloadPackBytes(collection, packsBaseUrl, progressLabel, signal),
-    async install(rawBytes) {
-      emitProgress({ file: progressLabel, phase: "import", loaded: rawBytes.byteLength, total: rawBytes.byteLength });
+    file: progressLabel,
+    download: (signal, report) => downloadPackBytes(collection, packsBaseUrl, progressLabel, signal, report),
+    async install(rawBytes, report) {
+      report("import", rawBytes.byteLength, rawBytes.byteLength);
       const installedBytes = await runExclusive(async () => {
         const db = await ensureWritableCorpusDb(corpusFile);
         invalidatePackCache(corpusFile);
@@ -1140,7 +1150,7 @@ function collectionStep(
           throw err;
         }
       });
-      emitProgress({ file: progressLabel, phase: "done", loaded: installedBytes, total: installedBytes });
+      report("done", installedBytes, installedBytes);
     },
   };
 }

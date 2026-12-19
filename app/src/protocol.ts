@@ -38,6 +38,10 @@ export interface InstallProgress {
   phase: "download" | "decompress" | "verify" | "import" | "done";
   loaded: number;
   total: number;
+  /** 1-based index of this pack within the current install batch. */
+  packIndex?: number;
+  /** Total number of packs to install in this batch. */
+  packCount?: number;
 }
 
 export interface ProgressRecord {
