@@ -57,8 +57,8 @@ self.addEventListener("fetch", (event) => {
   // Account and sync responses are per learner and must be current; Pages Functions serve them from the site root.
   if (url.pathname.startsWith("/api/")) return;
 
-  // Network-first for catalog.json and navigation HTML so updates land cleanly while staying offline-capable.
-  if (url.pathname.endsWith("catalog.json") || req.mode === "navigate") {
+  // Network-first for catalog.json, manifest.webmanifest, and navigation HTML so updates land cleanly while staying offline-capable.
+  if (url.pathname.endsWith("catalog.json") || url.pathname.endsWith("manifest.webmanifest") || req.mode === "navigate") {
     event.respondWith(
       fetch(req)
         .then((res) => {
@@ -82,7 +82,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Stale-while-revalidate for unhashed static shell assets (manifest, icons, etc.).
+  // Stale-while-revalidate for unhashed static shell assets (icons, etc.).
   event.respondWith(
     caches.match(req).then((cached) => {
       const fresh = fetch(req).then((res) => {
