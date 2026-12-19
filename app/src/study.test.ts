@@ -323,6 +323,7 @@ describe("web shell pure HTML renderers", () => {
     expect(html).toContain("Save form");
     expect(html).toContain('aria-pressed="false"');
     expect(html).toContain("state, polity");
+    expect(html).not.toContain("wp-note-row");
     expect(html.startsWith('<p lang="en"><strong>In context:</strong> political &lt;entities&gt;</p>')).toBe(true);
 
     // When a word card is already saved at this token alongside another passage of the same lemma,
@@ -353,6 +354,9 @@ describe("web shell pure HTML renderers", () => {
     });
     expect(savedHtml).toContain('data-save-card="word" data-card-id="42" data-other-cards="1"');
     expect(savedHtml).toContain('data-save-card="form" data-card-id="44" data-other-cards="0"');
+    expect(savedHtml).toContain('data-wp-note-card="42"');
+    expect(savedHtml).toContain("Add word note");
+    expect(savedHtml).toContain("Add form note");
     expect(savedHtml).toContain("✓ Word saved");
     expect(savedHtml).toContain("✓ Form saved");
 

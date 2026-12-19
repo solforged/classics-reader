@@ -54,8 +54,13 @@ export async function renderMyWords(host: ViewHost, readerId: string): Promise<(
   let workFilter = "";
   let classFilter = "";
   let grammarFilter = "";
+  let wordSort: "recent" | "freq" | "lookups" | "alpha" = "recent";
+  let cardSort: "due" | "newest" = "due";
+  let cardDueFilter: "all" | "due" = "all";
+  let cardKindFilter: "all" | "word" | "form" = "all";
   let query = "";
   let wordsShown = PAGE_SIZE;
+  let unmounted = false;
 
   host.commit(`${renderTopbar({
     crumbs: [
@@ -116,14 +121,48 @@ export async function renderMyWords(host: ViewHost, readerId: string): Promise<(
     <section class="mw-section">
       <div class="mw-heading">
         <h2 class="lang-heading">Words <span class="faint" id="mw-words-count"></span></h2>
-        <button class="text-action" type="button" id="mw-export-words">Export words (CSV)</button>
+        <div class="mw-heading-actions">
+          <label class="mw-inline-sort">Order
+            <select id="mw-word-sort">
+              <option value="recent">Recent</option>
+              <option value="freq">Most frequent</option>
+              <option value="lookups">Most looked up</option>
+              <option value="alpha">A–Z</option>
+            </select>
+          </label>
+          <button class="text-action" type="button" id="mw-export-words">Export words (CSV)</button>
+        </div>
       </div>
       <div id="mw-words"></div>
     </section>
     <section class="mw-section">
       <div class="mw-heading">
         <h2 class="lang-heading">Review cards <span class="faint" id="mw-cards-count"></span></h2>
-        <button class="text-action" type="button" id="mw-export-cards">Export cards (CSV)</button>
+        <div class="mw-heading-actions">
+          <a class="text-action" id="mw-review-due" href="#/${encodeURIComponent(readerId)}/study?tab=review" hidden></a>
+          <button class="text-action" type="button" id="mw-export-cards">Export cards (CSV)</button>
+        </div>
+      </div>
+      <div class="filter-strip mw-filters mw-card-filters" id="mw-card-filters"${data.cards.length ? "" : " hidden"}>
+        <label>Status
+          <select id="mw-card-due">
+            <option value="all">All</option>
+            <option value="due">Due now</option>
+          </select>
+        </label>
+        <label>Kind
+          <select id="mw-card-kind">
+            <option value="all">All</option>
+            <option value="word">Words</option>
+            <option value="form">Forms</option>
+          </select>
+        </label>
+        <label>Order
+          <select id="mw-card-sort">
+            <option value="due">Due soonest</option>
+            <option value="newest">Newest</option>
+          </select>
+        </label>
       </div>
       <div id="mw-cards"></div>
     </section>
@@ -147,22 +186,34 @@ export async function renderMyWords(host: ViewHost, readerId: string): Promise<(
   };
   const inClass = (upos: string) => !classFilter || (CLASS_UPOS[classFilter]?.includes(upos) ?? false);
 
-  const filteredWords = (): MyWordRow[] => data.words.filter((w) =>
-    (statusFilter === "all"
-      || (statusFilter === "learning" && w.status === VOCAB_LEARNING)
-      || (statusFilter === "known" && w.status === VOCAB_KNOWN)
-      || (statusFilter === "looked" && w.status === VOCAB_NEW))
-    && (!workFilter || w.workSlugs.includes(workFilter))
-    && inClass(w.upos)
-    && matchesQuery(w.lemma, w.gloss));
+  const filteredWords = (): MyWordRow[] => {
+    const rows = data.words.filter((w) =>
+      (statusFilter === "all"
+        || (statusFilter === "learning" && w.status === VOCAB_LEARNING)
+        || (statusFilter === "known" && w.status === VOCAB_KNOWN)
+        || (statusFilter === "looked" && w.status === VOCAB_NEW))
+      && (!workFilter || w.workSlugs.includes(workFilter))
+      && inClass(w.upos)
+      && matchesQuery(w.lemma, w.gloss));
+    if (wordSort === "freq") rows.sort((a, b) => b.count - a.count || a.lemma.localeCompare(b.lemma, data.langCode));
+    else if (wordSort === "lookups") rows.sort((a, b) => b.lookups - a.lookups || b.updatedAt - a.updatedAt);
+    else if (wordSort === "alpha") rows.sort((a, b) => pack.fold(a.lemma).localeCompare(pack.fold(b.lemma)) || a.lemma.localeCompare(b.lemma));
+    else rows.sort((a, b) => b.updatedAt - a.updatedAt);
+    return rows;
+  };
 
-  const filteredCards = (): MyCardRow[] => {
+  const filteredCards = (now = Date.now()): MyCardRow[] => {
     const hasGrammar = grammarFilter ? createGrammarMatcher([grammarFilter]) : null;
-    return data.cards.filter((c) =>
+    const rows = data.cards.filter((c) =>
       (!workFilter || c.card.workSlug === workFilter)
       && inClass(parseMorph(c.card.morphUd ?? "").upos)
       && (!hasGrammar || hasGrammar(c.card.morphUd ?? ""))
+      && (cardDueFilter === "all" || c.card.dueAt === null || c.card.dueAt <= now)
+      && (cardKindFilter === "all" || c.card.kind === cardKindFilter)
       && matchesQuery(c.card.lemma, c.gloss, c.card.userNote));
+    if (cardSort === "due") rows.sort((a, b) => (a.card.dueAt ?? 0) - (b.card.dueAt ?? 0) || b.card.createdAt - a.card.createdAt);
+    else rows.sort((a, b) => b.card.createdAt - a.card.createdAt);
+    return rows;
   };
 
   const parseOf = (morph: string | null) => {
@@ -224,13 +275,18 @@ export async function renderMyWords(host: ViewHost, readerId: string): Promise<(
   };
 
   const renderCards = () => {
-    const rows = filteredCards();
+    const now = Date.now();
+    const dueCount = data.cards.filter((c) => c.excerpt !== null && (c.card.dueAt === null || c.card.dueAt <= now)).length;
+    const reviewDueEl = document.getElementById("mw-review-due")!;
+    reviewDueEl.hidden = dueCount === 0;
+    if (dueCount > 0) reviewDueEl.textContent = `Review ${dueCount} due`;
+    document.getElementById("mw-card-filters")!.hidden = data.cards.length === 0;
+    const rows = filteredCards(now);
     document.getElementById("mw-cards-count")!.textContent = `(${rows.length.toLocaleString("en")})`;
     if (!rows.length) {
       cardsEl.innerHTML = `<p class="muted">No cards match. Use Save word or Save form in the word panel to add passages to review.</p>`;
       return;
     }
-    const now = Date.now();
     cardsEl.innerHTML = `<ul class="passage-list">${rows.map((c) => {
       const href = `#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(c.card.workSlug)}?cite=${encodeURIComponent(c.card.cite)}`
         + (c.excerpt ? `&w=${encodeURIComponent(c.excerpt.match)}` : "");
@@ -305,15 +361,56 @@ export async function renderMyWords(host: ViewHost, readerId: string): Promise<(
   });
   cardsEl.addEventListener("click", async (e) => {
     const btn = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-remove-card]");
-    if (!btn) return;
+    if (!btn || btn.disabled) return;
+    btn.disabled = true;
     const cardId = Number(btn.dataset.removeCard);
-    const res = await db.call("deleteCard", { cardId });
-    appState.bootInfo.dueReviewCount = res.dueReviewCount;
-    window.dispatchEvent(new Event("glossa:review-updated"));
-    data.cards = data.cards.filter((c) => c.card.id !== cardId);
-    renderSummary();
-    renderCards();
-    toast("Card removed");
+    const removedIdx = data.cards.findIndex((c) => c.card.id === cardId);
+    const removedRow = removedIdx >= 0 ? data.cards[removedIdx] : undefined;
+    try {
+      const res = await db.call("deleteCard", { cardId });
+      appState.bootInfo.dueReviewCount = res.dueReviewCount;
+      window.dispatchEvent(new Event("glossa:review-updated"));
+      if (!unmounted) {
+        data.cards = data.cards.filter((c) => c.card.id !== cardId);
+        renderSummary();
+        renderCards();
+      }
+      if (res.card && removedRow) {
+        const deletedCard = res.card;
+        const deletedAt = res.deletedAt;
+        let restored = false;
+        toast("Card removed", {
+          actionLabel: "Undo",
+          onAction: () => {
+            if (restored) return;
+            restored = true;
+            void (async () => {
+              try {
+                const r = await db.call("restoreCard", { card: deletedCard, deletedAt });
+                appState.bootInfo.dueReviewCount = r.dueReviewCount;
+                window.dispatchEvent(new Event("glossa:review-updated"));
+                if (!unmounted) {
+                  if (!data.cards.some((c) => c.card.id === r.card.id)) {
+                    data.cards.splice(Math.min(removedIdx, data.cards.length), 0, { ...removedRow, card: r.card });
+                  }
+                  renderSummary();
+                  renderCards();
+                }
+                toast("Card restored");
+              } catch (err) {
+                restored = false;
+                toast(`Could not restore card: ${err instanceof Error ? err.message : String(err)}`);
+              }
+            })();
+          },
+        });
+      } else {
+        toast("Card removed");
+      }
+    } catch (err) {
+      btn.disabled = false;
+      toast(`Could not remove card: ${err instanceof Error ? err.message : String(err)}`);
+    }
   });
 
   const refilter = () => {
@@ -339,6 +436,23 @@ export async function renderMyWords(host: ViewHost, readerId: string): Promise<(
   });
   grammarFilterEl.addEventListener("change", () => {
     grammarFilter = grammarFilterEl.value;
+    renderCards();
+  });
+  document.getElementById("mw-word-sort")!.addEventListener("change", (e) => {
+    wordSort = (e.target as HTMLSelectElement).value as typeof wordSort;
+    wordsShown = PAGE_SIZE;
+    renderWords();
+  });
+  document.getElementById("mw-card-due")!.addEventListener("change", (e) => {
+    cardDueFilter = (e.target as HTMLSelectElement).value as typeof cardDueFilter;
+    renderCards();
+  });
+  document.getElementById("mw-card-kind")!.addEventListener("change", (e) => {
+    cardKindFilter = (e.target as HTMLSelectElement).value as typeof cardKindFilter;
+    renderCards();
+  });
+  document.getElementById("mw-card-sort")!.addEventListener("change", (e) => {
+    cardSort = (e.target as HTMLSelectElement).value as typeof cardSort;
     renderCards();
   });
 
@@ -376,5 +490,9 @@ export async function renderMyWords(host: ViewHost, readerId: string): Promise<(
   });
 
   applyDisplayScript(root, readerId, pack);
-  return wireTopbar({ readerId, pack, onScriptChange: () => applyDisplayScript(root, readerId, pack) });
+  const unwire = wireTopbar({ readerId, pack, onScriptChange: () => applyDisplayScript(root, readerId, pack) });
+  return () => {
+    unmounted = true;
+    unwire();
+  };
 }

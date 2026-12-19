@@ -13,6 +13,7 @@ import {
   grammarDimension,
   packGrammarFeatureLabel,
   grammarFeaturesOf,
+  truncateAtWord,
   VOCAB_KNOWN,
   VOCAB_LABELS,
   VOCAB_LEARNING,
@@ -301,7 +302,11 @@ export function renderVocabStatusBar(
 }
 
 const CARD_BUTTON_TEXT: Readonly<Record<CardKind, { save: string; saved: string; title: string }>> = {
-  word: { save: "Save word", saved: "✓ Word saved", title: "Review what this word means, in this passage" },
+  word: {
+    save: "Save word",
+    saved: "✓ Word saved",
+    title: "Review what this word means, in this passage (marks Learning and queues now)",
+  },
   form: {
     save: "Save form",
     saved: "✓ Form saved",
@@ -312,6 +317,20 @@ const CARD_BUTTON_TEXT: Readonly<Record<CardKind, { save: string; saved: string;
 /** Text of a word panel's save button; `others` counts the lemma's cards of this kind elsewhere. */
 export function cardButtonLabel(kind: CardKind, saved: boolean, others: number): string {
   return saved ? CARD_BUTTON_TEXT[kind].saved : `${CARD_BUTTON_TEXT[kind].save}${others > 0 ? ` (${others})` : ""}`;
+}
+
+/** Compact note toggle strip shown beneath saved word-panel cards (empty when no card is saved at this token). */
+export function renderWordPanelNoteRow(
+  savedCards: readonly { id: number; kind: CardKind; userNote: string | null }[],
+): string {
+  if (!savedCards.length) return "";
+  const multi = savedCards.length > 1;
+  return `<div class="wp-note-row">${savedCards.map((c) => {
+    const label = multi ? `${c.userNote ? "Edit" : "Add"} ${c.kind} note` : (c.userNote ? "Edit note" : "Add note");
+    const preview = c.userNote ? truncateAtWord(c.userNote, 72, 1) : null;
+    return `<button type="button" class="text-action muted-action wp-note-toggle" data-wp-note-card="${c.id}" data-wp-note-kind="${c.kind}">${label}</button>`
+      + (preview ? `<span class="wp-note-preview muted" dir="auto">${esc(preview.text)}${preview.truncated ? "…" : ""}</span>` : "");
+  }).join("")}</div>`;
 }
 
 /** Hover text of a grammar chip in each tracking state. */
@@ -732,17 +751,20 @@ export function renderWordPanelBody(input: WordPanelRenderInput): string {
       : `<div class="dict">${dictHtml}</div>`;
 
     const sameLemmaCards = cards.filter((c) => c.lemma === first.lemma && c.homograph === first.homograph);
+    const savedAtToken: SavedCardRecord[] = [];
     const cardBtn = (kind: CardKind) => {
       const saved = sameLemmaCards.find((c) => c.kind === kind && c.corpusId === readerId && c.workSlug === workSlug && c.cite === cite && c.tokIdx === tokIdx);
+      if (saved) savedAtToken.push(saved);
       const others = sameLemmaCards.filter((c) => c.kind === kind).length - (saved ? 1 : 0);
       return `<button type="button" class="card-save-btn${saved ? " is-saved" : ""}" data-save-card="${kind}" `
         + `${saved ? `data-card-id="${saved.id}" ` : ""}`
-        + `data-other-cards="${others}" data-lemma-id="${first.lemmaId}" `
+        + `data-other-cards="${others}"${saved ? ` data-card-note="${esc(saved.userNote ?? "")}"` : ""} data-lemma-id="${first.lemmaId}" `
         + `data-lemma="${esc(first.lemma)}" data-homograph="${esc(first.homograph)}" data-morph="${esc(first.morph)}" `
         + `data-cite="${esc(cite)}" data-tok="${tokIdx}" aria-pressed="${Boolean(saved)}" title="${esc(CARD_BUTTON_TEXT[kind].title)}">`
         + `${cardButtonLabel(kind, Boolean(saved), others)}</button>`;
     };
     const cardBtns = `<span class="card-save-group">${cardBtn("word")}${grammarFeaturesOf(first.morph).length ? cardBtn("form") : ""}</span>`;
+    const noteRowHtml = renderWordPanelNoteRow(savedAtToken);
 
     const lemmaHref = `#/${esc(readerId)}/lemma/${first.lemmaId}`;
     const displayLemma = displayLemmaFor(pack, first.lemma, hit);
@@ -777,6 +799,7 @@ export function renderWordPanelBody(input: WordPanelRenderInput): string {
         ${renderVocabStatusBar(pack.code, first.lemma, first.homograph, first.lemmaId, status)}
         ${cardBtns}
       </div>
+      ${noteRowHtml}
       ${dictBlock}
       ${paradigmHtml}
     </div>`;

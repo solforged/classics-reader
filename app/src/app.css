@@ -2754,6 +2754,22 @@ body.mode-veil .col.translation[aria-expanded="true"] > * {
 .card-save-btn:hover { color: var(--accent); }
 .card-save-btn.is-saved { color: var(--accent); font-weight: 500; }
 .card-save-group { display: inline-flex; gap: 0.75rem; }
+.wp-note-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.65rem;
+  margin: -0.1rem 0 0.45rem;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+}
+.wp-note-preview {
+  font-family: var(--serif);
+  font-size: 0.85rem;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 
 .gchips {
   display: flex;
@@ -2955,7 +2971,8 @@ abbr[title] { text-decoration: underline dotted var(--faint); text-underline-off
   font-size: 0.78rem;
   color: var(--muted);
 }
-.filter-strip select {
+.filter-strip select,
+.mw-inline-sort select {
   appearance: none;
   -webkit-appearance: none;
   background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23777' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E") right 0.15rem center no-repeat;
@@ -2966,9 +2983,9 @@ abbr[title] { text-decoration: underline dotted var(--faint); text-underline-off
   color: var(--fg);
   cursor: pointer;
 }
-.filter-strip select::picker-icon { display: none; }
-.filter-strip select:focus:not(:focus-visible) { outline: none; }
-.filter-strip select:focus { border-bottom-color: var(--accent); }
+:is(.filter-strip, .mw-inline-sort) select::picker-icon { display: none; }
+:is(.filter-strip, .mw-inline-sort) select:focus:not(:focus-visible) { outline: none; }
+:is(.filter-strip, .mw-inline-sort) select:focus { border-bottom-color: var(--accent); }
 
 /* Flat ruled tables (Coverage, Lexicon) */
 .table-scroll {
@@ -3281,8 +3298,19 @@ abbr[title] { text-decoration: underline dotted var(--faint); text-underline-off
   .mw-filters select { flex: 1; min-height: 40px; }
 }
 .mw-section { margin: 0 0 2rem; }
-.mw-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; }
+.mw-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.4rem 0.75rem; }
 .mw-heading .text-action { flex: none; }
+.mw-heading-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 0.9rem;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.mw-inline-sort { display: inline-flex; align-items: center; gap: 0.35rem; }
+.mw-card-filters { margin-bottom: 0.85rem; }
 .mw-kind {
   font-family: var(--sans);
   font-size: 0.66rem;
@@ -3475,6 +3503,17 @@ abbr[title] { text-decoration: underline dotted var(--faint); text-underline-off
 }
 .conc-cite:hover { text-decoration: underline; }
 .conc-text strong { font-weight: 600; color: var(--accent); }
+.lemma-page .conc-item { grid-template-columns: 7.5rem minmax(0, 1fr) auto; }
+.conc-save-btn { white-space: nowrap; font-family: var(--sans); font-size: 0.74rem; }
+.lemma-card-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.lemma-card-note { flex: 1 1 100%; font-size: 0.9rem; }
 
 /* ------------------------------------------------------------------ Command Palette & Storage Modal */
 .modal-backdrop {
@@ -3944,9 +3983,13 @@ abbr[title] { text-decoration: underline dotted var(--faint); text-underline-off
     display: inline-grid;
     place-items: center;
   }
+  .wp-learn-bar { padding: 0.15rem 0; gap: 0.15rem 0.65rem; }
   .vpill,
   .card-save-btn {
-    padding: 0.32rem 0.18rem;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.2rem;
   }
 
   .col-headers { display: none; }
@@ -4041,10 +4084,16 @@ abbr[title] { text-decoration: underline dotted var(--faint); text-underline-off
     & > .hemi { grid-column: 2; }
   }
   .conc-item { grid-template-columns: 1fr; gap: 0.15rem; }
+  .lemma-page .conc-item { grid-template-columns: minmax(0, 1fr) auto; }
+  .lemma-page .conc-text { grid-column: 1 / -1; }
+  .conc-save-btn { justify-self: end; }
   .fm-parse { grid-column: auto; }
+  .mw-inline-sort select { min-height: 40px; }
 
   /* Prevent iOS Safari auto-zoom on form controls (< 16px). */
   .filter-strip select,
+  .mw-inline-sort select,
+  .mw-note,
   .search-line input,
   .cloze-input,
   .palette-input {
@@ -4052,6 +4101,15 @@ abbr[title] { text-decoration: underline dotted var(--faint); text-underline-off
   }
   /* The zoom rule is about typed text, so the longer placeholder can be smaller and still fit a 390px screen. */
   .palette-input::placeholder { font-size: 0.82rem; }
+}
+
+@media (pointer: coarse) {
+  .vpill,
+  .card-save-btn {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
 }
 
 @media (max-width: 640px) {

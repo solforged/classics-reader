@@ -4,10 +4,10 @@ import { dictionaryHtmlFor } from "../../../src/lib/entry-html";
 import { readerHasForms, renderTopbar, wireTopbar } from "../chrome";
 import { db } from "../db.client";
 import { activeDisplayScript, applyDisplayScript, loadLanguagePack } from "../packs";
-import type { SearchResultHit } from "../protocol";
+import type { ConcordanceHit, SavedCardRecord, SearchResultHit } from "../protocol";
 import { esc, formSearchExamples, grammarInventoryGroups, renderLemmaReadingHtml, renderVocabStatusBar } from "../render";
 import { appState, findCatalogReader, isCollectionInstalled, libraryCrumbs, packIdForReader, toast } from "../state";
-import { buildFtsQuery, highlightSnippet, isRtlLang, nextVocabStatus, scriptLangForText, VOCAB_KNOWN, VOCAB_LABELS, VOCAB_NEW, type VocabStatus } from "../study";
+import { buildFtsQuery, highlightSnippet, isRtlLang, nextVocabStatus, scriptLangForText, truncateAtWord, VOCAB_KNOWN, VOCAB_LABELS, VOCAB_LEARNING, VOCAB_NEW, type VocabStatus } from "../study";
 import { partialCoverageHtml, wirePartialCoverage } from "./library";
 import type { ViewHost } from "../view-host";
 import { SIDE_SEP, UNIT_SEP } from "../../../src/lib/pack-codec";
@@ -300,6 +300,7 @@ export async function renderLemmaDetail(host: ViewHost, readerId: string, lemmaI
         ${byWorkHtml}
         <div class="wp-learn-bar">
           ${renderVocabStatusBar(data.langCode, data.lemma.lemma, data.lemma.homograph, data.lemma.id, data.vocab.status)}
+          <span id="lemma-save-slot"></span>
         </div>
         ${partialCoverageHtml(readerId, { requireLemmas: true })}
       </div>
@@ -307,6 +308,7 @@ export async function renderLemmaDetail(host: ViewHost, readerId: string, lemmaI
 
     <section class="dict">${dictHtml}</section>
     ${paradigmsHtml}
+    <div id="lemma-cards-wrap"></div>
 
     <section style="margin-top:2.2rem;padding-top:1.2rem;border-top:1px solid var(--border)">
       <p class="lang-heading">Concordance (${data.totalPostings.toLocaleString("en")})</p>
@@ -318,16 +320,78 @@ export async function renderLemmaDetail(host: ViewHost, readerId: string, lemmaI
   appState.paletteContext = { readerId };
 
   const concWrap = document.getElementById("conc-wrap")!;
+  const cardsWrap = document.getElementById("lemma-cards-wrap")!;
+  const saveSlot = document.getElementById("lemma-save-slot")!;
+  const savedCards: SavedCardRecord[] = [...data.cards];
+  const firstHit = data.concordance[0] ?? null;
+  let currentHits = data.concordance;
+  let currentTotal = data.totalPostings;
   let concSeq = 0;
   let unmounted = false;
+
+  const isHitSaved = (h: ConcordanceHit) =>
+    savedCards.some((c) => c.corpusId === readerId && c.kind === "word" && c.workSlug === h.workSlug && c.cite === h.rowCite && c.tokIdx === h.tokIdx);
+
+  const cardWorkLabel = (c: SavedCardRecord): string => {
+    if (c.corpusId === readerId) {
+      const local = data.byWork.find((w) => w.slug === c.workSlug);
+      if (local) return local.title;
+    }
+    const reader = findCatalogReader(c.corpusId);
+    const work = [...(reader?.works ?? []), ...(reader?.collections?.flatMap((col) => col.works) ?? [])].find((w) => w.slug === c.workSlug);
+    if (reader && work) return c.corpusId === readerId ? work.title : `${reader.shortName} · ${work.title}`;
+    return c.corpusId === readerId ? c.workSlug : `${c.corpusId} · ${c.workSlug}`;
+  };
+
+  const renderSavedCards = () => {
+    if (!savedCards.length && firstHit) {
+      saveSlot.innerHTML = `<button class="card-save-btn" type="button" id="lemma-save-first" title="Save the first concordance passage as a review card">Save from first passage</button>`;
+      saveSlot.querySelector<HTMLButtonElement>("#lemma-save-first")?.addEventListener("click", (e) => {
+        void saveConcordanceCard(firstHit, e.currentTarget as HTMLButtonElement);
+      });
+    } else if (savedCards.length) {
+      saveSlot.innerHTML = `<button class="card-save-btn is-saved" type="button" id="lemma-jump-cards">✓ ${savedCards.length} saved</button>`;
+      saveSlot.querySelector("#lemma-jump-cards")?.addEventListener("click", () => {
+        cardsWrap.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    } else {
+      saveSlot.innerHTML = "";
+    }
+    if (!savedCards.length) {
+      cardsWrap.innerHTML = "";
+      return;
+    }
+    const now = Date.now();
+    cardsWrap.innerHTML = `<section style="margin-top:2rem;padding-top:1.2rem;border-top:1px solid var(--border)">
+      <p class="lang-heading">Saved cards (${savedCards.length})</p>
+      <ul class="conc-list">
+        ${savedCards.map((c) => {
+          const href = `#/${encodeURIComponent(c.corpusId)}/read/${encodeURIComponent(c.workSlug)}?cite=${encodeURIComponent(c.cite)}`;
+          const due = c.dueAt === null || c.dueAt <= now ? "due now" : `due ${new Date(c.dueAt).toLocaleDateString()}`;
+          const note = c.userNote ? truncateAtWord(c.userNote, 120, 1) : null;
+          return `<li class="lemma-card-item">
+            <span class="mw-kind">${c.kind === "form" ? "Form" : "Word"}</span>
+            <a class="conc-cite" href="${href}">${esc(cardWorkLabel(c))} · ${esc(c.cite)}</a>
+            <span class="passage-stats">${due}</span>
+            ${note ? `<span class="lemma-card-note muted" dir="auto">${esc(note.text)}${note.truncated ? "…" : ""}</span>` : ""}
+          </li>`;
+        }).join("")}
+      </ul>
+    </section>`;
+  };
+
   const renderConcordance = (hits: typeof data.concordance, total: number) => {
+    currentHits = hits;
+    currentTotal = total;
     concWrap.innerHTML = `<ul class="conc-list">
-      ${hits.map((h) => {
+      ${hits.map((h, i) => {
         const citeLabel = formatCite({ slug: h.workSlug, abbr: h.workAbbr, levels: h.workLevels }, h.excerpt.cite);
         const href = `#/${encodeURIComponent(readerId)}/read/${encodeURIComponent(h.workSlug)}?cite=${encodeURIComponent(h.rowCite)}&w=${encodeURIComponent(h.excerpt.match)}`;
+        const saved = isHitSaved(h);
         return `<li class="conc-item">
           <a class="conc-cite" href="${href}">${esc(citeLabel)}${h.probable ? " ?" : ""}</a>
           <span class="conc-text" lang="${esc(pack.code)}"${pack.dir ? ` dir="${pack.dir}"` : ""}>${esc(h.excerpt.before)}<strong>${esc(h.excerpt.match)}</strong>${esc(h.excerpt.after)}</span>
+          <button class="text-action${saved ? "" : " muted-action"} conc-save-btn" type="button" data-conc-save="${i}" aria-pressed="${saved}"${saved ? " disabled" : ""}>${saved ? "Saved" : "Save card"}</button>
         </li>`;
       }).join("")}
     </ul>
@@ -356,6 +420,50 @@ export async function renderLemmaDetail(host: ViewHost, readerId: string, lemmaI
     concWrap.querySelector("#conc-prev")?.addEventListener("click", () => void loadPage(Math.max(0, concOffset - concLimit)));
     concWrap.querySelector("#conc-next")?.addEventListener("click", () => void loadPage(concOffset + concLimit));
   };
+
+  const saveConcordanceCard = async (hit: ConcordanceHit, btn: HTMLButtonElement) => {
+    if (isHitSaved(hit) || btn.disabled) return;
+    btn.disabled = true;
+    try {
+      const res = await db.call("saveCard", {
+        lang: data.langCode,
+        lemma: data.lemma.lemma,
+        homograph: data.lemma.homograph,
+        corpusId: readerId,
+        workSlug: hit.workSlug,
+        cite: hit.rowCite,
+        tokIdx: hit.tokIdx,
+        kind: "word",
+        morphUd: hit.morph || null,
+      });
+      if (unmounted) return;
+      appState.bootInfo.dueReviewCount = res.dueReviewCount;
+      window.dispatchEvent(new Event("glossa:review-updated"));
+      if (!savedCards.some((c) => c.id === res.card.id)) savedCards.unshift(res.card);
+      const promoted = data.vocab.status === VOCAB_NEW;
+      if (promoted) {
+        data.vocab.status = VOCAB_LEARNING;
+        root.querySelectorAll<HTMLButtonElement>(".vocab-pills [data-set-status]").forEach((b) => {
+          b.setAttribute("aria-pressed", String(Number(b.dataset.setStatus) === VOCAB_LEARNING));
+        });
+      }
+      renderSavedCards();
+      renderConcordance(currentHits, currentTotal);
+      toast(promoted ? "Saved to review · marked Learning" : "Saved to review");
+    } catch (err) {
+      btn.disabled = false;
+      toast(`Could not save card: ${err instanceof Error ? err.message : String(err)}`);
+    }
+  };
+
+  concWrap.addEventListener("click", (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-conc-save]");
+    if (!btn) return;
+    const hit = currentHits[Number(btn.dataset.concSave)];
+    if (hit) void saveConcordanceCard(hit, btn);
+  });
+
+  renderSavedCards();
   renderConcordance(data.concordance, data.totalPostings);
   applyDisplayScript(root, readerId, pack);
 
@@ -365,6 +473,7 @@ export async function renderLemmaDetail(host: ViewHost, readerId: string, lemmaI
     const status = Number(btn.dataset.setStatus) as VocabStatus;
     await db.call("setVocabStatus", { lang: data.langCode, lemma: data.lemma.lemma, homograph: data.lemma.homograph, status });
     if (unmounted) return;
+    data.vocab.status = status;
     root.querySelectorAll<HTMLButtonElement>(".vocab-pills [data-set-status]").forEach((b) => {
       b.setAttribute("aria-pressed", String(Number(b.dataset.setStatus) === status));
     });

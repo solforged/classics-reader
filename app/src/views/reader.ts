@@ -29,6 +29,7 @@ import {
   renderRowHtml,
   renderSectionVocabBody,
   renderWordPanelBody,
+  renderWordPanelNoteRow,
   resolveTokenAid,
 } from "../render";
 import {
@@ -899,6 +900,87 @@ export async function renderWorkView(
       return;
     }
 
+    const syncNoteRow = (anEl: Element | null) => {
+      if (!anEl) return;
+      const saved = [...anEl.querySelectorAll<HTMLButtonElement>("[data-save-card][data-card-id]")].map((b) => ({
+        id: Number(b.dataset.cardId),
+        kind: b.dataset.saveCard as CardKind,
+        userNote: b.dataset.cardNote || null,
+      }));
+      const existing = anEl.querySelector(".wp-note-row");
+      const html = renderWordPanelNoteRow(saved);
+      if (!html) {
+        existing?.remove();
+        return;
+      }
+      const tmp = document.createElement("div");
+      tmp.innerHTML = html;
+      const next = tmp.firstElementChild!;
+      if (existing) existing.replaceWith(next);
+      else anEl.querySelector(".wp-learn-bar")?.after(next);
+    };
+
+    const noteToggle = target.closest<HTMLButtonElement>("[data-wp-note-card]");
+    if (noteToggle) {
+      const anEl = noteToggle.closest(".an");
+      const rowEl = noteToggle.closest<HTMLElement>(".wp-note-row");
+      const cardId = Number(noteToggle.dataset.wpNoteCard);
+      const ownerBtn = anEl?.querySelector<HTMLButtonElement>(`[data-save-card][data-card-id="${cardId}"]`);
+      if (!anEl || !rowEl || !ownerBtn) return;
+      const initial = ownerBtn.dataset.cardNote ?? "";
+      rowEl.innerHTML = `<div class="wb-note-edit" style="width:100%;margin:0.2rem 0 0">
+        <textarea class="mw-note" rows="2" dir="auto" placeholder="Add a note for review…">${esc(initial)}</textarea>
+        <div class="wb-note-actions">
+          <button class="text-action" type="button" data-wp-note-save>Save</button>
+          <button class="text-action muted-action" type="button" data-wp-note-cancel>Cancel</button>
+        </div>
+      </div>`;
+      const area = rowEl.querySelector<HTMLTextAreaElement>("textarea")!;
+      let done = false;
+      const close = () => {
+        if (done) return;
+        done = true;
+        syncNoteRow(anEl);
+      };
+      const save = async () => {
+        if (done) return;
+        done = true;
+        const nextNote = area.value.trim();
+        if (nextNote === initial) {
+          syncNoteRow(anEl);
+          return;
+        }
+        try {
+          await db.call("setCardNote", { cardId, note: area.value });
+          if (unmounted) return;
+          ownerBtn.dataset.cardNote = nextNote;
+          syncNoteRow(anEl);
+          toast("Saved");
+        } catch (err) {
+          done = false;
+          toast(`Could not save note: ${err instanceof Error ? err.message : String(err)}`);
+        }
+      };
+      rowEl.querySelector("[data-wp-note-save]")?.addEventListener("pointerdown", (ev) => ev.preventDefault());
+      rowEl.querySelector("[data-wp-note-cancel]")?.addEventListener("pointerdown", (ev) => ev.preventDefault());
+      rowEl.querySelector("[data-wp-note-save]")?.addEventListener("click", () => void save());
+      rowEl.querySelector("[data-wp-note-cancel]")?.addEventListener("click", close);
+      area.addEventListener("blur", () => void save());
+      area.addEventListener("keydown", (ev) => {
+        if ((ev.ctrlKey || ev.metaKey) && ev.key === "Enter") {
+          ev.preventDefault();
+          void save();
+        } else if (ev.key === "Escape") {
+          ev.preventDefault();
+          ev.stopPropagation();
+          close();
+        }
+      });
+      area.focus();
+      area.setSelectionRange(area.value.length, area.value.length);
+      return;
+    }
+
     const saveBtn = target.closest<HTMLButtonElement>("[data-save-card]");
     if (saveBtn) {
       const kind = saveBtn.dataset.saveCard as CardKind;
@@ -909,9 +991,11 @@ export async function renderWorkView(
           const res = await db.call("deleteCard", { cardId: existingId });
           if (unmounted) return;
           delete saveBtn.dataset.cardId;
+          delete saveBtn.dataset.cardNote;
           saveBtn.classList.remove("is-saved");
           saveBtn.setAttribute("aria-pressed", "false");
           saveBtn.textContent = cardButtonLabel(kind, false, otherCards);
+          syncNoteRow(saveBtn.closest(".an"));
           appState.bootInfo.dueReviewCount = res.dueReviewCount;
           window.dispatchEvent(new Event("glossa:review-updated"));
           toast("Removed from review");
@@ -929,18 +1013,24 @@ export async function renderWorkView(
           });
           if (unmounted) return;
           saveBtn.dataset.cardId = String(res.card.id);
+          saveBtn.dataset.cardNote = res.card.userNote ?? "";
           saveBtn.classList.add("is-saved");
           saveBtn.setAttribute("aria-pressed", "true");
           saveBtn.textContent = cardButtonLabel(kind, true, otherCards);
+          syncNoteRow(saveBtn.closest(".an"));
           appState.bootInfo.dueReviewCount = res.dueReviewCount;
           window.dispatchEvent(new Event("glossa:review-updated"));
           // Saving a word puts it in Learning (as the worker did); a form card leaves the word alone.
           const lemmaId = Number(saveBtn.dataset.lemmaId);
-          if (kind === "word" && !Number.isNaN(lemmaId) && (vocabStatuses[lemmaId] ?? VOCAB_NEW) === VOCAB_NEW) {
+          const promoted = kind === "word" && !Number.isNaN(lemmaId) && (vocabStatuses[lemmaId] ?? VOCAB_NEW) === VOCAB_NEW;
+          if (promoted) {
             vocabStatuses[lemmaId] = VOCAB_LEARNING;
+            saveBtn.closest(".wp-learn-bar")?.querySelectorAll<HTMLButtonElement>(".vocab-pills [data-set-status]").forEach((b) => {
+              b.setAttribute("aria-pressed", String(Number(b.dataset.setStatus) === VOCAB_LEARNING));
+            });
             refreshTokenMarks([lemmaId]);
           }
-          toast(kind === "word" ? "Word saved to review" : "Form saved to review: you will parse it");
+          toast(kind === "word" ? (promoted ? "Saved to review · marked Learning" : "Saved to review") : "Form saved to review: you will parse it");
         }
       } catch (err) {
         toast(`Could not update review card: ${err instanceof Error ? err.message : String(err)}`);
