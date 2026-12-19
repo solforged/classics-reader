@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { parseDeployArgs, resolveDeployConfig } from "./deploy-cloudflare";
+import type { PackCatalog } from "../src/lib/pack-codec";
+import { assertStagedFacsimiles, catalogIncludesMeyer, parseDeployArgs, resolveDeployConfig } from "./deploy-cloudflare";
 
 const LIVE_WRANGLER = 'name = "classics-reader"\ndatabase_id = "11111111-2222-3333-4444-555555555555"\n';
 const LOCAL_WRANGLER = 'name = "classics-reader"\ndatabase_id = "local-only"\n';
@@ -73,5 +74,46 @@ describe("deploy-cloudflare", () => {
       apiToken: "",
       r2: null,
     });
+  });
+
+  test("catalogIncludesMeyer detects altertum/meyer only when that collection is present", () => {
+    const catalog = (readers: { id: string; collections?: { id: string }[] }[]) =>
+      ({ readers }) as unknown as Pick<PackCatalog, "readers">;
+
+    expect(catalogIncludesMeyer(catalog([]))).toBe(false);
+    expect(catalogIncludesMeyer(catalog([{ id: "altertum", collections: [{ id: "mommsen" }] }]))).toBe(false);
+    expect(catalogIncludesMeyer(catalog([{ id: "greek", collections: [{ id: "meyer" }] }]))).toBe(false);
+    expect(catalogIncludesMeyer(catalog([{ id: "altertum", collections: [{ id: "mommsen" }, { id: "meyer" }] }]))).toBe(true);
+  });
+
+  test("assertStagedFacsimiles allows deploys without Meyer and rejects missing, empty, or incomplete Meyer assets", () => {
+    expect(() => assertStagedFacsimiles({ requiresMeyer: false, stagedFiles: new Set() })).not.toThrow();
+
+    expect(() => assertStagedFacsimiles({ requiresMeyer: true, stagedFiles: new Set() }))
+      .toThrow(/READER=altertum mise run fetch && READER=altertum mise run data/);
+    expect(() => assertStagedFacsimiles({
+      requiresMeyer: true,
+      stagedFiles: new Set(["assets/facsimiles/meyer/README.txt", "assets/other.webp"]),
+    })).toThrow(/missing or contains no \.webp/);
+    expect(() => assertStagedFacsimiles({
+      requiresMeyer: true,
+      stagedFiles: new Set(["assets/facsimiles/meyer/f013.58ed75311003.webp"]),
+    })).not.toThrow();
+
+    const referenced = [
+      "assets/facsimiles/meyer/f007.aaaaaaaaaaaa.webp",
+      "assets/facsimiles/meyer/f013.bbbbbbbbbbbb.webp",
+      "assets/facsimiles/meyer/f013.bbbbbbbbbbbb.webp",
+    ];
+    expect(() => assertStagedFacsimiles({
+      requiresMeyer: true,
+      stagedFiles: new Set(["assets/facsimiles/meyer/f007.aaaaaaaaaaaa.webp", "assets/facsimiles/meyer/f013.stalehash000.webp"]),
+      referenced,
+    })).toThrow(/Missing 1 of 2 Meyer facsimile file\(s\) in dist\/cloudflare\/: assets\/facsimiles\/meyer\/f013\.bbbbbbbbbbbb\.webp/);
+    expect(() => assertStagedFacsimiles({
+      requiresMeyer: true,
+      stagedFiles: new Set(["assets/facsimiles/meyer/f007.aaaaaaaaaaaa.webp", "assets/facsimiles/meyer/f013.bbbbbbbbbbbb.webp"]),
+      referenced,
+    })).not.toThrow();
   });
 });

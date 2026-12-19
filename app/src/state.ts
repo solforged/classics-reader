@@ -217,7 +217,7 @@ export function packIdForReader(readerId: string): string {
 
 const CATALOG_CACHE_KEY = "classics-catalog-cache";
 /** The service worker's stable cache for content-hashed lazy assets (app/public/sw.js `ASSETS_CACHE`). */
-const OFFLINE_ASSETS_CACHE = "classics-reader-assets-v1";
+const OFFLINE_ASSETS_CACHE = "classics-reader-assets-v2";
 
 function parseCatalog(text: string): PackCatalog | null {
   try {
@@ -304,7 +304,9 @@ async function warmOfflineAssets(
         try {
           if (await caches.match(url)) continue;
           const res = await fetch(url);
-          if (res.ok) await cache.put(url, res);
+          const contentType = (res.headers.get("content-type") ?? "").toLowerCase();
+          // Skip SPA fallback HTML responses so missing assets never poison CacheStorage.
+          if (res.ok && !contentType.includes("text/html")) await cache.put(url, res);
         } catch {
           // Best-effort warming; never fail a pack install on an optional offline asset.
         }

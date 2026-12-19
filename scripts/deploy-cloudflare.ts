@@ -29,7 +29,9 @@ import { existsSync } from "node:fs";
 import { cp, mkdir, readdir, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
+import type { PackCatalog } from "../src/lib/pack-codec";
 import { ROOT } from "./core/outputs";
+import type { Work } from "./core/types";
 import { publishPacksToR2, r2ConfigFromEnv } from "./publish-r2";
 
 /** Parses `scripts/deploy-cloudflare.ts` CLI flags, failing fast on unknown flags or stray arguments. */
@@ -88,6 +90,87 @@ export function resolveDeployConfig(
   }
 
   return { project, packsUrl, accountId, apiToken, r2 };
+}
+
+const MEYER_FACSIMILE_DIR = "assets/facsimiles/meyer";
+const MEYER_REBUILD_HINT =
+  "Run `READER=altertum mise run fetch && READER=altertum mise run data`, then rebuild the app shell (drop `--no-build`).";
+
+/** True when a pack catalog includes `altertum/meyer`, whose on-demand facsimiles are gitignored under `app/public/`. */
+export function catalogIncludesMeyer(catalog: Pick<PackCatalog, "readers">): boolean {
+  return Boolean(
+    catalog.readers.find((r) => r.id === "altertum")?.collections?.some((c) => c.id === "meyer"),
+  );
+}
+
+/**
+ * Ensures Meyer's on-demand facsimiles are staged before publishing a catalog that includes `altertum/meyer`.
+ * Verifies every exact `referenced` path when all Meyer work files were inspected locally, and otherwise requires
+ * at least one `.webp` file under `assets/facsimiles/meyer/`.
+ */
+export function assertStagedFacsimiles(opts: {
+  requiresMeyer: boolean;
+  stagedFiles: ReadonlySet<string>;
+  referenced?: readonly string[];
+}): void {
+  if (!opts.requiresMeyer) return;
+  if (opts.referenced?.length) {
+    const unique = [...new Set(opts.referenced)].sort();
+    const missing = unique.filter((path) => !opts.stagedFiles.has(path));
+    if (missing.length) {
+      const sample = missing.slice(0, 5).join(", ");
+      const more = missing.length > 5 ? ` (+${missing.length - 5} more)` : "";
+      throw new Error(
+        `Missing ${missing.length} of ${unique.length} Meyer facsimile file(s) in dist/cloudflare/: ${sample}${more}. ${MEYER_REBUILD_HINT}`,
+      );
+    }
+    return;
+  }
+  const hasMeyerWebp = [...opts.stagedFiles].some(
+    (path) => path.startsWith(`${MEYER_FACSIMILE_DIR}/`) && path.endsWith(".webp"),
+  );
+  if (!hasMeyerWebp) {
+    throw new Error(
+      `Catalog includes altertum/meyer, but dist/cloudflare/${MEYER_FACSIMILE_DIR}/ is missing or contains no .webp files. ${MEYER_REBUILD_HINT}`,
+    );
+  }
+}
+
+async function verifyStagedFacsimiles(stageDir: string, packsDir: string, generatedDir: string): Promise<void> {
+  const catalogPath = join(packsDir, "catalog.json");
+  if (!existsSync(catalogPath)) return;
+  const catalog = (await Bun.file(catalogPath).json()) as PackCatalog;
+  if (!catalogIncludesMeyer(catalog)) return;
+
+  const stagedFiles = new Set<string>();
+  const meyerDir = join(stageDir, MEYER_FACSIMILE_DIR);
+  if (existsSync(meyerDir)) {
+    for (const entry of await readdir(meyerDir, { withFileTypes: true })) {
+      if (entry.isFile()) stagedFiles.add(`${MEYER_FACSIMILE_DIR}/${entry.name}`);
+    }
+  }
+
+  const meyer = catalog.readers.find((r) => r.id === "altertum")!.collections!.find((c) => c.id === "meyer")!;
+  const worksDir = join(generatedDir, "altertum", "data", "works");
+  const referenced: string[] = [];
+  let allWorksRead = meyer.works.length > 0;
+  for (const { slug } of meyer.works) {
+    const workPath = join(worksDir, `${slug}.json`);
+    if (!existsSync(workPath)) {
+      allWorksRead = false;
+      break;
+    }
+    const work = (await Bun.file(workPath).json()) as Work;
+    for (const row of work.rows) {
+      for (const units of Object.values(row.sides)) {
+        for (const unit of units) {
+          if (unit.figure?.src.startsWith(`${MEYER_FACSIMILE_DIR}/`)) referenced.push(unit.figure.src);
+        }
+      }
+    }
+  }
+
+  assertStagedFacsimiles({ requiresMeyer: true, stagedFiles, referenced: allWorksRead ? referenced : undefined });
 }
 
 const HEADERS_FILE = [
@@ -168,8 +251,11 @@ if (import.meta.main) {
   const cfEnv = { CLOUDFLARE_API_TOKEN: apiToken, CLOUDFLARE_ACCOUNT_ID: accountId };
   if (!options.preview) {
     if (!options.skipPack) await run([process.execPath, join(ROOT, "scripts", "pack.ts")]);
+    const packsDir = join(ROOT, "dist", "packs");
+    // Fail before mutating R2 or D1 if the staged Pages bundle dropped gitignored Meyer facsimiles.
+    await verifyStagedFacsimiles(stageDir, packsDir, join(ROOT, "generated"));
     await publishPacksToR2({
-      packsDir: join(ROOT, "dist", "packs"),
+      packsDir,
       ...r2!,
       prune: options.pruneR2,
       allowCatalogRemovals: options.allowCatalogRemovals,

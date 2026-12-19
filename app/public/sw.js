@@ -5,13 +5,22 @@
 const CACHE_NAME = "classics-reader-shell-dev";
 // Content-hashed lazy assets (script fonts, manuscript plates) live in a stable cache so pack-warmed
 // assets survive shell updates and remain available when opening a freshly downloaded pack offline.
-const ASSETS_CACHE = "classics-reader-assets-v1";
+const ASSETS_CACHE = "classics-reader-assets-v2";
 const PRECACHE_URLS = [];
 
 const offlineResponse = () => new Response("Offline", { status: 503, statusText: "Service Unavailable" });
 
-function putCache(event, cacheName, req, res) {
-  if (!res.ok) return;
+// Refuse Cloudflare Pages SPA fallback HTML for non-HTML requests so missing assets never poison CacheStorage
+// or overwrite a cached catalog.json / manifest.webmanifest.
+function isCacheableResponse(req, url, res) {
+  if (!res.ok) return false;
+  const expectsHtml = req.mode === "navigate" || url.pathname.endsWith("/") || url.pathname.endsWith(".html");
+  const contentType = (res.headers.get("content-type") || "").toLowerCase();
+  return expectsHtml || !contentType.includes("text/html");
+}
+
+function putCache(event, cacheName, req, url, res) {
+  if (!isCacheableResponse(req, url, res)) return;
   const copy = res.clone();
   event.waitUntil(
     caches.open(cacheName)
@@ -62,7 +71,7 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          putCache(event, CACHE_NAME, req, res);
+          putCache(event, CACHE_NAME, req, url, res);
           return res;
         })
         .catch(() => caches.match(req).then((hit) => hit ?? (req.mode === "navigate" ? caches.match("./") : undefined)).then((hit) => hit ?? offlineResponse())),
@@ -75,7 +84,7 @@ self.addEventListener("fetch", (event) => {
   if (url.pathname.includes("/assets/")) {
     event.respondWith(
       caches.match(req).then((cached) => cached ?? fetch(req).then((res) => {
-        putCache(event, ASSETS_CACHE, req, res);
+        putCache(event, ASSETS_CACHE, req, url, res);
         return res;
       }).catch(() => offlineResponse())),
     );
@@ -86,7 +95,7 @@ self.addEventListener("fetch", (event) => {
   event.respondWith(
     caches.match(req).then((cached) => {
       const fresh = fetch(req).then((res) => {
-        putCache(event, CACHE_NAME, req, res);
+        putCache(event, CACHE_NAME, req, url, res);
         return res;
       }).catch(() => cached ?? offlineResponse());
       if (cached) event.waitUntil(fresh);
