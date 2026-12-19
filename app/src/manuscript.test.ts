@@ -483,6 +483,17 @@ describe("edition section, plate, and historical figure resolvers", () => {
     );
   });
 
+  test("edition links preserve reader and collection routes but not arbitrary URLs or attributes", () => {
+    expect(escInlineHtml('Read the <a href="#/persian/house-of-wisdom">Persian selections</a>.')).toBe(
+      'Read the <a href="#/persian/house-of-wisdom">Persian selections</a>.',
+    );
+    expect(escInlineHtml('<a href="#/arabic"><img src=x> & Arabic</a>')).toBe(
+      '<a href="#/arabic">&lt;img src=x&gt; &amp; Arabic</a>',
+    );
+    expect(escInlineHtml('<a href="https://example.org/">external</a>')).not.toContain("<a ");
+    expect(escInlineHtml('<a href="#/latin" onclick="x()">Latin</a>')).not.toContain("<a ");
+  });
+
   test("memoizeCssLoader evicts rejected promises and caches in-flight and resolved loads", async () => {
     let calls = 0;
     let resolveLoad!: (value: string) => void;

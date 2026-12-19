@@ -23,9 +23,11 @@ import {
 export const esc = (s: string): string =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-/** Escapes HTML while preserving simple trusted inline italics (`<i>`/`<em>`) used in corpus intros and ledes. */
+/** Escapes HTML while preserving italics and links to reader or collection pages used in corpus intros and ledes. */
 export const escInlineHtml = (s: string): string =>
-  esc(s).replace(/&lt;(\/?(?:i|em))&gt;/g, "<$1>");
+  esc(s)
+    .replace(/&lt;a href=&quot;(#\/[a-z0-9-]+(?:\/[a-z0-9-]+)?\/?)&quot;&gt;(.+?)&lt;\/a&gt;/g, '<a href="$1">$2</a>')
+    .replace(/&lt;(\/?(?:i|em))&gt;/g, "<$1>");
 
 export function formatBytes(bytes: number): string {
   if (bytes < 1000) return `${bytes} B`;
