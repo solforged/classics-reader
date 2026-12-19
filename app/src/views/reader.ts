@@ -567,7 +567,7 @@ export async function renderWorkView(
         b.setAttribute("aria-pressed", String(Number(b.dataset.setStatus) === st));
       });
     });
-    if (prepView && scholiaBody.querySelector(".prep")) renderPrep(prepView);
+    if (prepView && scholiaMode === "prep" && scholiaBody.querySelector(".prep")) renderPrep(prepView);
     syncReadingBar({ hasLearned: Object.values(vocabStatuses).some((st) => st !== VOCAB_NEW) });
   };
 
@@ -614,27 +614,37 @@ export async function renderWorkView(
     emptyMsg: string,
     describeDone: (count: number) => string,
   ) => {
-    const { changes } = await db.call("bulkSetVocabStatus", args);
-    if (!changes.length) {
-      toast(emptyMsg);
-      return;
+    try {
+      const { changes } = await db.call("bulkSetVocabStatus", args);
+      if (unmounted) return;
+      if (!changes.length) {
+        toast(emptyMsg);
+        return;
+      }
+      for (const c of changes) vocabStatuses[c.lemmaId] = c.status;
+      refreshTokenMarks(changes.map((c) => c.lemmaId));
+      toast(describeDone(changes.length), {
+        actionLabel: "Undo",
+        onAction: () => {
+          void (async () => {
+            try {
+              const undone = await db.call("bulkSetVocabStatus", {
+                readerId,
+                restore: changes.map((c) => ({ lemmaId: c.lemmaId, status: c.prevStatus })),
+              });
+              if (unmounted) return;
+              for (const c of undone.changes) vocabStatuses[c.lemmaId] = c.status;
+              refreshTokenMarks(undone.changes.map((c) => c.lemmaId));
+              toast("Undid vocabulary change");
+            } catch (err) {
+              toast(`Undo failed: ${err instanceof Error ? err.message : String(err)}`);
+            }
+          })();
+        },
+      });
+    } catch (err) {
+      toast(`Could not update vocabulary: ${err instanceof Error ? err.message : String(err)}`);
     }
-    for (const c of changes) vocabStatuses[c.lemmaId] = c.status;
-    refreshTokenMarks(changes.map((c) => c.lemmaId));
-    toast(describeDone(changes.length), {
-      actionLabel: "Undo",
-      onAction: () => {
-        void (async () => {
-          const undone = await db.call("bulkSetVocabStatus", {
-            readerId,
-            restore: changes.map((c) => ({ lemmaId: c.lemmaId, status: c.prevStatus })),
-          });
-          for (const c of undone.changes) vocabStatuses[c.lemmaId] = c.status;
-          refreshTokenMarks(undone.changes.map((c) => c.lemmaId));
-          toast("Undid vocabulary change");
-        })();
-      },
-    });
   };
 
   // Word inspection history
@@ -775,21 +785,26 @@ export async function renderWorkView(
       const feat = chip.dataset.gfeat!;
       const label = chip.dataset.glabel!;
       const status = nextVocabStatus(grammarStatuses[feat] ?? VOCAB_NEW);
-      await db.call("setGrammarStatus", { lang: meta.langCode, feat, status });
-      if (status === VOCAB_NEW) delete grammarStatuses[feat];
-      else grammarStatuses[feat] = status;
-      scholiaBody.querySelectorAll<HTMLButtonElement>(`[data-gfeat="${CSS.escape(feat)}"]`).forEach((b) => {
-        b.dataset.gstate = String(status);
-        b.setAttribute("aria-pressed", String(status !== VOCAB_NEW));
-        b.title = grammarChipTitle(label, status);
-      });
-      grammarMatch = createGrammarMatcher(learningGrammarKeys(grammarStatuses));
-      markGrammar(textEl);
-      toast(
-        status === VOCAB_LEARNING
-          ? `Learning the ${label}${marksOn ? "" : ": turn on Marks (m) to see it in the text"}`
-          : status === VOCAB_KNOWN ? `Marked the ${label} known` : `Stopped tracking the ${label}`,
-      );
+      try {
+        await db.call("setGrammarStatus", { lang: meta.langCode, feat, status });
+        if (unmounted) return;
+        if (status === VOCAB_NEW) delete grammarStatuses[feat];
+        else grammarStatuses[feat] = status;
+        scholiaBody.querySelectorAll<HTMLButtonElement>(`[data-gfeat="${CSS.escape(feat)}"]`).forEach((b) => {
+          b.dataset.gstate = String(status);
+          b.setAttribute("aria-pressed", String(status !== VOCAB_NEW));
+          b.title = grammarChipTitle(label, status);
+        });
+        grammarMatch = createGrammarMatcher(learningGrammarKeys(grammarStatuses));
+        markGrammar(textEl);
+        toast(
+          status === VOCAB_LEARNING
+            ? `Learning the ${label}${marksOn ? "" : ": turn on Marks (m) to see it in the text"}`
+            : status === VOCAB_KNOWN ? `Marked the ${label} known` : `Stopped tracking the ${label}`,
+        );
+      } catch (err) {
+        toast(`Could not update grammar: ${err instanceof Error ? err.message : String(err)}`);
+      }
       return;
     }
     const statusBtn = target.closest<HTMLButtonElement>("[data-set-status]");
@@ -797,17 +812,22 @@ export async function renderWorkView(
       const group = statusBtn.closest<HTMLElement>(".vocab-pills")!;
       const status = Number(statusBtn.dataset.setStatus) as VocabStatus;
       const lemmaId = Number(group.dataset.lemmaId);
-      await db.call("setVocabStatus", {
-        lang: group.dataset.lang!,
-        lemma: group.dataset.lemma!,
-        homograph: group.dataset.homograph!,
-        status,
-      });
-      vocabStatuses[lemmaId] = status;
-      group.querySelectorAll<HTMLButtonElement>("[data-set-status]").forEach((b) => {
-        b.setAttribute("aria-pressed", String(Number(b.dataset.setStatus) === status));
-      });
-      refreshTokenMarks([lemmaId]);
+      try {
+        await db.call("setVocabStatus", {
+          lang: group.dataset.lang!,
+          lemma: group.dataset.lemma!,
+          homograph: group.dataset.homograph!,
+          status,
+        });
+        if (unmounted) return;
+        vocabStatuses[lemmaId] = status;
+        group.querySelectorAll<HTMLButtonElement>("[data-set-status]").forEach((b) => {
+          b.setAttribute("aria-pressed", String(Number(b.dataset.setStatus) === status));
+        });
+        refreshTokenMarks([lemmaId]);
+      } catch (err) {
+        toast(`Could not update status: ${err instanceof Error ? err.message : String(err)}`);
+      }
       return;
     }
 
@@ -816,40 +836,46 @@ export async function renderWorkView(
       const kind = saveBtn.dataset.saveCard as CardKind;
       const existingId = Number(saveBtn.dataset.cardId);
       const otherCards = Number(saveBtn.dataset.otherCards ?? 0);
-      if (existingId) {
-        const res = await db.call("deleteCard", { cardId: existingId });
-        delete saveBtn.dataset.cardId;
-        saveBtn.classList.remove("is-saved");
-        saveBtn.setAttribute("aria-pressed", "false");
-        saveBtn.textContent = cardButtonLabel(kind, false, otherCards);
-        appState.bootInfo.dueReviewCount = res.dueReviewCount;
-        window.dispatchEvent(new Event("glossa:review-updated"));
-        toast("Removed from review");
-      } else {
-        const res = await db.call("saveCard", {
-          lang: pack.code,
-          lemma: saveBtn.dataset.lemma!,
-          homograph: saveBtn.dataset.homograph!,
-          corpusId: readerId,
-          workSlug: slug,
-          cite: saveBtn.dataset.cite!,
-          tokIdx: Number(saveBtn.dataset.tok),
-          kind,
-          morphUd: saveBtn.dataset.morph || null,
-        });
-        saveBtn.dataset.cardId = String(res.card.id);
-        saveBtn.classList.add("is-saved");
-        saveBtn.setAttribute("aria-pressed", "true");
-        saveBtn.textContent = cardButtonLabel(kind, true, otherCards);
-        appState.bootInfo.dueReviewCount = res.dueReviewCount;
-        window.dispatchEvent(new Event("glossa:review-updated"));
-        // Saving a word puts it in Learning (as the worker did); a form card leaves the word alone.
-        const lemmaId = Number(saveBtn.dataset.lemmaId);
-        if (kind === "word" && !Number.isNaN(lemmaId) && (vocabStatuses[lemmaId] ?? VOCAB_NEW) === VOCAB_NEW) {
-          vocabStatuses[lemmaId] = VOCAB_LEARNING;
-          refreshTokenMarks([lemmaId]);
+      try {
+        if (existingId) {
+          const res = await db.call("deleteCard", { cardId: existingId });
+          if (unmounted) return;
+          delete saveBtn.dataset.cardId;
+          saveBtn.classList.remove("is-saved");
+          saveBtn.setAttribute("aria-pressed", "false");
+          saveBtn.textContent = cardButtonLabel(kind, false, otherCards);
+          appState.bootInfo.dueReviewCount = res.dueReviewCount;
+          window.dispatchEvent(new Event("glossa:review-updated"));
+          toast("Removed from review");
+        } else {
+          const res = await db.call("saveCard", {
+            lang: pack.code,
+            lemma: saveBtn.dataset.lemma!,
+            homograph: saveBtn.dataset.homograph!,
+            corpusId: readerId,
+            workSlug: slug,
+            cite: saveBtn.dataset.cite!,
+            tokIdx: Number(saveBtn.dataset.tok),
+            kind,
+            morphUd: saveBtn.dataset.morph || null,
+          });
+          if (unmounted) return;
+          saveBtn.dataset.cardId = String(res.card.id);
+          saveBtn.classList.add("is-saved");
+          saveBtn.setAttribute("aria-pressed", "true");
+          saveBtn.textContent = cardButtonLabel(kind, true, otherCards);
+          appState.bootInfo.dueReviewCount = res.dueReviewCount;
+          window.dispatchEvent(new Event("glossa:review-updated"));
+          // Saving a word puts it in Learning (as the worker did); a form card leaves the word alone.
+          const lemmaId = Number(saveBtn.dataset.lemmaId);
+          if (kind === "word" && !Number.isNaN(lemmaId) && (vocabStatuses[lemmaId] ?? VOCAB_NEW) === VOCAB_NEW) {
+            vocabStatuses[lemmaId] = VOCAB_LEARNING;
+            refreshTokenMarks([lemmaId]);
+          }
+          toast(kind === "word" ? "Word saved to review" : "Form saved to review: you will parse it");
         }
-        toast(kind === "word" ? "Word saved to review" : "Form saved to review: you will parse it");
+      } catch (err) {
+        toast(`Could not update review card: ${err instanceof Error ? err.message : String(err)}`);
       }
     }
   });
@@ -944,7 +970,17 @@ export async function renderWorkView(
   };
 
   // Jump to any citation in the current work (re-windowing if outside loaded range).
-  const jumpToCite = async (cite: string, initial = false) => {
+  const jumpToCite = (cite: string, initial = false): Promise<void> => {
+    const pending = moveToCite(cite, initial);
+    const token = reaimToken;
+    return pending.catch((err: unknown) => {
+      if (!unmounted && token === reaimToken) {
+        toast(`Could not jump to passage: ${err instanceof Error ? err.message : String(err)}`);
+      }
+    });
+  };
+
+  const moveToCite = async (cite: string, initial: boolean) => {
     const token = ++reaimToken;
     const found = initial ? initialTarget : await db.call("findRowOrd", { readerId, slug, cite });
     if (unmounted || token !== reaimToken) return;
@@ -1214,6 +1250,7 @@ export async function renderWorkView(
         ? `<div class="wp-note">${html}</div>${creditLine}`
         : `<p class="wp-empty">Note unavailable.</p>${creditLine}`;
       scholiaBody.scrollTop = 0;
+      applyDisplayScript(scholiaEl, readerId, pack);
       setScholiaOpen(true);
       return;
     }
@@ -1250,14 +1287,19 @@ export async function renderWorkView(
     const bmBtn = target.closest<HTMLButtonElement>("[data-bm]");
     if (bmBtn) {
       const cite = bmBtn.dataset.bm!;
-      const saved = await db.call("toggleBookmark", { corpusId: readerId, workSlug: slug, cite });
-      if (saved) bookmarks.add(cite);
-      else bookmarks.delete(cite);
-      bmBtn.classList.toggle("is-saved", saved);
-      bmBtn.setAttribute("aria-pressed", String(saved));
-      bmBtn.textContent = saved ? "★" : "☆";
-      const label = cite === "t" ? "title" : cite;
-      toast(saved ? `Bookmarked ${label}` : `Removed bookmark ${label}`);
+      try {
+        const saved = await db.call("toggleBookmark", { corpusId: readerId, workSlug: slug, cite });
+        if (unmounted) return;
+        if (saved) bookmarks.add(cite);
+        else bookmarks.delete(cite);
+        bmBtn.classList.toggle("is-saved", saved);
+        bmBtn.setAttribute("aria-pressed", String(saved));
+        bmBtn.textContent = saved ? "★" : "☆";
+        const label = cite === "t" ? "title" : cite;
+        toast(saved ? `Bookmarked ${label}` : `Removed bookmark ${label}`);
+      } catch (err) {
+        toast(`Could not update bookmark: ${err instanceof Error ? err.message : String(err)}`);
+      }
       return;
     }
 
