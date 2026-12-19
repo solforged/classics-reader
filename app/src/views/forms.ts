@@ -1,7 +1,7 @@
 // Forms: every occurrence whose reading carries the chosen grammar ("aorist passive participles", "optatives of known
 // verbs"), with links to the passages, the grammar's tracking chips and a parsing drill over the same forms.
 import { formatCite } from "../../../src/lib/cite";
-import { renderTopbar, wireTopbar } from "../chrome";
+import { readerHasForms, renderTopbar, wireTopbar } from "../chrome";
 import { db } from "../db.client";
 import { applyDisplayScript, loadLanguagePack } from "../packs";
 import type { FormSearchResponse } from "../protocol";
@@ -51,6 +51,8 @@ export async function renderForms(host: ViewHost, readerId: string, params: URLS
       { label: "Forms" },
     ],
     readerId,
+    activeNav: "forms",
+    hasForms: readerHasForms(pack, inventory),
     pack,
   })}
   <main class="folio wide">

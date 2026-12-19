@@ -1,7 +1,7 @@
 // Flat critical-edition Reference views: Lexicon, Lemma Detail (uncapped concordance), and FTS5 Search.
 import { formatCite } from "../../../src/lib/cite";
 import { dictionaryHtmlFor } from "../../../src/lib/entry-html";
-import { renderTopbar, wireTopbar } from "../chrome";
+import { readerHasForms, renderTopbar, wireTopbar } from "../chrome";
 import { db } from "../db.client";
 import { activeDisplayScript, applyDisplayScript, loadLanguagePack } from "../packs";
 import type { SearchResultHit } from "../protocol";
@@ -16,7 +16,10 @@ import { seriesFor } from "../series";
 export async function renderLexicon(host: ViewHost, readerId: string, initialQuery = ""): Promise<() => void> {
   const { root } = host;
   const packId = packIdForReader(readerId);
-  const home = await db.call("getReaderHome", { readerId, packId });
+  const [home, inventory] = await Promise.all([
+    db.call("getReaderHome", { readerId, packId }),
+    db.call("getGrammarInventory", { readerId }),
+  ]);
   const pack = await loadLanguagePack(packId || home.langCode);
 
   let query = initialQuery;
@@ -33,6 +36,7 @@ export async function renderLexicon(host: ViewHost, readerId: string, initialQue
     ],
     readerId,
     activeNav: "lexicon",
+    hasForms: readerHasForms(pack, inventory),
     pack,
   })}
   <main class="folio lexicon-page">
@@ -230,7 +234,10 @@ export async function renderLemmaDetail(host: ViewHost, readerId: string, lemmaI
   const packId = packIdForReader(readerId);
   let concOffset = 0;
   const concLimit = 60;
-  const data = await db.call("getLemmaDetail", { readerId, packId, lemmaId, concOffset, concLimit });
+  const [data, inventory] = await Promise.all([
+    db.call("getLemmaDetail", { readerId, packId, lemmaId, concOffset, concLimit }),
+    db.call("getGrammarInventory", { readerId }),
+  ]);
   const pack = await loadLanguagePack(packId || data.langCode);
   const morphLabel = pack.describeMorph(data.lemma.morph);
 
@@ -278,6 +285,7 @@ export async function renderLemmaDetail(host: ViewHost, readerId: string, lemmaI
     ],
     readerId,
     activeNav: "lexicon",
+    hasForms: readerHasForms(pack, inventory),
     pack,
   })}
   <main class="folio lemma-page">
@@ -391,6 +399,8 @@ export async function renderSearch(host: ViewHost, readerId: string, initialQuer
       { label: "Search" },
     ],
     readerId,
+    activeNav: "search",
+    hasForms: readerHasForms(pack, inventory),
     pack,
   })}
   <main class="folio wide">

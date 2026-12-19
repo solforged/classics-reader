@@ -4,7 +4,7 @@ import type { CatalogCollection, CatalogReader } from "../../../src/lib/pack-cod
 import { PACK_CODES, resolvePackId } from "../../../src/sites/registry";
 import { authorsFor, periodFor } from "../authors";
 import { bookplate } from "../bookplates";
-import { claimStorageWithFeedback, openStorageModal, renderTopbar, wireTopbar } from "../chrome";
+import { claimStorageWithFeedback, openStorageModal, readerHasForms, renderTopbar, wireTopbar } from "../chrome";
 import { db } from "../db.client";
 import {
   collectionContents,
@@ -313,7 +313,6 @@ export async function renderLibrary(host: ViewHost, params = new URLSearchParams
       ${updates ? `<section class="library-updates"><h2 class="lib-kicker">Available updates</h2>${updates}</section>` : ""}
     </main>`);
 
-  document.getElementById("cat-storage")?.addEventListener("click", () => openStorageModal());
   const words = root.querySelectorAll<HTMLButtonElement>("[data-sample]");
   words.forEach((btn, index) => btn.addEventListener("click", () => {
     words.forEach((word) => word.setAttribute("aria-pressed", String(word === btn)));
@@ -550,9 +549,10 @@ export async function renderReaderContents(
   }
 
   const hasVocabProgress = Boolean(home && home.vocab.known + home.vocab.learning > 0);
-  const [pack, coverage]: [Awaited<ReturnType<typeof loadLanguagePack>>, WorkCoverageStats[]] = await Promise.all([
+  const [pack, coverage, inventory]: [Awaited<ReturnType<typeof loadLanguagePack>>, WorkCoverageStats[], string[] | undefined] = await Promise.all([
     loadLanguagePack(packId || home?.langCode || ""),
     home && hasVocabProgress ? db.call("getWorkCoverage", { readerId, includePassages: false }) : Promise.resolve([]),
+    home ? db.call("getGrammarInventory", { readerId }) : Promise.resolve(undefined),
   ]);
   const covBySlug = new Map(coverage.map((c) => [c.workSlug, c]));
   const homeWorkBySlug = new Map((home?.works ?? []).map((w) => [w.slug, w]));
@@ -1099,6 +1099,7 @@ export async function renderReaderContents(
       : [...libraryCrumbs(), { label: readerShortName }],
     readerId,
     hideReaderNav: !home,
+    hasForms: readerHasForms(pack, inventory),
     pack,
   })}
   <main class="library-home ${isIndex ? "reader-index" : "reader-contents"}">

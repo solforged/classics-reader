@@ -2,7 +2,7 @@
 // and global Review view (#/review).
 import type { LanguagePack } from "../../../src/lang/types";
 import { formatCite } from "../../../src/lib/cite";
-import { renderTopbar, wireTopbar } from "../chrome";
+import { readerHasForms, renderTopbar, wireTopbar } from "../chrome";
 import { db } from "../db.client";
 import { applyDisplayScript, loadLanguagePack } from "../packs";
 import type { CardsElsewhere, DueReviewItem, MorphDrillItem, ParadigmDrillItem, ReaderHomeData } from "../protocol";
@@ -57,7 +57,7 @@ function translationAttrsForWork(home: ReaderHomeData | undefined, workSlug: str
 /** Suppresses study keyboard shortcuts while modals, topbar popovers, or active interactive controls hold focus. */
 function studyShortcutBlocked(e: KeyboardEvent): boolean {
   if (e.metaKey || e.ctrlKey || e.altKey) return true;
-  if (document.getElementById("cr-palette-modal") || document.getElementById("cr-storage-modal")) return true;
+  if (document.getElementById("cr-palette-modal") || document.getElementById("cr-storage-modal") || document.getElementById("cr-sync-modal")) return true;
   if (document.querySelector(".tb-pop:not([hidden])")) return true;
   const t = e.target;
   if (!(t instanceof HTMLElement)) return false;
@@ -107,6 +107,7 @@ export async function renderStudyRoom(
     ],
     readerId,
     activeNav: "study",
+    hasForms: readerHasForms(pack, inventory),
     pack,
   })}
   <main class="folio wide">

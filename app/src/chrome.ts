@@ -17,12 +17,13 @@ import {
 } from "./account";
 import { db } from "./db.client";
 import { activeDisplayScript, setDisplayScript } from "./packs";
-import { esc, formatBytes } from "./render";
+import { esc, formatBytes, grammarInventoryGroups } from "./render";
 import {
   appState,
   authorLinks,
   collectionHash,
   downloadBytes,
+  findCatalogReader,
   findCollectionForWork,
   getFontSize,
   getLineHeight,
@@ -32,6 +33,7 @@ import {
   isCatalogSchemaIncompatible,
   isCollectionInstalled,
   isReaderInstalled,
+  isWorkInstalled,
   readerEntryHash,
   reloadAppShell,
   removeCollectionPack,
@@ -60,6 +62,8 @@ export interface TopbarOptions {
   /** Keep reader-scoped style controls visible while hiding the Lexicon/Study/My words links before any pack is installed. */
   hideReaderNav?: boolean;
   activeNav?: "lexicon" | "search" | "forms" | "study" | "words" | "review";
+  /** Whether to offer the Forms link in reader navigation; defaults to checking `pack` (and `reading.lens` when present). */
+  hasForms?: boolean;
   pack?: LanguagePack;
   /** Reading-view inline controls (only rendered on the reading desk). */
   reading?: {
@@ -106,7 +110,16 @@ const LINE_HEIGHTS = [
   { id: "loose", label: "Relaxed" },
 ] as const satisfies readonly { id: LineHeight; label: string }[];
 
-const isPhone = () => window.matchMedia("(max-width: 760px)").matches;
+const PHONE_MQ = "(max-width: 760px)";
+const NAV_COLLAPSE_MQ = "(max-width: 900px)";
+const isPhone = () => window.matchMedia(PHONE_MQ).matches;
+
+/** True when the reader carries inflected grammatical forms worth offering in the Forms view. */
+export function readerHasForms(pack: LanguagePack | undefined, inventory?: readonly string[]): boolean {
+  if (pack?.code === "lzh" || pack?.code.startsWith("lzh-")) return false;
+  if (!inventory) return true;
+  return Boolean(pack && grammarInventoryGroups(inventory, pack).length > 0);
+}
 
 function translationHelp(mode: ReadingMode): string {
   if (mode === "parallel" && isPhone()) return "Original with translation below";
@@ -234,43 +247,61 @@ function wireStorageBannerButton(): void {
   btn?.addEventListener("click", () => void claimStorageWithFeedback(btn));
 }
 
-const PHONE_BACK_LABELS: Record<string, string> = {
-  [collectionHash("greek-bible", "septuagint")]: "LXX",
-  [collectionHash("greek-bible", "new-testament")]: "NT",
-  [collectionHash("vulgate", "old-testament")]: "Vulgate",
-  [collectionHash("vulgate", "new-testament")]: "Vulgate",
-  [collectionHash("latin", "vergil")]: "Latin",
-  "#/slavonic": "OCS",
-};
+function continueReadingFor(readerId: string): { href: string; title: string; langAttr: string } | null {
+  const info = appState.bootInfo;
+  const recent = info?.recentProgress?.length ? info.recentProgress : info?.latestProgress ? [info.latestProgress] : [];
+  const rec = recent.find((p) => p.corpusId === readerId && isWorkInstalled(p.corpusId, p.workSlug));
+  if (!rec) return null;
+  const reader = findCatalogReader(readerId);
+  const work = reader?.works.find((w) => w.slug === rec.workSlug);
+  const title = work
+    ? (work.english && /[\u0590-\u06FF]/u.test(work.title) ? work.english : work.title)
+    : rec.workSlug;
+  return {
+    href: workHash(readerId, rec.workSlug, rec.lastCite || undefined),
+    title,
+    langAttr: langAttrFor(title, readerLangCode(readerId)),
+  };
+}
 
 export function renderTopbar(options: TopbarOptions): string {
   // Ancestors carry "anc": CSS collapses them into the single ‹ parent link below 1100px.
   const pageLang = options.pack?.code ?? readerLangCode(options.readerId);
   const last = options.crumbs.length - 1;
+  const hasNavMenu = !options.library && (Boolean(options.readerId) || options.activeNav === "review");
   const crumbsHtml = options.crumbs.map((c, i) => {
-    const anc = i < last ? " anc" : "";
+    const isLast = i === last;
+    const anc = isLast ? "" : " anc";
     const sep = i > 0 ? `<span class="sep${anc}" aria-hidden="true">›</span>` : "";
     const langAttr = langAttrFor(c.label, pageLang);
-    const inner = c.href
-      ? `<a${anc ? ' class="anc"' : ""} href="${c.href}" dir="auto"${langAttr} title="${esc(c.label)}">${esc(c.label)}</a>`
-      : `<span class="here${anc}" dir="auto"${langAttr} title="${esc(c.label)}">${esc(c.label)}</span>`;
-    return `${sep}${inner}`;
+    const hideOnPhone = isLast && hasNavMenu ? " mobile-hide" : "";
+    const desktopInner = c.href
+      ? `<a${anc || hideOnPhone ? ` class="${(anc + hideOnPhone).trim()}"` : ""} href="${c.href}" dir="auto"${langAttr} title="${esc(c.label)}">${esc(c.label)}</a>`
+      : `<span class="here${anc}${hideOnPhone}" dir="auto"${langAttr} title="${esc(c.label)}">${esc(c.label)}</span>`;
+    const phoneTrigger = isLast && hasNavMenu
+      ? `<button class="crumb-trigger bar-pop mobile-only" type="button" id="tb-btn-title" data-pop="nav" aria-expanded="false" aria-haspopup="dialog" aria-controls="tb-pop-nav" title="${esc(c.label)}">`
+        + `<span class="crumb-trigger-text" dir="auto"${langAttr}>${esc(c.label)}</span>`
+        + `<svg class="crumb-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5l3-3"/></svg>`
+        + `</button>`
+      : "";
+    return `${sep}${desktopInner}${phoneTrigger}`;
   }).join("");
 
   const parentCrumb = options.crumbs.at(-2);
   let backHtml = "";
   if (parentCrumb?.href) {
     const label = esc(parentCrumb.label);
-    const short = options.reading && PHONE_BACK_LABELS[parentCrumb.href];
-    const backLabel = short
-      ? `<span class="mobile-hide">${label}</span><span class="mobile-only">${short}</span>`
-      : `<span dir="auto"${langAttrFor(parentCrumb.label, pageLang)}>${label}</span>`;
-    backHtml = `<a class="crumb-back" href="${parentCrumb.href}" aria-label="Back to ${label}" title="${label}">‹ ${backLabel}</a>`;
+    const backLabel = `<span class="crumb-back-label mobile-hide" dir="auto"${langAttrFor(parentCrumb.label, pageLang)}>${label}</span>`;
+    backHtml = `<a class="crumb-back" href="${parentCrumb.href}" aria-label="Back to ${label}" title="${label}">`
+      + `<svg class="crumb-back-icon mobile-only" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.5 6.5 9l4.5 4.5"/></svg>`
+      + `<span class="crumb-back-glyph mobile-hide" aria-hidden="true">‹</span>${backLabel}</a>`;
   }
 
   const reading = options.reading;
   const outlineBtn = reading?.hasOutline
-    ? `<button class="bar-btn bar-toggle" type="button" id="tb-outline" aria-pressed="${reading.outlineOpen}" title="Outline (o)">Outline</button><span class="bar-sep"></span>`
+    ? `<button class="bar-btn bar-toggle" type="button" id="tb-outline" aria-pressed="${reading.outlineOpen}" aria-label="Outline" title="Outline (o)">`
+      + `<svg class="mobile-only" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 4.5h12M3 9h9M3 13.5h12"/></svg>`
+      + `<span class="mobile-hide">Outline</span></button><span class="bar-sep"></span>`
     : "";
 
   const popBtn = (name: string, haspopup: "dialog" | "menu", label: string, dot: boolean, active = false) =>
@@ -310,20 +341,21 @@ export function renderTopbar(options: TopbarOptions): string {
   const showReaderNav = Boolean(options.readerId && !options.hideReaderNav);
   const hashView = options.readerId ? (location.hash.match(/^#\/[^/]+\/([^/?#]+)/)?.[1] ?? "") : "";
   const activeNav = options.activeNav ?? (hashView === "search" || hashView === "forms" ? hashView : undefined);
-  const navItems = [
-    { key: "lexicon", label: "Lexicon", title: "" },
-    { key: "search", label: "Search", title: "Full-text search in this reader" },
-    { key: "forms", label: "Forms", title: "Search by grammatical form" },
-    { key: "study", label: "Study", title: "" },
-    { key: "words", label: "My words", title: "My words: what you are learning, tracked grammar and review cards" },
-  ] as const;
+  const hasForms = options.hasForms ?? (reading ? reading.lens.length > 0 && readerHasForms(options.pack) : readerHasForms(options.pack));
+  const navItems = ([
+    { key: "lexicon", label: "Lexicon", menuLabel: "Lexicon", title: "" },
+    { key: "search", label: "Search", menuLabel: "Full-text search", title: "Full-text search in this reader" },
+    { key: "forms", label: "Forms", menuLabel: "Forms", title: "Search by grammatical form" },
+    { key: "study", label: "Study", menuLabel: "Study", title: "" },
+    { key: "words", label: "My words", menuLabel: "My words", title: "My words: what you are learning, tracked grammar and review cards" },
+  ] as const).filter((n) => n.key !== "forms" || hasForms);
   const readerNav = showReaderNav
-    ? `<nav class="bar-group bar-nav mobile-hide" aria-label="Reader">`
+    ? `<nav class="bar-group bar-nav nav-hide" aria-label="Reader">`
       + navItems.map((n) => {
         const on = activeNav === n.key;
         return `<a class="bar-link${on ? " is-active" : ""}" href="#/${esc(options.readerId!)}/${n.key}"${on ? ' aria-current="page"' : ""}${n.title ? ` title="${esc(n.title)}"` : ""}>${n.label}</a>`;
       }).join("")
-      + `</nav><span class="bar-sep mobile-hide"></span>`
+      + `</nav><span class="bar-sep nav-hide"></span>`
     : "";
 
   // Aa: text settings only. Nothing in it navigates.
@@ -386,16 +418,60 @@ export function renderTopbar(options: TopbarOptions): string {
       <button type="button" class="tb-aa-close mobile-only" id="tb-aa-close" aria-label="Close reading settings">×</button>
     </div>`;
 
-  const due = appState.bootInfo.dueReviewCount;
+  const due = appState.bootInfo?.dueReviewCount ?? 0;
   const dueBadge = due ? ` <span class="due-count" aria-label="${due} due">${due}</span>` : "";
+  const syncDot = syncDotState(syncStatus());
+  const isSecondary = Boolean(showReaderNav && activeNav && activeNav !== "review");
 
-  // Phones: ⋯ is the navigation menu, so the links that sit on the bar elsewhere stay reachable.
-  const navMenu = showReaderNav
-    ? `<div class="tb-pop tb-pop-menu no-print" id="tb-pop-nav" role="menu" aria-label="Go to" hidden>
-        ${[...navItems, { key: "review", label: "Review", title: "" }].map((n) =>
-          `<a class="tb-menu-link${activeNav === n.key ? " is-active" : ""}" role="menuitem" href="#/${n.key === "review" ? "review" : `${esc(options.readerId!)}/${n.key}`}"${activeNav === n.key ? ' aria-current="page"' : ""}>${n.label}${n.key === "review" ? dueBadge : ""}</a>`).join("")}
-        <a class="tb-menu-link" role="menuitem" href="#/">Library</a>
-      </div>`
+  // Tablet popover / phone bottom sheet: hierarchy trail, optional continue-reading link, reader tools, and utilities.
+  let navMenu = "";
+  if (hasNavMenu) {
+    const trailHtml = options.crumbs.length
+      ? `<nav class="tb-nav-trail" aria-label="Current location">`
+        + options.crumbs.map((c, i) => {
+          const isLast = i === last;
+          const sep = i > 0 ? `<span class="sep" aria-hidden="true">›</span>` : "";
+          const langAttr = langAttrFor(c.label, pageLang);
+          if (!isLast && c.href) return `${sep}<a href="${c.href}" dir="auto"${langAttr}>${esc(c.label)}</a>`;
+          return `${sep}<span class="here"${isLast ? ' aria-current="page"' : ""} dir="auto"${langAttr}>${esc(c.label)}</span>`;
+        }).join("")
+        + `</nav>`
+      : "";
+    const resume = isSecondary && options.readerId ? continueReadingFor(options.readerId) : null;
+    const resumeHtml = resume
+      ? `<a class="tb-nav-continue" href="${resume.href}"><span>Continue reading <bdi${resume.langAttr}>${esc(resume.title)}</bdi></span><span class="tb-nav-arrow" aria-hidden="true">→</span></a>`
+      : "";
+    const readerLinksHtml = showReaderNav
+      ? navItems.map((n) => {
+        const on = activeNav === n.key;
+        return `<a class="tb-menu-link${on ? " is-active" : ""}" href="#/${esc(options.readerId!)}/${n.key}"${on ? ' aria-current="page"' : ""}>${n.menuLabel}</a>`;
+      }).join("")
+      : "";
+    const reviewLinkHtml = options.readerId
+      ? `<a class="tb-menu-link${activeNav === "review" ? " is-active" : ""}" href="#/review"${activeNav === "review" ? ' aria-current="page"' : ""}>Review${dueBadge}</a>`
+      : "";
+    navMenu = `<div class="tb-pop tb-nav-sheet no-print" id="tb-pop-nav" role="dialog" aria-labelledby="tb-nav-title" hidden>
+      <div class="tb-aa-head tb-nav-head"><h2 class="tb-pop-title" id="tb-nav-title">Navigation</h2></div>
+      <div class="tb-nav-body">
+        ${trailHtml}
+        ${resumeHtml}
+        ${readerLinksHtml || reviewLinkHtml ? `<div class="tb-nav-group">${readerLinksHtml}${reviewLinkHtml}</div>` : ""}
+        <div class="tb-nav-util">
+          <button type="button" class="tb-menu-link" id="cat-storage">Downloads</button>
+          ${syncButtonHtml("tb-menu-link")}
+        </div>
+      </div>
+      <button type="button" class="tb-aa-close mobile-only" id="tb-nav-close" aria-label="Close navigation">×</button>
+    </div>`;
+  }
+
+  const subnav = isSecondary
+    ? `<nav class="reader-subnav no-print" aria-label="Reader sections">`
+      + navItems.map((n) => {
+        const on = activeNav === n.key;
+        return `<a class="reader-subnav-link${on ? " is-active" : ""}" href="#/${esc(options.readerId!)}/${n.key}"${on ? ' aria-current="page"' : ""}>${n.label}</a>`;
+      }).join("")
+      + `</nav>`
     : "";
 
   const storageBanner = storageBannerHtml();
@@ -423,8 +499,10 @@ export function renderTopbar(options: TopbarOptions): string {
           <button type="button" class="bar-btn" id="cat-storage">Downloads</button>
         </nav>
         ${popBtn("aa", "dialog", "Aa", false)}
+        <button class="bar-btn bar-pop mobile-only" type="button" id="tb-btn-lib" data-pop="lib" data-active="${syncDot !== ""}" data-sync-dot="${syncDot}" aria-expanded="false" aria-haspopup="menu" aria-controls="tb-pop-lib" aria-label="More" title="More"><span aria-hidden="true">⋯</span><span class="tb-dot" aria-hidden="true"></span></button>
       </div>
       ${aaPop}
+      <div class="tb-pop tb-pop-menu no-print" id="tb-pop-lib" role="menu" aria-label="Account and downloads" hidden></div>
     </header>${storageBanner}`;
   }
   return `<header class="topbar no-print">
@@ -435,15 +513,16 @@ export function renderTopbar(options: TopbarOptions): string {
     </div>
     <div class="topbar-right">
       ${readerNav}
-      ${options.readerId && !reading ? `<span class="${showReaderNav ? "mobile-hide" : ""}">${review}</span>` : ""}
+      ${options.readerId && !reading ? `<span class="nav-hide">${review}</span>` : ""}
       ${popBtn("aa", "dialog", "Aa", Boolean(reading), active)}
       <span class="bar-sep"></span>
       ${search}
-      ${showReaderNav ? `<button class="bar-btn bar-pop mobile-only" type="button" id="tb-btn-nav" data-pop="nav" aria-expanded="false" aria-haspopup="menu" aria-controls="tb-pop-nav" aria-label="Go to" title="Go to">⋯</button>` : ""}
+      ${hasNavMenu ? `<button class="bar-btn bar-pop nav-only" type="button" id="tb-btn-nav" data-pop="nav" data-active="${due > 0 || syncDot !== ""}" data-sync-dot="${syncDot}" aria-expanded="false" aria-haspopup="dialog" aria-controls="tb-pop-nav" aria-label="Open navigation menu" title="Navigation"><span aria-hidden="true">⋯</span><span class="tb-dot" aria-hidden="true"></span></button>` : ""}
     </div>
+    ${hasNavMenu ? '<div class="tb-scrim no-print" id="tb-scrim" hidden></div>' : ""}
     ${aaPop}
     ${navMenu}
-  </header>${storageBanner}${updateBanner}`;
+  </header>${subnav}${storageBanner}${updateBanner}`;
 }
 
 export function wireTopbar(options: {
@@ -456,22 +535,31 @@ export function wireTopbar(options: {
   /** A Highlight lens choice: a grammar feature key, or "" for none. The handler reports the page count via syncReadingBar. */
   onLensChange?: (key: string) => void;
 }): () => void {
-  // Popovers (Aa, ⋯): one open at a time, anchored under their trigger.
+  // Popovers (Aa, ⋯, library overflow): one open at a time, anchored under their trigger.
   const triggers = [...document.querySelectorAll<HTMLButtonElement>(".bar-pop")];
   const popOf = (btn: HTMLElement) => document.getElementById(btn.getAttribute("aria-controls")!)!;
-  const phone = window.matchMedia("(max-width: 760px)");
+  const triggersFor = (popId: string) => triggers.filter((t) => t.getAttribute("aria-controls") === popId);
+  const scrim = document.getElementById("tb-scrim");
+  const phone = window.matchMedia(PHONE_MQ);
+  const navCollapsed = window.matchMedia(NAV_COLLAPSE_MQ);
   let openBtn: HTMLButtonElement | null = null;
 
   const closePop = (returnFocus = false) => {
     if (!openBtn) return;
     const btn = openBtn;
+    const popId = btn.getAttribute("aria-controls")!;
     openBtn = null;
     popOf(btn).hidden = true;
-    btn.setAttribute("aria-expanded", "false");
+    if (scrim) scrim.hidden = true;
+    for (const t of triggersFor(popId)) t.setAttribute("aria-expanded", "false");
     if (returnFocus) btn.focus();
   };
   const placePop = () => {
     if (!openBtn) return;
+    if (openBtn.getClientRects().length === 0) {
+      closePop();
+      return;
+    }
     const pop = popOf(openBtn);
     if (phone.matches) {
       pop.style.left = "";
@@ -487,37 +575,68 @@ export function wireTopbar(options: {
   const openPop = (btn: HTMLButtonElement) => {
     closePop();
     openBtn = btn;
+    const popId = btn.getAttribute("aria-controls")!;
     const pop = popOf(btn);
     pop.hidden = false;
-    btn.setAttribute("aria-expanded", "true");
+    if (scrim) scrim.hidden = !(phone.matches && popId === "tb-pop-nav");
+    for (const t of triggersFor(popId)) t.setAttribute("aria-expanded", "true");
     placePop();
     pop.querySelector<HTMLElement>("button:not([hidden]), select, a[href]")?.focus();
   };
   for (const btn of triggers) {
     btn.addEventListener("click", (e) => {
       e.stopPropagation();
-      if (openBtn === btn) closePop(true);
+      if (openBtn && openBtn.getAttribute("aria-controls") === btn.getAttribute("aria-controls")) closePop(true);
       else openPop(btn);
     });
   }
+  scrim?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    closePop(true);
+  });
   const onDocClick = (e: MouseEvent) => {
     if (!openBtn) return;
     const t = e.target as Node;
     if (!popOf(openBtn).contains(t) && !openBtn.contains(t)) closePop();
   };
   document.addEventListener("click", onDocClick);
-  document.querySelectorAll(".tb-pop-menu a").forEach((a) => a.addEventListener("click", () => closePop()));
+  document.querySelectorAll(".tb-pop-menu a, #tb-pop-nav a").forEach((a) => a.addEventListener("click", () => closePop()));
 
   document.getElementById("tb-aa-close")?.addEventListener("click", () => closePop(true));
+  document.getElementById("tb-nav-close")?.addEventListener("click", () => closePop(true));
+
+  // Keep a single #tb-sync and #cat-storage element in the DOM, moving them between Row 1 and ⋯ across the phone breakpoint.
+  const syncBtn = document.getElementById("tb-sync");
+  const storageBtn = document.getElementById("cat-storage");
+  const libPop = document.getElementById("tb-pop-lib");
+  const libGroup = document.querySelector<HTMLElement>(".library-bar .bar-group");
+  const syncLibTools = () => {
+    if (!libPop || !libGroup) return;
+    const inMenu = phone.matches;
+    const target = inMenu ? libPop : libGroup;
+    // Match #tb-pop-nav's Downloads, Sync order inside the phone overflow menu while preserving the desktop inline order.
+    for (const el of inMenu ? [storageBtn, syncBtn] : [syncBtn, storageBtn]) {
+      if (!el) continue;
+      el.className = inMenu ? "tb-menu-link" : "bar-btn";
+      if (inMenu) el.setAttribute("role", "menuitem");
+      else el.removeAttribute("role");
+      if (el.parentElement !== target) target.append(el);
+    }
+  };
+  syncLibTools();
+  document.querySelector<HTMLElement>(".reader-subnav-link.is-active")?.scrollIntoView({ block: "nearest", inline: "nearest" });
 
   // Crossing the phone width moves the panel between popover and sheet, and phones stack the translation below.
   const onViewportChange = () => {
     closePop();
+    syncLibTools();
     const activeMode = document.querySelector<HTMLButtonElement>('[data-read-mode][aria-pressed="true"]')?.dataset.readMode as ReadingMode | undefined;
     const help = document.getElementById("tb-tr-help");
     if (help && activeMode) help.textContent = translationHelp(activeMode);
   };
+  const onNavCollapseChange = () => closePop();
   phone.addEventListener("change", onViewportChange);
+  navCollapsed.addEventListener("change", onNavCollapseChange);
   const aaMore = document.getElementById("tb-aa-more") as HTMLDetailsElement | null;
   // When the panel is at its height cap, bring the opened controls up into view.
   aaMore?.addEventListener("toggle", () => {
@@ -632,6 +751,19 @@ export function wireTopbar(options: {
       openCommandPalette();
     }
   };
+  const syncNavDots = (s: SyncStatus = syncStatus()) => {
+    const dot = syncDotState(s);
+    const libBtn = document.getElementById("tb-btn-lib");
+    if (libBtn) {
+      libBtn.dataset.syncDot = dot;
+      libBtn.dataset.active = String(dot !== "");
+    }
+    const navBtn = document.getElementById("tb-btn-nav");
+    if (navBtn) {
+      navBtn.dataset.syncDot = dot;
+      navBtn.dataset.active = String(dot !== "" || (appState.bootInfo?.dueReviewCount ?? 0) > 0);
+    }
+  };
   const refreshReviewBadge = () => {
     const count = appState.bootInfo?.dueReviewCount ?? 0;
     document.querySelectorAll<HTMLAnchorElement>('.topbar a[href="#/review"]').forEach((link) => {
@@ -650,16 +782,26 @@ export function wireTopbar(options: {
         badge.remove();
       }
     });
+    syncNavDots();
   };
   window.addEventListener("glossa:review-updated", refreshReviewBadge);
   document.addEventListener("keydown", onKey);
-  const syncBtn = document.getElementById("tb-sync");
-  syncBtn?.addEventListener("click", () => openSyncModal());
+  storageBtn?.addEventListener("click", () => {
+    closePop();
+    openStorageModal();
+  });
+  syncBtn?.addEventListener("click", () => {
+    closePop();
+    openSyncModal();
+  });
   const unsubscribeSync = onSyncStatus((s) => {
-    if (!syncBtn) return;
-    const { label, title } = syncButton(s);
-    syncBtn.textContent = label;
-    syncBtn.title = title;
+    if (syncBtn) {
+      const { label, title } = syncButton(s);
+      syncBtn.textContent = label;
+      syncBtn.title = title;
+      syncBtn.dataset.syncState = s.state;
+    }
+    syncNavDots(s);
   });
   return () => {
     unsubscribeSync();
@@ -668,6 +810,7 @@ export function wireTopbar(options: {
     window.removeEventListener("resize", placePop);
     window.removeEventListener("glossa:review-updated", refreshReviewBadge);
     phone.removeEventListener("change", onViewportChange);
+    navCollapsed.removeEventListener("change", onNavCollapseChange);
   };
 }
 
@@ -1307,9 +1450,14 @@ function syncButton(s: SyncStatus): { label: string; title: string } {
   }
 }
 
-function syncButtonHtml(): string {
-  const { label, title } = syncButton(syncStatus());
-  return `<button type="button" class="bar-btn" id="tb-sync" title="${esc(title)}">${esc(label)}</button>`;
+function syncDotState(s: SyncStatus): "syncing" | "failed" | "" {
+  return s.state === "syncing" || s.state === "failed" ? s.state : "";
+}
+
+function syncButtonHtml(cls = "bar-btn"): string {
+  const s = syncStatus();
+  const { label, title } = syncButton(s);
+  return `<button type="button" class="${cls}" id="tb-sync" data-sync-state="${s.state}" title="${esc(title)}">${esc(label)}</button>`;
 }
 
 let closeActiveSync: (() => void) | null = null;

@@ -333,12 +333,13 @@ mark { background: var(--hit); color: inherit; padding: 0; border-radius: var(--
   text-decoration: none;
 }
 /* The parent name can shrink to a stub, but the link never pads a short name with empty space. */
-.crumb-back span {
+.crumb-back-label {
   min-width: 1.5em;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.crumb-back-glyph { flex: none; }
 .crumb-back:hover { color: var(--accent); }
 
 .crumbs {
@@ -358,7 +359,8 @@ mark { background: var(--hit); color: inherit; padding: 0; border-radius: var(--
 .crumbs a:hover { color: var(--accent); }
 .crumbs .sep { color: var(--faint); user-select: none; flex: none; }
 .crumbs .here { color: var(--fg); font-weight: 500; }
-.crumbs > :last-child {
+.crumbs > :last-child,
+.crumbs > :nth-last-child(2):has(+ .crumb-trigger) {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -379,8 +381,10 @@ mark { background: var(--hit); color: inherit; padding: 0; border-radius: var(--
   flex: none;
 }
 
-.mobile-only { display: none; }
+.mobile-only,
+.nav-only { display: none; }
 .due-count { color: var(--accent); font-variant-numeric: tabular-nums; }
+.tb-scrim { display: none; }
 
 /* Popovers: Highlight, Aa and (phones) the ⋯ navigation menu. chrome.ts wireTopbar anchors each under its trigger. */
 .tb-pop {
@@ -557,17 +561,115 @@ mark { background: var(--hit); color: inherit; padding: 0; border-radius: var(--
 }
 .tb-select select:has(option:checked:not([value=""])) { border-color: var(--accent); color: var(--accent); }
 .tb-select option { color: var(--fg); background: var(--surface); }
-.tb-pop-menu { width: min(12rem, calc(100vw - 1rem)); padding: 0.25rem 0; }
+.tb-pop-menu { width: min(12rem, calc(100vw - 1rem)); padding: 0.35rem 0.45rem; }
 .tb-menu-link {
-  display: block;
-  padding: 0.6rem 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 2.25rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  text-align: start;
+  text-decoration: none;
+}
+.tb-menu-link:hover { background: var(--surface); color: var(--fg); }
+.tb-menu-link.is-active { background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+.tb-pop #tb-sync[data-sync-state="failed"] { color: var(--err); }
+.tb-pop #tb-sync[data-sync-state="syncing"]::after,
+.tb-pop #tb-sync[data-sync-state="failed"]::after {
+  content: "";
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  flex: none;
+  background: var(--accent);
+}
+.tb-pop #tb-sync[data-sync-state="failed"]::after { background: var(--err); }
+/* Navigation popover (tablet) and bottom sheet (phone). */
+.tb-nav-sheet {
+  width: min(17.5rem, calc(100vw - 1rem));
+  padding: 0;
+}
+.tb-nav-sheet:not([hidden]) { display: flex; flex-direction: column; }
+.tb-pop.tb-nav-sheet {
+  max-height: calc(100dvh - var(--topbar-h) - 1rem);
+  overflow: hidden;
+}
+.tb-nav-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* Clearance keeps :focus-visible outlines from clipping against overflow-y: auto. */
+  padding: 0.5rem 0.55rem 0.65rem;
+}
+.tb-nav-trail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.1rem 0.2rem;
+  padding: 0.1rem 0.45rem 0.45rem;
+  margin-bottom: 0.15rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.74rem;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.tb-nav-trail a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0.15rem 0.2rem;
+  border-radius: var(--radius-sm);
   color: var(--muted);
   text-decoration: none;
 }
-.tb-menu-link:nth-last-child(2) { border-bottom: 1px solid var(--border); }
-.tb-menu-link:hover { background: var(--surface); color: var(--fg); }
-.tb-menu-link.is-active { color: var(--accent); font-weight: 500; }
-.tb-menu-link.is-active::before { content: "• "; }
+.tb-nav-trail a:hover { color: var(--accent); text-decoration: underline; }
+.tb-nav-trail .sep { color: var(--faint); user-select: none; }
+.tb-nav-trail .here {
+  color: var(--fg);
+  font-weight: 500;
+  padding: 0.15rem 0.2rem;
+  overflow-wrap: anywhere;
+}
+.tb-nav-continue {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  min-height: 2.5rem;
+  padding: 0.45rem 0.65rem;
+  margin-bottom: 0.3rem;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 500;
+  text-decoration: none;
+}
+.tb-nav-continue:hover { text-decoration: underline; }
+.tb-nav-arrow { flex: none; }
+.tb-nav-group { display: flex; flex-direction: column; gap: 0.05rem; }
+.tb-nav-util {
+  display: flex;
+  flex-direction: column;
+  gap: 0.05rem;
+  margin-top: 0.25rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--border);
+}
+.tb-nav-trail + .tb-nav-util {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+/* Non-sticky section strip shown below the topbar on secondary views while reader nav is collapsed (<= 900px). */
+.reader-subnav { display: none; }
 /* Aa: one row per setting, labels in a slim left column, so the panel previews the passage rather than covering it. */
 .tb-aa {
   --aa-pad: 0.75rem;
@@ -581,15 +683,21 @@ mark { background: var(--hit); color: inherit; padding: 0; border-radius: var(--
   max-height: calc(100vh - var(--topbar-h) - 1rem);
   overflow: hidden;
 }
-.tb-aa-head { flex: none; padding: 0.65rem var(--aa-pad) 0.45rem; }
-.tb-aa .tb-pop-title { padding: 0; }
+.tb-aa-head {
+  flex: none;
+  padding: 0.65rem var(--aa-pad) 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.tb-nav-head { padding: 0.6rem 0.95rem 0.5rem; }
+.tb-aa .tb-pop-title,
+.tb-nav-head .tb-pop-title { padding: 0; }
 .tb-aa-body {
   display: grid;
   gap: 0.5rem;
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 0 var(--aa-pad) var(--aa-pad);
+  padding: 0.6rem var(--aa-pad) var(--aa-pad);
 }
 .tb-aa-row {
   display: grid;
@@ -663,21 +771,24 @@ mark { background: var(--hit); color: inherit; padding: 0; border-radius: var(--
   padding: 0.2rem 0.4rem;
   border-radius: 2px;
 }
-.bar-pop.mobile-only { display: none; }
-.bar-pop[aria-expanded="true"] { color: var(--fg); background: var(--accent-soft); }
+.bar-pop.mobile-only,
+.bar-pop.nav-only { display: none; }
+.bar-pop[aria-expanded="true"]:not(.crumb-trigger) { color: var(--fg); background: var(--accent-soft); }
 .bar-pop .tb-caret { font-size: 0.85rem; line-height: 1; opacity: 0.8; }
 /* A corner badge, so the caret stays beside the label and the trigger keeps its width either way. */
 .tb-dot {
   position: absolute;
   top: 0.15rem;
   right: 0.1rem;
-  width: 0.35rem;
-  height: 0.35rem;
+  width: 0.38rem;
+  height: 0.38rem;
   border-radius: 50%;
   background: transparent;
 }
 .bar-pop[data-active="true"] .tb-dot { background: var(--accent); }
-.bar-pop[data-pop="nav"] { font-size: 1rem; line-height: 1; }
+.bar-pop[data-sync-dot="failed"] .tb-dot { background: var(--err); }
+.bar-pop[data-pop="nav"]:not(.crumb-trigger),
+.bar-pop[data-pop="lib"] { font-size: 1rem; line-height: 1; }
 
 /* Below 1100px the trail is always ‹ parent › title. */
 @media (max-width: 1099px) {
@@ -738,9 +849,10 @@ mark { background: var(--hit); color: inherit; padding: 0; border-radius: var(--
   padding: 0.22rem 0;
   border-bottom: 1px solid transparent;
 }
-.text-action:hover { border-bottom-color: var(--accent); }
+.text-action:hover:not(:disabled) { border-bottom-color: var(--accent); }
 .text-action.muted-action { color: var(--muted); }
-.text-action.muted-action:hover { color: var(--fg); border-bottom-color: var(--fg); }
+.text-action.muted-action:hover:not(:disabled) { color: var(--fg); border-bottom-color: var(--fg); }
+.text-action:disabled { opacity: 0.45; cursor: default; }
 
 .rule-btn {
   display: inline-flex;
@@ -755,13 +867,13 @@ mark { background: var(--hit); color: inherit; padding: 0; border-radius: var(--
   background: transparent;
   text-decoration: none;
 }
-.rule-btn:hover { border-color: var(--accent); color: var(--accent); }
+.rule-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
 .rule-btn.primary {
   border-color: var(--accent);
   background: var(--accent);
   color: var(--bg);
 }
-.rule-btn.primary:hover { opacity: 0.92; color: var(--bg); }
+.rule-btn.primary:hover:not(:disabled) { opacity: 0.92; color: var(--bg); }
 .rule-btn:disabled { opacity: 0.45; cursor: default; }
 
 /* ------------------------------------------------------------------ Shared Folio Pages */
@@ -801,6 +913,9 @@ mark { background: var(--hit); color: inherit; padding: 0; border-radius: var(--
 .library-home, .library-bar {
   --gutter: clamp(1rem, 4vw, 2.8rem);
   --measure: 80rem;
+}
+:root:has(.topbar.library-bar) {
+  --topbar-h: calc(3.75rem + env(safe-area-inset-top, 0px));
 }
 .library-bar {
   height: auto;
@@ -1170,20 +1285,35 @@ mark { background: var(--hit); color: inherit; padding: 0; border-radius: var(--
   .reading-side { width: 40%; }
 }
 @media (max-width: 760px) {
+  :root:has(.topbar.library-bar) {
+    --topbar-h: calc(6.8rem + 1px + env(safe-area-inset-top, 0px));
+  }
   .topbar.library-bar {
+    height: auto;
+    min-height: var(--topbar-h);
     grid-template-columns: minmax(0, 1fr) auto;
     padding: calc(0.4rem + env(safe-area-inset-top, 0px))
       max(var(--gutter), env(safe-area-inset-right, 0px))
-      0.8rem
+      0.5rem
       max(var(--gutter), env(safe-area-inset-left, 0px));
-    gap: 0.45rem;
+    gap: 0.4rem 0.35rem;
   }
-  .wordmark { font-size: 1.65rem; gap: 0.4rem; }
+  .wordmark { font-size: 1.55rem; gap: 0.35rem; min-height: 44px; white-space: nowrap; }
   .wordmark::before { width: 1em; }
   .library-bar .topbar-right,
-  .library-bar .bar-group { gap: 0.15rem; }
-  .library-bar .topbar-right { font-size: 0.78rem; min-width: 0; }
-  .library-bar .bar-search { grid-row: 2; grid-column: 1 / -1; }
+  .library-bar .bar-group { gap: 0.1rem; }
+  .library-bar .topbar-right { font-size: 0.78rem; min-width: 0; margin-inline-end: -0.5rem; }
+  .library-bar .bar-group > :is(#tb-sync, #cat-storage) { display: none; }
+  .topbar.library-bar .bar-search {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+    min-height: 2.75rem;
+    justify-content: flex-start;
+    border-color: var(--control-border);
+    padding-inline: 0.85rem 0.65rem;
+  }
   .reading-strip { display: block; padding-block: 0.85rem; }
   .reading-strip .bookplate { display: none; }
   .reading-side { width: auto; border: none; padding: 0; margin-top: 0.6rem; }
@@ -1238,22 +1368,8 @@ mark { background: var(--hit); color: inherit; padding: 0; border-radius: var(--
   .index-title { gap: 0.5rem; padding-block: 0.75rem; }
   .index-sub { font-size: 0.96rem; }
 }
-@media (max-width: 460px) {
-  /* Move library links onto their own row so due badges and longer sync labels never push Aa off-screen. */
-  .topbar.library-bar { row-gap: 0.1rem; }
-  .library-bar .topbar-right { display: contents; }
-  .library-bar .bar-group {
-    grid-row: 2;
-    grid-column: 1 / -1;
-    flex-wrap: wrap;
-    gap: 0 0.75rem;
-    margin-inline: -0.35rem;
-  }
-  .library-bar .bar-pop { grid-row: 1; grid-column: 2; margin-inline-end: -0.35rem; }
-  .library-bar .bar-search { grid-row: 3; margin-top: 0.25rem; }
-}
-@media (max-width: 370px) {
-  .wordmark { font-size: 1.45rem; gap: 0.25rem; }
+@media (max-width: 380px) {
+  .wordmark { font-size: 1.4rem; gap: 0.25rem; }
   .index-tabs { gap: 0 0.55rem; font-size: 0.75rem; }
 }
 
@@ -2240,10 +2356,10 @@ body.mode-veil .col.translation[aria-expanded="true"] {
 /* Backdrop scrim for overlay drawers/bottom sheets below 1120px */
 .desk-scrim { display: none; }
 
-/* Floating multi-word drag-selection toolbar (bottom-docked on touch/mobile) */
+/* Floating multi-word drag-selection toolbar (bottom-docked on touch/mobile); stays below .topbar (45) and its sheets. */
 .sel-bar {
   position: fixed;
-  z-index: 55;
+  z-index: 42;
   transform: translate(-50%, -100%);
   max-width: calc(100vw - 1.5rem);
   display: inline-flex;
@@ -3373,6 +3489,42 @@ abbr[title] { text-decoration: underline dotted var(--faint); text-underline-off
 }
 
 @media (max-width: 900px) {
+  .nav-hide { display: none !important; }
+  .nav-only,
+  .bar-pop.nav-only { display: inline-flex; align-items: center; min-width: 2.1rem; justify-content: center; }
+  .reader-subnav {
+    display: flex;
+    align-items: stretch;
+    gap: 1.15rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding-inline: max(1.2rem, env(safe-area-inset-left, 0px)) max(1.2rem, env(safe-area-inset-right, 0px));
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+    font-family: var(--sans);
+    font-size: 0.8rem;
+  }
+  .reader-subnav::-webkit-scrollbar { display: none; }
+  .reader-subnav-link {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-block: 0.25rem;
+    color: var(--muted);
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+  }
+  .reader-subnav-link:hover { color: var(--fg); }
+  .reader-subnav-link.is-active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+    font-weight: 500;
+  }
+  .reader-subnav-link:focus-visible { outline-offset: -3px; }
+  .reader-subnav + .folio { padding-top: 1.75rem; }
   .reader-contents .index-recent { padding-block: 0.1rem; }
   .index-title:has(.toc-col-actions) { padding-bottom: 0; row-gap: 0; }
   .contents-nav details:not([open]) .toc-current {
@@ -3400,63 +3552,126 @@ abbr[title] { text-decoration: underline dotted var(--faint); text-underline-off
   .toc-group-head { min-height: 2.5rem; padding-block: 0.45rem; }
 }
 
+@media (pointer: coarse) {
+  :root:not(:has(.topbar.library-bar)) {
+    --topbar-h: calc(3rem + env(safe-area-inset-top, 0px));
+  }
+  .topbar :is(.bar-btn, .bar-link, .crumb-back, .crumb-trigger),
+  .topbar.library-bar .bar-search,
+  .topbar.library-bar .wordmark {
+    min-height: 44px;
+  }
+  .topbar .bar-pop:not(.crumb-trigger) {
+    min-width: 44px;
+    justify-content: center;
+  }
+  .topbar:not(.library-bar) .bar-search {
+    min-width: 44px;
+    justify-content: center;
+  }
+  .topbar .bar-pop .tb-dot {
+    top: 0.55rem;
+    right: 0.45rem;
+  }
+  .tb-menu-link,
+  .tb-nav-continue { min-height: 44px; }
+}
+@media (pointer: coarse) and (min-width: 761px) {
+  :root:has(.topbar.library-bar) {
+    --topbar-h: calc(3.85rem + 1px + env(safe-area-inset-top, 0px));
+  }
+}
+
 @media (max-width: 760px) {
+  :root:not(:has(.topbar.library-bar)) {
+    --topbar-h: calc(3rem + env(safe-area-inset-top, 0px));
+  }
   .desktop-only,
   .mobile-hide { display: none !important; }
   .mobile-only { display: inline-flex; align-items: center; }
 
   .topbar {
-    padding-inline: max(0.7rem, env(safe-area-inset-left, 0px)) max(0.7rem, env(safe-area-inset-right, 0px));
-    gap: 0.45rem;
+    padding-inline: max(0.125rem, env(safe-area-inset-left, 0px)) max(0.125rem, env(safe-area-inset-right, 0px));
+    gap: 0.15rem;
   }
-  .topbar-right { gap: 0.35rem; }
+  .topbar-right { gap: 0; }
   .topbar .bar-btn,
   .topbar .bar-link,
-  .topbar .crumb-back {
+  .topbar .crumb-back,
+  .topbar .crumb-trigger {
     display: inline-flex;
     align-items: center;
-    min-height: 40px;
-    padding: 0.25rem 0.35rem;
+    min-height: 44px;
+    padding: 0 0.35rem;
   }
   .topbar .bar-sep,
   .crumbs .sep { display: none; }
-  /* Budget a back target first, then give its label only the space left by the running title. */
-  .topbar-left { gap: 0.3rem; }
-  .topbar .bar-toggle { padding-inline: 0; min-width: 40px; }
-  .topbar:has(.crumb-back) { gap: 0.2rem; }
+  .topbar-left { gap: 0; }
+  .topbar .bar-toggle { padding: 0; min-width: 44px; justify-content: center; }
   .topbar .crumb-back {
-    flex: 1 0 40px;
-    min-width: 40px;
-    max-width: max-content;
-    justify-content: center;
-    padding-inline: 0;
-  }
-  .crumb-back span { min-width: 0; }
-  .topbar .crumb-back + .crumbs { gap: 0.3rem; }
-  .topbar .crumb-back + .crumbs::before {
-    content: "";
-    width: 1px;
-    height: 0.85rem;
-    background: var(--rule);
     flex: none;
+    width: 44px;
+    min-width: 44px;
+    justify-content: center;
+    padding: 0;
+    font-size: 1.35rem;
+    line-height: 1;
   }
+  .topbar .crumbs { flex: 1 1 auto; min-width: 0; }
   .bar-pop.mobile-only { display: inline-flex; }
   .bar-pop .tb-caret { display: none; }
-  .bar-pop {
-    min-width: 40px;
+  .topbar .bar-pop:not(.crumb-trigger) {
+    min-width: 44px;
     justify-content: center;
+    padding: 0;
   }
-  /* Phones keep the bare ⌕ icon button. */
-  .topbar .bar-search {
-    width: auto;
-    min-width: 40px;
-    min-height: 40px;
+  .topbar .bar-pop .tb-dot {
+    top: 0.65rem;
+    right: 0.6rem;
+  }
+  .crumb-trigger {
+    flex: 0 1 auto;
+    min-width: min(44px, 100%);
+    max-width: 100%;
+    justify-content: flex-start;
+    gap: 0.25rem;
+    padding-inline: 0.15rem 0.25rem;
+    border-radius: var(--radius-sm);
+    color: var(--fg);
+    font-size: 0.84rem;
+    font-weight: 500;
+  }
+  .crumb-trigger-text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .crumb-chevron {
+    flex: none;
+    color: var(--muted);
+    opacity: 0.8;
+    transition: transform 120ms;
+  }
+  .crumb-trigger[aria-expanded="true"] .crumb-chevron { transform: rotate(180deg); }
+  /* Phones keep the bare ⌕ icon button on non-library pages. */
+  .topbar:not(.library-bar) .bar-search {
+    width: 44px;
+    min-width: 44px;
+    min-height: 44px;
     justify-content: center;
     border-color: transparent;
-    padding: 0.25rem 0.35rem;
+    padding: 0;
   }
   .bar-search .kbd-hint,
   .palette-foot { display: none; }
+  .tb-scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 48;
+    background: rgb(10 12 15 / 0.36);
+  }
   .tb-pop {
     left: 0 !important;
     right: 0;
@@ -3464,31 +3679,47 @@ abbr[title] { text-decoration: underline dotted var(--faint); text-underline-off
     max-height: calc(100vh - var(--topbar-h) - 1rem);
     overflow-y: auto;
   }
-  .tb-pop-menu { left: auto !important; width: min(12rem, calc(100vw - 1rem)); right: max(0.5rem, env(safe-area-inset-right, 0px)); }
-  /* Aa is a bottom sheet capped at half the viewport, leaving the passage it changes visible above it. */
+  .tb-pop-menu {
+    left: auto !important;
+    width: min(13rem, calc(100vw - 1rem));
+    right: max(0.5rem, env(safe-area-inset-right, 0px));
+    top: calc(3.35rem + env(safe-area-inset-top, 0px));
+  }
+  /* Aa and Navigation share the bottom-sheet shell on phones; Aa stays capped at 50dvh to preview the passage. */
   .tb-aa {
     --aa-pad: 1rem;
     --aa-label: 5rem;
     --aa-control: 44px;
   }
-  .tb-pop.tb-aa {
+  .tb-pop.tb-aa,
+  .tb-pop.tb-nav-sheet {
     position: fixed;
     top: auto;
     bottom: 0;
-    max-height: 50vh;
-    max-height: 50dvh;
     padding-bottom: env(safe-area-inset-bottom, 0px);
     border-width: 1px 0 0;
     border-radius: 0;
     box-shadow: 0 -8px 28px rgb(0 0 0 / 0.28);
   }
+  .tb-pop.tb-aa {
+    max-height: 50vh;
+    max-height: 50dvh;
+  }
+  .tb-pop.tb-nav-sheet {
+    max-height: 75vh;
+    max-height: 75dvh;
+  }
   .tb-aa-head {
     display: flex;
     align-items: center;
     min-height: 48px;
-    padding-block: 0;
+    padding: 0 3rem 0 var(--aa-pad, 1rem);
   }
   .tb-aa-body { gap: 0.75rem; }
+  .tb-nav-body { padding: 0.55rem 0.75rem 0.85rem; }
+  .tb-nav-trail a { min-height: 36px; }
+  .tb-menu-link,
+  .tb-nav-continue { min-height: 44px; }
   .tb-aa-close {
     position: absolute;
     top: 2px;
@@ -3500,6 +3731,10 @@ abbr[title] { text-decoration: underline dotted var(--faint); text-underline-off
     line-height: 1;
     color: var(--muted);
   }
+  .reader-subnav {
+    padding-inline: max(1rem, env(safe-area-inset-left, 0px)) max(1rem, env(safe-area-inset-right, 0px));
+  }
+  .reader-subnav + .folio { padding-top: 1.4rem; }
   .tb-key { display: none; }
   .scholia-back { min-width: 44px; min-height: 44px; }
   .scholia-close {
@@ -3886,7 +4121,7 @@ dialog.fig-lightbox::backdrop {
   .col-head:first-child { grid-column: 1; }
   .col-head:nth-child(2) { grid-column: 2; }
   .row > .col.source:has(> .fig:only-child):has(+ .col.translation:empty:last-child) { grid-column: 1 / -1; }
-  .topbar, .outline-rail, .scholia, .no-print, .chunk-bar, .work-foot, .toast, .modal-backdrop { display: none !important; }
+  .topbar, .outline-rail, .scholia, .no-print, .chunk-bar, .work-foot, .toast, .modal-backdrop, dialog.fig-lightbox[open] { display: none !important; }
   body::before, body::after { display: none !important; content: none !important; }
   .desk { display: block; }
   .desk-main { transform: none !important; margin: 0 !important; padding: 0 !important; }

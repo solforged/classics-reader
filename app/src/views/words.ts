@@ -2,7 +2,7 @@
 // review cards with notes), filterable by work, word class and grammar, and exportable as CSV for Anki or a spreadsheet.
 import { formatCite } from "../../../src/lib/cite";
 import { parseMorph } from "../../../src/lib/morph";
-import { renderTopbar, wireTopbar } from "../chrome";
+import { readerHasForms, renderTopbar, wireTopbar } from "../chrome";
 import { db } from "../db.client";
 import { applyDisplayScript, loadLanguagePack } from "../packs";
 import type { MyCardRow, MyWordRow } from "../protocol";
@@ -42,7 +42,10 @@ function downloadCsv(name: string, rows: string[][]): void {
 export async function renderMyWords(host: ViewHost, readerId: string): Promise<() => void> {
   const { root } = host;
   const packId = packIdForReader(readerId);
-  const data = await db.call("getMyWords", { readerId });
+  const [data, inventory] = await Promise.all([
+    db.call("getMyWords", { readerId }),
+    db.call("getGrammarInventory", { readerId }),
+  ]);
   const pack = await loadLanguagePack(packId || data.langCode);
   const featureLabel = (key: string) => grammarFeatureLabel(key, (m) => pack.describeMorph(m)) || key;
   const dirAttr = data.langDir ? ` dir="${data.langDir}"` : "";
@@ -62,6 +65,7 @@ export async function renderMyWords(host: ViewHost, readerId: string): Promise<(
     ],
     readerId,
     activeNav: "words",
+    hasForms: readerHasForms(pack, inventory),
     pack,
   })}
   <main class="folio wide">

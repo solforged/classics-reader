@@ -1,7 +1,7 @@
 // Three-zone critical-edition Reading Desk:
 //   Left: collapsible Outline rail   Center: facing text (Parallel / Veil / Source)   Right: Scholia apparatus margin
 import { formatCite } from "../../../src/lib/cite";
-import { renderTopbar, syncReadingBar, wireTopbar } from "../chrome";
+import { readerHasForms, renderTopbar, syncReadingBar, wireTopbar } from "../chrome";
 import { db } from "../db.client";
 import {
   decorateManuscriptText,
@@ -273,6 +273,7 @@ export async function renderWorkView(
   host.commit(`${renderTopbar({
     crumbs,
     readerId,
+    hasForms: readerHasForms(pack, inventory),
     pack,
     reading: { hasTranslation, mode: readingMode, marksOn, hasLearned: Object.values(vocabStatuses).some((st) => st !== VOCAB_NEW), outlineOpen, hasOutline, lens: grammarInventoryGroups(inventory, pack) },
   })}
