@@ -8,7 +8,7 @@ import tanKetuvim from "../assets/manuscript/tan-ketuvim.webp?url";
 import tanNeviim from "../assets/manuscript/tan-neviim.webp?url";
 import tanTorah from "../assets/manuscript/tan-torah.webp?url";
 import { esc } from "../render";
-import { decorateOpeningWord, noDivider, renderExplicitHtml } from "./helpers";
+import { decorateOpeningWord, memoizeCssLoader, noDivider, renderExplicitHtml } from "./helpers";
 import type { ContentsGroupSpec, EditionVisuals, HistoricalFigureSpec, PlateSpec } from "./types";
 
 const TORAH = new Set(["genesis", "exodus", "leviticus", "numbers", "deuteronomy"]);
@@ -142,12 +142,10 @@ const KETUVIM_GROUPS: readonly ContentsGroupSpec[] = [
   },
 ];
 
-let cssPromise: Promise<unknown> | undefined;
-
 export const tanakhEdition: EditionVisuals = {
   theme: "tanakh",
   sectionAttr: "realm",
-  loadCss: () => (cssPromise ??= import("../manuscript-tanakh.css")),
+  loadCss: memoizeCssLoader(() => import("../manuscript-tanakh.css")),
   resolveSection: resolveTanakhSection,
   plateForWork: tanakhPlateForWork,
   plateForCollection: (col) => tanakhPlateForWork(col, col),

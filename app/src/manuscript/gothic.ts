@@ -7,7 +7,7 @@ import histArgenteusMark from "../assets/manuscript/hist/hist-got-argenteus-mark
 import gotArgenteus from "../assets/manuscript/got-argenteus.webp?url";
 import gotEpistles from "../assets/manuscript/got-epistles.webp?url";
 import { esc } from "../render";
-import { decorateOpeningWord, noDivider, renderExplicitHtml } from "./helpers";
+import { decorateOpeningWord, memoizeCssLoader, noDivider, renderExplicitHtml } from "./helpers";
 import type { EditionVisuals, HistoricalFigureSpec, PlateSpec } from "./types";
 
 const GOSPELS = new Set(["matthew", "mark", "luke", "john"]);
@@ -64,12 +64,10 @@ function gothicPlateForWork(col?: string, slug?: string): PlateSpec | undefined 
   return resolveGothicSection(col, slug) === "palimpsest" ? PLATES.epistles : PLATES.argenteus;
 }
 
-let cssPromise: Promise<unknown> | undefined;
-
 export const gothicEdition: EditionVisuals = {
   theme: "gothic",
   sectionAttr: "realm",
-  loadCss: () => (cssPromise ??= import("../manuscript-gothic.css")),
+  loadCss: memoizeCssLoader(() => import("../manuscript-gothic.css")),
   resolveSection: resolveGothicSection,
   plateForWork: gothicPlateForWork,
   plateForCollection: (col) => gothicPlateForWork(col, col),

@@ -14,7 +14,7 @@ import histAlexios from "../assets/manuscript/hist/hist-grc-alexios-i.webp?url";
 import histThucydidesMosaic from "../assets/manuscript/hist/hist-grc-thucydides-mosaic.webp?url";
 import histTownleyIliad from "../assets/manuscript/hist/hist-grc-townley-iliad.webp?url";
 import { esc } from "../render";
-import { decorateOpeningInitial, noDivider, renderExplicitHtml } from "./helpers";
+import { decorateOpeningInitial, memoizeCssLoader, noDivider, renderExplicitHtml } from "./helpers";
 import type { EditionVisuals, HistoricalFigureSpec, PlateSpec } from "./types";
 
 const HISTORY_COLS = new Set(["herodotus", "thucydides", "xenophon", "diodorus", "strabo", "philo", "josephus", "plutarch"]);
@@ -175,15 +175,10 @@ function greekPlateForWork(col?: string, slug?: string): PlateSpec | undefined {
   return undefined;
 }
 
-let cssPromise: Promise<unknown> | undefined;
-
 export const greekEdition: EditionVisuals = {
   theme: "greek",
   sectionAttr: "realm",
-  loadCss: () => (cssPromise ??= import("../manuscript-greek.css").catch((err) => {
-    cssPromise = undefined;
-    throw err;
-  })),
+  loadCss: memoizeCssLoader(() => import("../manuscript-greek.css")),
   resolveSection: resolveGreekSection,
   plateForWork: greekPlateForWork,
   plateForCollection: (col) => greekPlateForWork(col, col),

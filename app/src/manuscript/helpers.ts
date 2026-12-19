@@ -1,6 +1,15 @@
-// Shared DOM helpers for edition initials, closing marks, and historical figures.
+// Shared helpers for lazy edition CSS, edition initials, closing marks, and historical figures.
 import { esc } from "../render";
 import type { HistoricalFigureSpec } from "./types";
+
+/** Memoizes a lazy CSS import and clears the cache on rejection so transient offline failures can retry. */
+export function memoizeCssLoader(load: () => Promise<unknown>): () => Promise<unknown> {
+  let cssPromise: Promise<unknown> | undefined;
+  return () => (cssPromise ??= load().catch((err) => {
+    cssPromise = undefined;
+    throw err;
+  }));
+}
 
 const RESOLVED_CSS = Promise.resolve();
 export const noExtraCss = (): Promise<unknown> => RESOLVED_CSS;

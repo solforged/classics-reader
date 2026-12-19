@@ -14,7 +14,7 @@ import purgFire from "../assets/manuscript/purg-fire.webp?url";
 import purgGate from "../assets/manuscript/purg-gate.webp?url";
 import purgatorioWoodcut from "../assets/manuscript/purgatorio.webp?url";
 import { esc } from "../render";
-import { decorateOpeningInitial, decorateTercetInitials, noDivider, renderExplicitHtml } from "./helpers";
+import { decorateOpeningInitial, decorateTercetInitials, memoizeCssLoader, noDivider, renderExplicitHtml } from "./helpers";
 import type { EditionVisuals, HistoricalFigureSpec, PlateSpec } from "./types";
 
 /** The cantiche's plates: the headings of the collection's three groups, and the plates of the cantos that open each. */
@@ -147,12 +147,10 @@ function dantePlateForWork(_col?: string, slug?: string): PlateSpec | undefined 
 
 const CANTICHE = [["inferno", "Inferno"], ["purgatorio", "Purgatorio"], ["paradiso", "Paradiso"]] as const;
 
-let cssPromise: Promise<unknown> | undefined;
-
 export const danteEdition: EditionVisuals = {
   theme: "dante",
   sectionAttr: "cantica",
-  loadCss: () => (cssPromise ??= import("../manuscript-dante.css")),
+  loadCss: memoizeCssLoader(() => import("../manuscript-dante.css")),
   resolveSection: resolveDanteSection,
   headingForWork: (_slug, title, abbr) => ({
     kicker: `Dante Alighieri · ${abbr}`,

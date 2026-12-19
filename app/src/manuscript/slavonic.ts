@@ -7,7 +7,7 @@ import histOstromir from "../assets/manuscript/hist/hist-ocs-ostromir.webp?url";
 import ocsEvangelists from "../assets/manuscript/ocs-evangelists.webp?url";
 import ocsGospels from "../assets/manuscript/ocs-gospels.webp?url";
 import { esc } from "../render";
-import { decorateOpeningInitial, noDivider, renderExplicitHtml } from "./helpers";
+import { decorateOpeningInitial, memoizeCssLoader, noDivider, renderExplicitHtml } from "./helpers";
 import type { EditionVisuals, HistoricalFigureSpec, PlateSpec } from "./types";
 
 const PLATES = {
@@ -61,12 +61,10 @@ function slavonicPlateForWork(_col?: string, slug?: string): PlateSpec | undefin
   return PLATES.gospels;
 }
 
-let cssPromise: Promise<unknown> | undefined;
-
 export const slavonicEdition: EditionVisuals = {
   theme: "slavonic",
   sectionAttr: "realm",
-  loadCss: () => (cssPromise ??= import("../manuscript-slavonic.css")),
+  loadCss: memoizeCssLoader(() => import("../manuscript-slavonic.css")),
   resolveSection: resolveSlavonicSection,
   plateForWork: slavonicPlateForWork,
   plateForCollection: () => PLATES.gospels,

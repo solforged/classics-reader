@@ -11,7 +11,7 @@ import machDiscorsi2 from "../assets/manuscript/mach-discorsi-2.webp?url";
 import machDiscorsi3 from "../assets/manuscript/mach-discorsi-3.webp?url";
 import machPrincipe from "../assets/manuscript/mach-principe.webp?url";
 import { esc } from "../render";
-import { noDivider, renderExplicitHtml } from "./helpers";
+import { memoizeCssLoader, noDivider, renderExplicitHtml } from "./helpers";
 import type { EditionVisuals, HistoricalFigureSpec, PlateSpec } from "./types";
 
 const PLATES = {
@@ -120,12 +120,10 @@ function resolveMachiavelliSection(_col?: string, slug?: string): "principe" | "
   return "index";
 }
 
-let cssPromise: Promise<unknown> | undefined;
-
 export const machiavelliEdition: EditionVisuals = {
   theme: "machiavelli",
   sectionAttr: "realm",
-  loadCss: () => (cssPromise ??= import("../manuscript-machiavelli.css")),
+  loadCss: memoizeCssLoader(() => import("../manuscript-machiavelli.css")),
   resolveSection: resolveMachiavelliSection,
   plateForWork: (_col, slug) => {
     if (slug === "principe") return PLATES.principe;

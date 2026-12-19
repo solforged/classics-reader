@@ -15,7 +15,7 @@ import latSeneca from "../assets/manuscript/lat-seneca.webp?url";
 import latVergilItaly from "../assets/manuscript/lat-vergil-italy.webp?url";
 import latVergil from "../assets/manuscript/lat-vergil.webp?url";
 import { esc } from "../render";
-import { decorateOpeningInitial, noDivider, renderExplicitHtml } from "./helpers";
+import { decorateOpeningInitial, memoizeCssLoader, noDivider, renderExplicitHtml } from "./helpers";
 import type { EditionVisuals, HistoricalFigureSpec, PlateSpec } from "./types";
 
 const PLATES = {
@@ -155,12 +155,10 @@ function renderLatinTailpiece(workTitle: string, section: string): string {
   return renderExplicitHtml(`${label} · ${esc(workTitle)}`, { mark: "diamond" });
 }
 
-let cssPromise: Promise<unknown> | undefined;
-
 export const latinEdition: EditionVisuals = {
   theme: "latin",
   sectionAttr: "realm",
-  loadCss: () => (cssPromise ??= import("../manuscript-latin.css")),
+  loadCss: memoizeCssLoader(() => import("../manuscript-latin.css")),
   resolveSection: resolveLatinSection,
   headingForWork: (slug) => {
     const book = aeneidBookNum(slug);

@@ -7,7 +7,7 @@ import muqClimes from "../assets/manuscript/muq-climes.webp?url";
 import muqShamsa from "../assets/manuscript/muq-shamsa.webp?url";
 import muqUmran from "../assets/manuscript/muq-umran.webp?url";
 import { esc } from "../render";
-import { noDivider, renderExplicitHtml } from "./helpers";
+import { memoizeCssLoader, noDivider, renderExplicitHtml } from "./helpers";
 import type { EditionVisuals, HistoricalFigureSpec, PlateSpec } from "./types";
 
 const PLATES = {
@@ -75,12 +75,10 @@ function muqaddimahPlateForWork(_col?: string, slug?: string): PlateSpec | undef
   return undefined;
 }
 
-let cssPromise: Promise<unknown> | undefined;
-
 export const muqaddimahEdition: EditionVisuals = {
   theme: "muqaddimah",
   sectionAttr: "realm",
-  loadCss: () => (cssPromise ??= import("../manuscript-muqaddimah.css")),
+  loadCss: memoizeCssLoader(() => import("../manuscript-muqaddimah.css")),
   resolveSection: resolveMuqaddimahSection,
   shortCredit: (role, credit) => {
     if (role === "source") {

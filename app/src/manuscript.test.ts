@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { ensureManuscriptCss, hasCollectionEditions, hasManuscript, manuscriptGroupsForCollection, manuscriptOfflineAssets, manuscriptSectionAttr, manuscriptUnitLabel } from "./manuscript";
 import { site as sanskritSite } from "../../corpora/sanskrit/site";
-import { renderHistoricalFigureHtml } from "./manuscript/helpers";
+import { memoizeCssLoader, renderHistoricalFigureHtml } from "./manuscript/helpers";
 import type { HistoricalFigureSpec } from "./manuscript/types";
 import { escInlineHtml } from "./render";
 
@@ -481,6 +481,28 @@ describe("edition section, plate, and historical figure resolvers", () => {
     expect(escInlineHtml('Ibn Khaldūn’s <i>Muqaddima</i> & <script>x</script>')).toBe(
       "Ibn Khaldūn’s <i>Muqaddima</i> &amp; &lt;script&gt;x&lt;/script&gt;",
     );
+  });
+
+  test("memoizeCssLoader evicts rejected promises and caches in-flight and resolved loads", async () => {
+    let calls = 0;
+    let resolveLoad!: (value: string) => void;
+    const loadCss = memoizeCssLoader(() => {
+      calls++;
+      if (calls === 1) return Promise.reject(new Error("offline"));
+      return new Promise<string>((resolve) => { resolveLoad = resolve; });
+    });
+
+    await expect(loadCss()).rejects.toThrow("offline");
+
+    const first = loadCss();
+    const second = loadCss();
+    expect(second).toBe(first);
+    expect(calls).toBe(2);
+
+    resolveLoad("loaded");
+    expect(await first).toBe("loaded");
+    expect(await loadCss()).toBe("loaded");
+    expect(calls).toBe(2);
   });
 
   test("manuscriptOfflineAssets collects plate and figure URLs without loading edition CSS", async () => {

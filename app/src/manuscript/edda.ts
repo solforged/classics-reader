@@ -10,7 +10,7 @@ import eddaYggdrasill from "../assets/manuscript/edda-yggdrasill.webp?url";
 import histGylfi from "../assets/manuscript/hist/hist-edda-gylfi.webp?url";
 import histRamsund from "../assets/manuscript/hist/hist-edda-ramsund.webp?url";
 import { esc } from "../render";
-import { decorateOpeningInitial, noDivider, renderExplicitHtml } from "./helpers";
+import { decorateOpeningInitial, memoizeCssLoader, noDivider, renderExplicitHtml } from "./helpers";
 import type { EditionVisuals, HistoricalFigureSpec, PlateSpec } from "./types";
 
 const SNORRI_SLUGS = new Set(["prologue", "gylfaginning", "skaldskaparmal", "hattatal"]);
@@ -138,12 +138,10 @@ function eddaPlateForWork(col?: string, slug?: string): PlateSpec | undefined {
   return PLATES.yggdrasill;
 }
 
-let cssPromise: Promise<unknown> | undefined;
-
 export const eddaEdition: EditionVisuals = {
   theme: "edda",
   sectionAttr: "realm",
-  loadCss: () => (cssPromise ??= import("../manuscript-edda.css")),
+  loadCss: memoizeCssLoader(() => import("../manuscript-edda.css")),
   resolveSection: resolveEddaSection,
   plateForWork: eddaPlateForWork,
   plateForCollection: (col) => {

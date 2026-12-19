@@ -12,7 +12,7 @@ import lxxLaw from "../assets/manuscript/lxx-law.webp?url";
 import lxxProphets from "../assets/manuscript/lxx-prophets.webp?url";
 import lxxWisdom from "../assets/manuscript/lxx-wisdom.webp?url";
 import { esc } from "../render";
-import { decorateOpeningInitial, noDivider, renderExplicitHtml } from "./helpers";
+import { decorateOpeningInitial, memoizeCssLoader, noDivider, renderExplicitHtml } from "./helpers";
 import type { ContentsGroupSpec, EditionVisuals, HistoricalFigureSpec, PlateSpec } from "./types";
 
 type Realm = "law" | "histories" | "wisdom" | "prophets" | "gospels" | "epistles" | "revelation";
@@ -187,12 +187,10 @@ const GNT_GROUPS: readonly ContentsGroupSpec[] = [
   { id: "revelation", title: "Revelation · Ἀποκάλυψις Ἰωάννου", section: "revelation", match: (slug) => slug === "revelation", plate: PLATES.revelation },
 ];
 
-let cssPromise: Promise<unknown> | undefined;
-
 export const greekBibleEdition: EditionVisuals = {
   theme: "greek-bible",
   sectionAttr: "realm",
-  loadCss: () => (cssPromise ??= import("../manuscript-greek-bible.css")),
+  loadCss: memoizeCssLoader(() => import("../manuscript-greek-bible.css")),
   resolveSection: resolveGreekBibleSection,
   plateForWork: (col, slug) => PLATES[resolveGreekBibleSection(col, slug)],
   plateForCollection: (col) => PLATES[resolveGreekBibleSection(col, col)],

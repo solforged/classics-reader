@@ -11,7 +11,7 @@ import vulgPentateuch from "../assets/manuscript/vulg-pentateuch.webp?url";
 import vulgProphets from "../assets/manuscript/vulg-prophets.webp?url";
 import vulgWisdom from "../assets/manuscript/vulg-wisdom.webp?url";
 import { esc } from "../render";
-import { decorateOpeningInitial, noDivider, renderExplicitHtml } from "./helpers";
+import { decorateOpeningInitial, memoizeCssLoader, noDivider, renderExplicitHtml } from "./helpers";
 import type { ContentsGroupSpec, EditionVisuals, HistoricalFigureSpec, PlateSpec } from "./types";
 
 const PENTATEUCH = new Set(["genesis", "exodus", "leviticus", "numbers", "deuteronomy"]);
@@ -212,12 +212,10 @@ const NT_GROUPS: readonly ContentsGroupSpec[] = [
   },
 ];
 
-let cssPromise: Promise<unknown> | undefined;
-
 export const vulgateEdition: EditionVisuals = {
   theme: "vulgate",
   sectionAttr: "realm",
-  loadCss: () => (cssPromise ??= import("../manuscript-vulgate.css")),
+  loadCss: memoizeCssLoader(() => import("../manuscript-vulgate.css")),
   resolveSection: resolveVulgateSection,
   plateForWork: vulgatePlateForWork,
   plateForCollection: (col) => vulgatePlateForWork(col, col),
