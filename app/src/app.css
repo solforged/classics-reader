@@ -2329,6 +2329,70 @@ body.mode-source .source-notes { display: flex; }
   box-shadow: 0 0 0 1px var(--accent-line);
 }
 
+/* Interlinear <ruby> reading aid over native script (RTL layout stays intact; <rt> excluded from selection). */
+.w > ruby {
+  ruby-position: over;
+  ruby-align: center;
+}
+.w > ruby > rb { font: inherit; }
+.w > ruby > rt {
+  font-family: var(--sans);
+  font-size: 0.56em;
+  font-weight: 400;
+  font-style: normal;
+  font-variant: normal;
+  font-synthesis: none;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+  color: var(--muted);
+  direction: ltr;
+  unicode-bidi: isolate;
+  user-select: none;
+  -webkit-user-select: none;
+  text-decoration: none;
+}
+.col.source:is([lang="ar"], [lang="fa"]) .w:has(> ruby) {
+  display: inline-block;
+  vertical-align: baseline;
+  margin-inline: 0.04em;
+}
+.col.source:is([lang="ar"], [lang="fa"]) .w > ruby {
+  ruby-overhang: none;
+}
+.col.source:is([lang="ar"], [lang="fa"]) .w > ruby > rt {
+  font-family: var(--font-serif);
+  font-size: 0.56em;
+  padding-inline: 0.18em;
+  /* Lift Latin <rt> above Amiri/Reem Kufi stacked ḥarakāt (shadda + fatḥa/ḍamma) and Persian ک/گ strokes. */
+  padding-block-end: 0.9em;
+}
+.col.source:is([lang="ar"], [lang="fa"]) .rubric .w > ruby > rt {
+  font-size: 0.5em;
+  padding-block-end: 0.95em;
+}
+.col.source:lang(lzh) .w > ruby > rt {
+  padding-inline: 0.12em;
+}
+.text[data-reading-aid="translit"] .col.source:is([lang="ar"], [lang="fa"]) {
+  line-height: calc(var(--reader-leading) * 2.95 / 1.66);
+}
+.text[data-reading-aid="translit"] .col.source[lang="fa"] .stanza:has(.hemi) {
+  line-height: calc(var(--reader-leading) * 3.05 / 1.66);
+}
+.text[data-reading-aid="translit"] .col.source:is([lang="ar"], [lang="fa"]) .rubric {
+  line-height: 2.8;
+}
+.text[data-reading-aid="translit"] .col.source:lang(lzh) {
+  line-height: calc(var(--reader-leading) * 2.38 / 1.66);
+}
+.text[data-reading-aid="translit"] .col.source:lang(lzh) .w:has(> ruby) {
+  padding-inline: 0.05em;
+}
+/* Extra top clearance keeps line-1 <rt> annotations clear of .row paint containment and the sticky passage-jump bar. */
+.text[data-reading-aid="translit"] .col.source {
+  padding-top: 0.65rem;
+}
+
 /* Opt-in quiet vocabulary marks */
 body.marks-on .w[data-s="0"] {
   text-decoration: underline dotted var(--accent-line);
@@ -4229,6 +4293,7 @@ dialog.fig-lightbox::backdrop {
   body:not(.mode-source) .row.aligned > .col { display: grid; grid-template-rows: subgrid; }
   body:not(.mode-source) .row.aligned > .col.source > .stanza { display: contents; }
   body:not(.mode-source) .row.aligned > .col.source > .stanza > .l,
+  body:not(.mode-source) .row.aligned > .col.source > .stanza > .l + .l,
   body:not(.mode-source) .row.aligned > .col.translation > .prose {
     grid-column: auto;
     grid-row: auto;

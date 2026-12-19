@@ -27,6 +27,7 @@ import {
   findCollectionForWork,
   getFontSize,
   getLineHeight,
+  getReadingAid,
   getTheme,
   go,
   hasCollectionPages,
@@ -41,6 +42,7 @@ import {
   savedLabel,
   setFontSize,
   setLineHeight,
+  setReadingAid,
   setTheme,
   syncInstalled,
   toast,
@@ -49,6 +51,7 @@ import {
   type Crumb,
   type FontSize,
   type LineHeight,
+  type ReadingAidMode,
   type ReadingMode,
   type Theme,
 } from "./state";
@@ -166,12 +169,13 @@ function applyLineHeight(leading: LineHeight): void {
   });
 }
 
-/** The accent dot on Aa, which holds the Highlights and grammar controls, shows while Marks or a form is on. */
+/** The accent dot on Aa shows while Marks, a grammatical-form lens, or an inline reading aid is active. */
 function syncHighlightDots(): void {
   const marks = document.getElementById("tb-hl-marks")?.getAttribute("aria-checked") === "true";
   const lens = Boolean((document.getElementById("tb-lens") as HTMLSelectElement | null)?.value);
+  const aid = document.querySelector<HTMLButtonElement>('[data-reading-aid][aria-pressed="true"]')?.dataset.readingAid;
   const aa = document.querySelector<HTMLElement>('.bar-pop[data-pop="aa"]');
-  if (aa) aa.dataset.active = String(marks || lens);
+  if (aa) aa.dataset.active = String(marks || lens || Boolean(aid && aid !== "off"));
 }
 
 /** Brings the popover controls in step with reader state changed outside them (keys, palette, vocabulary edits). */
@@ -375,6 +379,22 @@ export function renderTopbar(options: TopbarOptions): string {
       </div>
     </div>`;
   }
+  let curAid: ReadingAidMode = "off";
+  let readingAidSec = "";
+  const aid = reading && pack?.readingAid?.modes.length ? pack.readingAid : undefined;
+  if (aid && pack) {
+    curAid = getReadingAid(pack.code, aid.modes.map((m) => m.id));
+    const hasNotes = aid.modes.some((m) => Boolean(m.note));
+    const curNote = aid.modes.find((m) => m.id === curAid)?.note ?? "";
+    const segCls = aid.modes.length >= 4 ? "tb-seg-4" : aid.modes.length === 3 ? "tb-seg-3" : "tb-seg-2";
+    readingAidSec = `<div class="tb-aa-row">
+      <span class="tb-pop-label" id="tb-aid-label">${esc(aid.label)}</span>
+      <div class="tb-seg ${segCls}" role="group" aria-labelledby="tb-aid-label"${hasNotes ? ' aria-describedby="tb-aid-help"' : ""}>
+        ${aid.modes.map((m) => `<button type="button" class="tb-seg-btn" data-reading-aid="${esc(m.id)}" aria-pressed="${curAid === m.id}">${esc(m.label)}</button>`).join("")}
+      </div>
+      ${hasNotes ? `<p class="tb-pop-note tb-aa-note" id="tb-aid-help"${curNote ? "" : " hidden"}>${esc(curNote)}</p>` : ""}
+    </div>`;
+  }
   const translationSec = reading?.hasTranslation
     ? `<div class="tb-aa-row">
         <span class="tb-pop-label" id="tb-tr-label">Translation</span>
@@ -395,6 +415,7 @@ export function renderTopbar(options: TopbarOptions): string {
       <div class="tb-aa-body">
       ${translationSec}
       ${scriptSec}
+      ${readingAidSec}
       <div class="tb-aa-row">
         <span class="tb-pop-label" id="tb-theme-label">Paper</span>
         <div class="tb-seg tb-seg-3" role="group" aria-labelledby="tb-theme-label">
@@ -482,7 +503,7 @@ export function renderTopbar(options: TopbarOptions): string {
       </div>`
     : "";
 
-  const active = Boolean(reading?.marksOn);
+  const active = Boolean(reading?.marksOn || curAid !== "off");
   const search = `<button class="bar-btn bar-search" type="button" id="tb-palette" aria-label="Search or jump" aria-keyshortcuts="Control+K Meta+K" title="Search the text, jump to a passage or run a command (${paletteKey} or /)">
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5"/><path d="m10.25 10.25 4.5 4.5"/></svg>
     <span class="bar-search-text">${options.library ? "Find an author, work, or citation…" : "Search or jump…"}</span><kbd class="kbd-hint">${paletteKey}</kbd>
@@ -529,6 +550,7 @@ export function wireTopbar(options: {
   readerId?: string;
   pack?: LanguagePack;
   onScriptChange?: () => void;
+  onReadingAidChange?: (mode: ReadingAidMode) => void;
   onModeChange?: (mode: ReadingMode) => void;
   onMarksToggle?: () => void;
   onOutlineToggle?: () => void;
@@ -729,6 +751,30 @@ export function wireTopbar(options: {
   document.querySelectorAll<HTMLButtonElement>("[data-script]").forEach((btn) => {
     btn.addEventListener("click", () => setScript(btn.dataset.script!));
   });
+
+  const aid = options.pack?.readingAid;
+  if (options.pack && aid?.modes.length) {
+    const packCode = options.pack.code;
+    const allowed = aid.modes.map((m) => m.id);
+    document.querySelectorAll<HTMLButtonElement>("[data-reading-aid]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.dataset.readingAid as ReadingAidMode;
+        if (!allowed.includes(mode) || getReadingAid(packCode, allowed) === mode) return;
+        setReadingAid(packCode, mode);
+        document.querySelectorAll<HTMLButtonElement>("[data-reading-aid]").forEach((b) => {
+          b.setAttribute("aria-pressed", String(b.dataset.readingAid === mode));
+        });
+        const help = document.getElementById("tb-aid-help");
+        if (help) {
+          const note = aid.modes.find((m) => m.id === mode)?.note ?? "";
+          help.textContent = note;
+          help.hidden = !note;
+        }
+        syncHighlightDots();
+        options.onReadingAidChange?.(mode);
+      });
+    });
+  }
 
   const onKey = (e: KeyboardEvent) => {
     if (e.key === "Escape" && openBtn) {

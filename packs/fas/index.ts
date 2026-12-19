@@ -29,6 +29,8 @@ function steingassReading(hit: DictHit, lemma: string): string | undefined {
   return maddaMatch ?? fallback;
 }
 
+const EXPLICIT_VOWELS = /[\u064C-\u0650\u0670]/u;
+
 export const pack: LanguagePack = {
   code: "fa",
   name: "Classical Persian",
@@ -44,6 +46,7 @@ export const pack: LanguagePack = {
       { id: "translit", label: "Translit", note: "Shown where vocalized" },
     ],
     transliterate: vocalizedPersianToLatin,
+    hasVowels: (text) => EXPLICIT_VOWELS.test(text),
     extractReading: steingassReading,
   },
 };

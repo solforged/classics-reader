@@ -124,6 +124,8 @@ export interface ReadingAid {
   vocalize?(surface: string, segs: readonly string[]): string;
   /** Transliterates vocalized source-script text to Latin, or returns "" when unvocalized. */
   transliterate?(text: string): string;
+  /** Returns true when `text` carries explicit vowel marks; gates inline ruby away from unvocalized passages. */
+  hasVowels?(text: string): boolean;
   /** Extracts a lemma reading from a dictionary entry when `DictHit.reading` is absent (e.g. Steingass). */
   extractReading?(hit: DictHit, lemma: string): string | undefined;
 }

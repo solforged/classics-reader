@@ -1,4 +1,5 @@
 // Shared application state, preferences, catalog/pack management, and navigation helpers.
+import type { ReadingAidMode } from "../../src/lang/types";
 import { hydrateCatalogWorks, PACK_SCHEMA_VERSION, type CatalogCollection, type CatalogReader, type PackCatalog } from "../../src/lib/pack-codec";
 import { READERS, type ReaderId } from "../../src/sites/registry";
 import { authorsFor, type Person } from "./authors";
@@ -9,6 +10,7 @@ import type { BootInfo, InstallProgress, InstalledPackRecord } from "./protocol"
 export const PACKS_BASE = (import.meta.env.VITE_PACKS_URL as string | undefined) ?? "/packs";
 
 export type ReadingMode = "parallel" | "veil" | "source";
+export type { ReadingAidMode };
 export type Theme = "light" | "sepia" | "dark";
 export type FontSize = "sm" | "md" | "lg" | "xl";
 export type LineHeight = "tight" | "normal" | "loose";
@@ -634,6 +636,19 @@ export function getMarksEnabled(): boolean {
 
 export function setMarksEnabled(on: boolean): void {
   writeStorage("cr-marks", on ? "1" : "0");
+}
+
+/** Sync-independent per-language inline reading-aid mode (`aid-${langCode}`), clamped to `allowed` when given. */
+export function getReadingAid(langCode: string, allowed?: readonly ReadingAidMode[]): ReadingAidMode {
+  const saved = readStorage(`aid-${langCode}`);
+  const mode: ReadingAidMode = saved === "vowels" || saved === "translit" ? saved : "off";
+  return allowed && !allowed.includes(mode) ? "off" : mode;
+}
+
+export function setReadingAid(langCode: string, mode: ReadingAidMode): void {
+  const key = `aid-${langCode}`;
+  if (mode === "off") removeStorage(key);
+  else writeStorage(key, mode);
 }
 
 /** Below this width the outline rail is an overlay drawer, not a docked column (app.css `max-width: 1119px`). */

@@ -4,6 +4,8 @@ import { describeMorph } from "./morph";
 import { joinVocalizedArabic, vocalizedArabicToLatin } from "./script";
 import { fold, searchKey } from "./spelling";
 
+const EXPLICIT_VOWELS = /[\u064C-\u0650\u0670]/u;
+
 export const pack: LanguagePack = {
   code: "ar",
   name: "Classical Arabic",
@@ -21,5 +23,6 @@ export const pack: LanguagePack = {
     ],
     vocalize: joinVocalizedArabic,
     transliterate: vocalizedArabicToLatin,
+    hasVowels: (text) => EXPLICIT_VOWELS.test(text),
   },
 };

@@ -18,11 +18,14 @@ import type { ViewHost } from "../view-host";
 import { activeDisplayScript, applyDisplayScript, loadLanguagePack, readOriginalText } from "../packs";
 import type { AnalysisSummary, CardKind, SectionVocab } from "../protocol";
 import {
+  applyReadingAid,
   cardButtonLabel,
   esc,
   escInlineHtml,
   grammarChipTitle,
   grammarInventoryGroups,
+  isRowVocalized,
+  originalTokenText,
   renderRowHtml,
   renderSectionVocabBody,
   renderWordPanelBody,
@@ -34,6 +37,7 @@ import {
   findCatalogReader,
   getMarksEnabled,
   getOutlineOpen,
+  getReadingAid,
   getReadingMode,
   hasCollectionPages,
   libraryCrumbs,
@@ -43,6 +47,7 @@ import {
   setReadingMode,
   toast,
   wireReadingScroll,
+  type ReadingAidMode,
   type ReadingMode,
 } from "../state";
 import {
@@ -128,6 +133,9 @@ export async function renderWorkView(
   const hasOutline = meta.outline.length > 0 || siblings.length > 1;
 
   let readingMode: ReadingMode = hasTranslation ? getReadingMode() : "source";
+  let readingAid: ReadingAidMode = pack.readingAid?.modes.length
+    ? getReadingAid(pack.code, pack.readingAid.modes.map((m) => m.id))
+    : "off";
   let marksOn = getMarksEnabled();
   let outlineOpen = hasOutline ? getOutlineOpen() : false;
   let scholiaOpen = false;
@@ -497,9 +505,24 @@ export async function renderWorkView(
     return peeked;
   };
 
+  const wordSurface = (el: HTMLElement): string => originalTokenText(el) ?? readOriginalText(el);
+  const syncReadingAid = (scope: Element, merge = false) => {
+    if (!pack.readingAid) return;
+    const rubies = applyReadingAid(scope, pack, readingAid, analysesCache);
+    if (readingAid === "off") {
+      delete textEl.dataset.readingAid;
+    } else if (readingAid === "translit") {
+      if (rubies > 0) textEl.dataset.readingAid = "translit";
+      else if (!merge) delete textEl.dataset.readingAid;
+    } else {
+      textEl.dataset.readingAid = readingAid;
+    }
+  };
+
   applyDisplayScript(root, readerId, pack);
   markGrammar(textEl);
   decorateRows(textEl);
+  if (readingAid !== "off") syncReadingAid(textEl);
   if (isManuscriptReader) decorateManuscriptText(readerId, meta.work.collection, textEl, slug);
 
   let lookupSeq = 0;
@@ -725,9 +748,13 @@ export async function renderWorkView(
         scholiaTitle.innerHTML = `<span lang="${esc(pack.code)}"${packRtl ? ' dir="rtl"' : ""}>${esc(entry.word)}</span> <span class="title-translit">${esc(entry.word)}</span>`;
         return;
       }
-      const translit = pack.readingAid?.transliterate
-        ? (resolveTokenAid(entry.word, analyses, pack, "translit").ruby ?? "")
-        : "";
+      const aid = pack.readingAid;
+      const resolved = aid?.transliterate ? resolveTokenAid(entry.word, analyses, pack, "translit") : undefined;
+      const row = entry.el?.closest(".row");
+      const allowTranslit = !aid?.hasVowels
+        || Boolean(resolved && aid.hasVowels(resolved.base))
+        || Boolean(row && isRowVocalized(row, pack, analysesCache));
+      const translit = allowTranslit ? (resolved?.ruby ?? "") : "";
       scholiaTitle.title = translit ? `${entry.word} — ${translit}` : "";
       scholiaTitle.setAttribute("lang", pack.code);
       if (packRtl) scholiaTitle.setAttribute("dir", "rtl");
@@ -941,6 +968,7 @@ export async function renderWorkView(
         applyDisplayScript(frag, readerId, pack);
         markGrammar(frag);
         decorateRows(frag);
+        if (readingAid !== "off") syncReadingAid(frag, true);
         textEl.append(...frag.childNodes);
         if (isManuscriptReader) decorateManuscriptText(readerId, meta.work.collection, textEl, slug);
         loadedEnd += chunk.rows.length;
@@ -959,6 +987,7 @@ export async function renderWorkView(
         applyDisplayScript(frag, readerId, pack);
         markGrammar(frag);
         decorateRows(frag);
+        if (readingAid !== "off") syncReadingAid(frag, true);
         textEl.prepend(...frag.childNodes);
         if (isManuscriptReader) decorateManuscriptText(readerId, meta.work.collection, textEl, slug);
         loadedStart = prevStart;
@@ -1043,6 +1072,7 @@ export async function renderWorkView(
       applyDisplayScript(textEl, readerId, pack);
       markGrammar(textEl);
       decorateRows(textEl);
+      if (readingAid !== "off") syncReadingAid(textEl);
       if (isManuscriptReader) decorateManuscriptText(readerId, meta.work.collection, textEl, slug);
       syncChunkBars();
     }
@@ -1061,12 +1091,12 @@ export async function renderWorkView(
       if (initial && targetWord) {
         const key = pack.searchKey(targetWord);
         const searchIn = lineEl ?? rowEl;
-        const wordEl = [...searchIn.querySelectorAll<HTMLElement>(".w")].find((w) => pack.searchKey(readOriginalText(w)) === key)
-          ?? (lineEl ? [...rowEl.querySelectorAll<HTMLElement>(".w")].find((w) => pack.searchKey(readOriginalText(w)) === key) : undefined);
+        const wordEl = [...searchIn.querySelectorAll<HTMLElement>(".w")].find((w) => pack.searchKey(wordSurface(w)) === key)
+          ?? (lineEl ? [...rowEl.querySelectorAll<HTMLElement>(".w")].find((w) => pack.searchKey(wordSurface(w)) === key) : undefined);
         if (wordEl) {
           wordEl.classList.add("is-active");
           const aIds = (wordEl.dataset.a ?? "").split(" ").filter(Boolean).map(Number);
-          void inspectWord({ word: readOriginalText(wordEl), cite: found.cite, tokIdx: Number(wordEl.dataset.t ?? 0), analysisIds: aIds, el: wordEl }, false, false);
+          void inspectWord({ word: wordSurface(wordEl), cite: found.cite, tokIdx: Number(wordEl.dataset.t ?? 0), analysisIds: aIds, el: wordEl }, false, false);
         }
       }
     }
@@ -1240,7 +1270,7 @@ export async function renderWorkView(
       const aIds = (wordEl.dataset.a ?? "").split(" ").filter(Boolean).map(Number);
       void inspectWord(
         {
-          word: readOriginalText(wordEl),
+          word: wordSurface(wordEl),
           cite: rowEl.dataset.cite!,
           tokIdx: Number(wordEl.dataset.t ?? 0),
           analysisIds: aIds,
@@ -1581,6 +1611,10 @@ export async function renderWorkView(
       lensMatch = key ? createGrammarMatcher([key]) : null;
       markGrammar(textEl);
       if (key) syncReadingBar({ lensCount: textEl.querySelectorAll(".w[data-lens]").length });
+    },
+    onReadingAidChange: (mode) => {
+      readingAid = mode;
+      syncReadingAid(textEl);
     },
     onScriptChange: () => {
       applyDisplayScript(root, readerId, pack);

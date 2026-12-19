@@ -127,6 +127,8 @@ export interface AnalysisSummary {
   src: "e" | "a" | "w" | "n";
   seg: string | null;
   count: number;
+  /** Optional citation reading (e.g. Classical Chinese pinyin prefix from `lemmas.gloss`). */
+  reading?: string;
 }
 
 export interface DecodedRow {

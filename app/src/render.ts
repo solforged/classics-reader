@@ -509,8 +509,133 @@ export function resolveTokenAid(
   const segs = analyses.map((a) => a.seg).filter((s): s is string => Boolean(s));
   const vocalized = segs.length && aid.vocalize ? aid.vocalize(surface, segs) : surface;
   if (mode === "vowels") return { base: vocalized };
-  const ruby = transliterateText(aid, vocalized);
-  return ruby ? { base: vocalized, ruby } : { base: surface };
+  if (aid.transliterate) {
+    const ruby = transliterateText(aid, vocalized);
+    return ruby ? { base: vocalized, ruby } : { base: surface };
+  }
+  const reading = analyses.find((a) => a.reading)?.reading ?? "";
+  return reading ? { base: surface, ruby: reading } : { base: surface };
+}
+
+const tokenOriginals = new WeakMap<Element, string>();
+
+/** Returns the original surface text of a `.w` element prior to `applyReadingAid` (excluding `<rt>`). */
+export function originalTokenText(el: Element): string | undefined {
+  return tokenOriginals.get(el);
+}
+
+const isWordEl = (node: Node | null): node is HTMLElement =>
+  Boolean(node && node.nodeType === 1 && (node as Element).classList.contains("w"));
+
+function ensureRubyBreakBefore(el: HTMLElement): void {
+  const wbr = document.createElement("wbr");
+  wbr.className = "ruby-wbr";
+  el.before(wbr);
+}
+
+function tokenAnalysesFor(el: HTMLElement, analyses: Readonly<Record<number, AnalysisSummary>>): AnalysisSummary[] {
+  return (el.dataset.a ?? "").split(" ").flatMap((id) => {
+    const an = id ? analyses[Number(id)] : undefined;
+    return an ? [an] : [];
+  });
+}
+
+function hasEnoughVowels(aid: ReadingAid, bases: readonly string[]): boolean {
+  if (!aid.hasVowels) return true;
+  return bases.length > 0 && bases.filter((b) => aid.hasVowels!(b)).length * 4 >= bases.length;
+}
+
+/** True when `group` meets the pack's row-level explicit-vocalization threshold (>= 25% of tokens). */
+export function isRowVocalized(
+  group: Element,
+  pack: LanguagePack,
+  analyses: Readonly<Record<number, AnalysisSummary>>,
+): boolean {
+  const aid = pack.readingAid;
+  if (!aid?.hasVowels) return true;
+  const bases = [...group.querySelectorAll<HTMLElement>(".col.source .w[data-a]")].map((el) => {
+    const surface = tokenOriginals.get(el) ?? el.textContent ?? "";
+    return resolveTokenAid(surface, tokenAnalysesFor(el, analyses), pack, "vowels").base;
+  });
+  return hasEnoughVowels(aid, bases);
+}
+
+/**
+ * Applies or clears inline vocalization and interlinear `<ruby>` transliteration on `.col.source .w[data-a]` tokens
+ * within `scope`, preserving token attributes and restoring exact plain text nodes when `mode === "off"`.
+ * When `pack.readingAid.hasVowels` is defined, each `.row` (or `scope` if ungrouped) must have at least 25% explicitly
+ * vocalized tokens before emitting inline `<ruby>`, preventing stray romanizations on unvocalized prose.
+ * Inserts zero-text `<wbr class="ruby-wbr">` between directly adjacent `.w` tokens in `translit` mode so browsers
+ * wrap between whitespace-less CJK ruby boxes without breaking opening/closing punctuation or compounds.
+ * Returns the number of `<ruby>` tokens active in `scope`.
+ */
+export function applyReadingAid(
+  scope: Element,
+  pack: LanguagePack,
+  mode: ReadingAidMode,
+  analyses: Readonly<Record<number, AnalysisSummary>>,
+): number {
+  const aid = pack.readingAid;
+  if (!aid) return 0;
+  if (mode !== "translit") {
+    for (const wbr of scope.querySelectorAll("wbr.ruby-wbr")) wbr.remove();
+  }
+  const rows = [...scope.querySelectorAll<Element>(".row")];
+  const groups: readonly Element[] = rows.length ? rows : [scope];
+  let rubyCount = 0;
+
+  for (const group of groups) {
+    const words = [...group.querySelectorAll<HTMLElement>(".col.source .w[data-a]")];
+    const prepared = words.map((el) => {
+      let original = tokenOriginals.get(el);
+      if (original === undefined) {
+        original = el.textContent ?? "";
+        tokenOriginals.set(el, original);
+      }
+      if (mode === "off") return { el, original, base: original, ruby: undefined as string | undefined };
+      const resolved = resolveTokenAid(original, tokenAnalysesFor(el, analyses), pack, mode);
+      return { el, original, base: resolved.base, ruby: resolved.ruby };
+    });
+
+    const allowRuby = mode === "translit" && hasEnoughVowels(aid, prepared.map((p) => p.base));
+    if (mode === "translit" && !allowRuby) {
+      for (const wbr of group.querySelectorAll("wbr.ruby-wbr")) wbr.remove();
+    }
+
+    for (const { el, base, ruby: rubyText } of prepared) {
+      const prev = el.previousSibling;
+      if (allowRuby && rubyText) {
+        rubyCount++;
+        const existing = el.firstElementChild;
+        if (
+          !(
+            existing?.tagName === "RUBY"
+            && el.childNodes.length === 1
+            && existing.firstElementChild?.textContent === base
+            && existing.lastElementChild?.textContent === rubyText
+          )
+        ) {
+          const ruby = document.createElement("ruby");
+          const rb = document.createElement("rb");
+          rb.textContent = base;
+          const rt = document.createElement("rt");
+          rt.dir = "ltr";
+          rt.setAttribute("aria-hidden", "true");
+          rt.textContent = rubyText;
+          ruby.append(rb, rt);
+          el.replaceChildren(ruby);
+        }
+        if (isWordEl(prev)) ensureRubyBreakBefore(el);
+      } else {
+        const shown = mode === "off" || (mode === "translit" && !allowRuby) ? tokenOriginals.get(el)! : base;
+        if (el.firstElementChild || el.textContent !== shown) el.textContent = shown;
+        if (allowRuby && isWordEl(prev) && prev.firstElementChild?.tagName === "RUBY") {
+          ensureRubyBreakBefore(el);
+        }
+      }
+    }
+  }
+  return rubyCount;
 }
 
 /** Renders a lemma's reading metadata alongside any lazy-pack transliteration (or stored spelling under `showTranslit`). */

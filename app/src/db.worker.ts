@@ -1661,7 +1661,8 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
   getWorkRows({ readerId, slug, startOrd, limit }): WorkRowsChunk {
     const corpusFile = `corpus-${readerId}.db`;
     const corpusDb = getPackDb(corpusFile);
-    const { site, worksBySlug } = getCorpusCache(corpusFile);
+    const { meta, site, worksBySlug } = getCorpusCache(corpusFile);
+    const includeGlossReading = meta.lang_code === "lzh" || Boolean(meta.lang_code?.startsWith("lzh-"));
     const translationSideCount = site.sides.filter((s) => s.role === "translation").length;
     const workRow = worksBySlug.get(slug);
     if (!workRow) throw new Error(`Work "${slug}" not found`);
@@ -1722,9 +1723,10 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
         src: "e" | "a" | "w" | "n";
         seg: string | null;
         count: number;
+        gloss?: string | null;
       }>(
         corpusDb,
-        `SELECT a.id, a.lemma_id, l.lemma, l.homograph, m.ud AS morph, a.src, a.seg, l.count
+        `SELECT a.id, a.lemma_id, l.lemma, l.homograph, m.ud AS morph, a.src, a.seg, l.count${includeGlossReading ? ", l.gloss" : ""}
          FROM analyses a
          JOIN lemmas l ON l.id = a.lemma_id
          JOIN morphs m ON m.id = a.morph_id
@@ -1732,7 +1734,7 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
         slice,
       );
       for (const a of found) {
-        analyses[a.id] = {
+        const summary: AnalysisSummary = {
           id: a.id,
           lemmaId: a.lemma_id,
           lemma: a.lemma,
@@ -1742,6 +1744,14 @@ const handlers: { [K in WorkerMethodName]: (args: Parameters<WorkerMethods[K]>[0
           seg: a.seg,
           count: a.count,
         };
+        if (includeGlossReading && a.gloss) {
+          const sep = a.gloss.indexOf(" · ");
+          const candidate = sep > 0 ? a.gloss.slice(0, sep).trim() : a.gloss.trim();
+          if (candidate && (sep > 0 || (!/\s/.test(candidate) && /[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜńňǹḿ]/u.test(candidate)))) {
+            summary.reading = candidate;
+          }
+        }
+        analyses[a.id] = summary;
       }
     }
 
